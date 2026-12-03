@@ -1,7 +1,16 @@
+import { createInstance } from "i18next";
 import appI18n from "../../lib/i18n";
 
 /** The admin console is English-only: its own copy of the app's i18n, fixed to English. */
-export const adminI18n = appI18n.cloneInstance({ lng: "en" });
+// A clone shares the browser detector and caches English over the shop's choice.
+export const adminI18n = createInstance();
+void adminI18n.init({
+  lng: "en",
+  fallbackLng: "en",
+  resources: appI18n.options.resources,
+  interpolation: { escapeValue: false },
+  initAsync: false,
+});
 const i18n = adminI18n;
 
 /** Dates in the admin console: Indian English. */
