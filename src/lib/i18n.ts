@@ -6,7 +6,11 @@ import hi from "../locales/hi.json";
 import hiLatn from "../locales/hi-Latn.json";
 import { readBrandStorage } from "./brand-storage";
 
-try { readBrandStorage(localStorage, "voicemunshi.language"); } catch { /* Browser storage may be unavailable. */ }
+let savedLanguage: string | undefined;
+try {
+  const value = readBrandStorage(localStorage, "voicemunshi.language");
+  if (value === "en" || value === "hi" || value === "hi-Latn") savedLanguage = value;
+} catch { /* Browser storage may be unavailable. */ }
 
 export const supportedLanguages = [
   { code: "en", label: "English" },
@@ -35,6 +39,7 @@ void i18n
       hi: { translation: hi },
       "hi-Latn": { translation: hiLatn },
     },
+    lng: savedLanguage,
     fallbackLng: "en",
     supportedLngs: ["en", "hi", "hi-Latn"],
     interpolation: { escapeValue: false },
