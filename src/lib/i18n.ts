@@ -4,6 +4,9 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import en from "../locales/en.json";
 import hi from "../locales/hi.json";
 import hiLatn from "../locales/hi-Latn.json";
+import { readBrandStorage } from "./brand-storage";
+
+try { readBrandStorage(localStorage, "voicemunshi.language"); } catch { /* Browser storage may be unavailable. */ }
 
 export const supportedLanguages = [
   { code: "en", label: "English" },
@@ -37,7 +40,7 @@ void i18n
     interpolation: { escapeValue: false },
     detection: {
       order: ["localStorage", "navigator"],
-      lookupLocalStorage: "umanager.language",
+      lookupLocalStorage: "voicemunshi.language",
       caches: ["localStorage"],
     },
   });

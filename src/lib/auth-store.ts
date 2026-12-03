@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { rememberSignedIn } from "./tutorial";
+import { clearBrandStorage, readBrandStorage } from "./brand-storage";
 
 export type UserRole = "SUPER_ADMIN" | "OWNER" | "MANAGER" | "SALESMAN" | "WAREHOUSE_STAFF";
 export type PreferredLanguage = "en" | "hi" | "hi-Latn";
@@ -24,11 +25,11 @@ interface AuthState {
   clearSession: () => void;
 }
 
-const STORAGE_KEY = "umanager.auth";
+const STORAGE_KEY = "voicemunshi.auth";
 
 function loadPersisted(): Pick<AuthState, "accessToken" | "refreshToken" | "user"> {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readBrandStorage(localStorage, STORAGE_KEY);
     if (!raw) return { accessToken: null, refreshToken: null, user: null };
     const session = JSON.parse(raw);
     if (session?.accessToken) rememberSignedIn();
@@ -68,7 +69,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ user });
   },
   clearSession: () => {
-    localStorage.removeItem(STORAGE_KEY);
+    clearBrandStorage(localStorage, STORAGE_KEY);
     set({ accessToken: null, refreshToken: null, user: null });
   },
 }));

@@ -29,8 +29,9 @@ import { useNewSaleModalStore } from "../lib/new-sale-store";
 import { ChatLive } from "../components/chat/ChatLive";
 import { CHAT_ROLES, getUnreadTotal } from "../lib/chat-api";
 import { chatKeys } from "../lib/chat-cache";
+import { readBrandStorage } from "../lib/brand-storage";
 
-const ONBOARDING_SKIPPED_KEY = "umanager.onboarding-skipped";
+const ONBOARDING_SKIPPED_KEY = "voicemunshi.onboarding-skipped";
 
 // Full-page forms (not modals) get their own Cancel/Save actions, so the
 // global FAB and bottom nav would only sit on top of the form with nothing
@@ -81,7 +82,7 @@ export function TenantAdminLayout() {
   // Skipping setup is remembered per business, so a new account in the same tab still gets the wizard.
   const [dismissedFor, setDismissedFor] = useState<string | null>(() => {
     try {
-      return sessionStorage.getItem(ONBOARDING_SKIPPED_KEY);
+      return readBrandStorage(sessionStorage, ONBOARDING_SKIPPED_KEY);
     } catch {
       return null;
     }
