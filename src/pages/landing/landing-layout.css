@@ -35,6 +35,17 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
 .vm-landing .vm-mobile-nav .vm-button { margin-top: 8px; }
 .vm-landing .vm-eyebrow { color: var(--vm-primary); font-size: 14px; font-weight: 600; line-height: 24px; }
 .vm-landing .vm-section-intro { margin-bottom: 40px; }
+.vm-landing .vm-faq-section { border-top: 1px solid var(--vm-border); }
+.vm-landing .vm-faq-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; }
+.vm-landing .vm-faq-contact { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--vm-primary); text-decoration: underline; text-underline-offset: 4px; }
+.vm-landing .vm-faq-list { border-top: 1px solid var(--vm-border); }
+.vm-landing .vm-faq-list details { border-bottom: 1px solid var(--vm-border); padding: 20px 0; }
+.vm-landing .vm-faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--vm-ink); font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; list-style: none; }
+.vm-landing .vm-faq-list summary::-webkit-details-marker { display: none; }
+.vm-landing .vm-faq-list summary:focus-visible { outline: 2px solid var(--vm-primary); outline-offset: 6px; }
+.vm-landing .vm-faq-list summary > span { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--vm-paper); color: var(--vm-primary); font-size: 22px; font-weight: 400; }
+.vm-landing .vm-faq-list details[open] summary > span { transform: rotate(45deg); }
+.vm-landing .vm-faq-list details > p { margin: 12px 40px 0 0; font-size: 16px; line-height: 26px; color: var(--vm-muted); }
 .vm-landing .vm-section-intro h2 { margin-block: 10px; }
 .vm-landing .vm-section-intro > p:last-child { color: var(--vm-muted); }
 .vm-landing .vm-intro-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
@@ -135,6 +146,7 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
   .vm-landing .vm-footer-grid > :last-child { grid-column: 1 / -1; max-width: 360px; }
 }
 @media (max-width: 767px) {
+  .vm-landing .vm-faq-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .vm-landing .vm-tutorial-grid { grid-template-columns: minmax(0, 1fr); }
   .vm-landing .vm-tutorial-cover { height: 220px; }
   .vm-landing .vm-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }

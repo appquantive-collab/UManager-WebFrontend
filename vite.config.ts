@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { renderSeoHead } from './src/lib/site-seo.ts'
 
 // Stamps the hashed build outputs into the service worker's precache list so the
 // app shell (HTML + JS + CSS) is fully available offline, not just index.html.
@@ -39,7 +40,7 @@ function precacheAssets(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), precacheAssets()],
+  plugins: [react(), tailwindcss(), { name: 'site-seo', transformIndexHtml: html => html.replace('<!-- vm:seo-head -->', renderSeoHead()) }, precacheAssets()],
   server: {
     host: '0.0.0.0',
     // Same-origin local API and live chat avoid browser CORS failures, even

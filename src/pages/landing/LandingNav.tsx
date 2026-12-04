@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
-const links = [["Features", "#features"], ["Tutorials", "#tutorials"], ["Pricing", "#pricing"], ["Contact", "#contact"]] as const;
+const links = [["Features", "#features"], ["Tutorials", "#tutorials"], ["Pricing", "#pricing"], ["FAQ", "#faq"], ["Contact", "#contact"]] as const;
 
 export function LandingNav() {
   const [open, setOpen] = useState(false);

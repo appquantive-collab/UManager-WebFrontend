@@ -1,5 +1,5 @@
 /** One place to replace the web URL with the store/download landing URL later. */
-export const VOICEMUNSHI_WEB_URL = "https://vmwebfrontend.amplify.app";
+export const VOICEMUNSHI_WEB_URL = "https://voicemunshi.com";
 export const VOICEMUNSHI_DOWNLOAD_URL = VOICEMUNSHI_WEB_URL;
 
 export function withVoiceMunshiLink(message: string): string {

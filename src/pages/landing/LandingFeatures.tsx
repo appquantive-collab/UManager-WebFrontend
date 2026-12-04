@@ -9,7 +9,7 @@ export function LandingFeatures() {
         <div className="max-w-2xl flex flex-col gap-3">
           <span className="font-vm-label text-vm-label-lg text-vm-light-primary">Apna Hisaab, Ab Digital</span>
           <h2 className="font-vm-headline text-vm-headline-lg-mobile lg:text-vm-headline-lg text-vm-light-on-surface text-balance">
-            Built around how Indian merchants actually work.
+            GST billing software built for Indian shops.
           </h2>
           <p className="font-vm-body text-vm-hindi-body font-vm-devanagari text-vm-light-on-surface-variant">
             बोलिए हिंदी में, काम होगा स्मार्ट तरीके से।
@@ -23,7 +23,7 @@ export function LandingFeatures() {
               <div className="w-12 h-12 rounded-[12px] bg-vm-light-primary text-vm-light-on-primary flex items-center justify-center">
                 <Mic className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">AI Voice Assistant</h3>
+              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">Voice Billing in Hindi and English</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant max-w-[65ch]">
                 Record sales, check party balances, or create bills hands-free while managing your counter. Understands natural Indian accents, Hindi, Hinglish, and regional trade terms.
               </p>
@@ -42,7 +42,7 @@ export function LandingFeatures() {
               <div className="w-12 h-12 rounded-[12px] bg-vm-light-primary-container text-vm-light-primary flex items-center justify-center">
                 <FileText className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">GST Billing &amp; E-Invoicing</h3>
+              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">GST Invoices &amp; WhatsApp Bill Sharing</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant">
                 Generate HSN-accurate GST invoices in seconds, calculate CGST/SGST automatically, and send PDF bills directly to customers on WhatsApp.
               </p>
@@ -50,7 +50,7 @@ export function LandingFeatures() {
             <div className="pt-4 border-t border-vm-light-outline-variant flex items-center justify-between">
               <span className="font-vm-label text-vm-label-lg text-vm-light-on-surface tabular-nums">INV-2026-0842</span>
               <span className="font-vm-label text-vm-label-sm text-vm-light-secondary inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> GSTR-1 Synced
+                <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> GST Invoice PDF
               </span>
             </div>
           </article>
@@ -63,13 +63,13 @@ export function LandingFeatures() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <h2 className="font-vm-headline text-vm-headline-lg-mobile lg:text-vm-headline-lg text-vm-light-on-surface">
-              Every Bahi, Every Godown, One Ledger.
+              Billing, Inventory and Digital Khata in One Place.
             </h2>
             <p className="font-vm-body text-vm-body-lg text-vm-light-on-surface-variant">
               Har entry par nazar. Har hisaab par control.
             </p>
           </div>
-          <span className="font-vm-label text-vm-label-lg text-vm-light-primary">Real-Time Double-Entry Accuracy</span>
+          <span className="font-vm-label text-vm-label-lg text-vm-light-primary">Your stock and balances, connected.</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -81,9 +81,9 @@ export function LandingFeatures() {
                 </div>
                 <span className="font-vm-label text-vm-label-sm px-2.5 py-1 rounded-full bg-vm-light-tertiary-container text-vm-light-tertiary">Khata</span>
               </header>
-              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Customer Ledgers</h3>
+              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Digital Khata Book &amp; Customer Udhaar</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant text-pretty">
-                Maintain crystal-clear party udhaar, credit limits, and automated polite Hindi/English payment reminders.
+                Track customer udhaar, outstanding bills and payments in a digital khata book. Share payment reminders in Hindi or English.
               </p>
             </div>
             <div className="pt-4 border-t border-vm-light-outline-variant flex items-center justify-between text-vm-body-sm">
@@ -100,7 +100,7 @@ export function LandingFeatures() {
                 </div>
                 <span className="font-vm-label text-vm-label-sm px-2.5 py-1 rounded-full bg-vm-light-secondary-container text-vm-light-on-secondary-container">Live Stock</span>
               </header>
-              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Inventory Management</h3>
+              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Inventory &amp; Stock Management</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant text-pretty">
                 Track SKUs, units (bori, peti, kg), expiry dates, and low-stock alerts automatically as every voice bill is created.
               </p>
@@ -139,7 +139,7 @@ export function LandingFeatures() {
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="font-vm-label text-vm-label-lg text-vm-dark-tertiary">Business Ka Bharosa, AI Ki Samajh</span>
             <h2 className="font-vm-headline text-vm-headline-lg-mobile lg:text-vm-headline-lg text-vm-dark-on-surface">
-              Intelligent tools built for high-volume Indian trade.
+              AI business insights for retailers and wholesalers.
             </h2>
           </div>
           <p className="font-vm-body text-vm-body-md text-vm-dark-on-surface-variant max-w-sm">

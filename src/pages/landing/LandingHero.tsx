@@ -8,7 +8,7 @@ export function LandingHero() {
 
         <div className="lg:col-span-7 flex flex-col gap-6">
           <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-vm-light-surface border border-vm-light-outline-variant">
-            <span className="font-vm-label text-vm-label-sm text-vm-light-on-surface-variant">India&#39;s AI Voice Munshi • Made for Indian Dukaans</span>
+            <span className="font-vm-label text-vm-label-sm text-vm-light-on-surface-variant">GST billing software, powered by your voice</span>
           </div>
 
           <div className="flex flex-col gap-3 bahi-margin pl-5">
@@ -22,7 +22,7 @@ export function LandingHero() {
           </div>
 
           <p className="font-vm-body text-vm-body-lg text-vm-light-on-surface-variant max-w-[65ch] text-pretty">
-            Billing, inventory, customer ledgers and business insights — all managed through one intelligent AI assistant built for Indian wholesale and retail merchants.
+            VoiceMunshi is GST billing and inventory software for kirana stores, retailers and wholesalers in India. Create bills, track stock and manage customer udhaar in Hindi or English.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">

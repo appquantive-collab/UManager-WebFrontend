@@ -1,4 +1,17 @@
 {
   "name": "vmwebfrontend",
-  "spa_fallback": "/index.html"
+  "spa_fallback": "/index.html",
+  "routes": {
+    "/login": { "to": "/app-shell.html" },
+    "/login/*": { "to": "/app-shell.html" },
+    "/register": { "to": "/app-shell.html" },
+    "/register/*": { "to": "/app-shell.html" },
+    "/forgot-password": { "to": "/app-shell.html" },
+    "/welcome": { "to": "/app-shell.html" },
+    "/demo": { "to": "/app-shell.html" },
+    "/app": { "to": "/app-shell.html" },
+    "/app/*": { "to": "/app-shell.html" },
+    "/admin": { "to": "/app-shell.html" },
+    "/admin/*": { "to": "/app-shell.html" }
+  }
 }

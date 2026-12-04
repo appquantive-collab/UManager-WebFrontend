@@ -6,6 +6,7 @@ import i18n from "./lib/i18n";
 import { useAuthStore } from "./lib/auth-store";
 import { router } from "./routes/router";
 import { SplashScreen } from "./components/SplashScreen";
+import { SiteMetadata } from "./components/SiteMetadata";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <SyncLanguageWithUser />
+      <SiteMetadata pathname={pathname} />
       {isPublicPage ? (
         <RouterProvider router={router} />
       ) : (
