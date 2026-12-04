@@ -438,6 +438,7 @@
         "RESEND_COOLDOWN": "Naya code maangne se pehle {{seconds}}s rukein",
         "TOO_MANY_REQUESTS": "Bahut zyada code maange gaye. Thodi der baad try karein.",
         "SMS_NOT_CONFIGURED": "Mobile se login abhi chalu nahi hai. Email se sign in karein.",
+        "SMS_UNAVAILABLE": "SMS se login abhi uplabdh nahi hai. Sign in karne ka doosra tareeka chunein.",
         "SMS_FAILED": "Code nahi bhej paaye. Dobara try karein.",
         "CODE_EXPIRED": "Yeh code expire ho gaya. Naya code maangein.",
         "CODE_INVALID": "Galat code. Check karke dobara daalein.",

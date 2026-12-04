@@ -438,6 +438,7 @@
         "RESEND_COOLDOWN": "Please wait {{seconds}}s before requesting a new code",
         "TOO_MANY_REQUESTS": "Too many codes requested. Please try again later.",
         "SMS_NOT_CONFIGURED": "SMS login isn't set up yet. Please sign in with email.",
+        "SMS_UNAVAILABLE": "SMS login is temporarily unavailable. Please use another sign-in option.",
         "SMS_FAILED": "We couldn't send the code. Please try again.",
         "CODE_EXPIRED": "This code has expired. Please request a new one.",
         "CODE_INVALID": "Incorrect code. Please check and try again.",
