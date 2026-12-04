@@ -1,3 +1,4 @@
+import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
 import { usePaged } from "../../components/ui/Paged";
 import { useQuery } from "@tanstack/react-query";
@@ -14,6 +15,7 @@ import { listSuppliers } from "../../lib/suppliers-api";
 import { formatCurrency } from "../../lib/format";
 import { indianMobile, whatsappLink } from "../../lib/phone";
 import { initialParam } from "../../lib/url-params";
+import { ListControls } from "../../components/page/ListControls";
 
 type Filter = "all" | "toPay" | "noPurchases";
 
@@ -23,6 +25,7 @@ export function SuppliersPage() {
   const [purchaseFor, setPurchaseFor] = useState<string | null>(null);
   const [search, setSearch] = useState(() => initialParam("q"));
   const [filter, setFilter] = useState<Filter>("all");
+  const [sort, setSort] = useState("due");
 
   const suppliersQuery = useQuery({ queryKey: ["suppliers"], queryFn: () => listSuppliers() });
   const suppliers = useMemo(() => suppliersQuery.data ?? [], [suppliersQuery.data]);
@@ -47,9 +50,9 @@ export function SuppliersPage() {
         (filter === "noPurchases" && (s.purchaseCount ?? 0) === 0)
     )
     // Who you owe the most comes first.
-    .sort((a, b) => (b.outstanding ?? 0) - (a.outstanding ?? 0) || (b.totalPurchased ?? 0) - (a.totalPurchased ?? 0));
+    .sort((a, b) => sort === "name" ? a.name.localeCompare(b.name, locale) : sort === "top" ? (b.totalPurchased ?? 0) - (a.totalPurchased ?? 0) : (b.outstanding ?? 0) - (a.outstanding ?? 0) || (b.totalPurchased ?? 0) - (a.totalPurchased ?? 0));
 
-  const suppliersPaged = usePaged(visible, { resetKey: visible.length });
+  const suppliersPaged = usePaged(visible, { resetKey: `${search}|${filter}|${sort}` });
   return (
     <div className="space-y-5">
       <PageIntro text={t("suppliers.hub.intro")}>
@@ -106,8 +109,9 @@ export function SuppliersPage() {
         ]}
       />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <SearchToolbar>
         <SearchInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("suppliers.hub.search")} className="w-full sm:w-72" />
+        <ListControls sort={sort} onSort={setSort} options={["due", "top", "name"]} />
         <FilterChips
           label={t("sales.hub.statusLabel")}
           value={filter}
@@ -118,7 +122,7 @@ export function SuppliersPage() {
             { key: "noPurchases", label: t("suppliers.hub.filter.noPurchases") },
           ]}
         />
-      </div>
+      </SearchToolbar>
 
       {suppliersQuery.isLoading ? (
         <LoadingRows />

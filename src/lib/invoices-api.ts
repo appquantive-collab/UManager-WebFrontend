@@ -42,6 +42,7 @@ export interface SellerSnapshot extends PartySnapshot {
 }
 
 export interface Invoice {
+  signature?: { image: string; name: string; signedAt: string; userId: string } | null;
   _id: string;
   orderIds: string[];
   customerId: { _id: string; name: string; phone?: string; aadhaarLast4?: string } | string;
@@ -74,6 +75,10 @@ export interface Invoice {
 }
 
 export const isArchived = (invoice: Pick<Invoice, "archivedAt">) => Boolean(invoice.archivedAt);
+
+export function signInvoice(id: string, image: string): Promise<Invoice> {
+  return apiFetch(`/invoices/${encodeURIComponent(id)}/signature`, { method: "PUT", body: JSON.stringify({ image }) });
+}
 
 export const isCancelled = (invoice: Pick<Invoice, "status">) => invoice.status === "cancelled";
 

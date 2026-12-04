@@ -5,6 +5,8 @@ import type { BillingPeriod, PlanKey, PlanState } from "./auth-api";
 export type ProFeature = "batch" | "serial" | "variants" | "orderReading" | "aiInsights" | "import" | "gstExport";
 
 export interface PlanPrice {
+  basePrice?: number;
+  referralDiscountPercent?: number;
   period: BillingPeriod;
   months: number;
   discountPercent: number;
@@ -80,6 +82,7 @@ export interface BillingPayment {
 }
 
 export interface BillingOverview extends PriceList {
+  referrals?: ReferralSummary;
   state: PlanState;
   /** Today's Munshi AI allowance, as percentages (resets at midnight, India time). */
   usage: {
@@ -112,6 +115,22 @@ export function getPriceList(): Promise<PriceList> {
 export function getBilling(): Promise<BillingOverview> {
   return apiFetch<BillingOverview>("/billing");
 }
+
+export interface ReferralSummary {
+  availableRewards: number;
+  usedRewards: number;
+  pendingCheckout: { plan: PlanKey; period: BillingPeriod; amount: number; discountPercent: number } | null;
+  code: string;
+  joined: number;
+  qualified: number;
+  pending: number;
+  discountPercent: number;
+  stepPercent: number;
+  maxPercent: number;
+  remainingToMax: number;
+}
+
+export function getReferrals(): Promise<ReferralSummary> { return apiFetch("/billing/referrals"); }
 
 export interface CheckoutOrder {
   keyId: string;

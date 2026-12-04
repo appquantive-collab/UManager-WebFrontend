@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { AudioLines, BookOpen, Check, ChevronLeft, ChevronRight, Mic, Package, ReceiptText, ShoppingCart, TrendingUp, Wallet, X } from "lucide-react";
+import { BrandIcon } from "../layout/BrandIcon";
 import clsx from "clsx";
 
 const TOUR_KEY = "voicemunshi.feature-tour.v1";
@@ -118,9 +119,7 @@ export function FeatureTour({ userId, onClose }: { userId: string | undefined; o
         <div className="bg-[linear-gradient(140deg,#fff7f1_0%,#ffe6d5_100%)] px-6 pb-6 pt-8">
           <div className="mx-auto w-full max-w-[17.5rem] rounded-[1.75rem] border-[6px] border-text/85 bg-surface-muted shadow-elevation-3">
             <div className="flex items-center gap-2 rounded-t-[1.3rem] bg-surface px-3 py-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-gradient text-white">
-                <AudioLines size={14} strokeWidth={2.4} aria-hidden="true" />
-              </span>
+              <BrandIcon className="h-7 w-7" />
               <span className="text-xs font-bold text-text">{t("brand.assistantName")}</span>
               <span className="ml-auto h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
             </div>

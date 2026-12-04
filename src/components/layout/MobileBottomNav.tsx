@@ -9,6 +9,7 @@ import { useAppSetup } from "../../lib/use-app-setup";
 import { getDashboardSummary } from "../../lib/dashboard-api";
 
 interface MobileBottomNavProps {
+  variant?: "default" | "ai";
   /** Kept for the layout's create sheet; the dock itself no longer has a + button. */
   onQuickAction?: () => void;
   quickActionsOpen?: boolean;
@@ -66,10 +67,7 @@ export function MobileBottomNav(_props: MobileBottomNavProps) {
         className="group flex min-w-0 flex-1 justify-center outline-none"
       >
         <span
-          className={clsx(
-            "flex min-w-[4.25rem] flex-col items-center gap-1 rounded-2xl px-2 py-1.5 transition-colors group-focus-visible:ring-2 group-focus-visible:ring-primary/40",
-            active ? "bg-primary-container" : "group-active:bg-surface-muted"
-          )}
+          className="flex min-w-[4.25rem] flex-col items-center gap-1 rounded-2xl px-2 py-1.5 transition-colors group-focus-visible:ring-2 group-focus-visible:ring-primary/40"
         >
           <span className="relative flex items-center justify-center">
             <item.icon size={23} strokeWidth={active ? 2.1 : 1.8} className={active ? "text-primary" : "text-text-subtle"} aria-hidden="true" />
@@ -87,13 +85,13 @@ export function MobileBottomNav(_props: MobileBottomNavProps) {
   return (
     <nav
       aria-label={t("layout.mainNavigation")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-12px_rgba(16,24,40,0.18)] backdrop-blur supports-[backdrop-filter]:bg-surface/90 lg:hidden"
+      className={clsx("fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-12px_rgba(16,24,40,0.18)] backdrop-blur supports-[backdrop-filter]:bg-surface/90 lg:hidden", _props.variant === "ai" && "vm-ai-bottom-nav")}
     >
       {/* Full-width bar; the tabs stay a comfortable thumb-width apart on wide screens. */}
       <div className="relative mx-auto flex h-[4.5rem] w-full max-w-2xl items-center px-1">
         {left.map(tab)}
 
-        {/* Munshi AI: the raised orange voice button. */}
+        {/* Compact voice mark fits the circular action without an outer border. */}
         <div className="flex w-20 shrink-0 justify-center">
           <NavLink
             to="/app/ai"
@@ -101,13 +99,12 @@ export function MobileBottomNav(_props: MobileBottomNavProps) {
             title={t("nav.ai")}
             className={({ isActive: onMunshi }) =>
               clsx(
-                "relative -mt-9 flex h-16 w-16 items-center justify-center rounded-full bg-brand-gradient text-white shadow-brand ring-[5px] ring-surface outline-none",
-                "transition-transform duration-200 active:scale-95 focus-visible:ring-primary/40",
+                "relative -mt-9 flex h-16 w-16 items-center justify-center rounded-full bg-brand-gradient text-white shadow-brand outline-none",
+                "transition-transform duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-primary/40",
                 onMunshi && "scale-105"
               )
             }
           >
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-primary/40 opacity-0 motion-safe:animate-[munshi-halo_2.8s_ease-out_infinite]" />
             <AudioLines size={28} strokeWidth={2.2} className="relative" aria-hidden="true" />
           </NavLink>
         </div>

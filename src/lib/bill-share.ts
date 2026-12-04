@@ -1,5 +1,6 @@
 import type { Invoice, SellerSnapshot } from "./invoices-api";
 import { formatMoney, formatQty } from "./format";
+import { withVoiceMunshiLink } from "./marketing";
 
 export const billBalance = (invoice: Pick<Invoice, "totalAmount" | "amountPaid">) =>
   Math.max(0, Math.round((invoice.totalAmount - invoice.amountPaid) * 100) / 100);
@@ -47,7 +48,7 @@ export function billWhatsappText(invoice: Invoice, seller: SellerSnapshot, label
   }
   lines.push("");
   lines.push(labels.thanks);
-  return lines.join("\n");
+  return withVoiceMunshiLink(lines.join("\n"));
 }
 
 const ONES = [

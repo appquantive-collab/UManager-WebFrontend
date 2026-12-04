@@ -383,7 +383,7 @@ export function MunshiWelcomeChat({ onClose }: { onClose?: () => void }) {
       setSession(result);
       await say("welcomeChat.socialWelcomeBack", { name: result.user.name });
       await wait(1500);
-      if (aliveRef.current) navigate("/app", { replace: true });
+      if (aliveRef.current) navigate("/app/ai", { replace: true });
       return;
     }
 
@@ -532,7 +532,7 @@ export function MunshiWelcomeChat({ onClose }: { onClose?: () => void }) {
       setStep("done");
       setBusy(false);
       await wait(REDIRECT_AFTER_SUCCESS_MS);
-      if (aliveRef.current) navigate("/app", { replace: true });
+      if (aliveRef.current) navigate("/app/ai", { replace: true });
     } catch (err) {
       if (!aliveRef.current) return;
       setTyping(false);
@@ -640,7 +640,7 @@ export function MunshiWelcomeChat({ onClose }: { onClose?: () => void }) {
                     label: t("welcomeChat.goHome"),
                     primary: true,
                     keywords: CHOICE_KEYWORDS.home,
-                    onClick: () => navigate("/app", { replace: true }),
+                    onClick: () => navigate("/app/ai", { replace: true }),
                   },
                 ]
               : offerLogin
@@ -875,7 +875,7 @@ export function MunshiWelcomeChat({ onClose }: { onClose?: () => void }) {
           <button
             type="button"
             onClick={() => void goToLogin(t("welcomeChat.choiceLogin"))}
-            className="mx-auto mt-1 text-xs font-medium text-text-muted underline-offset-2 outline-none hover:text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="mx-auto mt-1 flex h-11 w-[320px] max-w-full items-center justify-center rounded-full border-2 border-primary bg-surface px-3 text-sm font-bold text-primary outline-none transition-colors hover:bg-primary hover:text-on-primary focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
           >
             {t("welcomeChat.haveAccount")}
           </button>

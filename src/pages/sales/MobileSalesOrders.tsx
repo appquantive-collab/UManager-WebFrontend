@@ -1,3 +1,4 @@
+import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
 import { usePaged } from "../../components/ui/Paged";
 import { useQuery } from "@tanstack/react-query";
@@ -6,21 +7,22 @@ import { FileText, Receipt, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SearchInput } from "../../components/ui/SearchInput";
 import { SalesGuide } from "../../components/sales/SalesGuide";
-import { Badge } from "../../components/ui/Badge";
-import { formatCurrency } from "../../lib/format";
+import { InvoiceCard } from "../../components/orders/InvoiceCard";
+import { formatCurrency, formatMoney } from "../../lib/format";
 import { listOrders, type Order } from "../../lib/orders-api";
 import { isArchived, isCancelled, listInvoices, type Invoice } from "../../lib/invoices-api";
 import { OrderDetailModal } from "../../components/orders/OrderDetailModal";
+import { OrderCard } from "../../components/orders/OrderCard";
 import { InvoiceDetailModal } from "../../components/orders/InvoiceDetailModal";
 import { initialParam } from "../../lib/url-params";
+import { ListControls } from "../../components/page/ListControls";
+import { defaultCustomRange, type CustomRange } from "../../components/page/CustomDateRange";
+import { compareTransactions, inListPeriod, type ListDateRange, type TransactionSort } from "../../lib/list-controls";
 
 type FilterKey = "all" | "pending" | "delivered" | "cancelled";
+const orderMoney = (value: number) => Number.isInteger(value) ? formatCurrency(value) : formatMoney(value);
 
-const paymentStatusTone = {
-  unpaid: "danger",
-  partial: "warning",
-  paid: "success",
-} as const;
+type InvoiceFilter = "all" | "unpaid" | "partial" | "paid" | "cancelled";
 
 export function MobileSalesOrders({
   onNewOrder,
@@ -30,45 +32,26 @@ export function MobileSalesOrders({
   onNewSale?: () => void;
 }) {
   const { t } = useTranslation();
-  const [tab, setTab] = useState(() => (initialParam("tab") === "bills" ? "invoices" : "orders"));
+  const [tab, setTab] = useState(() => (initialParam("tab") === "orders" ? "orders" : "invoices"));
 
   const salesTabs = [
-    { key: "orders", label: t("sales.mobileSalesOrders.tabs.orders"), icon: Receipt },
     { key: "invoices", label: t("sales.mobileSalesOrders.tabs.invoices"), icon: FileText },
+    { key: "orders", label: t("sales.mobileSalesOrders.tabs.orders"), icon: Receipt },
   ];
 
   function customerName(entity: { customerId: { name: string } | string }): string {
-    return typeof entity.customerId === "string" ? t("sales.mobileSalesOrders.unknownCustomer") : entity.customerId.name;
+    return typeof entity.customerId === "string" ? t("sales.mobileSalesOrders.unknownCustomer") : entity.customerId?.name || t("sales.mobileSalesOrders.unknownCustomer");
   }
 
-  function timeAgo(iso: string): string {
-    const diffMs = Date.now() - new Date(iso).getTime();
-    const mins = Math.floor(diffMs / 60000);
-    if (mins < 1) return t("sales.mobileSalesOrders.justNow");
-    if (mins < 60) return t("sales.mobileSalesOrders.minutesAgo", { count: mins });
-    const hours = Math.floor(mins / 60);
-    if (hours < 24) return t("sales.mobileSalesOrders.hoursAgo", { count: hours });
-    const days = Math.floor(hours / 24);
-    return t("sales.mobileSalesOrders.daysAgo", { count: days });
-  }
-
-  const orderStatusBadge: Record<Order["status"], { label: string; className: string }> = {
-    pending: { label: t("sales.mobileSalesOrders.statusLabel.pending"), className: "bg-warning-container text-warning" },
-    confirmed: { label: t("sales.mobileSalesOrders.statusLabel.confirmed"), className: "bg-info-container text-info" },
-    delivered: { label: t("sales.mobileSalesOrders.statusLabel.delivered"), className: "bg-success-container text-success" },
-    cancelled: { label: t("sales.mobileSalesOrders.statusLabel.cancelled"), className: "bg-danger text-white" },
-  };
-
-  const paymentStatusLabel: Record<Invoice["paymentStatus"], string> = {
-    unpaid: t("sales.mobileSalesOrders.paymentStatusLabel.unpaid"),
-    partial: t("sales.mobileSalesOrders.paymentStatusLabel.partial"),
-    paid: t("sales.mobileSalesOrders.paymentStatusLabel.paid"),
-  };
   const [filter, setFilter] = useState<FilterKey>("all");
+  const [invoiceFilter, setInvoiceFilter] = useState<InvoiceFilter>("all");
   const [search, setSearch] = useState(() => initialParam("q"));
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
   const [showArchived, setShowArchived] = useState(false);
+  const [range, setRange] = useState<ListDateRange>("all");
+  const [custom, setCustom] = useState<CustomRange>(() => defaultCustomRange());
+  const [sort, setSort] = useState<TransactionSort>("newest");
 
   const ordersQuery = useQuery({ queryKey: ["orders"], queryFn: () => listOrders() });
   const orders = ordersQuery.data ?? [];
@@ -96,21 +79,28 @@ export function MobileSalesOrders({
       (filter === "delivered" && o.status === "delivered") ||
       (filter === "cancelled" && o.status === "cancelled");
     const query = search.trim().toLowerCase();
-    const matchesSearch = !query || customerName(o).toLowerCase().includes(query);
-    return matchesFilter && matchesSearch;
-  });
+    const phone = typeof o.customerId === "string" ? "" : o.customerId.phone ?? "";
+    const matchesSearch = !query || [customerName(o), phone, o._id, o.notes ?? "", ...o.items.map(item => item.productName)].join(" ").toLowerCase().includes(query);
+    return matchesFilter && matchesSearch && inListPeriod(o.createdAt, range, custom);
+  }).sort((a, b) => compareTransactions(sort, { date: a.createdAt, amount: a.totalAmount }, { date: b.createdAt, amount: b.totalAmount }));
 
-  const filteredInvoices = invoices.filter((inv) => {
+  const matchingInvoices = invoices.filter((inv) => {
     if (isArchived(inv) !== showArchived) return false;
+    if (!inListPeriod(inv.createdAt, range, custom)) return false;
     const query = search.trim().toLowerCase();
-    return !query || customerName(inv).toLowerCase().includes(query) || inv.invoiceNumber.toLowerCase().includes(query);
-  });
+    const phone = typeof inv.customerId === "string" ? "" : inv.customerId?.phone ?? "";
+    return !query || [customerName(inv), phone, inv.invoiceNumber, ...inv.items.map(item => item.productName)].join(" ").toLowerCase().includes(query);
+  }).sort((a, b) => compareTransactions(sort, { date: a.createdAt, amount: a.totalAmount }, { date: b.createdAt, amount: b.totalAmount }));
+  const filteredInvoices = matchingInvoices.filter(inv => invoiceFilter === "all" || (invoiceFilter === "cancelled" ? isCancelled(inv) : !isCancelled(inv) && inv.paymentStatus === invoiceFilter));
+  const invoiceTotals = matchingInvoices.filter(inv => !isCancelled(inv)).reduce((sum, inv) => ({ total: sum.total + inv.totalAmount, paid: sum.paid + inv.amountPaid, due: sum.due + Math.max(0, inv.totalAmount - inv.amountPaid) }), { total: 0, paid: 0, due: 0 });
+  const invoiceFilters = (["all", "unpaid", "partial", "paid", "cancelled"] as const).map(key => ({ key, label: key === "all" ? t("sales.invoiceUi.all") : key === "cancelled" ? t("bill.cancelled") : t(`sales.mobileSalesOrders.paymentStatusLabel.${key}`), count: matchingInvoices.filter(inv => key === "all" || (key === "cancelled" ? isCancelled(inv) : !isCancelled(inv) && inv.paymentStatus === key)).length }));
 
   const grossValue = orders.reduce((sum, o) => sum + o.totalAmount, 0);
   const avgTicket = orders.length > 0 ? grossValue / orders.length : 0;
 
-  const ordersPaged = usePaged(filteredOrders, { resetKey: `${tab}|${filter}|${search}` });
-  const invoicesPaged = usePaged(filteredInvoices, { resetKey: `${tab}|${filter}|${search}` });
+  const controlKey = `${range}|${custom.from}|${custom.to}|${sort}`;
+  const ordersPaged = usePaged(filteredOrders, { resetKey: `${tab}|${filter}|${search}|${controlKey}` });
+  const invoicesPaged = usePaged(filteredInvoices, { resetKey: `${tab}|${invoiceFilter}|${search}|${showArchived}|${controlKey}` });
   return (
     <div className="space-y-3">
       <SalesGuide onNewOrder={() => onNewOrder?.()} onNewSale={() => onNewSale?.()} />
@@ -122,6 +112,7 @@ export function MobileSalesOrders({
               key={tabItem.key}
               type="button"
               onClick={() => setTab(tabItem.key)}
+              aria-pressed={tab === tabItem.key}
               className={clsx(
                 "flex items-center justify-center gap-1.5 rounded-lg py-2.5 font-label text-sm font-bold tracking-wide outline-none transition-all focus-visible:ring-2 focus-visible:ring-primary/40",
                 tab === tabItem.key ? "bg-primary text-on-primary shadow-elevation-1" : "text-text-muted hover:text-text"
@@ -147,7 +138,7 @@ export function MobileSalesOrders({
               <div className="rounded-lg border border-border bg-surface-muted p-2">
                 <span className="block font-label text-xs text-text-muted">{t("sales.mobileSalesOrders.grossValue")}</span>
                 <span className="mt-0.5 block font-label text-xs font-bold text-primary">
-                  {formatCurrency(grossValue)}
+                  {orderMoney(grossValue)}
                 </span>
               </div>
               <div className="rounded-lg border border-border bg-surface-muted p-2">
@@ -157,18 +148,10 @@ export function MobileSalesOrders({
               <div className="rounded-lg border border-border bg-surface-muted p-2">
                 <span className="block font-label text-xs text-text-muted">{t("sales.mobileSalesOrders.avgTicket")}</span>
                 <span className="mt-0.5 block truncate font-label text-[0.8125rem] font-bold text-text">
-                  {formatCurrency(avgTicket)}
+                  {orderMoney(avgTicket)}
                 </span>
               </div>
             </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <SearchInput
-              placeholder={t("sales.mobileSalesOrders.searchByCustomer")}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
           </div>
 
           <button
@@ -180,12 +163,24 @@ export function MobileSalesOrders({
             <span className="font-label text-[0.75rem] font-bold uppercase tracking-wide">{t("sales.mobileSalesOrders.newOrderTypeOrPaste")}</span>
           </button>
 
+          <SearchToolbar>
+<SearchInput
+              placeholder={t("sales.mobileSalesOrders.searchByCustomer")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          <ListControls range={range} onRange={setRange} custom={custom} onCustom={setCustom} sort={sort} onSort={value => setSort(value as TransactionSort)} />
+
+
+
+
           <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1">
             {filters.map((f) => (
               <button
                 key={f.key}
                 type="button"
                 onClick={() => setFilter(f.key)}
+                aria-pressed={filter === f.key}
                 className={clsx(
                   "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-xs font-semibold outline-none transition-all focus-visible:ring-2 focus-visible:ring-primary/40",
                   filter === f.key
@@ -205,6 +200,7 @@ export function MobileSalesOrders({
               </button>
             ))}
           </div>
+</SearchToolbar>
 
           {ordersQuery.isLoading ? (
             <p className="py-8 text-center text-sm text-text-muted">{t("sales.mobileSalesOrders.loadingOrders")}</p>
@@ -216,44 +212,14 @@ export function MobileSalesOrders({
             </div>
           ) : (
             <div className="space-y-3">
-              {ordersPaged.visible.map((order) => {
-                const status = orderStatusBadge[order.status];
-                return (
-                  <button
-                    key={order._id}
-                    type="button"
-                    onClick={() => setSelectedOrder(order)}
-                    className="relative w-full overflow-hidden rounded-xl border border-border bg-surface text-left shadow-elevation-1 outline-none transition-shadow active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-primary/40"
-                  >
-                    <div className="p-3.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex min-w-0 items-start gap-2.5">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center text-icon">
-                            <Receipt size={18} />
-                          </div>
-                          <div className="min-w-0">
-                            <span className="truncate text-[0.9375rem] font-semibold text-text">{customerName(order)}</span>
-                            <p className="mt-0.5 font-label text-xs text-text-muted">
-                              {order.items.length === 1
-                                ? t("sales.mobileSalesOrders.itemsCountOne", { count: order.items.length })
-                                : t("sales.mobileSalesOrders.itemsCountOther", { count: order.items.length })}{" "}
-                              · {timeAgo(order.createdAt)}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <span className="block font-headline text-[0.9375rem] font-bold text-text">
-                            {formatCurrency(order.totalAmount)}
-                          </span>
-                          <span className={clsx("mt-1 inline-block rounded-full px-2 py-0.5 font-label text-xs font-bold", status.className)}>
-                            {status.label}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
+              {ordersPaged.visible.map((order) => (
+                <OrderCard
+                  key={order._id}
+                  order={order}
+                  invoiceNumber={invoices.find(invoice => !isCancelled(invoice) && invoice.orderIds.includes(order._id))?.invoiceNumber}
+                  onClick={() => setSelectedOrder(order)}
+                />
+              ))}
               {ordersPaged.footer}
             </div>
           )}
@@ -270,12 +236,27 @@ export function MobileSalesOrders({
       )}
 
       {tab === "invoices" && (
-        <>
-          <SearchInput
+        <section className="space-y-3" aria-label={t("sales.mobileSalesOrders.tabs.invoices")}>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-lg font-bold tracking-tight text-text">{t("sales.mobileSalesOrders.tabs.invoices")} <span className="ml-1 text-sm font-medium text-text-muted">{matchingInvoices.length}</span></h2>
+            <button type="button" onClick={onNewSale} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-sm font-semibold text-white outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary/40"><FileText size={16} aria-hidden="true" />{t("sales.invoiceUi.new")}</button>
+          </div>
+          <div className="grid grid-cols-3 gap-2 rounded-2xl border border-border bg-surface p-3 shadow-card">
+            {[{ label: t("sales.invoiceUi.invoiced"), value: invoiceTotals.total, color: "text-text" }, { label: t("sales.invoiceUi.received"), value: invoiceTotals.paid, color: "text-success" }, { label: t("sales.invoiceUi.outstanding"), value: invoiceTotals.due, color: "text-primary" }].map(metric => <div key={metric.label} className="min-w-0 px-1"><p className="truncate text-[0.6875rem] font-medium text-text-muted">{metric.label}</p><p className={"mt-1 truncate text-base font-bold tabular-nums " + metric.color} title={orderMoney(metric.value)}>{orderMoney(metric.value)}</p></div>)}
+          </div>
+          <SearchToolbar>
+<SearchInput
             placeholder={t("sales.mobileSalesOrders.searchByCustomerOrInvoice")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
+          <ListControls range={range} onRange={setRange} custom={custom} onCustom={setCustom} sort={sort} onSort={value => setSort(value as TransactionSort)} />
+
+          <div className="scrollbar-hide flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t("common.status")}>
+            {invoiceFilters.map(option => <button key={option.key} type="button" onClick={() => setInvoiceFilter(option.key)} aria-pressed={invoiceFilter === option.key} className={clsx("inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-primary/40", invoiceFilter === option.key ? "border-primary bg-primary text-white" : "border-border bg-surface text-text-subtle hover:border-primary/30")}><span>{option.label}</span><span className={clsx("rounded-full px-1.5 py-px text-[0.625rem]", invoiceFilter === option.key ? "bg-white/20" : "bg-surface-muted")}>{option.count}</span></button>)}
+          </div>
+</SearchToolbar>
+
 
           {invoicesQuery.isLoading ? (
             <p className="py-8 text-center text-sm text-text-muted">{t("sales.mobileSalesOrders.loadingInvoices")}</p>
@@ -287,35 +268,7 @@ export function MobileSalesOrders({
             </div>
           ) : (
             <div className="space-y-3">
-              {invoicesPaged.visible.map((invoice) => (
-                <button
-                  key={invoice._id}
-                  type="button"
-                  onClick={() => setSelectedInvoice(invoice)}
-                  className="w-full rounded-xl border border-border bg-surface p-3.5 text-left shadow-elevation-1 outline-none transition-shadow active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-primary/40"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="truncate text-[0.9375rem] font-semibold text-text">{invoice.invoiceNumber}</span>
-                      <p className="mt-0.5 font-label text-xs text-text-muted">
-                        {customerName(invoice)} · {invoice.billType === "gst" ? t("sales.mobileSalesOrders.gst") : t("sales.mobileSalesOrders.record")} · {timeAgo(invoice.createdAt)}
-                      </p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <span className="block font-headline text-[0.9375rem] font-bold text-text">
-                        {formatCurrency(invoice.totalAmount)}
-                      </span>
-                      <span className="mt-1 inline-block">
-                        {isCancelled(invoice) ? (
-                          <Badge tone="neutral">{t("bill.cancelled")}</Badge>
-                        ) : (
-                          <Badge tone={paymentStatusTone[invoice.paymentStatus]}>{paymentStatusLabel[invoice.paymentStatus]}</Badge>
-                        )}
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              ))}
+              {invoicesPaged.visible.map((invoice) => <InvoiceCard key={invoice._id} invoice={invoice} onClick={() => setSelectedInvoice(invoice)} />)}
               {invoicesPaged.footer}
             </div>
           )}
@@ -329,7 +282,7 @@ export function MobileSalesOrders({
               {showArchived ? t("bill.backToBills") : t("bill.showArchived", { count: invoices.filter(isArchived).length })}
             </button>
           ) : null}
-        </>
+        </section>
       )}
 
       <OrderDetailModal order={selectedOrder} onClose={() => setSelectedOrder(null)} />

@@ -1,9 +1,11 @@
+import { SearchInput } from "../components/ui/SearchInput";
 import { useEffect, useState } from "react";
 import { NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { I18nextProvider, useTranslation } from "react-i18next";
 import { adminI18n } from "../pages/admin/admin-format";
-import { AudioLines, IndianRupee, LayoutDashboard, Loader2, LogOut, Search, Settings2, Store, TrendingUp, Users } from "lucide-react";
+import { IndianRupee, LayoutDashboard, Loader2, LogOut, Settings2, Store, TrendingUp, Users } from "lucide-react";
+import { BrandIcon } from "../components/layout/BrandIcon";
 import clsx from "clsx";
 import { getAdminMe, useAdminSession } from "../lib/admin-session";
 
@@ -98,9 +100,7 @@ function AdminFrame() {
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface lg:flex">
         <div className="flex h-16 items-center gap-2.5 px-5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-brand" aria-hidden="true">
-            <AudioLines size={17} strokeWidth={2.2} />
-          </span>
+          <BrandIcon className="h-8 w-8" />
           <div className="min-w-0">
             <p className="truncate text-[0.9375rem] font-extrabold tracking-tight">
               <span className="text-text">Voice</span>
@@ -142,15 +142,14 @@ function AdminFrame() {
               e.preventDefault();
               navigate(`/admin/businesses?q=${encodeURIComponent(search.trim())}`);
             }}
-            className="flex h-10 w-full max-w-sm items-center gap-2 rounded-xl border border-border bg-surface-muted px-3 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/15"
+            className="w-full max-w-md"
           >
-            <Search size={16} className="shrink-0 text-icon" aria-hidden="true" />
-            <input
+            <SearchInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search businesses, owners, mobiles…"
               aria-label="Search businesses"
-              className="h-full w-full bg-transparent text-sm text-text outline-none placeholder:text-text-placeholder"
+              className="w-full"
             />
           </form>
           <div className="flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-surface py-1 pl-1 pr-3.5">
@@ -162,9 +161,7 @@ function AdminFrame() {
         {/* Phone top bar + tabs */}
         <header className="sticky top-0 z-30 border-b border-border bg-surface lg:hidden">
           <div className="flex items-center gap-2.5 px-4 py-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white" aria-hidden="true">
-              <AudioLines size={16} strokeWidth={2.2} />
-            </span>
+            <BrandIcon className="h-8 w-8" />
             <p className="flex-1 text-base font-extrabold tracking-tight">
               <span className="text-text">Voice</span>
               <span className="text-primary">Munshi</span> <span className="text-sm font-semibold text-text-muted">Admin</span>

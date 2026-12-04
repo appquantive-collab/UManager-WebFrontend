@@ -5,7 +5,7 @@ import clsx from "clsx";
 export function BrandMark({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={clsx("flex min-w-0 items-center gap-2", className)}>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white shadow-[0_4px_10px_-4px_rgba(184,64,13,0.6)]" aria-hidden="true">
+      <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white">
         <AudioLines size={17} strokeWidth={2.2} />
       </span>
       {compact ? null : (

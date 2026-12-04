@@ -18,7 +18,7 @@ function precacheAssets(): Plugin {
         .filter((f) => f.endsWith('.js') || f.endsWith('.css'))
         .map((f) => `/${f}`)
 
-      const shell = ['/', '/manifest.webmanifest', '/logo-192.png', '/logo-512.png', ...assets]
+      const shell = ['/', '/manifest.webmanifest', '/app-icon-192.png?v=namaste-badge-20261127', '/app-icon-512.png?v=namaste-badge-20261127', ...assets]
 
       const source = readFileSync(swPath, 'utf8')
       const stamped = source.replace(
@@ -41,6 +41,19 @@ function precacheAssets(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), precacheAssets()],
   server: {
+    host: '0.0.0.0',
+    // Same-origin local API and live chat avoid browser CORS failures, even
+    // when .env contains the public API URL used by production builds.
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:4000', changeOrigin: true },
+      '/health': { target: 'http://127.0.0.1:4000', changeOrigin: true },
+      '/socket.io': { target: 'http://127.0.0.1:4000', changeOrigin: true, ws: true },
+      '/website-api': {
+        target: 'http://127.0.0.1:4000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/website-api/, '/api'),
+      },
+    },
     // Lets the Cloudflare quick-tunnel (or any *.trycloudflare.com dev URL)
     // reach the dev server; Vite otherwise rejects unrecognized Host headers.
     allowedHosts: ['.trycloudflare.com'],

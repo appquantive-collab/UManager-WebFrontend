@@ -1,6 +1,8 @@
 import { useAuthStore } from "./auth-store";
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api";
+// Development stays on the browser's origin; Vite forwards to the local API.
+// A production URL in .env must not send local sign-ins to the live server.
+export const API_BASE_URL = import.meta.env.DEV ? "/api" : (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api");
 
 export class ApiError extends Error {
   status: number;
@@ -117,7 +119,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
 
 // For file uploads: unlike apiFetch, this must NOT set Content-Type — the
 // browser sets its own multipart/form-data boundary when given a FormData body.
-export async function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+export async function apiUpload<T>(path: string, formData: FormData, responseType: "json" | "blob" = "json"): Promise<T> {
   const send = (token: string | null) =>
     fetch(`${API_BASE_URL}${path}`, {
       method: "POST",
@@ -139,5 +141,5 @@ export async function apiUpload<T>(path: string, formData: FormData): Promise<T>
   }
 
   if (!res.ok) return parseErrorBody(res);
-  return res.json() as Promise<T>;
+  return (responseType === "blob" ? res.blob() : res.json()) as Promise<T>;
 }

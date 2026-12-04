@@ -1,3 +1,4 @@
+import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
 import { usePaged } from "../../components/ui/Paged";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -22,6 +23,7 @@ import { initialParam } from "../../lib/url-params";
 import { InventoryExtraActions } from "../../components/inventory/InventoryExtraActions";
 import { useAppSetup } from "../../lib/use-app-setup";
 import { ExpiringPanel } from "../../components/inventory/ExpiringPanel";
+import { ListControls } from "../../components/page/ListControls";
 
 type StockFilter = "all" | "low" | "out" | "ok";
 
@@ -43,6 +45,7 @@ export function InventoryPage() {
   const [qrProduct, setQrProduct] = useState<Product | null>(null);
   const [assembleProductState, setAssembleProductState] = useState<Product | null>(null);
   const [stockFilter, setStockFilter] = useState<StockFilter>("all");
+  const [sort, setSort] = useState("name");
   const [purchaseOpen, setPurchaseOpen] = useState(false);
 
   const { data: products, isLoading, isError } = useQuery({
@@ -119,15 +122,16 @@ export function InventoryPage() {
           p.category?.toLowerCase().includes(query) ||
           p.barcode?.toLowerCase().includes(query)
       )
-      .filter((p) => stockFilter === "all" || state(p) === stockFilter);
-  }, [scoped, search, stockFilter, stockLevels]);
+      .filter((p) => stockFilter === "all" || state(p) === stockFilter)
+      .sort((a, b) => sort === "quantityLow" ? qtyOf(a) - qtyOf(b) || a.name.localeCompare(b.name) : sort === "quantityHigh" ? qtyOf(b) - qtyOf(a) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+  }, [scoped, search, stockFilter, stockLevels, sort]);
 
   const addPath = tab === "raw-materials" ? "/app/inventory/new?type=raw-material" : "/app/inventory/new";
   const addLabel = tab === "raw-materials" ? t("inventory.inventoryPage.addRawMaterial") : t("inventory.inventoryPage.addProduct");
   const actionButton =
     "rounded-lg p-2 text-text-muted outline-none transition-colors hover:bg-surface-variant hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40";
 
-  const productsPaged = usePaged(filtered, { resetKey: `${tab}|${search}|${filtered.length}` });
+  const productsPaged = usePaged(filtered, { resetKey: `${tab}|${search}|${stockFilter}|${sort}` });
   return (
     <>
       <div className="lg:hidden">
@@ -174,7 +178,7 @@ export function InventoryPage() {
         ]}
       />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <SearchToolbar>
         {inventoryTabs.length > 1 ? <Tabs tabs={inventoryTabs} active={tab} onChange={setTab} /> : null}
         <div className="w-72">
           <SearchInput
@@ -183,6 +187,7 @@ export function InventoryPage() {
             placeholder={t("inventory.inventoryPage.searchPlaceholder")}
           />
         </div>
+        <ListControls sort={sort} onSort={setSort} options={["name", "quantityLow", "quantityHigh"]} />
         <div className="ml-auto">
           <FilterChips
             label={t("inventory.hub.stockLabel")}
@@ -196,7 +201,7 @@ export function InventoryPage() {
             ]}
           />
         </div>
-      </div>
+      </SearchToolbar>
 
       {isLoading ? (
         <LoadingRows />

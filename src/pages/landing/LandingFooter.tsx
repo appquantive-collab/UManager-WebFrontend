@@ -1,46 +1,16 @@
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { ArrowRight } from "lucide-react";
+import { Apple, MonitorSmartphone, Smartphone } from "lucide-react";
 
 export function LandingFooter() {
-  const { t } = useTranslation();
-
   return (
-    <footer id="resources" className="mx-auto max-w-290 px-4 pb-16">
-      <div className="rounded-[32px] bg-primary px-8 py-14 text-center shadow-elevation-3 sm:px-16" id="demo">
-        <h2 className="text-2xl font-semibold tracking-tight text-on-primary sm:text-3xl">
-          {t("landing.footer.ctaHeading")}
-        </h2>
-        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-on-primary/80">
-          {t("landing.footer.ctaDescription")}
-        </p>
-        <Link
-          to="/register"
-          className="mt-7 inline-flex h-[52px] items-center gap-2 rounded-full bg-surface px-7 text-[0.9375rem] font-semibold text-primary shadow-elevation-2 transition-all hover:-translate-y-0.5 hover:shadow-elevation-3"
-        >
-          {t("landing.footer.getStarted")}
-          <ArrowRight size={18} />
-        </Link>
+    <footer className="vm-footer">
+      <div className="vm-container vm-footer-grid">
+        <div className="vm-footer-brand"><a href="#top" className="vm-brand"><img src="/logo-192.png" alt="" width="48" height="48" /><span>Voice<span>Munshi</span></span></a><p className="vm-footer-tagline" lang="hi">पुराना भरोसा। नई समझ।</p><p>Empowering India’s kirana stores, wholesalers, and mandis with voice-first billing, digital bahi-khata, and AI business insights.</p></div>
+        <div className="vm-footer-links"><h3>Product</h3><a href="#features">Voice Billing</a><a href="#bahi-khata">Digital Bahi-Khata</a><a href="#tutorials">Video Tutorials</a><a href="#pricing">Pricing Plans</a></div>
+        <div className="vm-footer-links"><h3>Get in Touch</h3><a href="#contact">Contact Us</a><a href="mailto:namaste@voicemunshi.in">Merchant Support</a><Link to="/login">Sign in</Link><Link to="/register">Start Free Trial</Link></div>
+        <div className="vm-footer-links" id="download"><h3>Your Shop. Wherever You Go.</h3><p>Use VoiceMunshi in your browser on your phone, tablet, or computer.</p><Link to="/welcome" className="vm-store-link"><Smartphone size={18} aria-hidden="true" />Use on Android</Link><Link to="/welcome" className="vm-store-link"><Apple size={18} aria-hidden="true" />Use on iPhone</Link></div>
       </div>
-
-      <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-border pt-8 sm:flex-row">
-        <div className="flex items-center gap-2">
-          <img src="/logo.svg" alt="" className="h-7 w-7" />
-          <span className="font-headline text-sm font-bold text-text">{t("brand.name")}</span>
-        </div>
-        <p className="text-xs text-text-muted">{t("landing.footer.copyright", { year: new Date().getFullYear() })}</p>
-        <div className="flex items-center gap-5 text-xs text-text-muted">
-          <a href="#features" className="hover:text-text">
-            {t("landing.footer.features")}
-          </a>
-          <a href="#pricing" className="hover:text-text">
-            {t("landing.footer.pricing")}
-          </a>
-          <Link to="/login" className="hover:text-text">
-            {t("landing.footer.signIn")}
-          </Link>
-        </div>
-      </div>
+      <div className="vm-container vm-footer-bottom"><span>© {new Date().getFullYear()} VoiceMunshi. All rights reserved.</span><span><MonitorSmartphone size={16} aria-hidden="true" />Built for Indian business.</span></div>
     </footer>
   );
 }

@@ -1,5 +1,6 @@
 import { apiFetch } from "./api";
 import type { AuthUser } from "./auth-store";
+import { pendingReferralCode, clearReferralCode } from "./referral-storage";
 
 export interface AuthSession {
   accessToken: string;
@@ -13,6 +14,7 @@ export interface LoginInput {
 }
 
 export interface RegisterInput {
+  referralCode?: string;
   businessName: string;
   businessType: string;
   ownerName: string;
@@ -49,8 +51,8 @@ export function verifyLoginOtp(phone: string, code: string): Promise<AuthSession
 export function register(input: RegisterInput): Promise<AuthSession> {
   return apiFetch<AuthSession>("/auth/register", {
     method: "POST",
-    body: JSON.stringify(input),
-  });
+    body: JSON.stringify({ ...input, referralCode: (input.referralCode ?? pendingReferralCode())?.trim().toUpperCase() || undefined }),
+  }).then(session => { clearReferralCode(); return session; });
 }
 
 export type BusinessCategory =
@@ -273,10 +275,12 @@ export function appleSignIn(idToken: string, name?: string): Promise<SocialSignI
 }
 
 export function completeSocialSignup(input: {
+  referralCode?: string;
   signupToken: string;
   businessName: string;
   phone: string;
   preferredLanguage?: AuthUser["preferredLanguage"];
 }): Promise<AuthSession> {
-  return apiFetch<AuthSession>("/auth/social/complete", { method: "POST", body: JSON.stringify(input) });
+  return apiFetch<AuthSession>("/auth/social/complete", { method: "POST", body: JSON.stringify({ ...input, referralCode: (input.referralCode ?? pendingReferralCode())?.trim().toUpperCase() || undefined }) })
+    .then(session => { clearReferralCode(); return session; });
 }

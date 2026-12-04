@@ -1,7 +1,8 @@
+import { SearchInput } from "../../components/ui/SearchInput";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Check, Copy, ExternalLink, MessageCircle, Package, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { BookOpen, Check, Copy, ExternalLink, MessageCircle, Package, Pencil, Plus, Trash2 } from "lucide-react";
 import clsx from "clsx";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
@@ -11,6 +12,7 @@ import { catalogueLink, createCatalogue, deleteCatalogue, listCatalogues, update
 import { ApiError } from "../../lib/api";
 import { formatCurrency } from "../../lib/format";
 import { showError, showSuccess } from "../../lib/toast";
+import { whatsappShareUrl } from "../../lib/marketing";
 
 /**
  * Catalogues: pick items, choose whether prices show, and send the link on
@@ -35,7 +37,7 @@ export function CataloguesPage() {
 
   const share = (c: Catalogue) => {
     const text = t("catalogue.shareText", { title: c.title, link: catalogueLink(c.token) });
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(whatsappShareUrl(text), "_blank", "noopener");
   };
   const copy = async (c: Catalogue) => {
     try {
@@ -267,10 +269,7 @@ function CatalogueBuilder({ initial, onClose }: { initial: Catalogue | null; onC
               </button>
             ) : null}
           </div>
-          <div className="mt-2 flex h-10 items-center gap-2 rounded-xl border border-border bg-surface-muted px-3">
-            <Search size={16} className="shrink-0 text-icon" aria-hidden="true" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("catalogue.searchItems")} aria-label={t("catalogue.searchItems")} className="h-full w-full bg-transparent text-sm outline-none placeholder:text-text-placeholder" />
-          </div>
+          <SearchInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("catalogue.searchItems")} className="mt-2 w-full" />
           {categories.length > 0 ? (
             <div className="scrollbar-hide mt-2 flex gap-1.5 overflow-x-auto">
               {[null, ...categories].map((c) => (

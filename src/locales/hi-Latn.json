@@ -1244,6 +1244,22 @@
         "noMatchBody": "Kuch aur khojein, ya tareekh “Sabhi” par karein."
       },
       "newSaleHint_firm": "Abhi bill banayein — kisi customer ka ya uske pending orders ka"
+    },
+    "orderCard": {
+      "reference": "Order #{{id}}",
+      "total": "Order ki kul rakam",
+      "view": "Order dekhein",
+      "invoice": "Bill {{number}}",
+      "moreItems_one": "+{{count}} aur item",
+      "moreItems_other": "+{{count}} aur items"
+    },
+    "invoiceUi": {
+      "new": "Naya invoice",
+      "invoiced": "Kul bill rakam",
+      "received": "Mile paise",
+      "outstanding": "Baaki",
+      "all": "Saare invoices",
+      "view": "Invoice dekhein"
     }
   },
   "purchases": {
@@ -4030,5 +4046,80 @@
     "addFailed": "Save nahi ho paya. Dobara koshish karein.",
     "noPhone": "Mobile nahi hai",
     "chatWith": "{{name}} se chat karein"
+  },
+  "appNotify": {
+    "title": "Message aane par alert paayein",
+    "body": "Notification allow karein, taaki naye chat message aur payment reminder app band hone par bhi phone par aa jaayein.",
+    "allow": "Allow karein",
+    "later": "Baad mein"
+  },
+  "referrals": {
+    "title": "Refer karein aur reward paayein",
+    "description": "Apne business dost ko bulaayein. Aapke code se signup karke paid plan lene par agli plan purchase mein 5% chhoot milegi.",
+    "discount": "Agli purchase par {{percent}}% chhoot",
+    "progress": "{{paid}} ne plan liya · {{joined}} jude · {{pending}} ki purchase baaki",
+    "terms": "Har dost ek baar gina jayega. Ek purchase par max 10 rewards (50%); baaki aage carry honge. Payment successful hone par hi rewards use honge. Billing-period ki chhoot ke baad lagegi. Free trial aur poori refund hui purchase count nahi hogi.",
+    "codeOptional": "Referral code (optional)",
+    "copy": "Invite link copy karein",
+    "copied": "Invite link copy ho gaya",
+    "copyFailed": "Copy ya share nahi hua. Neeche wala link copy kar sakte hain.",
+    "share": "WhatsApp par bulaayein",
+    "invite": "Apne business ke liye VoiceMunshi try karein—billing, stock aur AI munshi. Mere invite link se signup karein: {{link}}",
+    "reserved": "Adhoore {{plan}} · {{period}} checkout (₹{{amount}}) ke liye {{percent}}% chhoot reserved hai.",
+    "resume": "Discounted checkout poora karein",
+    "applied": "Referral code: {{code}}",
+    "codeInvalid": "Sahi referral code daalein ya khaali chhodein.",
+    "encourageTitle": "Business dost ko invite karein. Agli purchase par {{percent}}% off paayein!",
+    "encourageDescription": "Apna invite link share karein. Jab dost signup karke paid plan lega, aapki agli plan purchase par {{percent}}% chhoot milegi.",
+    "encourageReward": "Har paid referral par {{percent}}% · Max {{max}}% off",
+    "howItWorks": "Rewards kaise milte hain"
+  },
+  "signing": {
+    "documents": "Documents sign karein",
+    "draw": "Apna signature banaayein",
+    "drawHint": "Finger, mouse ya pen se box ke andar sign karein.",
+    "clear": "Signature mitaayein",
+    "signBill": "Bill sign karein",
+    "saveBill": "Bill par signature save karein",
+    "billHint": "Bill ke saath aapka naam aur sign karne ka time save hoga. Bill ya payment details badalne par signature hat jayega taaki dobara check kar sakein.",
+    "saved": "Signature save ho gaya",
+    "failed": "Document sign nahi hua. File check karke phir try karein.",
+    "formats": "PDF, PNG ya JPEG photo par signature lagaayein. Word ya Excel ko pehle PDF mein export karein.",
+    "fileLimit": "10 MB se chhoti file aur max 100 pages ka PDF chunein.",
+    "choose": "Document chunein",
+    "page": "Page {{page}} / {{total}}",
+    "placeHint": "Jahaan signature chahiye wahaan tap karein. Doosre pages par bhi jod sakte hain (max 20 pages).",
+    "place": "Document par signature ki jagah chunein",
+    "preview": "Document preview",
+    "size": "Signature ka size",
+    "placed": "Lagaaye gaye signatures: {{count}}",
+    "removePage": "Is page se signature hataayein",
+    "createPdf": "Signed PDF banaayein",
+    "download": "Signed PDF download karein",
+    "share": "Signed PDF share karein",
+    "privacy": "Signed PDF banaane ke liye file process hogi; hamaare server par nahi rakhi jayegi. Download ya share ki hui copy rakhein.",
+    "goToPage": "Page number",
+    "go": "Jaayein",
+    "previous": "Pichhla",
+    "next": "Agla"
+  },
+  "assistantBanner": {
+    "title": "Ask VoiceMunshi",
+    "examples": "“Aaj ki kul bikri batao” · “Gupta ji ka bill banao” · “Stock kitna hai?”",
+    "speak": "Speak"
+  },
+  "listControls": {
+    "date": "Tareekh",
+    "sort": "Sort karein",
+    "newest": "Naye pehle",
+    "oldest": "Purane pehle",
+    "amountHigh": "Rakam: zyada se kam",
+    "amountLow": "Rakam: kam se zyada",
+    "name": "Naam: A se Z",
+    "quantityLow": "Stock: kam se zyada",
+    "quantityHigh": "Stock: zyada se kam",
+    "due": "Sabse zyada baaki",
+    "top": "Sabse zyada business",
+    "recent": "Haal ka len-den"
   }
 }

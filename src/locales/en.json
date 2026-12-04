@@ -1244,6 +1244,22 @@
         "noMatchBody": "Try a different search, or set the date to “All time”."
       },
       "newSaleHint_firm": "Make a bill now — for a customer or their pending orders"
+    },
+    "orderCard": {
+      "reference": "Order #{{id}}",
+      "total": "Order total",
+      "view": "View order",
+      "invoice": "Invoice {{number}}",
+      "moreItems_one": "+{{count}} more item",
+      "moreItems_other": "+{{count}} more items"
+    },
+    "invoiceUi": {
+      "new": "New invoice",
+      "invoiced": "Invoiced",
+      "received": "Received",
+      "outstanding": "Due",
+      "all": "All invoices",
+      "view": "View invoice"
     }
   },
   "purchases": {
@@ -4156,5 +4172,80 @@
     "addFailed": "Couldn't save. Please try again.",
     "noPhone": "No mobile yet",
     "chatWith": "Chat with {{name}}"
+  },
+  "appNotify": {
+    "title": "Get message alerts",
+    "body": "Allow notifications so new chat messages and payment reminders ring your phone, even when the app is closed.",
+    "allow": "Allow",
+    "later": "Later"
+  },
+  "referrals": {
+    "title": "Refer & earn",
+    "description": "Invite a business friend. When they sign up with your code and buy a paid plan, earn 5% off your next plan purchase.",
+    "discount": "{{percent}}% off your next purchase",
+    "progress": "{{paid}} paid businesses · {{joined}} joined · {{pending}} awaiting a paid plan",
+    "terms": "Each friend counts once. Up to 10 rewards (50%) per purchase; unused rewards carry forward. Rewards are used only after payment succeeds. Applied after billing-period savings. Free trials and fully refunded purchases do not qualify.",
+    "codeOptional": "Referral code (optional)",
+    "copy": "Copy invite link",
+    "copied": "Invite link copied",
+    "copyFailed": "Could not copy or share. You can copy the link shown below.",
+    "share": "Invite on WhatsApp",
+    "invite": "Try VoiceMunshi for your business—billing, stock and your AI munshi. Sign up using my invite link: {{link}}",
+    "reserved": "{{percent}}% is reserved for your unfinished {{plan}} · {{period}} checkout (₹{{amount}}).",
+    "resume": "Resume discounted checkout",
+    "applied": "Referral code: {{code}}",
+    "codeInvalid": "Enter a valid referral code or leave it blank.",
+    "encourageTitle": "Invite a business friend. Get {{percent}}% off your next purchase!",
+    "encourageDescription": "Share your invite link. When your friend signs up and buys a paid plan, you earn {{percent}}% off your next plan purchase.",
+    "encourageReward": "{{percent}}% per paid referral · Up to {{max}}% off",
+    "howItWorks": "How rewards work"
+  },
+  "signing": {
+    "documents": "Sign documents",
+    "draw": "Draw your signature",
+    "drawHint": "Sign inside the box using your finger, mouse or pen.",
+    "clear": "Clear signature",
+    "signBill": "Sign bill",
+    "saveBill": "Save signature on bill",
+    "billHint": "Your name and signing time are saved with this bill. Editing the bill or its payment details removes the signature so it can be reviewed again.",
+    "saved": "Signature saved",
+    "failed": "Could not sign this document. Check the file and try again.",
+    "formats": "Draw and place a signature on PDFs, PNGs or JPEG photos. Export Word or Excel documents to PDF first.",
+    "fileLimit": "Use a file smaller than 10 MB, with at most 100 PDF pages.",
+    "choose": "Choose a document",
+    "page": "Page {{page}} of {{total}}",
+    "placeHint": "Tap where the signature should go. Choose another page to add it there too (up to 20 pages).",
+    "place": "Position signature on document",
+    "preview": "Document preview",
+    "size": "Signature size",
+    "placed": "Signatures placed: {{count}}",
+    "removePage": "Remove signature from this page",
+    "createPdf": "Create signed PDF",
+    "download": "Download signed PDF",
+    "share": "Share signed PDF",
+    "privacy": "Your file is processed to create the signed PDF and is not kept on our server. Keep your downloaded or shared copy.",
+    "goToPage": "Page number",
+    "go": "Go",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "assistantBanner": {
+    "title": "Ask VoiceMunshi",
+    "examples": "“Tell me today’s sales” · “Make Gupta ji’s bill” · “How much stock is left?”",
+    "speak": "Speak"
+  },
+  "listControls": {
+    "date": "Date",
+    "sort": "Sort by",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "amountHigh": "Amount: high to low",
+    "amountLow": "Amount: low to high",
+    "name": "Name: A to Z",
+    "quantityLow": "Stock: low to high",
+    "quantityHigh": "Stock: high to low",
+    "due": "Highest due first",
+    "top": "Most business",
+    "recent": "Recent activity"
   }
 }

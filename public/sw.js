@@ -1,6 +1,6 @@
-const CACHE = "voicemunshi-shell-v7";
+const CACHE = "voicemunshi-shell-v12-website-ai-auth";
 // Replaced at build time with the hashed asset list (see vite.config.ts).
-const SHELL = ["/", "/manifest.webmanifest", "/logo-192.png", "/logo-512.png"];
+const SHELL = ["/", "/manifest.webmanifest", "/app-icon-192.png?v=namaste-badge-20261127", "/app-icon-512.png?v=namaste-badge-20261127"];
 
 // The navigation fallback is keyed on "/" — many static hosts redirect
 // "/index.html" to "/", which would otherwise poison the cache with a 404.

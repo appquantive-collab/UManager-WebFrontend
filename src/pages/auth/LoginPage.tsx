@@ -4,10 +4,10 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ArrowRight, Keyboard, LoaderCircle, Phone, ShieldCheck } from "lucide-react";
 import { AuthLayout } from "../../layouts/AuthLayout";
 import { Button } from "../../components/ui/Button";
 import { TextField } from "../../components/ui/TextField";
-import { PhoneField } from "../../components/ui/PhoneField";
 import { GoogleSignInButton } from "../../components/auth/GoogleSignInButton";
 import { googleSignIn, login, requestLoginOtp, verifyLoginOtp } from "../../lib/auth-api";
 import { useGoogleClientId } from "../../lib/social-auth";
@@ -15,6 +15,7 @@ import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
 import { showError, showSuccess } from "../../lib/toast";
 import i18n from "../../lib/i18n";
+import { normalizeLoginPhone, readPhonePreference, savePhonePreference, useAuthCopy } from "./auth-copy";
 
 const phoneSchema = z.object({
   phone: z.string().regex(/^\d{10}$/, { error: () => i18n.t("auth.login.phoneInvalid") }),
@@ -53,6 +54,9 @@ export function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  const copy = useAuthCopy();
+  const [phonePreference] = useState(readPhonePreference);
+  const [rememberNumber, setRememberNumber] = useState(phonePreference.remember);
 
   // Signed out because the VoiceMunshi team suspended the business or stopped this login: say so once.
   useEffect(() => {
@@ -72,7 +76,7 @@ export function LoginPage() {
   const [resendAt, setResendAt] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const [isResending, setIsResending] = useState(false);
-  // Temporary: the OTP shown in a popup while SMS delivery isn't set up on the backend.
+  // The local development provider can return a test code; real SMS never does.
   const [shownCode, setShownCode] = useState<string | null>(null);
   const verifyingRef = useRef(false);
 
@@ -81,6 +85,7 @@ export function LoginPage() {
     resolver: zodResolver(phoneSchema),
     mode: "onTouched",
     reValidateMode: "onChange",
+    defaultValues: { phone: phonePreference.phone },
   });
   const codeForm = useForm<CodeFormValues>({
     resolver: zodResolver(codeSchema),
@@ -125,7 +130,7 @@ export function LoginPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [otpPhone]);
 
-  // No SMS provider yet: the server hands the code back, so put it in and sign in straight away.
+  // Console-only development mode can fill its test code and continue automatically.
   useEffect(() => {
     if (!shownCode || !otpPhone) return;
     codeForm.setValue("code", shownCode, { shouldValidate: true });
@@ -153,11 +158,13 @@ export function LoginPage() {
   };
 
   const redirectAfterLogin = () => {
-    const redirectTo = (location.state as { from?: string })?.from ?? "/app";
+    const requested = (location.state as { from?: string })?.from;
+    const redirectTo = !requested || /^\/app\/?$/.test(requested) ? "/app/ai" : requested;
     navigate(redirectTo, { replace: true });
   };
 
   const onPhoneSubmit = async (values: PhoneFormValues) => {
+    savePhonePreference(rememberNumber, values.phone);
     try {
       const result = await requestLoginOtp(values.phone);
       codeForm.reset({ code: "" });
@@ -228,112 +235,67 @@ export function LoginPage() {
 
   if (!useEmail && otpPhone) {
     return (
-      <AuthLayout title={t("auth.otp.codeTitle")} subtitle={t("auth.otp.codeSubtitle", { phone: formatPhone(otpPhone) })}>
-        <form className="flex flex-col gap-4" onSubmit={codeForm.handleSubmit(onCodeSubmit)} noValidate>
-          <TextField
-            label={t("auth.otp.codeLabel")}
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            autoFocus
-            placeholder="••••••"
-            className="text-center text-2xl font-bold tracking-[0.5em]"
-            error={codeForm.formState.errors.code?.message}
-            {...codeField}
-          />
-
-          <Button type="submit" isLoading={codeForm.formState.isSubmitting} className="w-full">
-            {t("auth.otp.verify")}
-          </Button>
-
-          <div className="flex items-center justify-between text-sm">
-            <button
-              type="button"
-              onClick={() => {
-                setOtpPhone(null);
-                setShownCode(null);
-              }}
-              className="font-medium text-text-muted outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
-            >
-              {t("auth.otp.changeNumber")}
-            </button>
-            {resendSecondsLeft > 0 ? (
-              <span className="text-text-muted">{t("auth.otp.resendIn", { seconds: resendSecondsLeft })}</span>
-            ) : (
-              <button
-                type="button"
-                onClick={resendCode}
-                disabled={isResending}
-                className="font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
-              >
-                {t("auth.otp.resend")}
+      <AuthLayout
+        variant="verify"
+        title={<>{copy.verifyTitle}<span>{copy.verifyAccent}</span></>}
+        subtitle={<>{copy.otpBefore}<span className="vm-auth-mono">{formatPhone(otpPhone)}</span>{copy.otpAfter}</>}
+        onBack={() => { setOtpPhone(null); setShownCode(null); codeForm.reset({ code: "" }); }}
+        backLabel={t("auth.otp.changeNumber")}
+      >
+        <form className="vm-auth-form" onSubmit={codeForm.handleSubmit(onCodeSubmit)} noValidate>
+          <div>
+            <label htmlFor="login-otp" className="sr-only">{t("auth.otp.codeLabel")}</label>
+            <div className="vm-auth-field vm-auth-code" aria-invalid={Boolean(codeForm.formState.errors.code)}>
+              <Keyboard size={18} aria-hidden="true" />
+              <input id="login-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus placeholder="••••••" aria-invalid={Boolean(codeForm.formState.errors.code)} aria-describedby={codeForm.formState.errors.code ? "login-otp-error" : undefined} disabled={codeForm.formState.isSubmitting} {...codeField} />
+              <button type="button" className="vm-auth-resend" onClick={resendCode} disabled={resendSecondsLeft > 0 || isResending || codeForm.formState.isSubmitting} aria-label={t("auth.otp.resend")}>
+                {isResending ? <LoaderCircle size={15} className="vm-auth-spinner" aria-hidden="true" /> : resendSecondsLeft > 0 ? copy.resendIn.replace("{{seconds}}", String(resendSecondsLeft)) : t("auth.otp.resend")}
               </button>
-            )}
+            </div>
+            {codeForm.formState.errors.code && <p className="vm-auth-field-error" id="login-otp-error" role="alert">{codeForm.formState.errors.code.message}</p>}
           </div>
+          <button className="vm-auth-primary" type="submit" disabled={codeForm.formState.isSubmitting} aria-busy={codeForm.formState.isSubmitting} aria-label={copy.verifyButton}>
+            {codeForm.formState.isSubmitting ? <LoaderCircle size={18} className="vm-auth-spinner" aria-hidden="true" /> : <>{copy.verifyButton}<ArrowRight size={16} aria-hidden="true" /></>}
+          </button>
         </form>
-
+        <div className="vm-auth-security"><span><ShieldCheck size={20} aria-hidden="true" /></span><p>{copy.security}</p></div>
       </AuthLayout>
     );
   }
 
   if (!useEmail) {
     return (
-      <AuthLayout title={t("auth.login.phoneTitle")} subtitle={t("auth.login.phoneSubtitle")}>
-        <form className="flex flex-col gap-4" onSubmit={phoneForm.handleSubmit(onPhoneSubmit)} noValidate>
-          <PhoneField
-            label={t("auth.login.mobileNumber")}
-            placeholder="98230 45812"
-            error={phoneForm.formState.errors.phone?.message}
-            {...phoneForm.register("phone")}
-          />
-
-          <Button type="submit" isLoading={phoneForm.formState.isSubmitting} className="w-full">
-            {t("auth.otp.sendCode")}
-          </Button>
-
-          {googleClientId ? (
-            <>
-              <div className="flex items-center gap-3 py-1">
-                <span className="h-px flex-1 bg-border" />
-                <span className="text-xs font-medium text-text-muted">{t("auth.login.or")}</span>
-                <span className="h-px flex-1 bg-border" />
-              </div>
-              <GoogleSignInButton
-                onCredential={(credential) => void onGoogleCredential(credential)}
-                onUnavailable={() => showError(t("auth.login.googleUnavailable"))}
-                locale={i18n.resolvedLanguage === "en" ? "en" : "hi"}
-                width={320}
-              >
-                <GoogleIcon />
-                {t("auth.login.continueWithGoogle")}
-              </GoogleSignInButton>
-            </>
-          ) : null}
-        </form>
-
-        <p className="mt-6 text-center text-sm text-text-muted">
-          <button
-            type="button"
-            onClick={() => setUseEmail(true)}
-            className="font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary/40"
-          >
-            {t("auth.login.signInWithEmailInstead")}
+      <AuthLayout
+        variant="login"
+        title={<>{copy.welcome}<span>{copy.welcomeAccent}</span></>}
+        subtitle={copy.phoneDescription}
+        footer={<>{copy.signupPrompt}<Link to="/register">{t("auth.login.signUp")}</Link></>}
+      >
+        <form className="vm-auth-form" onSubmit={phoneForm.handleSubmit(onPhoneSubmit)} noValidate>
+          <div>
+            <label className="sr-only" htmlFor="login-phone">{t("auth.login.mobileNumber")}</label>
+            <div className="vm-auth-field" aria-invalid={Boolean(phoneForm.formState.errors.phone)}>
+              <Phone size={18} aria-hidden="true" /><span className="vm-auth-country">IN +91</span>
+              <input id="login-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="81929 99411" maxLength={18} aria-invalid={Boolean(phoneForm.formState.errors.phone)} aria-describedby={phoneForm.formState.errors.phone ? "login-phone-error" : undefined} {...phoneForm.register("phone", { onChange: event => { const digits = normalizeLoginPhone(String(event.target.value)); if (digits !== event.target.value) phoneForm.setValue("phone", digits, { shouldValidate: true }); } })} />
+            </div>
+            {phoneForm.formState.errors.phone && <p className="vm-auth-field-error" id="login-phone-error" role="alert">{phoneForm.formState.errors.phone.message}</p>}
+          </div>
+          <div className="vm-auth-options">
+            <label className="vm-auth-remember"><input type="checkbox" checked={rememberNumber} onChange={event => { setRememberNumber(event.target.checked); savePhonePreference(event.target.checked, phoneForm.getValues("phone")); }} />{copy.remember}</label>
+            <button type="button" className="vm-auth-text-button" onClick={() => setUseEmail(true)}>{copy.emailLink}</button>
+          </div>
+          <button type="submit" className="vm-auth-primary" disabled={phoneForm.formState.isSubmitting} aria-busy={phoneForm.formState.isSubmitting} aria-label={t("auth.otp.sendCode")}>
+            {phoneForm.formState.isSubmitting ? <LoaderCircle size={18} className="vm-auth-spinner" aria-hidden="true" /> : <>{t("auth.otp.sendCode")}<ArrowRight size={16} aria-hidden="true" /></>}
           </button>
-        </p>
-
-        <p className="mt-3 text-center text-sm text-text-muted">
-          {t("auth.login.noBusinessYet")}{" "}
-          <Link to="/register" className="font-medium text-primary hover:underline">
-            {t("auth.login.signUp")}
-          </Link>
-        </p>
+        </form>
+        {googleClientId && <><div className="vm-auth-divider">{t("auth.login.or")}</div><div className="vm-auth-social"><GoogleSignInButton onCredential={credential => void onGoogleCredential(credential)} onUnavailable={() => showError(t("auth.login.googleUnavailable"))} locale={i18n.resolvedLanguage === "en" ? "en" : "hi"} width={400}><GoogleIcon />{t("auth.login.continueWithGoogle")}</GoogleSignInButton></div></>}
       </AuthLayout>
     );
   }
 
   return (
-    <AuthLayout title={t("auth.login.emailTitle")} subtitle={t("auth.login.emailSubtitle")}>
-      <form className="flex flex-col gap-4" onSubmit={credentialsForm.handleSubmit(onCredentialsSubmit)} noValidate>
+    <AuthLayout variant="login" title={<>{copy.welcome}<span>{copy.welcomeAccent}</span></>} subtitle={t("auth.login.emailSubtitle")} footer={<>{copy.signupPrompt}<Link to="/register">{t("auth.login.signUp")}</Link></>}>
+      <form className="vm-auth-form" onSubmit={credentialsForm.handleSubmit(onCredentialsSubmit)} noValidate>
         <TextField
           label={t("auth.login.emailOrPhone")}
           type="text"

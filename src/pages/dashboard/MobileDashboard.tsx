@@ -43,10 +43,14 @@ const statusClassName: Record<string, string> = {
   cancelled: "bg-danger text-white",
 };
 
+type HomeStat = "sales" | "dues" | "stock";
+
 /** The phone home screen: greeting + Munshi, quick actions, today's numbers, today's to-dos. */
 export function MobileDashboard({ summary, businessName }: MobileDashboardProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const [selectedStat, setSelectedStat] = useState<HomeStat | null>(null);
+  const selectStat = (stat: HomeStat) => setSelectedStat((current) => current === stat ? null : stat);
   const ownerName = useAuthStore((state) => state.user?.name) ?? "";
   const firstName = ownerName.trim().split(/\s+/)[0] ?? "";
   const openNewOrder = useNewOrderModalStore((state) => state.openModal);
@@ -63,6 +67,11 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
 
   const change = summary?.salesChangePercent ?? null;
   const lowStockCount = summary?.lowStockCount ?? 0;
+  const statDetails = {
+    sales: { label: t("dashboard.home.todaySales"), value: formatCurrency(summary?.todaySales ?? 0), to: "/app/sales?tab=bills" },
+    dues: { label: t("dashboard.home.toCollect"), value: formatCurrency(summary?.receivables ?? 0), to: "/app/customers" },
+    stock: { label: t("dashboard.home.lowStock"), value: t("dashboard.home.itemsCount", { count: lowStockCount }), to: "/app/inventory" },
+  };
 
   return (
     <div className="space-y-6 pb-2">
@@ -136,6 +145,8 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
             className="bg-[linear-gradient(160deg,#f3fcf6_0%,#ffffff_70%)]"
             label={t("dashboard.home.todaySales")}
             value={formatCurrency(summary?.todaySales ?? 0)}
+            selected={selectedStat === "sales"}
+            onClick={() => selectStat("sales")}
             extra={
               change != null ? (
                 <span className={clsx("inline-flex items-center gap-0.5 text-xs font-semibold", change >= 0 ? "text-success" : "text-danger")}>
@@ -153,7 +164,8 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
             className="bg-[linear-gradient(160deg,#fff6ef_0%,#ffffff_70%)]"
             label={t("dashboard.home.toCollect")}
             value={formatCurrency(summary?.receivables ?? 0)}
-            onClick={() => navigate("/app/customers")}
+            selected={selectedStat === "dues"}
+            onClick={() => selectStat("dues")}
             loading={!summary}
           />
           <StatCard
@@ -163,10 +175,35 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
             label={t("dashboard.home.lowStock")}
             value={t("dashboard.home.itemsCount", { count: lowStockCount })}
             valueClass={lowStockCount > 0 ? "text-danger" : undefined}
-            onClick={() => navigate("/app/inventory")}
+            selected={selectedStat === "stock"}
+            onClick={() => selectStat("stock")}
             loading={!summary}
           />
         </div>
+        {selectedStat ? (
+          <div id="home-stat-details" role="region" aria-label={statDetails[selectedStat].label} className="rounded-2xl border border-border bg-surface p-4 shadow-card">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-text-subtle">{statDetails[selectedStat].label}</h3>
+                <p className="mt-1 text-xl font-bold tabular-nums text-text">{statDetails[selectedStat].value}</p>
+                {selectedStat === "sales" ? <p className="mt-1 text-xs text-text-muted">{today}</p> : null}
+              </div>
+              <Link to={statDetails[selectedStat].to} aria-label={`${t("dashboard.attention.view")} ${statDetails[selectedStat].label}`} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3 text-sm font-semibold text-primary outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40">
+                {t("dashboard.attention.view")}<ChevronRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+            {selectedStat === "dues" && !!summary?.topDues?.length ? (
+              <ul className="mt-3 divide-y divide-border">
+                {summary.topDues.map((due) => <li key={due.customerId} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="min-w-0 truncate text-text">{due.name}</span><span className="shrink-0 font-semibold tabular-nums text-danger">{formatCurrency(due.due)}</span></li>)}
+              </ul>
+            ) : null}
+            {selectedStat === "stock" && !!summary?.lowStockDetails?.length ? (
+              <ul className="mt-3 divide-y divide-border">
+                {summary.lowStockDetails.map((item) => <li key={item.productId} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="min-w-0 truncate text-text">{item.name}</span><span className="shrink-0 text-xs font-semibold text-danger">{item.quantity <= 0 ? t("dashboard.attention.outOfStock") : t("dashboard.attention.leftOf", { quantity: item.quantity, reorder: item.reorderLevel })}</span></li>)}
+              </ul>
+            ) : null}
+          </div>
+        ) : null}
       </section>
 
       {/* ---------- Today's to-dos ---------- */}
@@ -234,6 +271,7 @@ function StatCard({
   extra,
   className,
   onClick,
+  selected,
   loading,
 }: {
   icon: typeof Wallet;
@@ -243,7 +281,8 @@ function StatCard({
   valueClass?: string;
   extra?: React.ReactNode;
   className?: string;
-  onClick?: () => void;
+  onClick: () => void;
+  selected: boolean;
   loading?: boolean;
 }) {
   const body = (
@@ -261,12 +300,22 @@ function StatCard({
     </>
   );
   const shell = clsx("min-w-0 rounded-2xl border border-border bg-surface p-3 text-left shadow-card", className);
-  return onClick ? (
-    <button type="button" onClick={onClick} className={clsx(shell, "outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary/40")}>
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={loading}
+      aria-pressed={selected}
+      aria-expanded={selected}
+      aria-controls={selected ? "home-stat-details" : undefined}
+      className={clsx(
+        shell,
+        "cursor-pointer outline-none transition-[transform,box-shadow] active:scale-[0.98] focus-visible:ring-2",
+        selected ? "ring-2 ring-primary" : "hover:ring-1 hover:ring-primary/30 focus-visible:ring-primary/40"
+      )}
+    >
       {body}
     </button>
-  ) : (
-    <div className={shell}>{body}</div>
   );
 }
 
@@ -330,7 +379,7 @@ function AttentionCard({ summary, businessName }: { summary?: DashboardSummary; 
             return (
               <li key={row.key}>
                 {row.key === "orders" ? (
-                  <Link to="/app/sales" className="flex items-center gap-3 rounded-xl px-2 py-3 outline-none active:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40">
+                  <Link to="/app/sales?tab=orders" className="flex items-center gap-3 rounded-xl px-2 py-3 outline-none active:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40">
                     <IconTile icon={row.icon} tone={row.tone} round />
                     <span className="min-w-0 flex-1 text-[0.9375rem] font-semibold text-text">{row.title}</span>
                     <ChevronRight size={20} className="shrink-0 text-icon" aria-hidden="true" />

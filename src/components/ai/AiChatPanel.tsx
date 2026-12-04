@@ -12,8 +12,10 @@ import { showError, showSuccess } from "../../lib/toast";
 import { currentLanguage } from "../../lib/i18n";
 import { transcribeVoice, useVoiceRecorder, useVoiceStore, voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
 import { confirmAction, dismissAction, listMessages, sendMessage, type AiChatMessage } from "../../lib/ai-chat-api";
+import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
 import { WorkflowCard } from "./WorkflowCard";
+import { AiPageView } from "./AiPageView";
 
 // Munshi AI chat: WhatsApp-style composer (grows as you type; mic when empty,
 // send when there's text), voice notes transcribed into the box for review,
@@ -197,7 +199,7 @@ const timeOf = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "nu
  * onBack: phone full-screen mode (WhatsApp-like): a back arrow in the header,
  * room for the notch and home bar, and no footer note.
  */
-export function AiChatPanel({ onBack }: { onBack?: () => void } = {}) {
+export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => void; variant?: "default" | "page" } = {}) {
   const fullScreen = Boolean(onBack);
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -207,6 +209,7 @@ export function AiChatPanel({ onBack }: { onBack?: () => void } = {}) {
   const location = useLocation();
   const routerNavigate = useNavigate();
   const ownerName = useAuthStore((state) => state.user?.name) ?? "";
+  const tenantId = useAuthStore((state) => state.user?.tenantId);
   const [greeting, setGreeting] = useState<string | null>(() =>
     (location.state as { greet?: number } | null)?.greet ? (ownerName.trim() ? t("ai.chat.returnGreeting", { name: ownerName.trim().split(/\s+/)[0] }) : t("ai.chat.returnGreetingNoName")) : null
   );
@@ -230,25 +233,38 @@ export function AiChatPanel({ onBack }: { onBack?: () => void } = {}) {
 
   const suggestions = t("ai.chat.suggestions", { returnObjects: true }) as unknown as string[];
 
-  const messagesQuery = useQuery({ queryKey: ["ai-chat-messages"], queryFn: listMessages });
+  const messagesKey = ["ai-chat-messages", tenantId] as const;
+  const messagesQuery = useQuery({
+    queryKey: messagesKey,
+    enabled: Boolean(tenantId),
+    queryFn: async () => {
+      const fresh = await listMessages();
+      // A history response started before send completed can still contain an
+      // older page. Merge against the cache as it stands when the read finishes.
+      return mergeAiChatMessages(queryClient.getQueryData<AiChatMessage[]>(messagesKey), fresh);
+    },
+  });
   const messages = messagesQuery.data ?? [];
 
   const sendMutation = useMutation({
     mutationFn: sendMessage,
-    onSuccess: async (result) => {
-      // Auto-read new replies when the speaker is on. Started before the message
-      // list reloads, so the voice is being made while the text appears.
+    onSuccess: (result) => {
+      queryClient.setQueryData<AiChatMessage[]>(messagesKey, current =>
+        mergeAiChatMessages(current, [result.userMessage, result.assistantMessage])
+      );
+      setPendingText(null);
+      // Display the saved answer immediately; speech and history reloads must
+      // never be the only place a successful send's reply is delivered.
       if (useVoiceStore.getState().enabled && result?.assistantMessage?.content) {
         speak(result.assistantMessage._id, result.assistantMessage.content, currentLanguage(), { interrupt: true });
       }
-      await queryClient.invalidateQueries({ queryKey: ["ai-chat-messages"] });
+      void queryClient.invalidateQueries({ queryKey: messagesKey });
       // Each answer uses tokens: keep the usage bar current.
       void queryClient.invalidateQueries({ queryKey: ["billing"] });
       // Saying "haan" can do a step (add a party, record a purchase, make a bill): refresh what it touches.
       for (const key of ["customers", "suppliers", "products", "purchases", "invoices", "stock-levels", "dashboard-summary", "orders", "staff", "departments", "expenses", "daybook"]) {
         void queryClient.invalidateQueries({ queryKey: [key] });
       }
-      setPendingText(null);
     },
     onError: (err, content) => {
       setPendingText(null);
@@ -416,6 +432,17 @@ export function AiChatPanel({ onBack }: { onBack?: () => void } = {}) {
   // Munshi asked a question with tap-answers: those show instead of suggestions.
   const lastAsked = Boolean(messages[messages.length - 1]?.role === "assistant" && messages[messages.length - 1]?.quickReplies?.length);
   const busy = sendMutation.isPending;
+
+  if (variant === "page") return <AiPageView
+    messages={messages} loading={messagesQuery.isLoading} error={messagesQuery.isError} onRetry={() => { void messagesQuery.refetch(); }}
+    busy={busy} pendingText={pendingText} greeting={greeting} input={input} onInput={setInput} onSend={handleSend}
+    scrollRef={scrollRef} textareaRef={textareaRef} enterSends={enterSends}
+    renderAnswer={message => <><RichText text={message.content} />{message.proposedAction && <ActionCard message={message} />}{Boolean(message.steps?.length) && <WorkflowCard message={message} />}</>}
+    onCopy={text => { void copy(text); }} onSpeak={message => speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })}
+    speakingId={speakingId} transcribing={transcribing} recording={recorder.recording} recordingTimer={<RecordingTimer startedAt={recorder.startedAt} />}
+    onCancelRecording={() => { void finishRecording(true); }} waitingForTap={waitingForTap}
+    onStartRecording={startRecording} onStopRecording={() => { void finishRecording(false); }}
+  />;
 
   return (
     <div className="flex h-full w-full min-w-0 flex-col overflow-hidden">

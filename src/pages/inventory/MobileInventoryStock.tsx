@@ -1,3 +1,4 @@
+import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
 import { usePaged } from "../../components/ui/Paged";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,6 +19,7 @@ import { StockForm } from "./StockForm";
 import { AssembleForm } from "./AssembleForm";
 import { formatCurrency } from "../../lib/format";
 import { initialParam } from "../../lib/url-params";
+import { ListControls } from "../../components/page/ListControls";
 
 type StatusFilter = "all" | "low" | "out";
 type TypeFilter = "products" | "raw-materials";
@@ -45,6 +47,7 @@ export function MobileInventoryStock() {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("products");
   const { features } = useAppSetup();
   const [search, setSearch] = useState(() => initialParam("q"));
+  const [sort, setSort] = useState("name");
   const [stockProduct, setStockProduct] = useState<Product | null>(null);
   const [assembleProductState, setAssembleProductState] = useState<Product | null>(null);
 
@@ -119,13 +122,13 @@ export function MobileInventoryStock() {
       const matchesSearch =
         !query || p.name.toLowerCase().includes(query) || p.sku.toLowerCase().includes(query);
       return matchesStatus && matchesSearch;
-    });
+    }).sort((a, b) => sort === "quantityLow" ? quantityFor(a) - quantityFor(b) || a.name.localeCompare(b.name) : sort === "quantityHigh" ? quantityFor(b) - quantityFor(a) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [products, statusFilter, search, stockLevels, warehouseFilter]);
+  }, [products, statusFilter, search, stockLevels, warehouseFilter, sort]);
 
   const isLoading = productsQuery.isLoading || stockLevelsQuery.isLoading;
 
-  const productsPaged = usePaged(filtered, { resetKey: `${statusFilter}|${search}|${warehouseFilter}` });
+  const productsPaged = usePaged(filtered, { resetKey: `${statusFilter}|${search}|${warehouseFilter}|${sort}` });
   return (
     <div className="space-y-3">
       <div className="flex gap-2">
@@ -231,13 +234,33 @@ export function MobileInventoryStock() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <SearchInput
+      <SearchToolbar>
+<SearchInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t("inventory.mobileStock.searchPlaceholder")}
         />
+<ListControls sort={sort} onSort={setSort} options={["name", "quantityLow", "quantityHigh"]} />
+<div className="scrollbar-hide flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        {statusFilters.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            onClick={() => setStatusFilter(f.key)}
+            className={clsx(
+              "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-label text-xs font-semibold tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+              statusFilter === f.key
+                ? "bg-text text-surface shadow-elevation-1"
+                : "border border-border bg-surface text-text-muted hover:bg-surface-muted"
+            )}
+          >
+            {f.dotClass ? <span className={clsx("h-2 w-2 rounded-full", f.dotClass)} /> : null}
+            {f.label}
+          </button>
+        ))}
       </div>
+</SearchToolbar>
+
 
       {features.rawMaterials ? (
       <div className="grid grid-cols-2 gap-2 rounded-xl bg-surface-variant p-1">
@@ -264,24 +287,7 @@ export function MobileInventoryStock() {
       </div>
       ) : null}
 
-      <div className="scrollbar-hide flex items-center gap-1.5 overflow-x-auto pb-0.5">
-        {statusFilters.map((f) => (
-          <button
-            key={f.key}
-            type="button"
-            onClick={() => setStatusFilter(f.key)}
-            className={clsx(
-              "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-label text-xs font-semibold tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
-              statusFilter === f.key
-                ? "bg-text text-surface shadow-elevation-1"
-                : "border border-border bg-surface text-text-muted hover:bg-surface-muted"
-            )}
-          >
-            {f.dotClass ? <span className={clsx("h-2 w-2 rounded-full", f.dotClass)} /> : null}
-            {f.label}
-          </button>
-        ))}
-      </div>
+
 
       {isLoading ? (
         <p className="py-8 text-center text-sm text-text-muted">{t("inventory.mobileStock.loadingInventory")}</p>

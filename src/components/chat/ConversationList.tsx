@@ -1,7 +1,8 @@
+import { SearchInput } from "../ui/SearchInput";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
-import { Ban, Check, CheckCheck, MessageCirclePlus, MessagesSquare, Search } from "lucide-react";
+import { Ban, Check, CheckCheck, MessageCirclePlus, MessagesSquare } from "lucide-react";
 import clsx from "clsx";
 import { chatName, isRequest, type Conversation } from "../../lib/chat-api";
 import { useChatLive } from "../../lib/chat-socket";
@@ -83,16 +84,7 @@ export function ConversationList({
             {t("chat.newChat")}
           </button>
         </div>
-        <label className="flex h-10 items-center gap-2 rounded-xl border border-border bg-surface-muted px-3 focus-within:border-primary">
-          <Search size={17} className="shrink-0 text-icon" aria-hidden="true" />
-          <span className="sr-only">{t("chat.search")}</span>
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("chat.search")}
-            className="min-w-0 flex-1 bg-transparent text-sm text-text outline-none placeholder:text-text-muted"
-          />
-        </label>
+        <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chat.search")} aria-label={t("chat.search")} className="w-full" />
         <div role="group" aria-label={t("chat.filterLabel")} className="scrollbar-hide -mx-1 flex gap-1.5 overflow-x-auto px-1">
           {(["all", "unread", "customer", "supplier"] as const).map((key) => (
             <button

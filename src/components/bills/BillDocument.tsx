@@ -146,6 +146,7 @@ export function BillDocument({
         <p className="text-[10px]">{amountInWords(invoice.totalAmount)}</p>
         {payBlock}
         {seller.terms ? <p className="mt-2 whitespace-pre-line text-center text-[10px]">{seller.terms}</p> : null}
+        {invoice.signature && !cancelled ? <div className="mt-2 text-right"><img src={invoice.signature.image} alt={t("bill.authorisedSignatory")} className="ml-auto h-12 w-36 object-contain" /><p>{invoice.signature.name}</p></div> : null}
         <p className="mt-2 text-center">{t("bill.thankYou")}</p>
       </div>
     );
@@ -397,7 +398,7 @@ export function BillDocument({
           </div>
           <div className="flex flex-col justify-between p-3 text-right text-[11px]">
             <p className="font-semibold">{L("bill.forSeller", { name: seller.name ?? "" })}</p>
-            <div className="h-12" />
+            {invoice.signature && !cancelled ? <div className="py-1"><img src={invoice.signature.image} alt={L("bill.authorisedSignatory")} className="ml-auto h-12 w-40 object-contain" /><p>{invoice.signature.name}</p></div> : <div className="h-12" />}
             <p className="border-t border-neutral-500 pt-1">{L("bill.authorisedSignatory")}</p>
           </div>
         </div>

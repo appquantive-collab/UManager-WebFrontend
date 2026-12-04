@@ -51,7 +51,10 @@ export function useBillPrinter() {
       setReady(false);
     };
     window.addEventListener("afterprint", finish, { once: true });
-    const timer = window.setTimeout(() => window.print(), 50);
+    const timer = window.setTimeout(() => {
+      const images = Array.from(document.querySelectorAll<HTMLImageElement>(".bill-print-root img"));
+      void Promise.all(images.map(image => image.decode().catch(() => undefined))).then(() => window.print());
+    }, 50);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("afterprint", finish);

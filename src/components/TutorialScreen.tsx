@@ -1,120 +1,81 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowRight, Play, RotateCcw } from "lucide-react";
+import { ArrowRight, Mic, Pause, Play, RotateCcw, Video } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { tutorialSlides } from "../lib/tutorial";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useTutorialCopy } from "./tutorial-copy";
+import "./tutorial.css";
 
-function TutorialVideo({ slide, onEnded, onError }: {
-  slide: (typeof tutorialSlides)[number];
-  onEnded: () => void;
-  onError: () => void;
-}) {
-  const { t } = useTranslation();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [needsPlay, setNeedsPlay] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    let active = true;
-    video.muted = false;
-    video.volume = 1;
-    // Some browsers require a tap before they allow playback with sound.
-    void video.play().catch(() => {
-      if (active && !video.error) setNeedsPlay(true);
-    });
-    return () => {
-      active = false;
-      video.pause();
-    };
-  }, [slide]);
-
-  const playWithSound = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = false;
-    video.volume = 1;
-    void video.play().catch(() => setNeedsPlay(true));
-  };
-
-  const play = () => {
-    void videoRef.current?.play().catch(() => setNeedsPlay(true));
-  };
-
-  return (
-    <>
-      <video
-        ref={videoRef}
-        src={`/tutorial/${slide}.mp4`}
-        poster={`/tutorial/${slide}.jpg`}
-        aria-label={t(`tutorial.slides.${slide}.title`)}
-        // Whole frame always visible (the clips are 9:16); black fills any leftover space instead of cropping.
-        className="h-full w-full object-contain"
-        // No controls on screen: tapping the video pauses / resumes it.
-        onClick={() => {
-          const video = videoRef.current;
-          if (!video) return;
-          if (video.paused) play();
-          else video.pause();
-        }}
-        muted={false}
-        playsInline
-        controls={false}
-        preload="auto"
-        onPlay={() => setNeedsPlay(false)}
-        onEnded={onEnded}
-        onError={onError}
-      />
-      {needsPlay && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20">
-          <button
-            type="button"
-            onClick={playWithSound}
-            className="pointer-events-auto flex min-h-12 max-w-[90%] items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-on-primary shadow-elevation-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <Play size={20} aria-hidden="true" />
-            {t("tutorial.playWithSound")}
-          </button>
-        </div>
-      )}
-    </>
-  );
+interface TutorialScreenProps {
+  onComplete: () => void;
+  onSkip?: () => void;
+  onSignIn?: () => void;
 }
 
-export function TutorialScreen({ onComplete }: { onComplete: () => void }) {
+export function TutorialScreen({ onComplete, onSkip = onComplete, onSignIn = onSkip }: TutorialScreenProps) {
   const { t } = useTranslation();
+  const copy = useTutorialCopy();
   const [index, setIndex] = useState(0);
-  const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [duration, setDuration] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const nextRef = useRef<HTMLButtonElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const playRequestRef = useRef(0);
   const slide = tutorialSlides[index];
+  const content = copy.slides[index];
 
   useEffect(() => {
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
+    const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    const previousViewport = viewport?.content;
     document.body.style.overflow = "hidden";
-    nextRef.current?.focus();
+    document.documentElement.classList.add("vm-intro-page");
+    if (viewport) viewport.content = "width=device-width, initial-scale=1.0, viewport-fit=cover";
+    dialogRef.current?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+      document.documentElement.classList.remove("vm-intro-page");
+      if (viewport && previousViewport) viewport.content = previousViewport;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, []);
 
+  // Stop sound when leaving a slide, closing the demo, or hiding the browser tab.
   useEffect(() => {
-    const handleEscape = (event: globalThis.KeyboardEvent) => {
-      // Let the language picker close itself first when its menu is open.
-      if (event.key !== "Escape" || dialogRef.current?.querySelector('[aria-expanded="true"]')) return;
-      event.preventDefault();
-      onComplete();
+    const video = videoRef.current;
+    const onVisibility = () => { if (document.hidden) video?.pause(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      playRequestRef.current += 1;
+      video?.pause();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-  }, [onComplete]);
+  }, [index, attempt]);
 
-  const goToSlide = (next: number) => {
-    setFailed(false);
-    setIndex(next);
+  const goToSlide = (position: number) => {
+    if (position === index) return;
+    playRequestRef.current += 1;
+    videoRef.current?.pause();
+    setPlaying(false); setStarted(false); setFailed(false); setDuration(null);
+    setIndex(position);
+  };
+
+  const togglePlay = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused) { video.pause(); return; }
+    const request = ++playRequestRef.current;
+    if (video.ended) video.currentTime = 0;
+    try {
+      // Playback with sound begins only after the visitor presses Play.
+      video.muted = false;
+      await video.play();
+    } catch {
+      if (request === playRequestRef.current) { setPlaying(false); setFailed(true); }
+    }
   };
 
   const next = () => {
@@ -123,91 +84,85 @@ export function TutorialScreen({ onComplete }: { onComplete: () => void }) {
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") { event.preventDefault(); onSkip(); return; }
     if (event.key !== "Tab") return;
-    const controls = dialogRef.current?.querySelectorAll<HTMLElement>("button, select, input:not(:disabled)");
+    const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], [tabindex="0"]');
     if (!controls?.length) return;
     const first = controls[0];
     const last = controls[controls.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
 
-  return (
-    <div
-      ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="tutorial-heading"
-      onKeyDown={handleKeyDown}
-      className="fixed inset-0 z-110 flex h-dvh flex-col overflow-y-auto bg-background px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] lg:px-12 lg:py-8"
-    >
-      <header className="mx-auto mb-4 flex w-full max-w-5xl shrink-0 items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <img src="/logo.svg" alt="" className="h-10 w-10 rounded-xl" />
-          <p className="text-sm font-bold text-primary">{t("brand.name")}</p>
-          <h1 id="tutorial-heading" className="sr-only">{t("tutorial.title")}</h1>
-        </div>
-        <LanguageSwitcher />
-      </header>
+  const seconds = duration === null ? null : Math.round(duration);
+  const durationLabel = seconds === null ? "" : ` · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
-      <main className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col lg:max-w-3xl">
-        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl bg-black">
+  return (
+    <div ref={dialogRef} className="vm-intro" role="dialog" aria-modal="true" aria-labelledby="tutorial-heading" tabIndex={-1} onKeyDown={handleKeyDown}>
+      <div className={`vm-intro-shell${playing ? " vm-intro-shell--playing" : ""}`}>
+        <div className="vm-intro-media" aria-hidden="true">
+          <img src={`/tutorial/${slide}.jpg`} alt="" />
+          <video key={`${slide}-${attempt}`} ref={videoRef} className={started ? "is-started" : ""}
+            src={`/tutorial/${slide}.mp4`} poster={`/tutorial/${slide}.jpg`} playsInline preload="metadata" tabIndex={-1}
+            onLoadedMetadata={(event) => { const value = event.currentTarget.duration; setDuration(Number.isFinite(value) ? value : null); }}
+            onPlay={() => { setPlaying(true); setStarted(true); setFailed(false); }}
+            onPause={() => setPlaying(false)}
+            onEnded={() => { setPlaying(false); if (index < tutorialSlides.length - 1) goToSlide(index + 1); }}
+            onError={() => { setFailed(true); setPlaying(false); }} />
+        </div>
+        <div className="vm-intro-scrim" aria-hidden="true" />
+        <header className="vm-intro-header">
+          <div className="vm-intro-brand">
+            <span className="vm-intro-brand-mark"><Mic size={19} strokeWidth={2.2} aria-hidden="true" /></span>
+            <span><strong>Voice<span>Munshi</span></strong><small>{copy.tagline}</small></span>
+          </div>
+          <button type="button" className="vm-intro-skip" onClick={onSkip}>{copy.skip}</button>
+        </header>
+        <div className="vm-intro-playback">
           {failed ? (
-            <div role="status" className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center text-white">
-              <p className="text-sm">{t("tutorial.videoError")}</p>
-              <button
-                type="button"
-                onClick={() => { setFailed(false); setAttempt((value) => value + 1); }}
-                className="flex min-h-11 items-center gap-2 rounded-xl border border-white/40 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-white"
-              >
-                <RotateCcw size={16} aria-hidden="true" />{t("tutorial.retry")}
-              </button>
+            <div className="vm-intro-error">
+              <p role="status">{t("tutorial.videoError")}</p>
+              <button type="button" className="vm-intro-retry" onClick={() => {
+                setFailed(false); setPlaying(false); setStarted(false); setDuration(null); setAttempt((value) => value + 1);
+              }}><RotateCcw size={16} aria-hidden="true" />{t("tutorial.retry")}</button>
             </div>
           ) : (
-            <TutorialVideo
-              key={attempt}
-              slide={slide}
-              onEnded={next}
-              onError={() => setFailed(true)}
-            />
-          )}
-        </div>
-        {/* Which step it is, for screen readers only (no text on screen). */}
-        <p className="sr-only" aria-live="polite">
-          {t("tutorial.step", { current: index + 1, total: tutorialSlides.length })}: {t(`tutorial.slides.${slide}.title`)}
-        </p>
-      </main>
-
-      <footer className="mx-auto mt-4 w-full max-w-5xl shrink-0">
-        <nav aria-label={t("tutorial.slidesLabel")} className="mb-3 flex justify-center gap-1">
-          {tutorialSlides.map((id, position) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => goToSlide(position)}
-              aria-label={t("tutorial.goToSlide", { number: position + 1 })}
-              aria-current={position === index ? "step" : undefined}
-              className="flex h-8 min-w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-primary"
-            >
-              <span className={`h-2 rounded-full transition-all ${position === index ? "w-7 bg-primary" : "w-2 bg-border"}`} />
+            <button type="button" className="vm-intro-play" aria-label={playing ? copy.pause : copy.play} onClick={() => { void togglePlay(); }}>
+              {playing ? <Pause size={25} fill="currentColor" aria-hidden="true" /> : <Play size={25} fill="currentColor" aria-hidden="true" />}
             </button>
-          ))}
-        </nav>
-        <div className="flex items-center justify-between gap-4">
-          <button type="button" onClick={onComplete} className="min-h-12 rounded-xl px-5 text-sm font-bold text-text-subtle hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-primary">
-            {t("tutorial.skip")}
-          </button>
-          <button ref={nextRef} type="button" onClick={next} className="flex min-h-12 min-w-36 items-center justify-center gap-3 rounded-xl bg-primary px-6 text-sm font-bold text-on-primary hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            {t(index === tutorialSlides.length - 1 ? "tutorial.finish" : "tutorial.next")}
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
+          )}
+          <span className="vm-intro-badge"><Video size={13} aria-hidden="true" />Demo {index + 1}/{tutorialSlides.length}{durationLabel}</span>
         </div>
-      </footer>
+        <main className="vm-intro-content">
+          <section id="tutorial-panel" aria-live="polite" aria-atomic="true">
+            <h1 id="tutorial-heading">{content.title}<span>{content.accent}</span></h1>
+            <p>{content.description}</p>
+          </section>
+          <div className="vm-intro-navigation">
+            <nav className="vm-intro-dots" aria-label={t("tutorial.slidesLabel")}>
+              {tutorialSlides.map((id, position) => (
+                <button key={id} type="button" onClick={() => goToSlide(position)}
+                  aria-label={t("tutorial.goToSlide", { number: position + 1 })}
+                  aria-current={position === index ? "step" : undefined} aria-controls="tutorial-panel"
+                  onKeyDown={(event) => {
+                    let target = position;
+                    if (event.key === "ArrowRight") target = (position + 1) % tutorialSlides.length;
+                    else if (event.key === "ArrowLeft") target = (position + tutorialSlides.length - 1) % tutorialSlides.length;
+                    else if (event.key === "Home") target = 0;
+                    else if (event.key === "End") target = tutorialSlides.length - 1;
+                    else return;
+                    event.preventDefault(); goToSlide(target);
+                    event.currentTarget.parentElement?.querySelectorAll("button")[target]?.focus();
+                  }}><span /></button>
+              ))}
+            </nav>
+            <button type="button" className="vm-intro-next" onClick={next}>
+              {index === tutorialSlides.length - 1 ? copy.finish : copy.next}<ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+          <footer className="vm-intro-footer"><span>{copy.account}</span><button type="button" onClick={onSignIn}>{copy.signIn}</button></footer>
+        </main>
+      </div>
     </div>
   );
 }

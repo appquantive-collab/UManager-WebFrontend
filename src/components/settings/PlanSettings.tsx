@@ -10,9 +10,10 @@ import { getBilling, startCheckout, verifyPayment, type PlanInfo } from "../../l
 import type { BillingPeriod, PlanKey, PlanState } from "../../lib/auth-api";
 import { openRazorpay } from "../../lib/razorpay-checkout";
 import { useAuthStore } from "../../lib/auth-store";
-import { formatCurrency } from "../../lib/format";
+import { formatCurrency, formatMoney } from "../../lib/format";
 import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
+import { ReferralRewards } from "./ReferralRewards";
 
 const PERIODS: BillingPeriod[] = ["monthly", "quarterly", "annual"];
 const FEATURE_KEYS: Record<PlanKey, string[]> = {
@@ -41,15 +42,16 @@ export function PlanSettings() {
   };
 
   const pay = useMutation({
-    mutationFn: async (plan: PlanKey) => {
-      const order = await startCheckout({ plan, period });
+    mutationFn: async ({ plan, period: purchasePeriod }: { plan: PlanKey; period: BillingPeriod }) => {
+      const order = await startCheckout({ plan, period: purchasePeriod });
       const color = getComputedStyle(document.documentElement).getPropertyValue("--color-primary").trim() || "#bb4413";
-      const result = await openRazorpay(order, { description: `${t(`plan.name.${plan}`)} · ${t(`plan.period.${period}`)}`, color });
+      const result = await openRazorpay(order, { description: `${t(`plan.name.${plan}`)} · ${t(`plan.period.${purchasePeriod}`)}`, color });
       if (result.status !== "paid") return result;
       const { state } = await verifyPayment({ orderId: result.orderId, paymentId: result.paymentId, signature: result.signature });
       return { status: "paid" as const, state };
     },
     onSuccess: (result) => {
+      refresh();
       if (result.status === "paid" && "state" in result) {
         refresh();
         showSuccess(t("plan.paidToast", { plan: t(`plan.name.${result.state.plan ?? "basic"}`), date: dateLabel(result.state.endsAt, locale) }));
@@ -78,6 +80,7 @@ export function PlanSettings() {
   return (
     <div className="max-w-3xl space-y-5">
       <CurrentPlan state={state} locale={locale} />
+      {data.referrals ? <ReferralRewards data={data.referrals} busy={pay.isPending} onResume={canPay && data.referrals.pendingCheckout ? () => pay.mutate({ plan: data.referrals!.pendingCheckout!.plan, period: data.referrals!.pendingCheckout!.period }) : undefined} /> : null}
 
       <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card">
         <div className="flex items-start gap-3">
@@ -157,10 +160,10 @@ export function PlanSettings() {
               state={state}
               selected={selectedPlan === plan.key}
               onSelect={() => setSelectedPlan(plan.key)}
-              canPay={canPay && data.onlinePayments}
-              paying={pay.isPending && pay.variables === plan.key}
+              canPay={canPay && data.onlinePayments && (!data.referrals?.pendingCheckout || (data.referrals.pendingCheckout.plan === plan.key && data.referrals.pendingCheckout.period === period))}
+              paying={pay.isPending && pay.variables?.plan === plan.key}
               disabled={pay.isPending}
-              onPay={() => pay.mutate(plan.key)}
+              onPay={() => pay.mutate({ plan: plan.key, period })}
             />
           ))}
         </div>
@@ -277,8 +280,8 @@ function PlanCard({
       </div>
       <p className="mt-0.5 text-sm text-text-muted">{t(`plan.tagline.${plan.key}`)}</p>
       <div className="mt-4 flex flex-wrap items-baseline gap-x-2">
-        <span className="text-3xl font-bold tabular-nums text-text">{formatCurrency(price.price)}</span>
-        {price.months > 1 ? <span className="text-sm text-text-muted line-through tabular-nums">{formatCurrency(price.fullPrice)}</span> : null}
+        <span className="text-3xl font-bold tabular-nums text-text">{formatMoney(price.price)}</span>
+        {price.fullPrice > price.price ? <span className="text-sm text-text-muted line-through tabular-nums">{formatCurrency(price.fullPrice)}</span> : null}
       </div>
       <p className="text-sm text-text-muted">
         {price.months > 1
@@ -295,7 +298,7 @@ function PlanCard({
       </ul>
       {canPay ? (
         <Button className="mt-5 w-full" variant={selected ? "primary" : "secondary"} isLoading={paying} disabled={disabled} onClick={onPay}>
-          {isCurrent ? t("plan.renew", { amount: formatCurrency(price.price) }) : t("plan.choose", { plan: t(`plan.name.${plan.key}`), amount: formatCurrency(price.price) })}
+          {isCurrent ? t("plan.renew", { amount: formatMoney(price.price) }) : t("plan.choose", { plan: t(`plan.name.${plan.key}`), amount: formatMoney(price.price) })}
         </Button>
       ) : null}
     </div>

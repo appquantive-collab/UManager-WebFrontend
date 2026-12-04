@@ -1,8 +1,9 @@
+import { SearchInput } from "../ui/SearchInput";
 import { useNewSaleModalStore } from "../../lib/new-sale-store";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { AlertTriangle, Check, ChevronLeft, Package, Plus, Search, Store, Trash2, UserRound, X } from "lucide-react";
+import { AlertTriangle, Check, ChevronLeft, Package, Plus, Store, Trash2, UserRound, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/Button";
 import { DecimalInput } from "../ui/DecimalInput";
@@ -504,16 +505,13 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
               ) : null}
 
               <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-text-muted">{t("sale.orPickCustomer")}</p>
-              <div className="relative mt-2">
-                <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-icon" aria-hidden="true" />
-                <input
+              <SearchInput
                   value={customerQuery}
                   onChange={(e) => setCustomerQuery(e.target.value)}
                   placeholder={t("sale.searchCustomer")}
                   aria-label={t("sales.newSaleModal.searchCustomers")}
-                  className="h-11 w-full rounded-xl border border-border bg-surface pl-9 pr-3 text-sm text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full mt-2"
                 />
-              </div>
               <div className="mt-2 max-h-64 divide-y divide-border overflow-y-auto rounded-xl border border-border">
                 {allCustomersQuery.isLoading ? <p className="px-3.5 py-3 text-sm text-text-muted">{t("common.loading")}</p> : null}
                 {filteredCustomers.map((c: CustomerListItem) => (
@@ -560,9 +558,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
               {items.some((i) => i.orderId) ? <p className="mb-3 text-sm text-text-muted">{t("sales.newSaleModal.everythingOrdered")}</p> : null}
 
               {/* Product finder: type a name, SKU or scan code; pick from your stock list. */}
-              <div className="relative">
-                <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-icon" aria-hidden="true" />
-                <input
+              <SearchInput
                   ref={productInputRef}
                   value={productQuery}
                   onChange={(e) => setProductQuery(e.target.value)}
@@ -575,9 +571,8 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
                   placeholder={t("sale.findProduct")}
                   aria-label={t("sale.findProduct")}
                   autoFocus={party?.kind === "walk-in"}
-                  className="h-12 w-full rounded-xl border border-border bg-surface pl-9 pr-3 text-base text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full"
                 />
-              </div>
               {productQuery.trim() ? (
                 <div className="mt-1.5 divide-y divide-border overflow-hidden rounded-xl border border-border">
                   {productMatches.map((p) => {

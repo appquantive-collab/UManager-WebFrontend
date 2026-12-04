@@ -1,8 +1,9 @@
+import { SearchInput } from "../../components/ui/SearchInput";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import { Search, Store } from "lucide-react";
+import { Store } from "lucide-react";
 import clsx from "clsx";
 import { EmptyHelp, LoadingRows, StatusPill } from "../../components/page/kit";
 import { getCostsByBusiness, listAdminBusinesses, type BusinessFilter } from "../../lib/admin-api";
@@ -47,16 +48,13 @@ export function AdminBusinessesPage() {
       <AdminCard bodyClassName="p-0">
         {/* Toolbar: search + plan filter */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
-          <div className="flex h-10 w-full max-w-xs items-center gap-2 rounded-xl border border-border bg-surface-muted px-3 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/15">
-            <Search size={16} className="shrink-0 text-icon" aria-hidden="true" />
-            <input
+          <SearchInput
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("admin.businesses.search")}
               aria-label={t("admin.businesses.search")}
-              className="h-full w-full bg-transparent text-sm text-text outline-none placeholder:text-text-placeholder"
+              className="w-full max-w-xs"
             />
-          </div>
           <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("admin.businesses.filter")}>
             {FILTERS.map((key) => (
               <button

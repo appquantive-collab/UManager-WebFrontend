@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AudioLines, MapPin, MessageCircle, Package, Phone, Printer } from "lucide-react";
+import { MapPin, MessageCircle, Package, Phone, Printer } from "lucide-react";
+import { BrandIcon } from "../../components/layout/BrandIcon";
 import clsx from "clsx";
 import { getPublicCatalogue } from "../../lib/catalogues-api";
 import { formatCurrency } from "../../lib/format";
@@ -131,9 +132,7 @@ export function PublicCataloguePage() {
           })}
         </ul>
         <p className="mt-8 flex items-center justify-center gap-1.5 text-xs text-text-muted">
-          <span className="flex h-5 w-5 items-center justify-center rounded-md bg-brand-gradient text-white">
-            <AudioLines size={11} strokeWidth={2.4} aria-hidden="true" />
-          </span>
+          <BrandIcon className="h-5 w-5" />
           {t("catalogue.public.madeWith")}
         </p>
       </main>

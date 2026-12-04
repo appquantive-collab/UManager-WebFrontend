@@ -10,7 +10,7 @@ export function WelcomePage() {
   // and the chat must stay on screen for its congratulations before moving on.
   const [signedInOnArrival] = useState(() => Boolean(useAuthStore.getState().accessToken));
   const [returningOnArrival] = useState(hasSignedInBefore);
-  if (signedInOnArrival || returningOnArrival) return <Navigate to={useAuthStore.getState().accessToken ? "/app" : "/login"} replace />;
+  if (signedInOnArrival || returningOnArrival) return <Navigate to={useAuthStore.getState().accessToken ? "/app/ai" : "/login"} replace />;
 
   return (
     <div className="relative flex h-dvh justify-center bg-background lg:items-center lg:p-6">

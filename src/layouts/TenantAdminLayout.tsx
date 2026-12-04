@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { AudioLines, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { BrandIcon } from "../components/layout/BrandIcon";
 import { canSee, tenantNav } from "../lib/nav";
 import { useAppSetup } from "../lib/use-app-setup";
 import { PLAN_PATH, usePlan } from "../lib/use-plan";
@@ -15,6 +16,7 @@ import { MobileBottomNav } from "../components/layout/MobileBottomNav";
 import { MobileTopBar } from "../components/layout/MobileTopBar";
 import { QuickActionSheet } from "../components/layout/QuickActionSheet";
 import { PlanBanner } from "../components/layout/PlanBanner";
+import { AskMunshiBanner } from "../components/layout/AskMunshiBanner";
 import { UserMenu } from "../components/layout/UserMenu";
 import { NotificationsMenu } from "../components/layout/NotificationsMenu";
 import { OnboardingModal } from "../components/onboarding/OnboardingModal";
@@ -27,9 +29,11 @@ import { AddExpenseModal } from "../components/cashbook/AddExpenseModal";
 import { useNewOrderModalStore } from "../lib/new-order-store";
 import { useNewSaleModalStore } from "../lib/new-sale-store";
 import { ChatLive } from "../components/chat/ChatLive";
+import { AppNotificationPrompt } from "../components/chat/AppNotificationPrompt";
 import { CHAT_ROLES, getUnreadTotal } from "../lib/chat-api";
 import { chatKeys } from "../lib/chat-cache";
 import { readBrandStorage } from "../lib/brand-storage";
+import { AiPageHeader } from "../components/ai/AiPageHeader";
 
 const ONBOARDING_SKIPPED_KEY = "voicemunshi.onboarding-skipped";
 
@@ -56,6 +60,26 @@ export function TenantAdminLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  const aiRoute = location.pathname.replace(/\/+$/, "") === "/app/ai";
+  const [viewport, setViewport] = useState<{ height: number; top: number } | null>(null);
+  useEffect(() => {
+    if (!aiRoute) return;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    const previous = meta?.content;
+    document.documentElement.classList.add("vm-ai-active");
+    if (meta) meta.content = "width=device-width, initial-scale=1.0, viewport-fit=cover";
+    const vv = window.visualViewport;
+    const update = () => setViewport(vv ? { height: vv.height, top: vv.offsetTop } : null);
+    update();
+    vv?.addEventListener("resize", update);
+    vv?.addEventListener("scroll", update);
+    return () => {
+      document.documentElement.classList.remove("vm-ai-active");
+      if (meta && previous) meta.content = previous;
+      vv?.removeEventListener("resize", update);
+      vv?.removeEventListener("scroll", update);
+    };
+  }, [aiRoute]);
   // Desktop: text a step larger inside the app (see .app-root in index.css).
   useEffect(() => {
     document.documentElement.classList.add("app-root");
@@ -200,7 +224,8 @@ export function TenantAdminLayout() {
         : t(`plan.name.${plan.plan ?? "basic"}`) + " · " + t("layout.planDays", { count: plan.daysLeft });
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-background lg:bg-surface-muted">
+    <div className={clsx("flex h-dvh overflow-hidden bg-background lg:bg-surface-muted", aiRoute && "vm-ai-layout")}
+      style={aiRoute && viewport ? { height: `min(100dvh, ${viewport.height}px)`, transform: `translateY(${viewport.top}px)` } : undefined}>
       {drawerOpen && (
         <button
           type="button"
@@ -220,15 +245,10 @@ export function TenantAdminLayout() {
       >
         <div className="flex shrink-0 items-center justify-between gap-2 px-4 pb-3 pt-4">
           {collapsed ? (
-            <span role="img" aria-label={t("brand.name")} className="hidden h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-brand lg:flex">
-              <AudioLines size={18} strokeWidth={2.2} aria-hidden="true" />
-            </span>
+            <BrandIcon alt={t("brand.name")} className="hidden h-9 w-9 lg:block" />
           ) : (
             <div className="flex min-w-0 items-center gap-2.5">
-              <img src="/logo.svg" alt="" className="h-9 w-9 shrink-0 lg:hidden" />
-              <span aria-hidden="true" className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-brand lg:flex">
-                <AudioLines size={18} strokeWidth={2.2} />
-              </span>
+              <BrandIcon className="h-9 w-9" />
               <div className="min-w-0">
                 <div className="truncate text-base font-extrabold leading-tight tracking-tight text-text">
                   {profile?.tenant?.businessName ?? t("brand.name")}
@@ -345,7 +365,7 @@ export function TenantAdminLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Desktop header: page title + utility icons. */}
-        <header className="hidden shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-8 py-4 lg:flex">
+        {aiRoute ? <AiPageHeader onMenuClick={() => window.matchMedia("(min-width: 1024px)").matches ? setCollapsed(value => !value) : setDrawerOpen(true)} onLogout={handleLogout} /> : <header className="hidden shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-8 py-4 lg:flex">
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-bold leading-tight text-text">{title}</h1>
             {subtitle ? <p className="mt-1 text-sm text-text-muted">{subtitle}</p> : null}
@@ -354,7 +374,7 @@ export function TenantAdminLayout() {
             <button
               type="button"
               onClick={() => navigate("/app/search")}
-              className="flex h-10 w-72 items-center gap-2.5 rounded-xl border border-border bg-surface px-3 text-left text-sm text-text-muted outline-none transition-colors hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="flex h-12 w-72 items-center gap-3 rounded-xl border border-border bg-surface px-3.5 text-left text-sm text-text-muted shadow-[0_1px_2px_rgba(16,24,40,0.025)] outline-none transition-colors hover:border-border-strong focus-visible:border-primary/35 focus-visible:ring-2 focus-visible:ring-primary/5"
             >
               <Search size={17} strokeWidth={1.75} className="shrink-0 text-icon" aria-hidden="true" />
               <span className="flex-1 truncate">{t("search.headerPlaceholder")}</span>
@@ -362,10 +382,10 @@ export function TenantAdminLayout() {
             </button>
             <NotificationsMenu variant="desktop" />
           </div>
-        </header>
+        </header>}
 
         {/* Mobile header: hamburger + tenant switcher, no duplicate page title. */}
-        {chatOpen ? null : (
+        {chatOpen || aiRoute ? null : (
         <MobileTopBar
           chatUnread={canChat ? chatUnread : null}
           onChatClick={canChat ? () => navigate("/app/chats") : undefined}
@@ -381,21 +401,23 @@ export function TenantAdminLayout() {
         {/* Bottom padding clears the fixed mobile nav bar — skipped on full-page forms, which have no bottom nav to clear. */}
         <main
           className={clsx(
-            chatRoute
+            aiRoute ? "vm-ai-main" : chatRoute
               ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:px-8 lg:pb-6 lg:pt-6"
               : "min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 lg:px-8 lg:pb-6 lg:pt-6",
-            hideMobileBars ? (chatRoute ? "pb-0" : "pb-4") : "pb-[calc(6.5rem+max(0.75rem,env(safe-area-inset-bottom)))]"
+            !aiRoute && (hideMobileBars ? (chatRoute ? "pb-0" : "pb-4") : "pb-[calc(6.5rem+max(0.75rem,env(safe-area-inset-bottom)))]")
           )}
         >
           {chatRoute ? null : <PlanBanner />}
+          {!chatRoute && !["/app", "/app/", "/app/ai"].includes(location.pathname) && !isFullPageForm(location.pathname) ? <AskMunshiBanner /> : null}
           <Outlet />
         </main>
+        {aiRoute && !drawerOpen && <MobileBottomNav variant="ai" />}
       </div>
 
       {!hideMobileBars && (
         <>
           {/* Hidden while the side menu is open, so it never covers the account area at its bottom. */}
-          {!drawerOpen ? (
+          {!drawerOpen && !aiRoute ? (
             <MobileBottomNav onQuickAction={() => setQuickActionsOpen((open) => !open)} quickActionsOpen={quickActionsOpen} />
           ) : null}
           <QuickActionSheet
@@ -411,6 +433,8 @@ export function TenantAdminLayout() {
         </>
       )}
       {canChat ? <ChatLive /> : null}
+      {/* Android app: ask once to allow notifications (chat messages ring the phone). */}
+      {canChat && !showOnboarding && !showTour ? <AppNotificationPrompt /> : null}
       <OnboardingModal open={showOnboarding} onClose={dismissOnboarding} />
       {showTour ? <FeatureTour userId={profile?.userId} onClose={() => setTourClosed(true)} /> : null}
       <NewOrderModal open={newOrderOpen} onClose={closeNewOrder} />

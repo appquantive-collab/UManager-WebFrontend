@@ -14,6 +14,7 @@ import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
 import { showError } from "../../lib/toast";
 import i18n, { currentLanguage } from "../../lib/i18n";
+import { pendingReferralCode } from "../../lib/referral-storage";
 
 const registerSchema = z.object({
   ownerName: z.string().min(2, { error: () => i18n.t("auth.register.fullNameRequired") }),
@@ -35,6 +36,7 @@ export function RegisterPage() {
   const navigate = useNavigate();
   const setSession = useAuthStore((state) => state.setSession);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [referralCode, setReferralCode] = useState(pendingReferralCode() ?? "");
 
   const {
     register: registerField,
@@ -47,6 +49,7 @@ export function RegisterPage() {
   });
 
   const onSubmit = async (values: RegisterFormValues) => {
+    if (referralCode && !/^VM[A-F0-9]{12}$/.test(referralCode)) { showError(t("referrals.codeInvalid")); return; }
     try {
       const session = await registerTenant({
         businessName: values.businessName,
@@ -56,6 +59,7 @@ export function RegisterPage() {
         password: values.password,
         phone: values.phone,
         preferredLanguage: currentLanguage(),
+        referralCode,
       });
       setSession(session);
       setShowSuccess(true);
@@ -119,6 +123,7 @@ export function RegisterPage() {
           </span>
         </label>
         {errors.agreeToTerms ? <p className="-mt-2 text-xs text-danger">{errors.agreeToTerms.message}</p> : null}
+        <TextField id="referral-code" label={t("referrals.codeOptional")} value={referralCode} onChange={event => setReferralCode(event.target.value.toUpperCase())} maxLength={14} autoCapitalize="characters" />
 
         <Button type="submit" isLoading={isSubmitting} className="mt-1 w-full">
           {t("auth.register.createAccount")}
@@ -137,7 +142,7 @@ export function RegisterPage() {
         title={t("auth.register.successTitle")}
         message={t("auth.register.successMessage")}
         redirectSeconds={3}
-        onComplete={() => navigate("/app", { replace: true })}
+        onComplete={() => navigate("/app/ai", { replace: true })}
       />
     </AuthLayout>
   );

@@ -308,7 +308,7 @@ export function SearchPage() {
           event.preventDefault();
           submit();
         }}
-        className="flex items-center gap-2 rounded-2xl border border-border bg-surface p-2 shadow-elevation-1 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/15"
+        className="flex min-h-12 items-center gap-3 rounded-xl border border-border bg-surface px-3.5 py-1 shadow-[0_1px_2px_rgba(16,24,40,0.025)] focus-within:border-primary/35 focus-within:ring-2 focus-within:ring-primary/5"
       >
         {mode === "ai" ? <Sparkles size={20} className="ml-2 shrink-0 text-icon" aria-hidden="true" /> : <Search size={20} className="ml-2 shrink-0 text-icon" aria-hidden="true" />}
         <input
@@ -319,7 +319,7 @@ export function SearchPage() {
           placeholder={mode === "ai" ? t("search.ai.placeholder") : t("search.placeholder")}
           aria-label={mode === "ai" ? t("search.ai.placeholder") : t("search.placeholder")}
           enterKeyHint={mode === "ai" ? "send" : "search"}
-          className="h-11 min-w-0 flex-1 bg-transparent text-base text-text outline-none placeholder:text-text-muted [&::-webkit-search-cancel-button]:hidden"
+          className="h-10 min-w-0 flex-1 appearance-none bg-transparent text-base text-text caret-primary outline-none placeholder:text-text-muted sm:text-sm [&::-webkit-search-cancel-button]:hidden"
         />
         {text ? (
           <button

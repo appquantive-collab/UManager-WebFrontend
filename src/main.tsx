@@ -7,9 +7,11 @@ import './lib/display-settings'
 import App from './App.tsx'
 import { API_BASE_URL } from './lib/api'
 import { keepFocusedFieldVisible } from './lib/keep-field-visible'
+import { captureReferralUrl } from './lib/referral-storage'
 
 // Phones: a tapped field always ends up above the keyboard.
 keepFocusedFieldVisible()
+captureReferralUrl(window.location.href)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -22,6 +24,20 @@ createRoot(document.getElementById('root')!).render(
 fetch(API_BASE_URL.replace(/\/api\/?$/, '') + '/health').catch(() => {
   // Purely a wake-up call; failures don't matter.
 })
+
+// A production preview can leave a worker controlling localhost. Remove only
+// our shell caches in development so old bundles cannot shadow Vite updates.
+if ("serviceWorker" in navigator && import.meta.env.DEV) {
+  void navigator.serviceWorker.getRegistrations().then(async registrations => {
+    const controlled = Boolean(navigator.serviceWorker.controller);
+    await Promise.all(registrations.map(registration => registration.unregister()));
+    if ("caches" in window) {
+      const names = await caches.keys();
+      await Promise.all(names.filter(name => name.startsWith("voicemunshi-shell-")).map(name => caches.delete(name)));
+    }
+    if (controlled) window.location.reload();
+  }).catch(() => { /* Private browsing can restrict service-worker storage. */ });
+}
 
 // Only register in production — the dev server serves modules the cache would shadow.
 if ("serviceWorker" in navigator && import.meta.env.PROD) {

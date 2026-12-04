@@ -1,7 +1,7 @@
 export const TUTORIAL_STORAGE_KEY = "voicemunshi.tutorial.v1";
 export const SIGNED_IN_STORAGE_KEY = "voicemunshi.hasSignedIn";
 
-export const tutorialSlides = ["ai", "voice", "billing", "welcome"] as const;
+export const tutorialSlides = ["billing", "voice", "ai"] as const;
 
 export function hasSignedInBefore(): boolean {
   try {

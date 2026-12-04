@@ -1,5 +1,6 @@
+import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
-import { CustomDateInputs, customRangeMs, defaultCustomRange, type CustomRange } from "../../components/page/CustomDateRange";
+import { customRangeMs, defaultCustomRange, type CustomRange } from "../../components/page/CustomDateRange";
 import { usePaged } from "../../components/ui/Paged";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -31,6 +32,8 @@ import { InvoiceDetailModal } from "../../components/orders/InvoiceDetailModal";
 import { useNewOrderModalStore } from "../../lib/new-order-store";
 import { useNewSaleModalStore } from "../../lib/new-sale-store";
 import { initialParam } from "../../lib/url-params";
+import { ListControls } from "../../components/page/ListControls";
+import { compareTransactions, type TransactionSort } from "../../lib/list-controls";
 
 type Tab = "orders" | "bills" | "payments";
 type DateRange = "all" | "today" | "week" | "month" | "custom";
@@ -73,10 +76,11 @@ export function SalesPage() {
   // Search can open this page on a tab (?tab=bills|orders|payments) filtered by ?q=.
   const [tab, setTab] = useState<Tab>(() => {
     const wanted = initialParam("tab");
-    return wanted === "bills" || wanted === "payments" ? wanted : "orders";
+    return wanted === "orders" || wanted === "payments" ? wanted : "bills";
   });
   const [search, setSearch] = useState(() => initialParam("q"));
   const [range, setRange] = useState<DateRange>("all");
+  const [sort, setSort] = useState<TransactionSort>("newest");
   const [custom, setCustom] = useState<CustomRange>(() => defaultCustomRange());
   const [orderFilter, setOrderFilter] = useState<OrderFilter>("all");
   const [billFilter, setBillFilter] = useState<BillFilter>("all");
@@ -144,22 +148,22 @@ export function SalesPage() {
         (orderFilter === "open" && (o.status === "pending" || o.status === "confirmed")) ||
         (orderFilter === "billed" && o.status === "delivered") ||
         (orderFilter === "cancelled" && o.status === "cancelled"))
-  );
+  ).sort((a, b) => compareTransactions(sort, { date: a.createdAt, amount: a.totalAmount }, { date: b.createdAt, amount: b.totalAmount }));
   const visibleBills = invoices.filter(
     (i) =>
       inPeriod(i.createdAt) &&
       matchesCustomer(i, i.invoiceNumber) &&
       (billFilter === "archived" ? isArchived(i) : !isArchived(i)) &&
       (billFilter === "all" || billFilter === "archived" || (billFilter === "due" && due(i) > 0) || (billFilter === "paid" && due(i) === 0 && !isCancelled(i)))
-  );
+  ).sort((a, b) => compareTransactions(sort, { date: a.createdAt, amount: a.totalAmount }, { date: b.createdAt, amount: b.totalAmount }));
   const visiblePayments = payments.filter(
     (p) =>
       inPeriod(p.paidAt) &&
       matchesCustomer(p.invoice, p.invoice.invoiceNumber) &&
       (methodFilter === "all" || p.method === methodFilter)
-  );
+  ).sort((a, b) => compareTransactions(sort, { date: a.paidAt, amount: a.amount }, { date: b.paidAt, amount: b.amount }));
   // Long lists: pages on desktop, load-as-you-scroll on phones.
-  const pagedKey = `${tab}|${search}|${since}|${until}|${orderFilter}|${billFilter}|${methodFilter}`;
+  const pagedKey = `${tab}|${search}|${since}|${until}|${orderFilter}|${billFilter}|${methodFilter}|${sort}`;
   const ordersPaged = usePaged(visibleOrders, { resetKey: pagedKey });
   const billsPaged = usePaged(visibleBills, { resetKey: pagedKey });
   const paymentsPaged = usePaged(visiblePayments, { resetKey: pagedKey });
@@ -184,8 +188,8 @@ export function SalesPage() {
   const methodLabel = (method: PaymentMethod) => t(`sales.hub.method.${method}`);
 
   const tabs: { key: Tab; label: string; count: number; icon: LucideIcon }[] = [
-    { key: "orders", label: t("sales.hub.tabs.orders"), count: orders.length, icon: ClipboardList },
     { key: "bills", label: t("sales.hub.tabs.bills"), count: invoices.length, icon: ReceiptText },
+    { key: "orders", label: t("sales.hub.tabs.orders"), count: orders.length, icon: ClipboardList },
     { key: "payments", label: t("sales.hub.tabs.payments"), count: payments.length, icon: Wallet },
   ];
 
@@ -279,20 +283,14 @@ export function SalesPage() {
         </div>
 
         {/* Search + filters */}
-        <div className="flex flex-wrap items-center gap-3">
+        <SearchToolbar>
           <SearchInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t(tab === "orders" ? "sales.hub.searchOrders" : "sales.hub.searchBills")}
             className="w-72"
           />
-          <FilterChips
-            label={t("sales.hub.dateLabel")}
-            value={range}
-            onChange={setRange}
-            options={(["all", "today", "week", "month", "custom"] as const).map((key) => ({ key, label: key === "custom" ? t("dateRange.custom") : t(`sales.hub.range.${key}`) }))}
-          />
-          {range === "custom" ? <CustomDateInputs value={custom} onChange={setCustom} /> : null}
+          <ListControls range={range} onRange={setRange} custom={custom} onCustom={setCustom} sort={sort} onSort={value => setSort(value as TransactionSort)} />
           <div className="ml-auto">
             {tab === "orders" ? (
               <FilterChips
@@ -330,7 +328,7 @@ export function SalesPage() {
               />
             )}
           </div>
-        </div>
+        </SearchToolbar>
 
         {loading ? (
           <LoadingRows />

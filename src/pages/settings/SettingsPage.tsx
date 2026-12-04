@@ -17,6 +17,7 @@ import { AppSetupCard } from "../../components/settings/AppSetupCard";
 import { PlanSettings } from "../../components/settings/PlanSettings";
 import { ActivityLog } from "../../components/settings/ActivityLog";
 import { ProfileSettings } from "../../components/settings/ProfileSettings";
+import { DocumentSigner } from "../../components/documents/DocumentSigner";
 
 function LanguageSettings() {
   const { t } = useTranslation();
@@ -76,6 +77,7 @@ export function SettingsPage() {
     ...(isManager ? ["business", "plan", "tax", "invoice", "team", "activity"] : []),
     "language",
     "display",
+    "documents",
   ];
   const requested = searchParams.get("tab") ?? TAB_KEYS[0];
   const tab = TAB_KEYS.includes(requested) ? requested : TAB_KEYS[0];
@@ -91,6 +93,7 @@ export function SettingsPage() {
     { key: "activity", label: t("settingsPage.tabs.activity") },
     { key: "language", label: t("settingsPage.tabs.language") },
     { key: "display", label: t("settingsPage.tabs.display") },
+    { key: "documents", label: t("signing.documents") },
   ].filter((item) => TAB_KEYS.includes(item.key));
 
   return (
@@ -111,6 +114,7 @@ export function SettingsPage() {
       {tab === "team" && <TeamSettings />}
       {tab === "activity" && <ActivityLog />}
       {tab === "plan" && <PlanSettings />}
+      {tab === "documents" && <DocumentSigner />}
     </div>
   );
 }

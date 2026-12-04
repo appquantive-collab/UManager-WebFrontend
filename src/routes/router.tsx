@@ -19,6 +19,7 @@ import { RegisterPage } from "../pages/auth/RegisterPage";
 import { ForgotPasswordPage } from "../pages/auth/ForgotPasswordPage";
 import { LandingPage } from "../pages/landing/LandingPage";
 import { WelcomePage } from "../pages/welcome/WelcomePage";
+import { DemoPage } from "../pages/welcome/DemoPage";
 import { SearchPage } from "../pages/search/SearchPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { AdminLayout } from "../layouts/AdminLayout";
@@ -36,6 +37,7 @@ import { PublicCataloguePage } from "../pages/catalogue/PublicCataloguePage";
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
   { path: "/welcome", element: <WelcomePage /> },
+  { path: "/demo", element: <DemoPage /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/register", element: <RegisterPage /> },
   { path: "/forgot-password", element: <ForgotPasswordPage /> },

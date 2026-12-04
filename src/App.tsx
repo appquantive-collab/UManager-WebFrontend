@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "react-router-dom";
 import { Toaster } from "sonner";
@@ -21,14 +21,18 @@ function SyncLanguageWithUser() {
   return null;
 }
 
-// A shared catalogue link is for the shop's customers: no Munshi splash or app tutorial.
-const isPublicCatalogue = typeof window !== "undefined" && /^\/c\//.test(window.location.pathname);
+const subscribeToRoute = (notify: () => void) => router.subscribe(() => notify());
+const getPathname = () => router.state.location.pathname;
 
 export default function App() {
+  const pathname = useSyncExternalStore(subscribeToRoute, getPathname);
+  // Website and authentication pages open directly on every device.
+  // The app welcome and onboarding experience stays on its own routes.
+  const isPublicPage = ["/", "/demo", "/login", "/register", "/forgot-password"].includes(pathname) || /^\/c\//.test(pathname);
   return (
     <QueryClientProvider client={queryClient}>
       <SyncLanguageWithUser />
-      {isPublicCatalogue ? (
+      {isPublicPage ? (
         <RouterProvider router={router} />
       ) : (
         <SplashScreen>

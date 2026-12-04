@@ -1,3 +1,4 @@
+import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
 import { usePaged } from "../../components/ui/Paged";
 import { useQuery } from "@tanstack/react-query";
@@ -16,6 +17,7 @@ import { useNewSaleModalStore } from "../../lib/new-sale-store";
 import { AddCustomerModal } from "../../components/customers/AddCustomerModal";
 import { PartyPortfolioModal } from "../../components/customers/PartyPortfolioModal";
 import { initialParam } from "../../lib/url-params";
+import { ListControls } from "../../components/page/ListControls";
 
 type Filter = "all" | "due" | "overLimit" | "inactive";
 type Sort = "due" | "top" | "recent" | "name";
@@ -150,7 +152,7 @@ export function CustomersPage() {
         ]}
       />
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center">
+      <SearchToolbar>
         <SearchInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("customers.customersPage.searchPlaceholder")} className="w-full lg:w-72" />
         <FilterChips
           label={t("sales.hub.statusLabel")}
@@ -163,21 +165,8 @@ export function CustomersPage() {
             { key: "inactive", label: t("customers.hub.filter.inactive"), count: summary.inactive },
           ]}
         />
-        <label className="flex items-center gap-2 text-sm font-semibold text-text lg:ml-auto">
-          {t("customers.hub.sortBy")}
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
-            className="h-9 rounded-xl border border-border bg-surface px-3 text-sm text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-          >
-            {(["due", "top", "recent", "name"] as const).map((key) => (
-              <option key={key} value={key}>
-                {t(`customers.hub.sort.${key}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+        <ListControls sort={sort} onSort={value => setSort(value as Sort)} options={["due", "top", "recent", "name"]} />
+      </SearchToolbar>
 
       {customersQuery.isLoading ? (
         <LoadingRows />

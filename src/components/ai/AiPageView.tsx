@@ -1,0 +1,106 @@
+import { useState, type ReactNode, type RefObject } from "react";
+import { ArrowRight, Check, Copy, LoaderCircle, Mic, Package, ReceiptText, SendHorizontal, Sparkles, Square, TrendingUp, Volume2, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { BrandIcon } from "../layout/BrandIcon";
+import { useAuthStore } from "../../lib/auth-store";
+import type { AiChatMessage } from "../../lib/ai-chat-api";
+import { voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
+import { useAiPageCopy } from "./ai-page-copy";
+
+interface AiPageViewProps {
+  messages: AiChatMessage[];
+  loading: boolean;
+  error: boolean;
+  onRetry: () => void;
+  busy: boolean;
+  pendingText: string | null;
+  greeting: string | null;
+  input: string;
+  onInput: (text: string) => void;
+  onSend: (text?: string) => void;
+  scrollRef: RefObject<HTMLDivElement | null>;
+  textareaRef: RefObject<HTMLTextAreaElement | null>;
+  enterSends: boolean;
+  renderAnswer: (message: AiChatMessage) => ReactNode;
+  onCopy: (text: string) => void;
+  onSpeak: (message: AiChatMessage) => void;
+  speakingId: string | null;
+  transcribing: boolean;
+  recording: boolean;
+  recordingTimer: ReactNode;
+  onCancelRecording: () => void;
+  onStartRecording: () => void;
+  onStopRecording: () => void;
+  waitingForTap: boolean;
+}
+
+export function AiPageView(props: AiPageViewProps) {
+  const { t } = useTranslation();
+  const copy = useAiPageCopy();
+  const name = useAuthStore((state) => state.user?.name)?.trim().split(/\s+/)[0];
+  const [expanded, setExpanded] = useState(false);
+  const { messages, busy, pendingText, input, recording, transcribing } = props;
+  const empty = messages.length === 0 && !pendingText;
+  const last = messages[messages.length - 1];
+  const replies = last?.role === "assistant" ? last.quickReplies ?? [] : [];
+  const followUps = last?.role === "assistant" ? last.followUps?.length ? last.followUps : copy.followUps : [];
+  const promptIcons = [TrendingUp, ReceiptText, Package];
+
+  return <div className="vm-ai-chat">
+    <div ref={props.scrollRef} className="vm-ai-conversation" role="log" aria-label={t("nav.ai")} aria-live="polite" aria-busy={busy || props.loading}>
+      {props.error && <div className="vm-ai-history-error" role="alert"><p>{copy.historyError}</p><button type="button" onClick={props.onRetry}>{copy.retry}</button></div>}
+      {empty ? <>
+        <article className="vm-ai-welcome">
+          <header><div className="vm-ai-assistant"><BrandIcon className="vm-ai-avatar" /><div><strong>Munshi AI</strong><small>{copy.knows}</small></div></div>
+            <span className="vm-ai-online">{!props.error && !props.loading && <i aria-hidden="true" />}{props.loading ? copy.loading : props.error ? copy.unavailable : copy.online}</span>
+          </header>
+          <h1>{copy.greeting}{name ? ` ${name}` : ""}! {copy.welcome}</h1><p>{copy.description}</p>
+        </article>
+        <section className="vm-ai-starters" aria-labelledby="vm-ai-starters-heading">
+          <header><div><h2 id="vm-ai-starters-heading">{copy.suggestions}</h2><p>{copy.suggestionsDescription}</p></div><button className="vm-ai-more" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? copy.less : copy.more}</button></header>
+          <div className="vm-ai-prompts">{copy.prompts.slice(0, expanded ? 6 : 3).map((prompt, index) => {
+            const Icon = promptIcons[index % promptIcons.length];
+            return <button key={prompt} type="button" disabled={busy} onClick={() => props.onSend(prompt)}><span className="vm-ai-prompt-icon"><Icon size={18} aria-hidden="true" /></span><span>{prompt}</span><ArrowRight size={17} aria-hidden="true" /></button>;
+          })}</div>
+        </section>
+      </> : <>
+        <header className="vm-ai-chat-heading"><h1>Munshi AI</h1><p>{copy.subtitle}</p></header>
+        {messages.map(message => message.role === "user" ? <div key={message._id} className="vm-ai-user"><p>{message.content}</p></div> :
+          <article key={message._id} className="vm-ai-answer">
+            <BrandIcon className="vm-ai-answer-avatar" />
+            <header><Sparkles size={15} aria-hidden="true" /><span>{copy.answer}</span></header>
+            <div className="vm-ai-answer-body">{props.renderAnswer(message)}</div>
+            <footer>
+              <time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time>
+              <div>{voiceOutputSupported && <button type="button" onClick={() => props.onSpeak(message)} aria-label={t(props.speakingId === message._id ? "welcomeChat.voice.stop" : "welcomeChat.voice.replay")} aria-pressed={props.speakingId === message._id}>{props.speakingId === message._id ? <Square size={14} fill="currentColor" aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}</button>}
+                <button type="button" onClick={() => props.onCopy(message.content)} aria-label={t("ai.chat.copy")}><Copy size={16} aria-hidden="true" /></button></div>
+            </footer>
+          </article>)}
+        {props.greeting && <p className="vm-ai-return-greeting">{props.greeting}</p>}
+        {pendingText && <div className="vm-ai-user vm-ai-user--pending"><p>{pendingText}</p></div>}
+        {busy && <div className="vm-ai-thinking" role="status"><LoaderCircle size={17} className="animate-spin" aria-hidden="true" />{t("ai.aiChatPanel.thinking")}</div>}
+        {!busy && !pendingText && (replies.length > 0 || followUps.length > 0) && <div className="vm-ai-follow-ups" aria-label={t(replies.length ? "ai.workflow.quickReplies" : "ai.chat.suggestionsLabel", { defaultValue: copy.suggestions })}>
+          {(replies.length ? replies : followUps).map(text => <button key={text} type="button" onClick={() => props.onSend(text)}>{!replies.length && <Sparkles size={13} aria-hidden="true" />}{text}</button>)}
+        </div>}
+      </>}
+    </div>
+    <div className="vm-ai-composer-area">
+      {props.waitingForTap && <p className="vm-ai-hear-hint"><Volume2 size={14} aria-hidden="true" />{t("ai.chat.tapToHear")}</p>}
+      <div className="vm-ai-composer">
+        {recording ? <>
+          <button type="button" className="vm-ai-mic" onClick={props.onCancelRecording} aria-label={t("ai.chat.cancelRecording")}><X size={18} aria-hidden="true" /></button>
+          <div className="vm-ai-recording" role="status"><i aria-hidden="true" />{props.recordingTimer}<span>{t("ai.chat.recordingHint")}</span></div>
+          <button type="button" className="vm-ai-send" onClick={props.onStopRecording} aria-label={t("ai.chat.stopRecording")}><Check size={20} aria-hidden="true" /></button>
+        </> : <>
+          {voiceRecordingSupported && <button type="button" className="vm-ai-mic" onClick={props.onStartRecording} disabled={busy || transcribing} aria-label={t("ai.chat.record")}><Mic size={18} aria-hidden="true" /></button>}
+          <textarea ref={props.textareaRef} rows={1} value={input} onChange={event => props.onInput(event.target.value)}
+            onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && props.enterSends) { event.preventDefault(); props.onSend(); } }}
+            placeholder={transcribing ? t("welcomeChat.voice.understanding") : copy.placeholder} aria-label={copy.placeholder} disabled={transcribing} />
+          <button type="button" className="vm-ai-send" onClick={() => props.onSend()} disabled={!input.trim() || busy || transcribing} aria-label={t("ai.aiChatPanel.send")}>
+            {busy || transcribing ? <LoaderCircle size={19} className="animate-spin" aria-hidden="true" /> : <SendHorizontal size={19} aria-hidden="true" />}
+          </button>
+        </>}
+      </div>
+    </div>
+  </div>;
+}

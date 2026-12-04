@@ -1,0 +1,47 @@
+@import "../layouts/auth-fonts.css";
+
+html.vm-intro-page, html.vm-intro-page[data-text-size], html.vm-intro-page[data-density] { font-size: 16px; --spacing: .25rem; --icon-scale: 1; }
+.vm-intro { position: fixed; inset: 0; z-index: 110; display: grid; place-items: safe center; overflow-y: auto; overscroll-behavior: contain; background: #261814; color: #ffede8; font: 400 14px/20px "VM Auth Instrument Sans", "VM Noto Sans Devanagari", sans-serif; }
+.vm-intro *, .vm-intro *::before, .vm-intro *::after { box-sizing: border-box; }
+.vm-intro:focus { outline: none; }
+.vm-intro button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vm-intro button:focus-visible { outline: 2px solid #ffb59d; outline-offset: 4px; }
+.vm-intro-shell { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; max-width: 448px; min-height: 100svh; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); overflow: hidden; background: #3c2d28; }
+.vm-intro-media, .vm-intro-scrim { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.vm-intro-media img, .vm-intro-media video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.vm-intro-media video { opacity: 0; }
+.vm-intro-media video.is-started { opacity: 1; }
+.vm-intro-scrim { background: linear-gradient(180deg, rgb(60 45 40 / 75%) 0%, rgb(60 45 40 / 70%) 45%, rgb(60 45 40 / 85%) 70%, #3c2d28 100%); }
+.vm-intro-shell--playing .vm-intro-scrim { background: linear-gradient(180deg, rgb(60 45 40 / 60%), rgb(60 45 40 / 20%) 35%, rgb(60 45 40 / 60%) 65%, #3c2d28 100%); }
+.vm-intro-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; flex-shrink: 0; }
+.vm-intro-brand { display: flex; align-items: center; gap: 8px; }
+.vm-intro-brand-mark { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #c2410c; color: #ffece7; }
+.vm-intro-brand strong { display: block; font: 600 16px/20px "VM Auth Wix Madefor Display", sans-serif; }
+.vm-intro-brand strong span, .vm-intro-content h1 span { color: #ffb59d; }
+.vm-intro-brand small { display: block; margin-top: 1px; font-size: 12px; line-height: 18px; color: rgb(255 237 232 / 85%); }
+.vm-intro-skip { display: grid; place-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid rgb(225 191 181 / 40%); border-radius: 999px; background: rgb(60 45 40 / 70%); font-size: 12px; line-height: 16px; font-weight: 500; color: #ffede8; }
+.vm-intro-skip:hover { background: #3c2d28; }
+.vm-intro-playback { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 160px; padding: 16px 0; }
+.vm-intro-play { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid #e1bfb5; border-radius: 50%; background: rgb(255 255 255 / 95%); color: #9b2f00; transition: transform 100ms; }
+.vm-intro-play:hover { transform: scale(1.05); }
+.vm-intro-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border: 1px solid rgb(225 191 181 / 30%); border-radius: 999px; background: rgb(60 45 40 / 75%); color: #ffede8; font-size: 11px; font-weight: 500; line-height: 14px; letter-spacing: .3px; font-variant-numeric: tabular-nums; }
+.vm-intro-badge svg { color: #ffb59d; }
+.vm-intro-content { display: flex; flex-direction: column; gap: 16px; padding-bottom: 4px; flex-shrink: 0; }
+.vm-intro-content h1 { margin: 0 0 4px; color: #fff; font: 600 22px/28px "VM Auth Wix Madefor Display", "VM Noto Sans Devanagari", sans-serif; letter-spacing: -.2px; }
+.vm-intro-content section > p { max-width: 320px; margin: 0; font-size: 12px; line-height: 18px; letter-spacing: .1px; color: rgb(255 255 255 / 90%); text-wrap: pretty; }
+.vm-intro-navigation { display: flex; flex-direction: column; gap: 8px; }
+.vm-intro-dots { display: flex; align-items: center; gap: 2px; margin: -8px 0 -4px -6px; }
+.vm-intro-dots button { display: flex; align-items: center; justify-content: center; width: 30px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; }
+.vm-intro-dots button span { width: 8px; height: 6px; border-radius: 999px; background: rgb(255 237 232 / 40%); transition: width 100ms, background 100ms; }
+.vm-intro-dots button[aria-current="step"] span { width: 24px; background: #ffb59d; }
+.vm-intro-next { display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 999px; background: #9b2f00; color: #fff; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .1px; transition: background 100ms; }
+.vm-intro-next:hover { background: #c2410c; }
+.vm-intro-next:active { transform: scale(.99); }
+.vm-intro-footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; column-gap: 4px; min-height: 44px; color: rgb(255 237 232 / 85%); font-size: 12px; line-height: 18px; }
+.vm-intro-footer button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: #ffb59d; font-size: 12px; font-weight: 500; background: transparent; border: 0; }
+.vm-intro-footer button:hover { text-decoration: underline; }
+.vm-intro-error { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 300px; text-align: center; }
+.vm-intro-error p { margin: 0; font-size: 12px; line-height: 18px; }
+.vm-intro-retry { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid #e1bfb5; border-radius: 999px; background: #3c2d28; color: #ffede8; font-size: 12px; }
+@media (min-width: 640px) { .vm-intro { padding: 24px; background: radial-gradient(ellipse at 50% 35%, #59413a, #261814 75%); } .vm-intro-shell { min-height: min(884px, calc(100svh - 48px)); border: 1px solid rgb(225 191 181 / 25%); border-radius: 16px; box-shadow: 0 20px 64px rgb(0 0 0 / 30%); } }
+@media (prefers-reduced-motion: reduce) { .vm-intro * { transition: none !important; } }

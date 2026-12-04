@@ -1,8 +1,9 @@
+import { SearchInput } from "../ui/SearchInput";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Ban, BookOpen, Building2, Download, MessageCircle, ReceiptText, Search, Send, Share2, UserPlus, Users, Wallet, X } from "lucide-react";
+import { Ban, BookOpen, Building2, Download, MessageCircle, ReceiptText, Send, Share2, UserPlus, Users, Wallet, X } from "lucide-react";
 import clsx from "clsx";
 import { Dialog } from "../ui/Dialog";
 import { Button } from "../ui/Button";
@@ -96,11 +97,7 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
           </Button>
         </form>
 
-        <label className="flex h-10 items-center gap-2 rounded-xl border border-border bg-surface-muted px-3 focus-within:border-primary">
-          <Search size={16} className="text-icon" aria-hidden="true" />
-          <span className="sr-only">{t("chat.new.search")}</span>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chat.new.searchAll")} className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-text-muted" />
-        </label>
+        <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chat.new.searchAll")} aria-label={t("chat.new.searchAll")} className="w-full" />
 
         {contacts.isLoading ? <p className="py-6 text-center text-sm text-text-muted">{t("chat.loading")}</p> : null}
 
@@ -211,11 +208,7 @@ export function ShareCardDialog({
         </div>
       ) : type === "bill" ? (
         <div className="space-y-3">
-          <label className="flex h-10 items-center gap-2 rounded-xl border border-border bg-surface-muted px-3 focus-within:border-primary">
-            <Search size={16} className="text-icon" aria-hidden="true" />
-            <span className="sr-only">{t("chat.share.searchBills")}</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chat.share.searchBills")} className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-text-muted" />
-          </label>
+          <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chat.share.searchBills")} aria-label={t("chat.share.searchBills")} className="w-full" />
           {bills.isLoading ? <p className="py-6 text-center text-sm text-text-muted">{t("chat.loading")}</p> : null}
           {!bills.isLoading && billRows.length === 0 ? <p className="py-6 text-center text-sm text-text-muted">{t("chat.share.noBills")}</p> : null}
           <ul className="divide-y divide-border">

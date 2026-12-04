@@ -1,5 +1,6 @@
+import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
-import { CustomDateInputs, customRangeMs, defaultCustomRange, type CustomRange } from "../../components/page/CustomDateRange";
+import { customRangeMs, defaultCustomRange, type CustomRange } from "../../components/page/CustomDateRange";
 import { usePaged } from "../../components/ui/Paged";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -26,6 +27,8 @@ import type { PaymentMethod } from "../../lib/invoices-api";
 import { formatCurrency } from "../../lib/format";
 import { indianMobile } from "../../lib/phone";
 import { initialParam } from "../../lib/url-params";
+import { ListControls } from "../../components/page/ListControls";
+import { compareTransactions, type TransactionSort } from "../../lib/list-controls";
 
 type Tab = "purchases" | "payments";
 type DateRange = "all" | "today" | "week" | "month" | "custom";
@@ -49,6 +52,7 @@ export function PurchasesPage() {
   const [tab, setTab] = useState<Tab>("purchases");
   const [search, setSearch] = useState(() => initialParam("q"));
   const [range, setRange] = useState<DateRange>("all");
+  const [sort, setSort] = useState<TransactionSort>("newest");
   const [custom, setCustom] = useState<CustomRange>(() => defaultCustomRange());
   const [status, setStatus] = useState<StatusFilter>("all");
   const [method, setMethod] = useState<"all" | PaymentMethod>("all");
@@ -101,18 +105,18 @@ export function PurchasesPage() {
       inPeriod(p.purchasedAt) &&
       matches(p) &&
       (status === "all" || (status === "due" && balanceOf(p) > 0) || (status === "paid" && balanceOf(p) === 0))
-  );
+  ).sort((a, b) => compareTransactions(sort, { date: a.purchasedAt, amount: a.totalAmount }, { date: b.purchasedAt, amount: b.totalAmount }));
   const visiblePayments = payments.filter(
     (p) => inPeriod(p.paidAt) && matches(p.purchase) && (method === "all" || p.method === method)
-  );
+  ).sort((a, b) => compareTransactions(sort, { date: a.paidAt, amount: a.amount }, { date: b.paidAt, amount: b.amount }));
 
   const tabs: { key: Tab; label: string; count: number; icon: LucideIcon }[] = [
     { key: "purchases", label: t("purchases.page.tabs.purchases"), count: purchases.length, icon: Truck },
     { key: "payments", label: t("purchases.page.tabs.payments"), count: payments.length, icon: Wallet },
   ];
 
-  const purchasesPaged = usePaged(visiblePurchases, { resetKey: visiblePurchases.length });
-  const paymentsPaged = usePaged(visiblePayments, { resetKey: visiblePayments.length });
+  const purchasesPaged = usePaged(visiblePurchases, { resetKey: `${search}|${range}|${custom.from}|${custom.to}|${sort}|${status}` });
+  const paymentsPaged = usePaged(visiblePayments, { resetKey: `${search}|${range}|${custom.from}|${custom.to}|${sort}|${method}` });
   return (
     <div className="space-y-5">
       <PageIntro text={t("purchases.page.intro")}>
@@ -215,15 +219,9 @@ export function PurchasesPage() {
         <p className="mt-2 text-sm text-text-muted">{t(`purchases.page.tabHelp.${tab}`)}</p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <SearchToolbar>
         <SearchInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("purchases.page.search")} className="w-full sm:w-72" />
-        <FilterChips
-          label={t("sales.hub.dateLabel")}
-          value={range}
-          onChange={setRange}
-          options={(["all", "today", "week", "month", "custom"] as const).map((key) => ({ key, label: key === "custom" ? t("dateRange.custom") : t(`sales.hub.range.${key}`) }))}
-        />
-        {range === "custom" ? <CustomDateInputs value={custom} onChange={setCustom} /> : null}
+        <ListControls range={range} onRange={setRange} custom={custom} onCustom={setCustom} sort={sort} onSort={value => setSort(value as TransactionSort)} />
         <div className="lg:ml-auto">
           {tab === "purchases" ? (
             <FilterChips
@@ -248,7 +246,7 @@ export function PurchasesPage() {
             />
           )}
         </div>
-      </div>
+      </SearchToolbar>
 
       {purchasesQuery.isLoading ? (
         <LoadingRows />

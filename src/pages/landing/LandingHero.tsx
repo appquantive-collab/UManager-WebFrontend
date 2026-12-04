@@ -1,57 +1,78 @@
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { ArrowRight, PlayCircle, Warehouse } from "lucide-react";
+import { Apple, Mic, Play, PlayCircle, Smartphone } from "lucide-react";
+import { LandingDemo } from "./LandingDemo";
 
 export function LandingHero() {
-  const { t } = useTranslation();
-
   return (
-    <section id="top" className="relative overflow-hidden pb-16 pt-24 sm:pt-32">
-      {/* Subtle vertical grid lines */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(90deg, var(--color-border) 0, var(--color-border) 1px, transparent 1px, transparent 96px)",
-          maskImage: "linear-gradient(to bottom, black, transparent 85%)",
-        }}
-      />
+<section className="relative pt-14 pb-16 border-b border-vm-light-outline-variant paper-texture">
+      <div className="vm-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 text-center">
-        <span className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-text-muted shadow-elevation-1">
-          {t("landing.hero.badge")}
-        </span>
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-vm-light-surface border border-vm-light-outline-variant">
+            <span className="font-vm-label text-vm-label-sm text-vm-light-on-surface-variant">India&#39;s AI Voice Munshi • Made for Indian Dukaans</span>
+          </div>
 
-        <h1 className="text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-text sm:text-[3.5rem] md:text-[4rem] lg:text-[4.5rem]">
-          <span className="inline-flex items-center gap-3 sm:gap-4">
-            {t("landing.hero.headingSmart")}
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-on-primary shadow-elevation-2 sm:h-12 sm:w-12 md:h-14 md:w-14">
-              <Warehouse size={24} className="sm:size-7 md:size-8" strokeWidth={2} />
-            </span>
-            {t("landing.hero.headingInventory")}
-          </span>
-          <span className="mt-1 block text-primary sm:mt-2">{t("landing.hero.headingSubline")}</span>
-        </h1>
+          <div className="flex flex-col gap-3 bahi-margin pl-5">
+            <h1 className="font-vm-display text-vm-display-lg-mobile lg:text-vm-display-lg text-vm-light-on-surface text-balance">
+              <span className="block">Aap Boliye.</span>
+              <span className="block">Munshi Sambhale.</span>
+            </h1>
+            <p lang="hi" className="font-vm-headline text-vm-hindi-headline font-vm-devanagari text-vm-light-primary">
+              बिल, स्टॉक और उधार — अब हर हिसाब आपकी आवाज़ से।
+            </p>
+          </div>
 
-        <p className="mx-auto mt-6 max-w-[680px] text-[1.0625rem] leading-[1.6] text-text-muted sm:text-lg">
-          {t("landing.hero.description")}
-        </p>
+          <p className="font-vm-body text-vm-body-lg text-vm-light-on-surface-variant max-w-[65ch] text-pretty">
+            Billing, inventory, customer ledgers and business insights — all managed through one intelligent AI assistant built for Indian wholesale and retail merchants.
+          </p>
 
-        <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-          <Link
-            to="/register"
-            className="group flex h-[54px] items-center gap-2 rounded-full bg-primary px-7 text-[0.9375rem] font-semibold text-on-primary shadow-elevation-2 outline-none transition-all hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-elevation-3 focus-visible:ring-2 focus-visible:ring-primary/40"
-          >
-            {t("landing.hero.getStarted")}
-            <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <a
-            href="#demo"
-            className="flex h-[54px] items-center gap-2 rounded-full border border-border bg-surface px-7 text-[0.9375rem] font-semibold text-text shadow-elevation-1 outline-none transition-all hover:-translate-y-0.5 hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-primary/40"
-          >
-            <PlayCircle size={18} />
-            {t("landing.hero.requestDemo")}
-          </a>
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+
+            <a href="#try-munshi" className="inline-flex items-center justify-center gap-[8px] px-6 py-3.5 rounded-[8px] bg-vm-light-primary text-vm-light-on-primary hover:bg-vm-sindoor-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vm-light-primary focus-visible:ring-offset-2 transition-colors duration-150">
+              <Mic className="w-5 h-5" aria-hidden="true" />
+              <span className="font-vm-label text-vm-label-lg">Speak to Munshi Free</span>
+            </a>
+
+            <a href="#tutorials" className="inline-flex items-center justify-center gap-[8px] px-6 py-3.5 rounded-[8px] border border-vm-light-outline-variant bg-vm-light-surface text-vm-light-on-surface hover:bg-vm-light-surface-container-low hover:border-vm-light-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vm-light-primary transition-colors duration-150">
+              <PlayCircle className="w-5 h-5 text-vm-light-primary" aria-hidden="true" />
+              <span className="font-vm-label text-vm-label-lg">Watch Tutorials</span>
+            </a>
+          </div>
+
+          <div className="mt-2 p-4 rounded-[16px] bg-vm-light-tertiary-container border border-vm-haldi-gold flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-[12px] bg-vm-light-primary text-vm-light-on-primary flex items-center justify-center shrink-0">
+                <Smartphone className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-vm-title text-vm-title-md text-vm-light-on-tertiary-container">Take your Munshi with you</p>
+                <p className="font-vm-body text-vm-body-sm text-vm-light-on-surface-variant">Your billing, stock &amp; khata, wherever you go</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="/welcome" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-vm-ink-black text-vm-ivory hover:bg-vm-light-primary transition-colors duration-150">
+                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                <span className="font-vm-label text-vm-label-sm whitespace-nowrap">Use on Android</span>
+              </a>
+              <a href="/welcome" className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-vm-ink-black text-vm-ivory hover:bg-vm-light-primary transition-colors duration-150">
+                <Apple className="w-4 h-4" aria-hidden="true" />
+                <span className="font-vm-label text-vm-label-sm whitespace-nowrap">Use on iPhone</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 flex justify-center">
+          <div className="relative w-full max-w-md pt-8 px-6 pb-6 rounded-t-full rounded-b-xl bg-vm-light-surface-container-low border border-vm-light-outline-variant">
+
+            <svg className="absolute top-6 left-1/2 -translate-x-1/2 w-56 h-20 opacity-20 pointer-events-none" viewBox="0 0 224 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M112 8L128 24L112 40L96 24L112 8Z" stroke="#A63F22" strokeWidth="1.2"></path>
+              <path d="M80 24L96 40L80 56L64 40L80 24Z" stroke="#D6A34A" strokeWidth="1.2"></path>
+              <path d="M144 24L160 40L144 56L128 40L144 24Z" stroke="#D6A34A" strokeWidth="1.2"></path>
+              <circle cx="112" cy="24" r="2.5" fill="#A63F22"></circle>
+            </svg>
+
+            <LandingDemo />
+          </div>
         </div>
       </div>
     </section>
