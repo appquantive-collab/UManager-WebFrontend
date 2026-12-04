@@ -1,0 +1,4 @@
+{
+  "name": "vmwebfrontend",
+  "spa_fallback": "/index.html"
+}

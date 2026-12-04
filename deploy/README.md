@@ -1,5 +1,24 @@
 # Amplify frontend deployment
 
+## Current hosting and direct page access
+
+The website is deployed from this repository's `main` branch to
+`https://voicemunshi.com` and `https://vmwebfrontend.amplify.app`.
+The `.amplify.app` host uses Amplify Gen 3. Its repository configuration is
+`amplify.jsonc`, not the classic Hosting console's redirect editor.
+`spa_fallback: "/index.html"` serves client routes such as `/login`, `/demo`,
+and `/app/ai` on direct visits and refreshes. Missing static assets still return
+404. The minimal configuration preserves the app's existing build settings.
+
+The production REST API remains `https://api.voicemunshi.com/api` on EC2.
+Provider keys and database/signing credentials stay on that server.
+
+References:
+- https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html
+- https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html
+
+## Earlier deployment notes (classic Amplify Hosting)
+
 The owner connected GitHub to Amplify. Commit `93e4e84` deployed successfully at
 `https://vmwebfrontend.amplify.app`. The compiled API origin is EC2, and browser
 login navigation, CORS, preflight, health/configuration, and authentication
