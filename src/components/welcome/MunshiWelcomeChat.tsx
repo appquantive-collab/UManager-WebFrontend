@@ -18,7 +18,6 @@ import { useAuthStore } from "../../lib/auth-store";
 import { useSplashStore } from "../../lib/splash-store";
 import { showError, showInfo } from "../../lib/toast";
 import {
-  prefetchVoice,
   transcribeVoice,
   voiceRecordingSupported,
   voiceOutputSupported,
@@ -278,7 +277,6 @@ export function MunshiWelcomeChat({ onClose }: { onClose?: () => void }) {
   const say = useCallback(
     async (key: string, params?: Record<string, string>, tone?: "success") => {
       // Fetch the voice during the typing dots so speech starts with the message.
-      if (useVoiceStore.getState().enabled) prefetchVoice(i18n.t(key, params), currentLanguage());
       setTyping(true);
       await wait(650);
       if (!aliveRef.current) return;

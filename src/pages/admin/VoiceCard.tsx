@@ -2,18 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Play, Square, Volume2 } from "lucide-react";
 import clsx from "clsx";
-import { getPlatformSettings, updatePlatformSettings, type PlatformSettings } from "../../lib/billing-api";
+import { getPlatformSettings, updatePlatformSettings } from "../../lib/billing-api";
 import { previewVoice } from "../../lib/admin-session";
 import { ApiError } from "../../lib/api";
 import { showError, showSuccess } from "../../lib/toast";
 
-const ENGINES: { key: PlatformSettings["ttsEngine"]; title: string; body: string }[] = [
-  { key: "auto", title: "Auto (recommended)", body: "Sarvam's natural Indian voice; Microsoft voice if Sarvam fails or credits run out." },
-  { key: "sarvam", title: "Sarvam only", body: "No backup: Munshi stays silent if Sarvam fails." },
-  { key: "edge", title: "Microsoft voice only", body: "Free Madhur voice. No Sarvam credits used." },
-];
-
-/** Who speaks Munshi's Hindi / Hinglish replies, and which Sarvam voice — with a listen button for each. */
+/** One admin-selected Sarvam voice for all spoken AI replies and languages. */
 export function VoiceCard() {
   const queryClient = useQueryClient();
   const settings = useQuery({ queryKey: ["platform-settings"], queryFn: getPlatformSettings });
@@ -64,46 +58,15 @@ export function VoiceCard() {
       <div className="flex items-start gap-3">
         <Volume2 size={18} className="mt-0.5 shrink-0 text-icon" aria-hidden="true" />
         <div>
-          <h3 className="text-base font-bold text-text">Munshi&apos;s voice (Hindi / Hinglish)</h3>
-          <p className="text-sm text-text-muted">Who reads Munshi&apos;s replies aloud, for every business. English replies keep the Microsoft voice.</p>
+          <h3 className="text-base font-bold text-text">Munshi&apos;s voice — all languages</h3>
+          <p className="text-sm text-text-muted">The selected voice reads AI replies across the website and every business, in Hindi, Hinglish and English. If it is unavailable, users can retry playback and read the reply text.</p>
         </div>
-      </div>
-
-      <div className="mt-3 space-y-2" role="radiogroup" aria-label="Voice engine">
-        {ENGINES.map((e) => {
-          const selected = s.ttsEngine === e.key;
-          return (
-            <button
-              key={e.key}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              disabled={save.isPending}
-              onClick={() => !selected && save.mutate({ ttsEngine: e.key })}
-              className={clsx(
-                "flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60",
-                selected ? "border-primary bg-primary-container" : "border-border hover:bg-surface-muted"
-              )}
-            >
-              <span
-                className={clsx("mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2", selected ? "border-primary bg-primary text-on-primary" : "border-border")}
-                aria-hidden="true"
-              >
-                {selected ? <Check size={12} strokeWidth={3} /> : null}
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-text">{e.title}</span>
-                <span className="block text-xs text-text-muted">{e.body}</span>
-              </span>
-            </button>
-          );
-        })}
       </div>
 
       <p className="mt-4 text-sm font-semibold text-text">Sarvam voice</p>
       <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
         {s.voices.map((v) => {
-          const selected = s.ttsVoice === v.key;
+          const selected = s.ttsEngine !== "edge" && s.ttsVoice === v.key;
           return (
             <li key={v.key} className={clsx("flex items-center gap-3 px-3.5 py-2.5", selected && "bg-primary-container")}>
               <button
@@ -126,7 +89,7 @@ export function VoiceCard() {
               ) : (
                 <button
                   type="button"
-                  onClick={() => save.mutate({ ttsVoice: v.key })}
+                  onClick={() => save.mutate({ ttsEngine: "sarvam", ttsVoice: v.key })}
                   disabled={save.isPending}
                   className="min-h-9 shrink-0 rounded-lg border border-border px-3 text-xs font-semibold text-text outline-none hover:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
                 >
@@ -139,10 +102,10 @@ export function VoiceCard() {
       </ul>
       <p className="mt-2 text-xs text-text-muted">
         {!s.sarvamConfigured
-          ? "No Sarvam key on the server (KEY_SARVAM): the Microsoft voice is used."
+          ? "The selected voice is unavailable until Sarvam is configured on the server."
           : s.sarvamVoiceAvailable
-            ? "Sarvam voice: key set and working. Listening to a sample uses a little Sarvam credit."
-            : "Sarvam voice: paused for an hour after a credits or key error. The Microsoft voice is being used."}
+            ? "Sarvam is configured. Listening to a sample uses a little Sarvam credit."
+            : "The selected voice is unavailable. Check the provider configuration and retry the preview."}
       </p>
     </section>
   );

@@ -4247,5 +4247,9 @@
     "due": "Highest due first",
     "top": "Most business",
     "recent": "Recent activity"
+  },
+  "voiceOutput": {
+    "unavailable": "Munshi's selected voice is unavailable. Please retry playback. Your reply text is still available.",
+    "limit": "Today's AI voice allowance is used up. Your reply text is still available."
   }
 }

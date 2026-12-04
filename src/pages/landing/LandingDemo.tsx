@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom";
 import { AudioLines, LoaderCircle, Mic, Send, Square, Volume2 } from "lucide-react";
 import { DEMO_LIMIT, DEMO_STORAGE_KEY, DemoApiError, getDemoState, readSavedDemo, saveDemo, sendDemoMessage, transcribeDemoVoice, type DemoMessage, type SavedDemo } from "../../lib/landing-demo-api";
-import { useVoiceRecorder, voiceRecordingSupported } from "../../lib/speech";
+import { useVoiceRecorder, useVoiceStore, voiceRecordingSupported } from "../../lib/speech";
 import type { SupportedLanguageCode } from "../../lib/i18n";
 import "./landing-demo.css";
 
@@ -19,13 +19,13 @@ export function LandingDemo() {
   const [transcribing, setTranscribing] = useState(false);
   const [startingMic, setStartingMic] = useState(false);
   const [speechLanguage, setSpeechLanguage] = useState<SupportedLanguageCode>("hi");
-  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const activeVoiceId = useVoiceStore(state => state.speakingId);
+  const speakingId = activeVoiceId?.startsWith("demo:") ? activeVoiceId.slice(5) : null;
   const messages = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const active = useRef(true);
   const sendingRef = useRef(false);
   const requestRef = useRef<{ question: string; requestId: string } | null>(null);
-  const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
   const processingVoice = useRef(false);
   const atLimit = state.used >= DEMO_LIMIT;
   const recorder = useVoiceRecorder(reason => {
@@ -40,7 +40,7 @@ export function LandingDemo() {
     active.current = true;
     return () => {
       active.current = false;
-      if (speechRef.current) window.speechSynthesis?.cancel();
+      if (useVoiceStore.getState().speakingId?.startsWith("demo:")) useVoiceStore.getState().stop();
     };
   }, []);
 
@@ -77,7 +77,7 @@ export function LandingDemo() {
     setSending(true);
     setPendingQuestion(question);
     setError("");
-    if (speechRef.current) { window.speechSynthesis?.cancel(); setSpeakingId(null); }
+    if (useVoiceStore.getState().speakingId?.startsWith("demo:")) useVoiceStore.getState().stop();
     if (requestRef.current?.question !== question) requestRef.current = { question, requestId: crypto.randomUUID() };
     const requestId = requestRef.current.requestId;
     try {
@@ -126,7 +126,7 @@ export function LandingDemo() {
     if (busy || atLimit) return;
     setStartingMic(true);
     setError("");
-    if (speechRef.current) { window.speechSynthesis?.cancel(); setSpeakingId(null); }
+    if (useVoiceStore.getState().speakingId?.startsWith("demo:")) useVoiceStore.getState().stop();
     try { await recorder.start(); } finally { if (active.current) setStartingMic(false); }
   };
 
@@ -139,19 +139,9 @@ export function LandingDemo() {
   }, [recorder.recording]);
 
   const replay = (message: Pick<DemoMessage, "requestId" | "content">) => {
-    if (!("speechSynthesis" in window)) { setError("Your browser doesn’t support reading aloud. You can read the reply above."); return; }
-    window.speechSynthesis.cancel();
-    if (speakingId === message.requestId) { setSpeakingId(null); speechRef.current = null; return; }
-    const speech = new SpeechSynthesisUtterance(message.content);
-    speech.lang = /[\u0900-\u097f]/.test(message.content) ? "hi-IN" : "en-IN";
-    const voice = window.speechSynthesis.getVoices().find(item => item.lang === speech.lang);
-    if (voice) speech.voice = voice;
-    const finish = () => { if (speechRef.current !== speech) return; if (active.current) setSpeakingId(null); speechRef.current = null; };
-    speech.onend = finish;
-    speech.onerror = finish;
-    speechRef.current = speech;
-    setSpeakingId(message.requestId);
-    window.speechSynthesis.speak(speech);
+    const voice = useVoiceStore.getState();
+    if (speakingId === message.requestId) { voice.stop(); return; }
+    voice.speak(`demo:${message.requestId}`, message.content, /[\u0900-\u097f]/.test(message.content) ? "hi" : "en", { interrupt: true, anonymous: true });
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void send(draft); };

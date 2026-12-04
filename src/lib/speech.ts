@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import type { SupportedLanguageCode } from "./i18n";
-import { API_BASE_URL, ApiError } from "./api";
+import { API_BASE_URL, ApiError, apiFetchBlob } from "./api";
 import { useAuthStore } from "./auth-store";
 
 /** Signed-in requests let the server put AI costs (speech, voice) on the right business. */
@@ -9,12 +9,9 @@ function authHeader(): Record<string, string> {
   const token = useAuthStore.getState().accessToken;
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
-import { PRERECORDED_VOICE_KEYS } from "./voice-manifest";
 
-// Munshi AI's ears and voice. Hold-to-talk clips go to our backend for Whisper
-// transcription; replies are spoken in an Indian male voice (pre-recorded files
-// for fixed lines, the backend's live voice otherwise, the browser's own voice
-// as a last resort).
+// Speech input is transcribed by the backend. Every spoken AI reply uses the
+// admin-selected backend voice; device voices and old recordings are not used.
 
 // ---------- Hold-to-talk voice messages (speech → text) ----------
 // The mic records while held; on release the clip is transcribed by Whisper on
@@ -227,46 +224,6 @@ export function useLiveTranscript(
 
 // ---------- Text → speech (Munshi's voice) ----------
 
-export const speechSynthesisSupported =
-  typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
-
-// Voice names are the only gender signal browsers expose. These cover the
-// common Indian voices on Windows/Edge (Ravi, Hemant, Prabhat, Madhur), Apple
-// (Rishi) and a few others; anything else falls back to the best Indian voice.
-const MALE_VOICE = /\b(ravi|hemant|prabhat|madhur|rishi|kunal|aarav|arjun|rehaan|male)\b/i;
-const FEMALE_VOICE = /\b(heera|kalpana|swara|neerja|aashi|ananya|kavya|lekha|veena|female)\b/i;
-
-if (speechSynthesisSupported) {
-  // Chrome loads voices lazily; asking early means they're ready by the first reply.
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.addEventListener?.("voiceschanged", () => window.speechSynthesis.getVoices());
-}
-
-function pickVoice(lang: string): SpeechSynthesisVoice | null {
-  const target = lang.toLowerCase();
-  let best: SpeechSynthesisVoice | null = null;
-  let bestScore = 0;
-
-  for (const voice of window.speechSynthesis.getVoices()) {
-    const voiceLang = voice.lang.replace("_", "-").toLowerCase();
-    let score: number;
-    if (voiceLang === target) score = 10;
-    else if (voiceLang.endsWith("-in")) score = 5; // another Indian voice still has the right accent
-    else if (target.startsWith("en") && voiceLang.startsWith("en")) score = 2;
-    else continue;
-
-    if (MALE_VOICE.test(voice.name)) score += 6;
-    if (FEMALE_VOICE.test(voice.name)) score -= 3;
-    if (/natural|neural|online/i.test(voice.name)) score += 2;
-
-    if (score > bestScore) {
-      best = voice;
-      bestScore = score;
-    }
-  }
-  return best;
-}
-
 // Must match cleanForSpeech() in scripts/generate-voice.mjs.
 // Markdown marks go, list markers go, and each line break becomes a pause, so
 // a list isn't read as one breathless run.
@@ -280,14 +237,14 @@ function cleanForSpeech(text: string): string {
     .trim();
 }
 
-// ---------- Munshi's voice: Indian male neural voice from our backend ----------
-// The backend (/api/tts) returns MP3 in an Indian male voice for every device.
+// ---------- Admin-selected voice from the backend ----------
+// The backend (/api/tts) resolves the current admin setting for every request.
 // It plays through one shared <audio> element: phones let a page play sound
 // only after a tap, and an element that has played once inside a tap may play
 // again later on its own. (Web Audio was used before; on phones it could sit
 // "suspended" after the mic was used, and a reply then never finished, so
 // nothing after it was heard until the speaker was switched off and on.)
-// If the backend can't produce audio, the browser's own voice is the fallback.
+// A failed request reports voice unavailability; no other voice is substituted.
 
 type AudioSessionType = "auto" | "playback" | "play-and-record" | "ambient" | "transient" | "transient-solo";
 
@@ -321,6 +278,7 @@ let blockedResume: (() => void) | null = null;
 let silentUrl: string | null = null;
 /** Which clip owns the element; a late timer from an older clip must not touch it. */
 let playToken = 0;
+let cancelPlayback: (() => void) | null = null;
 
 function getPlayer(): HTMLAudioElement | null {
   if (player) return player;
@@ -358,13 +316,12 @@ function silentClip(): string {
   return silentUrl;
 }
 
-export const voiceOutputSupported = typeof window !== "undefined" && (typeof Audio !== "undefined" || speechSynthesisSupported);
+export const voiceOutputSupported = typeof window !== "undefined" && typeof Audio !== "undefined";
 
 if (typeof window !== "undefined") {
   // Every tap/keypress keeps Munshi's audio unlocked, so replies play on their
   // own with the speaker on. On phones a touch's "pointerdown" isn't a gesture
   // (only the lift/click is), so those are listened to as well.
-  let browserVoicePrimed = false;
   const unlock = () => {
     // A reply that was refused plays now, inside this tap.
     if (blockedResume) {
@@ -384,15 +341,7 @@ if (typeof window !== "undefined") {
         );
       }
     }
-    // The browser's own voice (fallback) has the same rule on iOS.
-    if (!browserVoicePrimed && speechSynthesisSupported) {
-      browserVoicePrimed = true;
-      try {
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(""));
-      } catch {
-        // Ignore: only a fallback.
-      }
-    }
+
   };
   for (const event of ["pointerup", "touchend", "click", "keydown"]) {
     window.addEventListener(event, unlock, { capture: true, passive: true });
@@ -406,76 +355,21 @@ if (typeof window !== "undefined") {
   });
 }
 
-const AUDIO_CACHE_MAX = 80;
-/** Spoken text → object URL of its audio. */
-const audioCache = new Map<string, string>();
+export type VoiceOutputFailure = "unavailable" | "limit";
+interface AudioResult { blob: Blob | null; error: VoiceOutputFailure | null; }
 
-// Downloads already in progress, so a prefetch and the later speak() share one request.
-const inFlight = new Map<string, Promise<string | null>>();
-
-function fetchVoice(text: string, language: SupportedLanguageCode): Promise<string | null> {
-  const key = `${language}|${text}`;
-  const cached = audioCache.get(key);
-  if (cached) return Promise.resolve(cached);
-  const pending = inFlight.get(key);
-  if (pending) return pending;
-  const request = downloadVoice(key, text, language).finally(() => inFlight.delete(key));
-  inFlight.set(key, request);
-  return request;
-}
-
-// Must match VOICE_IDS in scripts/generate-voice.mjs (and the voices in backend
-// tts.service.ts). Hinglish is read by the Hindi voice after being written in Devanagari.
-const VOICE_IDS: Record<SupportedLanguageCode, string> = {
-  en: "en-IN-PrabhatNeural|-5%",
-  "hi-Latn": "sarvam|v3_shubh|exact",
-  hi: "sarvam|v3_shubh|exact",
-};
-
-// Same key the generator script uses to name pre-recorded files.
-async function prerecordedKey(text: string, language: SupportedLanguageCode): Promise<string | null> {
-  if (!globalThis.crypto?.subtle) return null;
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${VOICE_IDS[language]}|${text}`));
-  const key = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0"))
-    .join("")
-    .slice(0, 16);
-  return PRERECORDED_VOICE_KEYS.has(key) ? key : null;
-}
-
-async function fetchAudio(text: string, language: SupportedLanguageCode): Promise<Blob | null> {
-  // Fixed lines ship with the website and play instantly; only lines with names
-  // or AI answers need the backend's live voice.
-  const prerecorded = await prerecordedKey(text, language).catch(() => null);
-  if (prerecorded) {
-    try {
-      const res = await fetch(`/voice/${prerecorded}.mp3`);
-      if (res.ok) return await res.blob();
-    } catch {
-      // Fall through to the live voice.
-    }
-  }
-  const res = await fetch(`${API_BASE_URL}/tts`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...authHeader() },
-    body: JSON.stringify({ text, lang: language }),
-  });
-  return res.ok ? res.blob() : null;
-}
-
-async function downloadVoice(key: string, text: string, language: SupportedLanguageCode): Promise<string | null> {
+async function fetchAudio(text: string, language: SupportedLanguageCode, anonymous: boolean): Promise<AudioResult> {
   try {
-    const blob = await fetchAudio(text, language);
-    if (!blob || blob.size === 0) return null;
-    const url = URL.createObjectURL(blob);
-    audioCache.set(key, url);
-    if (audioCache.size > AUDIO_CACHE_MAX) {
-      const oldest = audioCache.keys().next().value;
-      // Not revoked: a queued reply may still be about to play it.
-      if (oldest !== undefined) audioCache.delete(oldest);
-    }
-    return url;
-  } catch {
-    return null;
+    // Resolve the voice on the server on every playback. Client-side text-only
+    // caches or bundled recordings can outlive an admin voice change.
+    const blob = await apiFetchBlob("/tts", {
+      method: "POST", cache: "no-store", signal: AbortSignal.timeout(45_000),
+      body: JSON.stringify({ text, lang: language }),
+    }, { anonymous });
+    if (!blob.size || !blob.type.startsWith("audio/")) return { blob: null, error: "unavailable" };
+    return { blob, error: null };
+  } catch (error) {
+    return { blob: null, error: error instanceof ApiError && error.status === 402 ? "limit" : "unavailable" };
   }
 }
 
@@ -514,52 +408,23 @@ function splitForSpeech(text: string): string[] {
 
 interface Part {
   text: string;
-  audio: Promise<string | null>;
+  audio: Promise<AudioResult>;
 }
 
-async function planParts(text: string, language: SupportedLanguageCode): Promise<Part[]> {
-  // Fixed lines are recorded whole; don't split those.
-  const whole = (await prerecordedKey(text, language).catch(() => null)) !== null;
-  const pieces = whole ? [text] : splitForSpeech(text);
-  return pieces.map((piece) => ({ text: piece, audio: fetchVoice(piece, language) }));
-}
-
-/** Start fetching a line before it is shown, so Munshi starts talking as soon as it appears. */
-export function prefetchVoice(text: string, language: SupportedLanguageCode) {
-  const spoken = cleanForSpeech(text);
-  if (spoken && voiceOutputSupported) void planParts(spoken, language);
-}
-
-function speakWithBrowser(text: string, language: SupportedLanguageCode, onDone: () => void, voicesWaited = false) {
-  if (!speechSynthesisSupported) {
-    onDone();
-    return;
-  }
-  const synth = window.speechSynthesis;
-  // Chrome fills the voice list a moment after load; speaking before that uses the default (US) voice.
-  if (synth.getVoices().length === 0 && !voicesWaited) {
-    let started = false;
-    const retry = () => {
-      if (started) return;
-      started = true;
-      synth.removeEventListener?.("voiceschanged", retry);
-      speakWithBrowser(text, language, onDone, true);
-    };
-    synth.addEventListener?.("voiceschanged", retry);
-    setTimeout(retry, 1000);
-    return;
-  }
-
-  const lang = language === "hi" ? "hi-IN" : "en-IN";
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voice = pickVoice(lang);
-  utterance.lang = voice?.lang ?? lang;
-  if (voice) utterance.voice = voice;
-  utterance.pitch = voice && MALE_VOICE.test(voice.name) ? 1 : 0.85;
-  utterance.rate = 0.98;
-  utterance.onend = onDone;
-  utterance.onerror = onDone;
-  synth.speak(utterance);
+async function planParts(text: string, language: SupportedLanguageCode, anonymous: boolean): Promise<Part[]> {
+  const pieces = splitForSpeech(text).flatMap(piece => {
+    const chunks: string[] = [];
+    let remaining = piece;
+    while (remaining.length > 600) {
+      const space = remaining.lastIndexOf(" ", 600);
+      const end = space > 200 ? space : 600;
+      chunks.push(remaining.slice(0, end).trim());
+      remaining = remaining.slice(end).trim();
+    }
+    if (remaining) chunks.push(remaining);
+    return chunks;
+  });
+  return pieces.map(piece => ({ text: piece, audio: fetchAudio(piece, language, anonymous) }));
 }
 
 type PlayResult = "ended" | "blocked" | "error";
@@ -577,6 +442,7 @@ function playUrl(url: string): Promise<PlayResult> {
       done = true;
       clearTimeout(guard);
       if (token === playToken) {
+        cancelPlayback = null;
         el.onended = null;
         el.onerror = null;
         el.onpause = null;
@@ -585,6 +451,7 @@ function playUrl(url: string): Promise<PlayResult> {
       resolve(result);
     };
     playerBusy = true;
+    cancelPlayback = () => finish("ended");
     el.onended = () => finish("ended");
     el.onerror = () => finish("error");
     el.src = url;
@@ -621,28 +488,24 @@ async function runItem(item: QueueItem, gen: number) {
   const parts = await item.parts;
   for (const part of parts) {
     if (gen !== generation) return;
-    const url = await part.audio;
+    const result = await part.audio;
     if (gen !== generation) return;
-    useVoiceStore.setState({ speakingId: item.id });
-    if (!url) {
-      await new Promise<void>((done) => speakWithBrowser(part.text, item.language, done));
-      continue;
-    }
-    let result = await playUrl(url);
-    if (result === "blocked" && gen === generation) {
-      // The phone wants a tap first: wait for one (anywhere), then play inside it.
-      unlocked = false;
-      useVoiceStore.setState({ waitingForTap: true });
-      result = await new Promise<PlayResult>((resolve) => {
-        blockedResume = () => void playUrl(url).then(resolve);
-        waitingCancel = () => resolve("error");
-      });
-      waitingCancel = null;
-    }
-    if (result !== "ended" && gen === generation) {
-      // Couldn't play this piece: say it with the phone's own voice instead of skipping it.
-      await new Promise<void>((done) => speakWithBrowser(part.text, item.language, done));
-    }
+    if (!result.blob) { useVoiceStore.setState({ error: result.error ?? "unavailable" }); return; }
+    const url = URL.createObjectURL(result.blob);
+    try {
+      useVoiceStore.setState({ speakingId: item.id });
+      let played = await playUrl(url);
+      if (played === "blocked" && gen === generation) {
+        unlocked = false;
+        useVoiceStore.setState({ waitingForTap: true });
+        played = await new Promise<PlayResult>(resolve => {
+          blockedResume = () => void playUrl(url).then(resolve);
+          waitingCancel = () => resolve("error");
+        });
+        waitingCancel = null;
+      }
+      if (played !== "ended" && gen === generation) { useVoiceStore.setState({ error: "unavailable" }); return; }
+    } finally { URL.revokeObjectURL(url); }
   }
 }
 
@@ -655,8 +518,9 @@ function playNext() {
   const gen = generation;
   const current = { id: item.id };
   playing = current;
+  useVoiceStore.setState({ speakingId: item.id });
   void runItem(item, gen)
-    .catch(() => undefined)
+    .catch(() => { if (gen === generation) useVoiceStore.setState({ error: "unavailable" }); })
     .finally(() => {
       if (gen !== generation || playing !== current) return;
       playing = null;
@@ -683,8 +547,9 @@ interface VoiceState {
   speakingId: string | null;
   /** The phone blocked the voice until the next tap (shown as "tap to hear"). */
   waitingForTap: boolean;
+  error: VoiceOutputFailure | null;
   setEnabled: (enabled: boolean) => void;
-  speak: (id: string, text: string, language: SupportedLanguageCode, options?: { interrupt?: boolean }) => void;
+  speak: (id: string, text: string, language: SupportedLanguageCode, options?: { interrupt?: boolean; anonymous?: boolean }) => void;
   stop: () => void;
 }
 
@@ -692,6 +557,7 @@ export const useVoiceStore = create<VoiceState>((set, get) => ({
   enabled: voiceOutputSupported && readVoiceEnabled(),
   speakingId: null,
   waitingForTap: false,
+  error: null,
 
   setEnabled: (enabled) => {
     try {
@@ -708,7 +574,8 @@ export const useVoiceStore = create<VoiceState>((set, get) => ({
     const spoken = cleanForSpeech(text);
     if (!spoken) return;
     if (options?.interrupt) get().stop();
-    queue.push({ id, language, parts: planParts(spoken, language) });
+    set({ error: null });
+    queue.push({ id, language, parts: planParts(spoken, language, options?.anonymous ?? false) });
     playNext();
   },
 
@@ -716,10 +583,12 @@ export const useVoiceStore = create<VoiceState>((set, get) => ({
     generation += 1;
     queue = [];
     blockedResume = null;
+    const wasPlayerBusy = playerBusy;
+    cancelPlayback?.();
     playToken += 1;
     waitingCancel?.();
     waitingCancel = null;
-    if (player && playerBusy) {
+    if (player && wasPlayerBusy) {
       player.onended = null;
       player.onerror = null;
       player.onpause = null;
@@ -727,7 +596,6 @@ export const useVoiceStore = create<VoiceState>((set, get) => ({
       playerBusy = false;
     }
     playing = null;
-    if (speechSynthesisSupported) window.speechSynthesis.cancel();
     set({ speakingId: null, waitingForTap: false });
   },
 }));

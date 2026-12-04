@@ -9,7 +9,7 @@ const copy = {
   },
   "hi-Latn": {
     knows: "Aapka business jaanta hai", greeting: "Namaste", welcome: "Business ke baare mein kuch bhi poochhein", description: "Bikri, stock, udhaar, munafa ya GST — likhein ya mic dabakar bolein.", loading: "Jud rahe hain…", unavailable: "Abhi uplabdh nahi", online: "Online",
-    suggestions: "Poochh Kar Dekhein", suggestionsDescription: "Aapke business ke liye sujhav", more: "More", less: "Kam", answer: "Munshi AI jawab", subtitle: "Aapka business assistant", placeholder: "Munshi AI ko message karein…", retry: "Phir koshish karein", historyError: "Purani baatein load nahi hui. Dobara koshish karein.",
+    suggestions: "Poochh Kar Dekhein", suggestionsDescription: "Aapke business ke liye sujhav", more: "More", less: "Kam", answer: "Munshi AI jawab", subtitle: "Aapka business assistant", placeholder: "Kuch poochhein…", retry: "Phir koshish karein", historyError: "Purani baatein load nahi hui. Dobara koshish karein.",
     prompts: ["Aaj kitni bikri hui?", "Sabse zyada udhaar kis par hai?", "Kaun sa maal mangwana chahiye?", "Is mahine kitna munafa hua?", "Baaki udhaar dikhao", "Aaj ke kharche dikhao"],
     followUps: ["Pichhle mahine se compare", "Kam stock dikhao", "Naya supplier jodo"],
   },

@@ -4121,5 +4121,9 @@
     "due": "Sabse zyada baaki",
     "top": "Sabse zyada business",
     "recent": "Haal ka len-den"
+  },
+  "voiceOutput": {
+    "unavailable": "Munshi ki chuni hui awaaz abhi nahi chal rahi. Dobara play karein. Jawab ka text abhi bhi dikh raha hai.",
+    "limit": "Aaj ki AI voice limit poori ho gayi. Jawab ka text abhi bhi dikh raha hai."
   }
 }

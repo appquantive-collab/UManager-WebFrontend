@@ -1,5 +1,6 @@
 import { useState, type ReactNode, type RefObject } from "react";
-import { ArrowRight, Check, Copy, LoaderCircle, Mic, Package, ReceiptText, SendHorizontal, Sparkles, Square, TrendingUp, Volume2, X } from "lucide-react";
+import { ArrowRight, Check, Copy, House, LoaderCircle, Mic, Package, ReceiptText, SendHorizontal, Sparkles, Square, TrendingUp, Volume2, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { BrandIcon } from "../layout/BrandIcon";
 import { useAuthStore } from "../../lib/auth-store";
@@ -86,6 +87,8 @@ export function AiPageView(props: AiPageViewProps) {
     </div>
     <div className="vm-ai-composer-area">
       {props.waitingForTap && <p className="vm-ai-hear-hint"><Volume2 size={14} aria-hidden="true" />{t("ai.chat.tapToHear")}</p>}
+      <div className="vm-ai-composer-row">
+      <Link to="/app" className="vm-ai-home" aria-label={t("nav.bottom.home")} title={t("nav.bottom.home")}><House size={20} aria-hidden="true" /></Link>
       <div className="vm-ai-composer">
         {recording ? <>
           <button type="button" className="vm-ai-mic" onClick={props.onCancelRecording} aria-label={t("ai.chat.cancelRecording")}><X size={18} aria-hidden="true" /></button>
@@ -100,6 +103,7 @@ export function AiPageView(props: AiPageViewProps) {
             {busy || transcribing ? <LoaderCircle size={19} className="animate-spin" aria-hidden="true" /> : <SendHorizontal size={19} aria-hidden="true" />}
           </button>
         </>}
+      </div>
       </div>
     </div>
   </div>;

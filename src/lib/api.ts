@@ -117,6 +117,20 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   return res.json() as Promise<T>;
 }
 
+/** Audio uses the same single-flight session renewal as JSON requests. */
+export async function apiFetchBlob(path: string, options: RequestInit = {}, { anonymous = false }: { anonymous?: boolean } = {}): Promise<Blob> {
+  const send = (token: string | null) => fetch(`${API_BASE_URL}${path}`, { ...options, headers: buildHeaders(token, options.headers) });
+  let response = await send(anonymous ? null : useAuthStore.getState().accessToken);
+  if (response.status === 401 && !anonymous) {
+    let token: string;
+    try { token = await refreshAccessToken(); }
+    catch { useAuthStore.getState().clearSession(); throw new ApiError("Session expired. Please sign in again.", 401); }
+    response = await send(token);
+  }
+  if (!response.ok) return parseErrorBody(response);
+  return response.blob();
+}
+
 // For file uploads: unlike apiFetch, this must NOT set Content-Type — the
 // browser sets its own multipart/form-data boundary when given a FormData body.
 export async function apiUpload<T>(path: string, formData: FormData, responseType: "json" | "blob" = "json"): Promise<T> {

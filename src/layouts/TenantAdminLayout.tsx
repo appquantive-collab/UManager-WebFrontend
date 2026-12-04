@@ -411,7 +411,6 @@ export function TenantAdminLayout() {
           {!chatRoute && !["/app", "/app/", "/app/ai"].includes(location.pathname) && !isFullPageForm(location.pathname) ? <AskMunshiBanner /> : null}
           <Outlet />
         </main>
-        {aiRoute && !drawerOpen && <MobileBottomNav variant="ai" />}
       </div>
 
       {!hideMobileBars && (

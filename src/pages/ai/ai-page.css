@@ -6,20 +6,13 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-layout button { -webkit-tap-highlight-color: transparent; }
 .vm-ai-layout :is(button, a, textarea):focus-visible { outline: 2px solid #9b2f00; outline-offset: 3px; }
 .vm-ai-layout > div { background: #fff; }
-.vm-ai-topbar { position: relative; z-index: 20; display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 8px; min-height: 64px; padding: max(12px, env(safe-area-inset-top)) 20px 12px; background: white; }
-.vm-ai-topbar::after { position: absolute; bottom: 0; left: 20px; right: 20px; height: 1px; background: #e1bfb5; content: ""; }
-.vm-ai-topbar-brand, .vm-ai-topbar-tools { display: flex; align-items: center; gap: 4px; }
-.vm-ai-topbar-brand { min-width: 0; }
-.vm-ai-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 32px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #261814; cursor: pointer; }
-.vm-ai-icon:hover { background: #fff1ed; }
-.vm-ai-menu-toggle { width: 36px; height: 36px; margin-right: 4px; border: 1px solid #e1bfb5; }
-.vm-ai-brand-mark { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #c2410c; color: #ffece7; }
-.vm-ai-wordmark { white-space: nowrap; font: 600 16px/22px var(--font-headline); letter-spacing: -.3px; }
-.vm-ai-wordmark > span { color: #9b2f00; }
-.vm-ai-topbar-tools > div > button { width: 32px; height: 36px; }
-.vm-ai-topbar-tools > div > button > svg { width: 17px; height: 17px; }
-.vm-ai-topbar-tools > div > .vm-ai-account { width: 32px; height: 32px; }
-.vm-ai-account { display: grid; place-items: center; flex-shrink: 0; padding: 0; border: 1px solid #e1bfb5; border-radius: 50%; background: #fff1ed; color: #261814; font-size: 11px; font-weight: 500; cursor: pointer; }
+/* Use the same navigation component and brand styling as the public homepage. */
+.vm-ai-shared-header { position: relative; z-index: 20; flex-shrink: 0; }
+.vm-ai-shared-header .vm-header { padding-top: env(safe-area-inset-top); }
+.vm-ai-shared-header .vm-app-menu-button { display: flex; }
+.vm-ai-shared-header .vm-ai-header-voice, .vm-ai-shared-header .vm-ai-header-account { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vm-border); border-radius: 50%; background: var(--vm-ivory); color: var(--vm-muted); cursor: pointer; font-family: inherit; }
+.vm-ai-shared-header .vm-ai-header-voice[aria-pressed="true"] { background: var(--vm-paper); color: var(--vm-primary); }
+.vm-ai-shared-header .vm-ai-header-account { background: var(--vm-paper); color: var(--vm-primary); font-size: 12px; font-weight: 600; }
 .vm-ai-layout .vm-ai-main { display: flex; flex: 1; flex-direction: column; min-height: 0; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; overflow: hidden; }
 .vm-ai-chat { display: flex; flex: 1; flex-direction: column; min-height: 0; width: 100%; }
 .vm-ai-conversation { flex: 1; min-height: 0; padding: 12px 0 20px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -67,8 +60,11 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-history-error { padding: 12px; margin-bottom: 12px; border: 1px solid #e1bfb5; border-radius: 12px; background: #fff8f6; font-size: 12px; }
 .vm-ai-history-error button { margin-top: 8px; color: #9b2f00; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .vm-ai-return-greeting { padding: 12px 16px; margin: 12px 0; border-radius: 24px; background: #fff1ed; }
-.vm-ai-composer-area { flex-shrink: 0; padding: 8px 0; background: white; }
-.vm-ai-composer { display: flex; align-items: flex-end; gap: 8px; min-height: 48px; padding: 5px; border: 1px solid #e1bfb5; border-radius: 26px; background: #fff1ed; }
+.vm-ai-composer-area { flex-shrink: 0; padding: 12px 0 max(16px, env(safe-area-inset-bottom)); background: white; }
+.vm-ai-composer-row { display: flex; align-items: flex-end; gap: 10px; }
+.vm-ai-home { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border: 1px solid #e1bfb5; border-radius: 50%; background: #fff8f6; color: #9b2f00; transition: background .15s, border-color .15s; }
+.vm-ai-home:hover { background: #fff1ed; border-color: #9b2f00; }
+.vm-ai-composer { display: flex; flex: 1; min-width: 0; align-items: flex-end; gap: 8px; min-height: 48px; padding: 5px; border: 1px solid #e1bfb5; border-radius: 26px; background: #fff1ed; }
 .vm-ai-composer:focus-within { border-color: #9b2f00; }
 .vm-ai-composer textarea { width: 100%; min-width: 0; min-height: 36px; max-height: 168px; padding: 8px 0; border: 0; outline: 0; background: transparent; resize: none; color: #261814; font-size: 16px; line-height: 20px; }
 .vm-ai-composer textarea::placeholder { color: #924a31; opacity: 1; }
@@ -81,14 +77,6 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-recording i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: #ba1a1a; }
 .vm-ai-recording > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vm-ai-hear-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 6px; color: #59413a; font-size: 12px; line-height: 18px; }
-.vm-ai-bottom-nav { position: static !important; flex-shrink: 0; margin: 0 20px; border-color: #e1bfb5; background: #fff !important; box-shadow: none !important; backdrop-filter: none !important; }
-.vm-ai-bottom-nav > div { height: 52px; max-width: none; padding: 0; }
-.vm-ai-bottom-nav a > span { min-width: 0; gap: 4px; padding: 6px 4px; }
-.vm-ai-bottom-nav a > span svg { width: 18px; height: 18px; }
-.vm-ai-bottom-nav a > span > span:last-child { font-size: 11px; }
-.vm-ai-bottom-nav > div > div { width: 60px; }
-.vm-ai-bottom-nav > div > div > a { width: 40px; height: 40px; margin-top: -8px; background: #c2410c; box-shadow: none; }
-.vm-ai-bottom-nav > div > div > a svg { width: 23px; height: 23px; }
-@media (max-width: 359px) { .vm-ai-topbar { padding-inline: 12px; gap: 2px; } .vm-ai-topbar::after { left: 12px; right: 12px; } .vm-ai-wordmark { font-size: 14px; } .vm-ai-brand-mark { width: 28px; height: 28px; } .vm-ai-icon, .vm-ai-topbar-tools > div > button { width: 28px; } .vm-ai-menu-toggle { width: 30px; margin-right: 0; } .vm-ai-topbar-tools { gap: 0; } .vm-ai-layout .vm-ai-main { padding-inline: 12px; } .vm-ai-bottom-nav { margin-inline: 12px; } .vm-ai-welcome { padding: 14px; } .vm-ai-assistant small { font-size: 11px; } }
+@media (max-width: 359px) { .vm-ai-layout .vm-ai-main { padding-inline: 12px; } .vm-ai-welcome { padding: 14px; } .vm-ai-assistant small { font-size: 11px; } .vm-ai-shared-header .vm-ai-header-voice, .vm-ai-shared-header .vm-ai-header-account { width: 34px; height: 34px; } }
 @media (min-width: 768px) { .vm-ai-prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vm-ai-prompts > button { border-radius: 20px; min-height: 80px; } .vm-ai-welcome { padding: 24px; } .vm-ai-welcome h1 { font-size: 22px; line-height: 28px; text-wrap: auto; } .vm-ai-welcome > p { font-size: 14px; line-height: 20px; } .vm-ai-starters { margin-top: 24px; } .vm-ai-user > p { max-width: 75%; } .vm-ai-answer { max-width: 90%; padding: 28px 24px 20px; } .vm-ai-answer-body { font-size: 16px; line-height: 25px; } .vm-ai-conversation { padding-top: 24px; } .vm-ai-composer-area { padding-block: 12px 16px; } }
-@media (min-width: 1024px) { .vm-ai-topbar { padding-inline: 28px; } .vm-ai-topbar::after { left: 28px; right: 28px; } .vm-ai-layout .vm-ai-main { padding-inline: 28px; } }
+@media (min-width: 1024px) { .vm-ai-layout .vm-ai-main { padding-inline: 28px; } }

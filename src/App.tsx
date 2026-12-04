@@ -7,6 +7,7 @@ import { useAuthStore } from "./lib/auth-store";
 import { router } from "./routes/router";
 import { SplashScreen } from "./components/SplashScreen";
 import { SiteMetadata } from "./components/SiteMetadata";
+import { VoiceFeedback } from "./components/VoiceFeedback";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <SyncLanguageWithUser />
       <SiteMetadata pathname={pathname} />
+      <VoiceFeedback />
       {isPublicPage ? (
         <RouterProvider router={router} />
       ) : (

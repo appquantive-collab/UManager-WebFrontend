@@ -9,7 +9,6 @@ import { useAppSetup } from "../../lib/use-app-setup";
 import { getDashboardSummary } from "../../lib/dashboard-api";
 
 interface MobileBottomNavProps {
-  variant?: "default" | "ai";
   /** Kept for the layout's create sheet; the dock itself no longer has a + button. */
   onQuickAction?: () => void;
   quickActionsOpen?: boolean;
@@ -85,7 +84,7 @@ export function MobileBottomNav(_props: MobileBottomNavProps) {
   return (
     <nav
       aria-label={t("layout.mainNavigation")}
-      className={clsx("fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-12px_rgba(16,24,40,0.18)] backdrop-blur supports-[backdrop-filter]:bg-surface/90 lg:hidden", _props.variant === "ai" && "vm-ai-bottom-nav")}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-12px_rgba(16,24,40,0.18)] backdrop-blur supports-[backdrop-filter]:bg-surface/90 lg:hidden"
     >
       {/* Full-width bar; the tabs stay a comfortable thumb-width apart on wide screens. */}
       <div className="relative mx-auto flex h-[4.5rem] w-full max-w-2xl items-center px-1">
