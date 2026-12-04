@@ -8,6 +8,10 @@ import App from './App.tsx'
 import { API_BASE_URL } from './lib/api'
 import { keepFocusedFieldVisible } from './lib/keep-field-visible'
 import { captureReferralUrl } from './lib/referral-storage'
+import { disablePageZoom } from './lib/page-zoom'
+
+const releaseZoomLock = disablePageZoom()
+if (import.meta.hot) import.meta.hot.dispose(releaseZoomLock)
 
 // Phones: a tapped field always ends up above the keyboard.
 keepFocusedFieldVisible()

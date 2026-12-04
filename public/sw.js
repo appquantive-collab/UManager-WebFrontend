@@ -1,4 +1,4 @@
-const CACHE = "voicemunshi-shell-v13-shared-header-admin-voice";
+const CACHE = "voicemunshi-shell-v14-page-zoom-lock";
 // Replaced at build time with the hashed asset list (see vite.config.ts).
 const SHELL = ["/", "/manifest.webmanifest", "/app-icon-192.png?v=namaste-badge-20261127", "/app-icon-512.png?v=namaste-badge-20261127"];
 

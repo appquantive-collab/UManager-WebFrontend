@@ -29,16 +29,12 @@ export function TutorialScreen({ onComplete, onSkip = onComplete, onSignIn = onS
   useEffect(() => {
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
-    const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
-    const previousViewport = viewport?.content;
     document.body.style.overflow = "hidden";
     document.documentElement.classList.add("vm-intro-page");
-    if (viewport) viewport.content = "width=device-width, initial-scale=1.0, viewport-fit=cover";
     dialogRef.current?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = previousOverflow;
       document.documentElement.classList.remove("vm-intro-page");
-      if (viewport && previousViewport) viewport.content = previousViewport;
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, []);

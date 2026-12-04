@@ -64,10 +64,7 @@ export function TenantAdminLayout() {
   const [viewport, setViewport] = useState<{ height: number; top: number } | null>(null);
   useEffect(() => {
     if (!aiRoute) return;
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
-    const previous = meta?.content;
     document.documentElement.classList.add("vm-ai-active");
-    if (meta) meta.content = "width=device-width, initial-scale=1.0, viewport-fit=cover";
     const vv = window.visualViewport;
     const update = () => setViewport(vv ? { height: vv.height, top: vv.offsetTop } : null);
     update();
@@ -75,7 +72,6 @@ export function TenantAdminLayout() {
     vv?.addEventListener("scroll", update);
     return () => {
       document.documentElement.classList.remove("vm-ai-active");
-      if (meta && previous) meta.content = previous;
       vv?.removeEventListener("resize", update);
       vv?.removeEventListener("scroll", update);
     };

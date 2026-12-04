@@ -22,13 +22,9 @@ export function AuthLayout({ title, subtitle, children, variant = "default", foo
   const copy = useAuthCopy();
 
   useEffect(() => {
-    const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
-    const previousViewport = viewport?.content;
     document.documentElement.classList.add("vm-auth-page");
-    if (viewport) viewport.content = "width=device-width, initial-scale=1.0, viewport-fit=cover";
     return () => {
       document.documentElement.classList.remove("vm-auth-page");
-      if (viewport && previousViewport) viewport.content = previousViewport;
     };
   }, []);
 

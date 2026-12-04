@@ -107,13 +107,17 @@
   --text-label-sm--font-weight: 600;
 }
 
+/* Keep one-finger scrolling; page pinch and double-tap zoom stay disabled. */
+html, body, #root {
+  touch-action: pan-x pan-y;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
   background: var(--color-background);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
-  touch-action: pan-x pan-y;
 }
 
 .list-toolbar {

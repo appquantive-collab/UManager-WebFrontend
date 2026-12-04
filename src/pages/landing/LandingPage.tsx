@@ -13,15 +13,11 @@ import "./landing-layout.css";
 export function LandingPage() {
   useEffect(() => {
     const previousLanguage = document.documentElement.lang;
-    const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
-    const previousViewport = viewport?.content;
     document.documentElement.lang = "en";
     document.documentElement.classList.add("vm-website");
-    if (viewport) viewport.content = "width=device-width, initial-scale=1.0, viewport-fit=cover";
     return () => {
       document.documentElement.lang = previousLanguage;
       document.documentElement.classList.remove("vm-website");
-      if (viewport && previousViewport) viewport.content = previousViewport;
     };
   }, []);
 
