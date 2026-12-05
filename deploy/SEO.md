@@ -1,13 +1,27 @@
 # Landing-page SEO and sharing
 
-Updated 4 December 2026. Canonical website: https://voicemunshi.com/.
+Updated 5 December 2026. Canonical website: https://voicemunshi.com/.
 
 ## Keyword choices
 
-The primary topic is **GST billing software**. Supporting topics are billing
-and inventory software, kirana store billing, digital khata, wholesale billing,
-and Hindi/English voice billing. These describe the working product and appear
-in the page title, introduction, feature headings, and visible questions.
+The primary positioning is **India's voice-first AI business assistant** and
+**voice-first AI Munshi**. Supporting topics are voice billing, GST billing
+software, inventory, digital khata, purchases and payments by voice, and Hindi,
+Hinglish and English business commands. The title, H1, introduction, feature
+headings, FAQs, structured data, sharing metadata and web-app manifest use this
+positioning consistently. GST billing remains an important capability within
+the broader voice-first business workflow.
+
+The owner supplied a website launch date of 2 December 2026, recorded as
+`WebSite.datePublished`. A launch date does not establish priority over other
+products, so the published copy uses "India's voice-first AI Munshi" rather
+than a first-to-market claim. Descriptions name the supported business tasks;
+they do not claim that authentication, every setting, or every file operation
+works entirely by voice.
+
+Voice task and confirmation wording follows the existing AI workflow types and
+spoken yes/haan confirmations in the backend. The visible FAQ and its schema
+explain prepared actions, review, confirmation and voice corrections together.
 
 Current first-party category research:
 
@@ -50,7 +64,7 @@ updates the title, canonical and robots tag during client navigation.
 ## WhatsApp and social previews
 
 The preview image is
-`public/social/voicemunshi-billing-software-v1.jpg` (1200 × 630, about 77 KB).
+`public/social/voicemunshi-voice-first-v2.jpg` (1200 × 630, about 67 KB).
 Its editable layout is `branding/social-preview.html`. It uses the existing
 mascot, reference typography and website colors.
 

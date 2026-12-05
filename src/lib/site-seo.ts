@@ -1,14 +1,15 @@
 export const SITE_URL = "https://voicemunshi.com";
-export const HOME_TITLE = "GST Billing & Inventory Software in India | VoiceMunshi";
-export const HOME_DESCRIPTION = "AI GST billing software for Indian shops and wholesalers. Create bills by voice, manage inventory and digital khata in Hindi or English. Try VoiceMunshi.";
-export const SHARE_TITLE = "VoiceMunshi — Aap Boliye. Munshi Sambhale.";
-export const SHARE_DESCRIPTION = "GST billing, stock and digital khata — manage your business by voice in Hindi or English. Try Munshi AI free.";
-export const SHARE_IMAGE = `${SITE_URL}/social/voicemunshi-billing-software-v1.jpg`;
-export const SHARE_IMAGE_ALT = "VoiceMunshi: Aap Boliye. Munshi Sambhale. Voice billing, GST invoices, inventory and digital khata for Indian businesses.";
+export const HOME_TITLE = "VoiceMunshi | India's Voice-First AI Business Assistant";
+export const HOME_DESCRIPTION = "India's voice-first AI Munshi. Create GST bills, manage stock, khata, purchases and payments by voice in Hindi, Hinglish or English. Try it free.";
+export const SHARE_TITLE = "VoiceMunshi — India's Voice-First AI Munshi";
+export const SHARE_DESCRIPTION = "Run your daily business by voice. Create bills, manage stock and khata, record payments and ask Munshi AI in Hindi, Hinglish or English.";
+export const SHARE_IMAGE = `${SITE_URL}/social/voicemunshi-voice-first-v2.jpg`;
+export const SHARE_IMAGE_ALT = "VoiceMunshi: India's voice-first AI Munshi. Run your daily business by voice: GST bills, stock, khata and payments in Hindi, Hinglish or English.";
 
 export const LANDING_FAQS = [
-  { question: "What is VoiceMunshi?", answer: "VoiceMunshi is AI-powered GST billing and inventory software for Indian retailers and wholesalers. Use Munshi AI in Hindi, Hinglish or English to create bills, check stock, track customer udhaar and understand your business." },
-  { question: "Can I create bills by voice in Hindi or English?", answer: "Yes. Speak to Munshi AI in Hindi, Hinglish or English to prepare a bill, or type your request. Review the details and confirm the action before it is saved to your business records." },
+  { question: "What is VoiceMunshi?", answer: "VoiceMunshi is a voice-first AI business assistant for Indian shops, retailers and wholesalers. Speak to your AI Munshi in Hindi, Hinglish or English to manage billing, stock, customer khata, purchases, payments and everyday business questions." },
+  { question: "What business tasks can I do by voice?", answer: "Ask Munshi AI to create GST or non-GST bills, prepare orders, record purchases and payments, add customers or suppliers, update products and stock, record expenses, manage staff attendance and answer business questions. Review the prepared details, then say yes or haan to confirm a task, or correct it by voice." },
+  { question: "Can I create bills by voice in Hindi or English?", answer: "Yes. Speak naturally to Munshi AI in Hindi, Hinglish or English to prepare a bill. Review the items, quantities and prices, then say yes or haan to confirm. You can also correct details by voice or use the on-screen controls before saving." },
   { question: "Can I make both GST and non-GST bills?", answer: "Yes. VoiceMunshi supports GST invoices and simple non-GST bills. Share a PDF bill with your customer on WhatsApp, and keep invoice totals and payment details with your sales records." },
   { question: "Does billing also update inventory and stock?", answer: "Confirmed sales and purchases update your stock records. Track products, stock quantities and low-stock items, and manage stock across warehouses when that feature is enabled for your business." },
   { question: "Can I use VoiceMunshi as a digital khata book?", answer: "Yes. Keep customer and supplier balances, record payments and check outstanding udhaar in one place. Use the customer ledger to follow up on unpaid bills and share payment reminders." },
@@ -20,9 +21,9 @@ export const LANDING_FAQS = [
 export const HOME_STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "VoiceMunshi", url: `${SITE_URL}/`, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 } },
-    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "VoiceMunshi", url: `${SITE_URL}/`, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } },
-    { "@type": "SoftwareApplication", "@id": `${SITE_URL}/#software`, name: "VoiceMunshi", url: `${SITE_URL}/`, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: HOME_DESCRIPTION, image: SHARE_IMAGE, inLanguage: ["en-IN", "hi-IN"], publisher: { "@id": `${SITE_URL}/#organization` }, featureList: ["Hindi and English voice billing", "GST and non-GST invoices", "Inventory and stock management", "Digital khata and customer balances", "Supplier and purchase management", "AI business insights"] },
+    { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "VoiceMunshi", url: `${SITE_URL}/`, slogan: "Aap Boliye. Munshi Sambhale.", logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 } },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "VoiceMunshi", url: `${SITE_URL}/`, datePublished: "2026-12-02", inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } },
+    { "@type": "SoftwareApplication", "@id": `${SITE_URL}/#software`, name: "VoiceMunshi", url: `${SITE_URL}/`, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: HOME_DESCRIPTION, image: SHARE_IMAGE, inLanguage: ["en-IN", "hi-IN", "hi-Latn"], publisher: { "@id": `${SITE_URL}/#organization` }, featureList: ["Voice-first AI business assistant in Hindi, Hinglish and English", "GST and non-GST billing by voice", "Voice commands for orders, purchases and expenses", "Customer khata and supplier payments by voice", "Product and stock updates by voice", "Staff attendance by voice", "Spoken confirmation and corrections for prepared tasks", "AI answers about sales, profit and business balances"] },
     { "@type": "WebPage", "@id": `${SITE_URL}/#webpage`, name: HOME_TITLE, description: HOME_DESCRIPTION, url: `${SITE_URL}/`, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#software` }, inLanguage: "en-IN", primaryImageOfPage: { "@type": "ImageObject", url: SHARE_IMAGE, width: 1200, height: 630 } },
     { "@type": "FAQPage", "@id": `${SITE_URL}/#faq`, isPartOf: { "@id": `${SITE_URL}/#webpage` }, mainEntity: LANDING_FAQS.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
   ],

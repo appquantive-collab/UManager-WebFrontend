@@ -7,9 +7,9 @@ export function LandingFeatures() {
     <section id="features" className="py-[64px] bg-vm-light-surface">
       <div className="vm-container flex flex-col gap-12">
         <div className="max-w-2xl flex flex-col gap-3">
-          <span className="font-vm-label text-vm-label-lg text-vm-light-primary">Apna Hisaab, Ab Digital</span>
+          <span className="font-vm-label text-vm-label-lg text-vm-light-primary">Your voice is the starting point.</span>
           <h2 className="font-vm-headline text-vm-headline-lg-mobile lg:text-vm-headline-lg text-vm-light-on-surface text-balance">
-            GST billing software built for Indian shops.
+            Voice-first billing, stock and khata for your business.
           </h2>
           <p className="font-vm-body text-vm-hindi-body font-vm-devanagari text-vm-light-on-surface-variant">
             बोलिए हिंदी में, काम होगा स्मार्ट तरीके से।
@@ -23,9 +23,9 @@ export function LandingFeatures() {
               <div className="w-12 h-12 rounded-[12px] bg-vm-light-primary text-vm-light-on-primary flex items-center justify-center">
                 <Mic className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">Voice Billing in Hindi and English</h3>
+              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">Speak the task. Confirm by voice.</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant max-w-[65ch]">
-                Record sales, check party balances, or create bills hands-free while managing your counter. Understands natural Indian accents, Hindi, Hinglish, and regional trade terms.
+                Create bills, prepare orders, record purchases or check party balances by speaking to Munshi. Review the details, say “haan” to confirm, or correct a quantity or price in your own words. Hindi, Hinglish and English are welcome.
               </p>
             </div>
             <div className="bg-vm-light-surface border border-vm-light-outline-variant rounded-[12px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -33,7 +33,7 @@ export function LandingFeatures() {
                 <MessageSquareQuote className="w-5 h-5 text-vm-light-primary shrink-0" aria-hidden="true" />
                 <span className="font-vm-body text-vm-hindi-body font-vm-devanagari text-vm-light-on-surface">“रमेश ट्रेडर्स के नाम 40 बोरी चीनी का बिल बना दो।”</span>
               </div>
-              <span className="font-vm-label text-vm-label-sm px-2.5 py-1 rounded-full bg-vm-light-secondary-container text-vm-light-on-secondary-container self-start sm:self-center shrink-0">Auto-Posted</span>
+              <span className="font-vm-label text-vm-label-sm px-2.5 py-1 rounded-full bg-vm-light-secondary-container text-vm-light-on-secondary-container self-start sm:self-center shrink-0">Say “haan” to confirm</span>
             </div>
           </article>
 
@@ -42,9 +42,9 @@ export function LandingFeatures() {
               <div className="w-12 h-12 rounded-[12px] bg-vm-light-primary-container text-vm-light-primary flex items-center justify-center">
                 <FileText className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">GST Invoices &amp; WhatsApp Bill Sharing</h3>
+              <h3 className="font-vm-headline text-vm-headline-sm text-vm-light-on-surface">GST billing &amp; WhatsApp bill sharing</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant">
-                Generate HSN-accurate GST invoices in seconds, calculate CGST/SGST automatically, and send PDF bills directly to customers on WhatsApp.
+                Speak the items and quantities to prepare GST or non-GST bills. Review tax and payment details, confirm the bill, and share its PDF with your customer on WhatsApp.
               </p>
             </div>
             <div className="pt-4 border-t border-vm-light-outline-variant flex items-center justify-between">
@@ -63,10 +63,10 @@ export function LandingFeatures() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <h2 className="font-vm-headline text-vm-headline-lg-mobile lg:text-vm-headline-lg text-vm-light-on-surface">
-              Billing, Inventory and Digital Khata in One Place.
+              Your daily business, connected by voice.
             </h2>
             <p className="font-vm-body text-vm-body-lg text-vm-light-on-surface-variant">
-              Har entry par nazar. Har hisaab par control.
+              Bills, stock, purchases and khata — ask your Munshi in your own words.
             </p>
           </div>
           <span className="font-vm-label text-vm-label-lg text-vm-light-primary">Your stock and balances, connected.</span>
@@ -81,9 +81,9 @@ export function LandingFeatures() {
                 </div>
                 <span className="font-vm-label text-vm-label-sm px-2.5 py-1 rounded-full bg-vm-light-tertiary-container text-vm-light-tertiary">Khata</span>
               </header>
-              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Digital Khata Book &amp; Customer Udhaar</h3>
+              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Customer Khata &amp; Udhaar, by Voice</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant text-pretty">
-                Track customer udhaar, outstanding bills and payments in a digital khata book. Share payment reminders in Hindi or English.
+                Ask who owes you money, record a payment or check a customer balance by voice. Your digital khata keeps customer udhaar and outstanding bills together.
               </p>
             </div>
             <div className="pt-4 border-t border-vm-light-outline-variant flex items-center justify-between text-vm-body-sm">
@@ -100,9 +100,9 @@ export function LandingFeatures() {
                 </div>
                 <span className="font-vm-label text-vm-label-sm px-2.5 py-1 rounded-full bg-vm-light-secondary-container text-vm-light-on-secondary-container">Live Stock</span>
               </header>
-              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Inventory &amp; Stock Management</h3>
+              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Ask, Update &amp; Track Your Stock</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant text-pretty">
-                Track SKUs, units (bori, peti, kg), expiry dates, and low-stock alerts automatically as every voice bill is created.
+                Ask what is running low, update an item or correct stock by voice. Confirmed bills and purchases keep inventory quantities in sync, including units such as bori, peti and kg.
               </p>
             </div>
             <div className="pt-4 border-t border-vm-light-outline-variant flex items-center justify-between text-vm-body-sm">
@@ -119,9 +119,9 @@ export function LandingFeatures() {
                 </div>
                 <span className="font-vm-label text-vm-label-sm px-2.5 py-1 rounded-full bg-vm-light-surface-container text-vm-light-on-surface-variant">Vendors</span>
               </header>
-              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Supplier Management</h3>
+              <h3 className="font-vm-title text-vm-title-lg text-vm-light-on-surface">Purchases &amp; Suppliers, by Voice</h3>
               <p className="font-vm-body text-vm-body-md text-vm-light-on-surface-variant text-pretty">
-                Compare mandi purchase rates, record incoming stock challans, and never miss a supplier settlement date.
+                Tell Munshi to add a supplier, record a purchase or enter a supplier payment. Keep incoming stock, supplier details and purchase records connected.
               </p>
             </div>
             <div className="pt-4 border-t border-vm-light-outline-variant flex items-center justify-between text-vm-body-sm">
@@ -139,11 +139,11 @@ export function LandingFeatures() {
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="font-vm-label text-vm-label-lg text-vm-dark-tertiary">Business Ka Bharosa, AI Ki Samajh</span>
             <h2 className="font-vm-headline text-vm-headline-lg-mobile lg:text-vm-headline-lg text-vm-dark-on-surface">
-              AI business insights for retailers and wholesalers.
+              Ask your business a question. Get a clear answer.
             </h2>
           </div>
           <p className="font-vm-body text-vm-body-md text-vm-dark-on-surface-variant max-w-sm">
-            From handwritten parchi scanning to multi-godown stock sync.
+            Ask about sales, margins, customer balances or low stock in Hindi, Hinglish or English. Your AI Munshi answers from your business records.
           </p>
         </div>
 

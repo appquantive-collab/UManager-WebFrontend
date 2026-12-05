@@ -19,6 +19,6 @@ if (!html.includes('<div id="root"></div>') || !html.includes("<!-- vm:seo-start
 const appShell = html.replace(/<!-- vm:seo-start -->[\s\S]*?<!-- vm:seo-end -->/, renderSeoHead(false));
 await writeFile(path.join(root, "dist/app-shell.html"), appShell);
 const markup = renderLandingPage();
-if (!markup.includes('id="faq"') || !markup.includes("GST billing")) throw new Error("Marketing content was not rendered");
+if (!markup.includes('id="faq"') || !markup.includes('id="features"') || !markup.includes("voice-first")) throw new Error("Voice-first marketing content was not rendered");
 await writeFile(index, html.replace('<html lang="en">', '<html lang="en" class="vm-website">').replace('<div id="root"></div>', `<div id="root">${markup}</div>`));
 console.log(`Pre-rendered public landing page (${Math.round(Buffer.byteLength(markup) / 1024)} KB); account shell remains noindex.`);

@@ -1,7 +1,7 @@
 {
-  "name": "VoiceMunshi — Your AI Munshi",
+  "name": "VoiceMunshi — Voice-First AI Munshi",
   "short_name": "VoiceMunshi",
-  "description": "Simple, reliable accounts, billing and stock for your shop and wholesale business, with Munshi AI.",
+  "description": "Your voice-first AI Munshi for billing, stock, khata, purchases and payments in Hindi, Hinglish or English.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -3,8 +3,8 @@ export const VOICEMUNSHI_WEB_URL = "https://voicemunshi.com";
 export const VOICEMUNSHI_DOWNLOAD_URL = VOICEMUNSHI_WEB_URL;
 
 export function withVoiceMunshiLink(message: string): string {
-  const footer = `Made with VoiceMunshi — manage your business:\n${VOICEMUNSHI_DOWNLOAD_URL}`;
-  if (message.includes(footer)) return message;
+  const footer = `Made with VoiceMunshi — your voice-first AI Munshi:\n${VOICEMUNSHI_DOWNLOAD_URL}`;
+  if (message.includes(footer) || (message.includes("Made with VoiceMunshi") && message.includes(VOICEMUNSHI_DOWNLOAD_URL))) return message;
   return `${message.trim()}\n\n${footer}`.trim();
 }
 

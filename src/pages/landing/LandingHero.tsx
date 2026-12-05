@@ -8,21 +8,21 @@ export function LandingHero() {
 
         <div className="lg:col-span-7 flex flex-col gap-6">
           <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-vm-light-surface border border-vm-light-outline-variant">
-            <span className="font-vm-label text-vm-label-sm text-vm-light-on-surface-variant">GST billing software, powered by your voice</span>
+            <span className="font-vm-label text-vm-label-sm text-vm-light-on-surface-variant">Built for India. Built around your voice.</span>
           </div>
 
           <div className="flex flex-col gap-3 bahi-margin pl-5">
             <h1 className="font-vm-display text-vm-display-lg-mobile lg:text-vm-display-lg text-vm-light-on-surface text-balance">
-              <span className="block">Aap Boliye.</span>
-              <span className="block">Munshi Sambhale.</span>
+              <span className="block">India’s Voice-First</span>
+              <span className="block">AI Munshi.</span>
             </h1>
             <p lang="hi" className="font-vm-headline text-vm-hindi-headline font-vm-devanagari text-vm-light-primary">
-              बिल, स्टॉक और उधार — अब हर हिसाब आपकी आवाज़ से।
+              बिल से लेकर हिसाब तक — कारोबार चलाइए, अपनी आवाज़ से।
             </p>
           </div>
 
           <p className="font-vm-body text-vm-body-lg text-vm-light-on-surface-variant max-w-[65ch] text-pretty">
-            VoiceMunshi is GST billing and inventory software for kirana stores, retailers and wholesalers in India. Create bills, track stock and manage customer udhaar in Hindi or English.
+            VoiceMunshi is your voice-first AI business assistant. Speak to create bills, manage stock and khata, record purchases and payments, and get business answers in Hindi, Hinglish or English. Aap boliye. Munshi sambhale.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">

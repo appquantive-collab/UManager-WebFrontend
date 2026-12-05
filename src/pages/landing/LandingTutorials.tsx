@@ -23,8 +23,8 @@ export function LandingTutorials() {
     <section id="tutorials" className="vm-section">
       <div className="vm-container">
         <div className="vm-section-intro vm-intro-row">
-          <div><p className="vm-eyebrow">Quick Video Guides · <span lang="hi">आसान वीडियो ट्यूटोरियल</span></p><h2>Learn VoiceMunshi in your own language.</h2></div>
-          <p>Simple Hindi walkthroughs for shop owners and billing staff. Watch, learn, and try it yourself.</p>
+          <div><p className="vm-eyebrow">Quick Video Guides · <span lang="hi">आसान वीडियो ट्यूटोरियल</span></p><h2>Learn to run your business by voice.</h2></div>
+          <p>Short Hindi walkthroughs for billing, stock and khata. Speak a task, review the details and confirm it with Munshi.</p>
         </div>
         <div className="vm-tutorial-grid">
           {tutorials.map(tutorial => (
