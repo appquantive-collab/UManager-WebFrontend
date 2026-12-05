@@ -22,6 +22,7 @@ import { WelcomePage } from "../pages/welcome/WelcomePage";
 import { DemoPage } from "../pages/welcome/DemoPage";
 import { SearchPage } from "../pages/search/SearchPage";
 import { ProtectedRoute } from "./ProtectedRoute";
+import { GuestRoute } from "./GuestRoute";
 import { AdminLayout } from "../layouts/AdminLayout";
 import { AdminLoginPage } from "../pages/admin/AdminLoginPage";
 import { AdminOverviewPage } from "../pages/admin/AdminOverviewPage";
@@ -38,9 +39,11 @@ export const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
   { path: "/welcome", element: <WelcomePage /> },
   { path: "/demo", element: <DemoPage /> },
-  { path: "/login", element: <LoginPage /> },
-  { path: "/register", element: <RegisterPage /> },
-  { path: "/forgot-password", element: <ForgotPasswordPage /> },
+  { element: <GuestRoute />, children: [
+    { path: "/login", element: <LoginPage /> },
+    { path: "/register", element: <RegisterPage /> },
+    { path: "/forgot-password", element: <ForgotPasswordPage /> },
+  ] },
   // A shop's shared catalogue: public, no sign-in.
   { path: "/c/:token", element: <PublicCataloguePage /> },
   // VoiceMunshi team console: its own sign-in and session, separate from shop logins.

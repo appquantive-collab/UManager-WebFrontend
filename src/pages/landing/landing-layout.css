@@ -25,6 +25,7 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
 .vm-landing .vm-desktop-nav a:hover, .vm-landing .vm-sign-in:hover { color: var(--vm-primary); }
 .vm-landing .vm-nav-actions { display: flex; align-items: center; gap: 18px; }
 .vm-landing .vm-sign-in { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--vm-border); border-radius: 8px; padding: 8px 12px; background: var(--vm-paper); white-space: nowrap; }
+.vm-landing .vm-dashboard-link { border-color: var(--vm-primary); background: var(--vm-primary); color: white; font-size: 14px; font-weight: 600; }
 .vm-landing .vm-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 12px 24px; border: 1px solid var(--vm-primary); border-radius: 8px; background: var(--vm-primary); color: white; text-align: center; font-size: 14px; font-weight: 600; line-height: 20px; transition: background-color 120ms ease-out; }
 .vm-landing .vm-button:hover { background: #c65326; }
 .vm-landing .vm-button-secondary { background: var(--vm-ivory); border-color: var(--vm-border); color: var(--vm-ink); }
@@ -153,6 +154,7 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
   .vm-landing .vm-footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
+  .vm-landing .vm-dashboard-link { padding-inline: 8px; font-size: 12px; }
   .vm-landing .vm-container { padding-inline: 16px; }
   .vm-landing .vm-nav { min-height: 72px; gap: 12px; }
   .vm-landing .vm-brand { gap: 8px; }
@@ -180,6 +182,7 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
   .vm-landing .vm-brand > span { font-size: 16px; }
   .vm-landing .vm-nav-actions { gap: 6px; }
   .vm-landing .vm-sign-in { padding-inline: 8px; font-size: 12px; }
+  .vm-landing .vm-dashboard-link { padding-inline: 4px; font-size: 11px; }
   .vm-landing .vm-menu-button { width: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {

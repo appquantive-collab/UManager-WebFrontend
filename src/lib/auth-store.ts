@@ -19,8 +19,9 @@ interface AuthState {
   refreshToken: string | null;
   user: AuthUser | null;
   isHydrated: boolean;
+  sessionVersion: number;
   setSession: (session: { accessToken: string; refreshToken: string; user: AuthUser }) => void;
-  setAccessToken: (accessToken: string) => void;
+  setAccessToken: (accessToken: string, refreshToken?: string) => void;
   updateUser: (patch: Partial<AuthUser>) => void;
   clearSession: () => void;
 }
@@ -47,18 +48,21 @@ function persist(state: Pick<AuthState, "accessToken" | "refreshToken" | "user">
   }
 }
 
+const initialSession = loadPersisted();
+
 export const useAuthStore = create<AuthState>((set, get) => ({
-  ...loadPersisted(),
-  isHydrated: true,
+  ...initialSession,
+  isHydrated: !initialSession.accessToken,
+  sessionVersion: 0,
   setSession: (session) => {
     rememberSignedIn();
     persist(session);
-    set({ ...session });
+    set({ ...session, isHydrated: true, sessionVersion: get().sessionVersion + 1 });
   },
-  setAccessToken: (accessToken) => {
-    const next = { accessToken, refreshToken: get().refreshToken, user: get().user };
+  setAccessToken: (accessToken, refreshToken) => {
+    const next = { accessToken, refreshToken: refreshToken ?? get().refreshToken, user: get().user };
     persist(next);
-    set({ accessToken });
+    set({ accessToken, refreshToken: next.refreshToken });
   },
   updateUser: (patch) => {
     const currentUser = get().user;
@@ -70,6 +74,18 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
   clearSession: () => {
     clearBrandStorage(localStorage, STORAGE_KEY);
-    set({ accessToken: null, refreshToken: null, user: null });
+    set({ accessToken: null, refreshToken: null, user: null, isHydrated: true, sessionVersion: get().sessionVersion + 1 });
   },
 }));
+
+/** Apply a sign-in or logout made in another tab without writing it back. */
+export function reloadStoredSession(): void {
+  const session = loadPersisted();
+  const current = useAuthStore.getState();
+  const sameAccount = Boolean(session.accessToken && current.accessToken && session.user?.userId && session.user.userId === current.user?.userId);
+  useAuthStore.setState({
+    ...session,
+    isHydrated: sameAccount ? current.isHydrated : !session.accessToken,
+    sessionVersion: current.sessionVersion + (sameAccount ? 0 : 1),
+  });
+}

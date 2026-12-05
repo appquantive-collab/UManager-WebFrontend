@@ -12,6 +12,7 @@ import { GoogleSignInButton } from "../../components/auth/GoogleSignInButton";
 import { googleSignIn, login, requestLoginOtp, verifyLoginOtp } from "../../lib/auth-api";
 import { useGoogleClientId } from "../../lib/social-auth";
 import { beginSocialSignup } from "../../lib/social-signup";
+import { afterSignInPath } from "../../lib/session";
 import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
 import { showError, showSuccess } from "../../lib/toast";
@@ -160,7 +161,7 @@ export function LoginPage() {
 
   const redirectAfterLogin = () => {
     const requested = (location.state as { from?: string })?.from;
-    const redirectTo = !requested || /^\/app\/?$/.test(requested) ? "/app/ai" : requested;
+    const redirectTo = afterSignInPath(requested);
     navigate(redirectTo, { replace: true });
   };
 
