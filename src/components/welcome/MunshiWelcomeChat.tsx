@@ -12,6 +12,7 @@ import {
   type SocialSignInResult,
 } from "../../lib/auth-api";
 import { GoogleSignInButton } from "../auth/GoogleSignInButton";
+import type { SocialSignupDetails } from "../../lib/social-signup";
 import { askMunshi } from "../../lib/munshi-api";
 import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
@@ -217,7 +218,7 @@ function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export function MunshiWelcomeChat({ onClose }: { onClose?: () => void }) {
+export function MunshiWelcomeChat({ onClose, initialSocialSignup }: { onClose?: () => void; initialSocialSignup?: SocialSignupDetails | null }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const setSession = useAuthStore((state) => state.setSession);
@@ -298,12 +299,22 @@ export function MunshiWelcomeChat({ onClose }: { onClose?: () => void }) {
     if (!splashDone || startedRef.current) return;
     startedRef.current = true;
     void (async () => {
+      if (initialSocialSignup) {
+        setMode("social");
+        signupTokenRef.current = initialSocialSignup.signupToken;
+        draftRef.current = { ...draftRef.current, name: initialSocialSignup.profile.name, email: initialSocialSignup.profile.email, password: "", language: currentLanguage() };
+        await say("welcomeChat.socialNeedsDetails", { name: initialSocialSignup.profile.name });
+        await say(fieldPromptKey.business, { name: initialSocialSignup.profile.name });
+        setStep("business");
+        setBusy(false);
+        return;
+      }
       // Language first: everything after (sign-in options, questions, voice) follows it.
       await say("welcomeChat.greeting");
       setStep("language");
       setBusy(false);
     })();
-  }, [splashDone, say]);
+  }, [splashDone, say, initialSocialSignup]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });

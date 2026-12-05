@@ -11,6 +11,7 @@ import { TextField } from "../../components/ui/TextField";
 import { GoogleSignInButton } from "../../components/auth/GoogleSignInButton";
 import { googleSignIn, login, requestLoginOtp, verifyLoginOtp } from "../../lib/auth-api";
 import { useGoogleClientId } from "../../lib/social-auth";
+import { beginSocialSignup } from "../../lib/social-signup";
 import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
 import { showError, showSuccess } from "../../lib/toast";
@@ -149,8 +150,8 @@ export function LoginPage() {
         redirectAfterLogin();
         return;
       }
-      // A Google account with no business yet: make one (the welcome chat asks the rest).
-      showError(t("auth.login.googleNoAccount"));
+      // Keep the verified identity: the welcome chat only needs business and phone.
+      beginSocialSignup(result);
       navigate("/welcome");
     } catch (err) {
       showError(err instanceof ApiError ? err.message : t("auth.login.genericError"));
