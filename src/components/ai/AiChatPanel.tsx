@@ -137,7 +137,11 @@ function AiUsageBar() {
   );
 }
 
-function RichText({ text }: { text: string }) {
+function RichText({ text, highlightAmounts = false }: { text: string; highlightAmounts?: boolean }) {
+  // Emphasize currency without interpreting reply text as HTML or changing its contents.
+  const amounts = (text: string) => highlightAmounts ? text.split(/(₹\s?-?\d[\d,]*(?:\.\d{1,2})?)/g).map((part, index) =>
+    part.startsWith("₹") ? <mark className="vm-ai-amount" key={index}>{part}</mark> : <Fragment key={index}>{part}</Fragment>
+  ) : text;
   const inline = (line: string): ReactNode[] =>
     line.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
       part.startsWith("**") && part.endsWith("**") ? (
@@ -145,7 +149,7 @@ function RichText({ text }: { text: string }) {
           {part.slice(2, -2)}
         </strong>
       ) : (
-        <Fragment key={i}>{part}</Fragment>
+        <Fragment key={i}>{amounts(part)}</Fragment>
       )
     );
 
@@ -180,7 +184,7 @@ function RichText({ text }: { text: string }) {
     if (line.trim()) blocks.push(<p key={`p${blocks.length}`}>{inline(line)}</p>);
   }
   flush();
-  return <div className="space-y-1.5">{blocks}</div>;
+  return <div className={clsx("space-y-1.5", highlightAmounts && "vm-ai-rich-text")}>{blocks}</div>;
 }
 
 function RecordingTimer({ startedAt }: { startedAt: number }) {
@@ -437,7 +441,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     messages={messages} loading={messagesQuery.isLoading} error={messagesQuery.isError} onRetry={() => { void messagesQuery.refetch(); }}
     busy={busy} pendingText={pendingText} greeting={greeting} input={input} onInput={setInput} onSend={handleSend}
     scrollRef={scrollRef} textareaRef={textareaRef} enterSends={enterSends}
-    renderAnswer={message => <><RichText text={message.content} />{message.proposedAction && <ActionCard message={message} />}{Boolean(message.steps?.length) && <WorkflowCard message={message} />}</>}
+    renderAnswer={message => <><RichText text={message.content} highlightAmounts />{message.proposedAction && <ActionCard message={message} />}{Boolean(message.steps?.length) && <WorkflowCard message={message} />}</>}
     onCopy={text => { void copy(text); }} onSpeak={message => speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })}
     speakingId={speakingId} transcribing={transcribing} recording={recorder.recording} recordingTimer={<RecordingTimer startedAt={recorder.startedAt} />}
     onCancelRecording={() => { void finishRecording(true); }} waitingForTap={waitingForTap}

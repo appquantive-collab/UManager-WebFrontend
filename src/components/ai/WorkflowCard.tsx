@@ -279,25 +279,19 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
           placeholder: step.type === "create_bill" ? t("ai.workflow.counterSale") : undefined,
         })}
         <div className="space-y-1.5">
-          <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_4rem_5rem] gap-1.5 text-xs font-medium text-text-muted">
-            <span>{t("ai.workflow.fields.item")}</span>
-            <span>{t("ai.workflow.fields.qty")}</span>
-            <span>{t("ai.workflow.fields.unit")}</span>
-            <span>{step.type === "record_purchase" ? t("ai.workflow.fields.cost") : t("ai.workflow.fields.rate")}</span>
-          </div>
           {lines.map((line, i) => (
-            <div key={i} className="grid grid-cols-[minmax(0,1fr)_4.5rem_4rem_5rem] gap-1.5">
-              <input value={line.productName} onChange={(e) => setLine(i, { productName: e.target.value })} aria-label={t("ai.workflow.fields.item")} className={inputClass} />
-              <input value={line.quantity ?? ""} onChange={(e) => setLine(i, { quantity: Number(e.target.value) })} inputMode="decimal" aria-label={t("ai.workflow.fields.qty")} className={clsx(inputClass, "tabular-nums")} />
-              <input value={line.unit ?? ""} onChange={(e) => setLine(i, { unit: e.target.value || undefined })} aria-label={t("ai.workflow.fields.unit")} className={inputClass} />
-              <input
+            <div key={i} className="vm-ai-line-fields grid grid-cols-[minmax(0,1fr)_4.5rem_4rem_5rem] gap-1.5">
+              <label className="vm-ai-line-item block min-w-0 text-xs font-medium text-text-muted"><span>{t("ai.workflow.fields.item")}</span><input value={line.productName} onChange={(e) => setLine(i, { productName: e.target.value })} aria-label={t("ai.workflow.fields.item")} className={clsx(inputClass, "mt-1")} /></label>
+              <label className="block min-w-0 text-xs font-medium text-text-muted"><span>{t("ai.workflow.fields.qty")}</span><input value={line.quantity ?? ""} onChange={(e) => setLine(i, { quantity: Number(e.target.value) })} inputMode="decimal" aria-label={t("ai.workflow.fields.qty")} className={clsx(inputClass, "mt-1 tabular-nums")} /></label>
+              <label className="block min-w-0 text-xs font-medium text-text-muted"><span>{t("ai.workflow.fields.unit")}</span><input value={line.unit ?? ""} onChange={(e) => setLine(i, { unit: e.target.value || undefined })} aria-label={t("ai.workflow.fields.unit")} className={clsx(inputClass, "mt-1")} /></label>
+              <label className="block min-w-0 text-xs font-medium text-text-muted"><span>{step.type === "record_purchase" ? t("ai.workflow.fields.cost") : t("ai.workflow.fields.rate")}</span><input
                 value={line.price ?? ""}
                 onChange={(e) => setLine(i, { price: num(e.target.value) })}
                 inputMode="decimal"
                 placeholder={t("ai.workflow.savedPrice")}
                 aria-label={t("ai.workflow.fields.rate")}
-                className={clsx(inputClass, "tabular-nums")}
-              />
+                className={clsx(inputClass, "mt-1 tabular-nums")}
+              /></label>
             </div>
           ))}
         </div>
@@ -512,20 +506,20 @@ export function WorkflowCard({ message }: { message: AiChatMessage }) {
   const replacedAll = steps.length > 0 && live.length === 0;
 
   return (
-    <div className="mt-2.5">
-      <div className="mb-2 flex items-center gap-2">
+    <div className="vm-ai-workflow mt-2.5">
+      <div className="vm-ai-workflow-heading mb-2 flex items-center gap-2">
         <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t("ai.workflow.heading")}</span>
-        <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-variant" aria-hidden="true">
+        <div className="vm-ai-workflow-progress h-1 flex-1 overflow-hidden rounded-full bg-surface-variant" role="progressbar" aria-label={t("ai.workflow.heading")} aria-valuemin={0} aria-valuemax={Math.max(1, live.length)} aria-valuenow={done}>
           <div className="h-full rounded-full bg-success transition-all duration-300" style={{ width: `${(done / Math.max(1, live.length)) * 100}%` }} />
         </div>
         <span className="text-xs font-medium tabular-nums text-text-muted">{replacedAll ? t("ai.workflow.listReplaced") : t("ai.workflow.progress", { done, total: live.length })}</span>
       </div>
-      <ol className="space-y-1.5">
+      <ol className="vm-ai-workflow-steps space-y-1.5">
         {steps.map((step, i) =>
           i === activeIndex ? (
             <ActiveStep key={step.id} message={message} step={step} index={i} total={steps.length} />
           ) : (
-            <li key={step.id} className="flex items-start gap-2.5 px-1 py-1">
+            <li key={step.id} data-status={step.status} className="vm-ai-workflow-step flex items-start gap-2.5 px-1 py-1">
               {step.status === "confirmed" ? (
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success text-white">
                   <Check size={12} strokeWidth={3} aria-hidden="true" />
@@ -538,11 +532,11 @@ export function WorkflowCard({ message }: { message: AiChatMessage }) {
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border text-[11px] font-semibold text-text-muted">{i + 1}</span>
               )}
               <div className="min-w-0 flex-1 text-sm">
-                <p className={clsx(step.status === "dismissed" ? "text-text-muted line-through" : step.status === "pending" ? "text-text-muted" : "text-text")}>
+                <p className={clsx("vm-ai-step-title", step.status === "dismissed" ? "text-text-muted line-through" : step.status === "pending" ? "text-text-muted" : "text-text")}>
                   {stepText(step)}
                 </p>
                 {step.status === "confirmed" ? (
-                  <p className="text-xs text-success">
+                  <p className="vm-ai-step-result text-xs text-success">
                     {t(`ai.workflow.done.${step.type}`)}
                     {step.resultSummary ? ` · ${step.resultSummary}` : ""}
                   </p>
@@ -555,7 +549,7 @@ export function WorkflowCard({ message }: { message: AiChatMessage }) {
           )
         )}
       </ol>
-      {activeIndex < 0 && confirmed > 0 ? <p className="mt-2 text-sm font-semibold text-success">{t("ai.workflow.allDone")}</p> : null}
+      {activeIndex < 0 && confirmed > 0 ? <p className="vm-ai-workflow-done mt-2 text-sm font-semibold text-success">{t("ai.workflow.allDone")}</p> : null}
     </div>
   );
 }

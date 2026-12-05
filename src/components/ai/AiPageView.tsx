@@ -65,14 +65,13 @@ export function AiPageView(props: AiPageViewProps) {
           })}</div>
         </section>
       </> : <>
-        <header className="vm-ai-chat-heading"><h1>Munshi AI</h1><p>{copy.subtitle}</p></header>
+        <header className="sr-only"><h1>Munshi AI</h1><p>{copy.subtitle}</p></header>
         {messages.map(message => message.role === "user" ? <div key={message._id} className="vm-ai-user"><p>{message.content}</p></div> :
           <article key={message._id} className="vm-ai-answer">
             <BrandIcon className="vm-ai-answer-avatar" />
-            <header><Sparkles size={15} aria-hidden="true" /><span>{copy.answer}</span></header>
+            <header><span className="vm-ai-answer-label"><Sparkles size={14} aria-hidden="true" /><span>{copy.answer}</span></span><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time></header>
             <div className="vm-ai-answer-body">{props.renderAnswer(message)}</div>
             <footer>
-              <time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time>
               <div>{voiceOutputSupported && <button type="button" onClick={() => props.onSpeak(message)} aria-label={t(props.speakingId === message._id ? "welcomeChat.voice.stop" : "welcomeChat.voice.replay")} aria-pressed={props.speakingId === message._id}>{props.speakingId === message._id ? <Square size={14} fill="currentColor" aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}</button>}
                 <button type="button" onClick={() => props.onCopy(message.content)} aria-label={t("ai.chat.copy")}><Copy size={16} aria-hidden="true" /></button></div>
             </footer>
