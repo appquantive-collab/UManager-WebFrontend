@@ -66,18 +66,21 @@ export function AiPageView(props: AiPageViewProps) {
         </section>
       </> : <>
         <header className="sr-only"><h1>Munshi AI</h1><p>{copy.subtitle}</p></header>
-        {messages.map(message => message.role === "user" ? <div key={message._id} className="vm-ai-user"><p>{message.content}</p></div> :
+        {messages.map(message => message.role === "user" ? <div key={message._id} className="vm-ai-user"><div className="vm-ai-user-bubble"><p>{message.content}</p><div className="vm-ai-user-meta"><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time><Check size={12} aria-hidden="true" /></div></div></div> :
           <article key={message._id} className="vm-ai-answer">
             <BrandIcon className="vm-ai-answer-avatar" />
-            <header><span className="vm-ai-answer-label"><Sparkles size={14} aria-hidden="true" /><span>{copy.answer}</span></span><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time></header>
+            <div className="vm-ai-assistant-content">
+            <header className="sr-only">{copy.answer}</header>
             <div className="vm-ai-answer-body">{props.renderAnswer(message)}</div>
             <footer>
+              <time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time>
               <div>{voiceOutputSupported && <button type="button" onClick={() => props.onSpeak(message)} aria-label={t(props.speakingId === message._id ? "welcomeChat.voice.stop" : "welcomeChat.voice.replay")} aria-pressed={props.speakingId === message._id}>{props.speakingId === message._id ? <Square size={14} fill="currentColor" aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}</button>}
                 <button type="button" onClick={() => props.onCopy(message.content)} aria-label={t("ai.chat.copy")}><Copy size={16} aria-hidden="true" /></button></div>
             </footer>
+            </div>
           </article>)}
         {props.greeting && <p className="vm-ai-return-greeting">{props.greeting}</p>}
-        {pendingText && <div className="vm-ai-user vm-ai-user--pending"><p>{pendingText}</p></div>}
+        {pendingText && <div className="vm-ai-user vm-ai-user--pending"><div className="vm-ai-user-bubble"><p>{pendingText}</p><div className="vm-ai-user-meta"><LoaderCircle size={12} className="animate-spin" aria-hidden="true" /></div></div></div>}
         {busy && <div className="vm-ai-thinking" role="status"><LoaderCircle size={17} className="animate-spin" aria-hidden="true" />{t("ai.aiChatPanel.thinking")}</div>}
         {!busy && !pendingText && (replies.length > 0 || followUps.length > 0) && <div className="vm-ai-follow-ups" aria-label={t(replies.length ? "ai.workflow.quickReplies" : "ai.chat.suggestionsLabel", { defaultValue: copy.suggestions })}>
           {(replies.length ? replies : followUps).map(text => <button key={text} type="button" onClick={() => props.onSend(text)}>{!replies.length && <Sparkles size={13} aria-hidden="true" />}{text}</button>)}

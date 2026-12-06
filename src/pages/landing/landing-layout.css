@@ -122,6 +122,11 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
 .vm-landing .vm-footer-links a:hover { color: #ffb5a1; }
 .vm-landing .vm-store-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; width: 100%; padding: 10px 16px; border: 1px solid #494642; border-radius: 8px; background: #302c27; }
 .vm-landing .vm-store-link svg { color: #f4be62; }
+.vm-landing .vm-footer-guides { padding-bottom: 28px; }
+.vm-landing .vm-footer-guides h3 { font-size: 14px; font-weight: 600; line-height: 22px; margin-bottom: 12px; }
+.vm-landing .vm-footer-guides ul { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 0; list-style: none; }
+.vm-landing .vm-footer-guides a { font-size: 14px; line-height: 22px; color: #cbc6c0; }
+.vm-landing .vm-footer-guides a:hover { color: #ffb5a1; }
 .vm-landing .vm-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #494642; font-size: 14px; color: #cbc6c0; }
 .vm-landing .vm-footer-bottom > span:last-child { display: inline-flex; align-items: center; gap: 8px; }
 /* The reference's download strip wraps before it can squeeze the hero columns. */

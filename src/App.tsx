@@ -9,6 +9,7 @@ import { SplashScreen } from "./components/SplashScreen";
 import { SiteMetadata } from "./components/SiteMetadata";
 import { VoiceFeedback } from "./components/VoiceFeedback";
 import { SessionLifecycle } from "./components/SessionLifecycle";
+import { findSeoPage } from "./lib/seo-pages";
 
 function SyncLanguageWithUser() {
   const preferredLanguage = useAuthStore((state) => state.user?.preferredLanguage);
@@ -33,7 +34,7 @@ export default function App() {
   const queryClient = useMemo(() => new QueryClient(), [sessionVersion]);
   // Website and authentication pages open directly on every device.
   // The app welcome and onboarding experience stays on its own routes.
-  const isPublicPage = ["/", "/demo", "/login", "/register", "/forgot-password"].includes(pathname) || /^\/c\//.test(pathname);
+  const isPublicPage = ["/", "/demo", "/login", "/register", "/forgot-password"].includes(pathname) || /^\/c\//.test(pathname) || Boolean(findSeoPage(pathname));
   return (
     <QueryClientProvider key={sessionVersion} client={queryClient}>
       <SessionLifecycle />

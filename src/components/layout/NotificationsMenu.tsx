@@ -6,6 +6,8 @@ import { Bell, ChevronRight, ClipboardList, PackageX, Truck, Wallet, type Lucide
 import clsx from "clsx";
 import { getDashboardSummary } from "../../lib/dashboard-api";
 import { formatCurrency } from "../../lib/format";
+import { getNotificationUnread } from "../../lib/notifications-api";
+import { useAuthStore } from "../../lib/auth-store";
 
 // The bell: real alerts from the business (orders to bill, low stock, money to
 // collect, money owed to suppliers), each leading to the page that fixes it.
@@ -25,6 +27,8 @@ export function NotificationsMenu({ variant }: { variant: "mobile" | "desktop" }
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const userId = useAuthStore(s => s.user?.userId);
+  const { data: savedUnread } = useQuery({ queryKey: ["notifications", userId, "unread"], queryFn: getNotificationUnread, refetchInterval: 30_000 });
   const { data: summary } = useQuery({ queryKey: ["dashboard-summary"], queryFn: getDashboardSummary, staleTime: 60_000 });
 
   useEffect(() => {
@@ -81,7 +85,8 @@ export function NotificationsMenu({ variant }: { variant: "mobile" | "desktop" }
       to: "/app/purchases",
     });
 
-  const count = alerts.length;
+  const count = savedUnread?.count ?? 0;
+  alerts.unshift({ key: "inbox", icon: Bell, title: t("notificationCenter.title"), detail: t("notificationCenter.unreadCount", { count }), to: "/app/notifications" });
 
   return (
     <div ref={rootRef} className="relative">

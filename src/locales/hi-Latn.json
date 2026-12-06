@@ -145,10 +145,13 @@
       "home": "Home",
       "sales": "Bikri",
       "stock": "Stock",
-      "accounts": "Hisaab"
+      "accounts": "Hisaab",
+      "khata": "Khata"
     },
     "catalogue": "Catalogue",
-    "chats": "Chats"
+    "chats": "Chats",
+    "khata": "Khata Book",
+    "recordBills": "Kachchi parchi"
   },
   "language": {
     "label": "Bhasha",
@@ -238,7 +241,8 @@
       "team": "Team",
       "activity": "Gatividhi",
       "plan": "Plan",
-      "allPlans": "Saare business"
+      "allPlans": "Saare business",
+      "privacy": "Data aur privacy"
     },
     "businessName": "Business ka naam",
     "businessType": "Business type",
@@ -344,6 +348,18 @@
     "chats": {
       "title": "Chats",
       "subtitle": "VoiceMunshi wale grahak aur supplier se baat karein"
+    },
+    "khata": {
+      "title": "Khata Book",
+      "subtitle": "Customer, supplier aur staff ka poora hisaab ek jagah."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "subtitle": "Business updates, reminders aur notification settings ek jagah."
+    },
+    "recordBills": {
+      "title": "Kachchi parchi",
+      "subtitle": "Bina GST ke bill (R-0001…), GST bills se alag"
     }
   },
   "auth": {
@@ -445,6 +461,11 @@
         "TOO_MANY_ATTEMPTS": "Bahut baar galat code daala gaya. Naya code maangein.",
         "ACCOUNT_SUSPENDED": "Yeh business account band kiya gaya hai. VoiceMunshi se sampark karein."
       }
+    },
+    "legal": {
+      "prefix": "Aage badhne par aap hamari",
+      "dataNote": "Aapka data aapka hai: encrypted, kabhi becha nahi jata, kabhi bhi delete kar sakte hain.",
+      "suffix": " se sahmat hain"
     }
   },
   "onboarding": {
@@ -1711,7 +1732,11 @@
         "update_supplier": "Supplier {{name}} badlein{{changes}}",
         "update_product": "Item {{name}} badlein{{changes}}",
         "update_staff": "Staff {{name}} badlein{{changes}}",
-        "adjust_stock": "Stock: {{name}} {{change}}"
+        "adjust_stock": "Stock: {{name}} {{change}}",
+        "request_supplier": "{{party}} se mangwayein: {{items}}",
+        "message_customer": "{{party}} ke liye message",
+        "remove_staff": "{{name}} ko staff se hatayein",
+        "remove_customer": "{{name}} ko grahak list se hatayein"
       },
       "done": {
         "create_customer": "Customer jud gaye",
@@ -1732,7 +1757,11 @@
         "update_supplier": "Supplier badal gaye",
         "update_product": "Item badal gaya",
         "update_staff": "Staff badal gaye",
-        "adjust_stock": "Stock theek ho gaya"
+        "adjust_stock": "Stock theek ho gaya",
+        "request_supplier": "Supplier ke liye order taiyaar",
+        "message_customer": "Message taiyaar",
+        "remove_staff": "Staff se hata diya",
+        "remove_customer": "Grahak hata diye"
       },
       "fields": {
         "name": "Naam",
@@ -1760,11 +1789,14 @@
         "note": "Note",
         "billNumber": "Bill no.",
         "reason": "Kyun",
-        "direction": "Jodna / nikaalna"
+        "direction": "Jodna / nikaalna",
+        "supplies": "Kya maal lete hain",
+        "message": "Message"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Itna stock nahi hai. Phir bhi bill banayein?",
-        "CREDIT_LIMIT": "Isse customer ki udhaar seema paar ho jayegi. Phir bhi bill banayein?"
+        "CREDIT_LIMIT": "Isse customer ki udhaar seema paar ho jayegi. Phir bhi bill banayein?",
+        "CUSTOMER_HAS_DUES": "Is grahak ka udhaar abhi baaki hai. Phir bhi hatana hai?"
       },
       "replaced": "Badla gaya: neeche nayi list dekhiye",
       "listReplaced": "List badal di gayi",
@@ -1782,7 +1814,48 @@
       "viewOrder": "Order dekhein",
       "view": "Dekhein",
       "openEdit": "Dekhein / badlein",
-      "edit": "Badlein"
+      "edit": "Badlein",
+      "request": {
+        "prepare": "Order taiyaar karein",
+        "whatsapp": "WhatsApp par bhejein",
+        "inApp": "App mein bhejein",
+        "sent": "{{name}} ko app mein bhej diya",
+        "openChat": "Chat kholein",
+        "noPhone": "Is supplier ka mobile nahi hai: WhatsApp mein contact chun lijiye.",
+        "sendFailed": "Bhej nahi paaye. Phir koshish kijiye.",
+        "greeting": "Namaste {{name}} ji,",
+        "ask": "Kripya yeh maal bhej dijiye:",
+        "reply": "Rate aur delivery kab tak hogi, bata dijiye.",
+        "note": "Note",
+        "askPhone": "{{name}} ka mobile number save nahi hai. Number daaliye taaki order seedha unhe bhej sakein, ya bina number ke aage badhiye.",
+        "phone": "{{name}} ka mobile",
+        "withoutPhone": "Bina number ke aage badhein",
+        "addPhone": "{{name}} ka mobile number daaliye — WhatsApp seedha unhe khulega, aur woh VoiceMunshi par hain to app mein bhi bhej payenge.",
+        "savePhone": "Number save karein"
+      },
+      "supplier": {
+        "askSupplies": "{{name}} se aap kis type ka maal lete hain? (zaroori nahi — isse Munshi ko pata rahega kisse kya mangwana hai)"
+      },
+      "bill": {
+        "before": "{{bill}} abhi: {{items}} · {{total}}",
+        "open": "Bill kholein"
+      },
+      "message": {
+        "prepare": "Message taiyaar karein",
+        "askPhone": "{{name}} ka mobile number save nahi hai. Number daaliye taaki message seedha unhe jaaye, ya bina number ke aage badhiye."
+      }
+    },
+    "chatUi": {
+      "doneEditing": "Ho gaya",
+      "setMinimum": "Set karein",
+      "currentStock": "Abhi stock",
+      "currentMinimum": "Min level",
+      "proposedMinimum": "Naya minimum",
+      "lowStock": "Kam stock",
+      "minimumStock": "Stock minimum",
+      "stockUnavailable": "Abhi ka stock load nahi hua.",
+      "copyReply": "Reply copy karein",
+      "copied": "Reply copy ho gaya"
     }
   },
   "reports": {
@@ -2201,7 +2274,9 @@
       "gstinLabel": "GSTIN (optional)",
       "gstinPlaceholder": "e.g. 09ABCDE1234F1Z5",
       "submit": "Add supplier",
-      "addError": "Supplier add nahi ho saka. Dobara try karein."
+      "addError": "Supplier add nahi ho saka. Dobara try karein.",
+      "suppliesLabel": "Inse kya maal lete hain? (zaroori nahi)",
+      "suppliesPlaceholder": "jaise lakdi, polish, ghungroo"
     },
     "hub": {
       "intro": "Jinse aap maal kharidte hain — kitna kharida aur kitna dena baaki hai.",
@@ -4126,5 +4201,282 @@
   "voiceOutput": {
     "unavailable": "Munshi ki chuni hui awaaz abhi nahi chal rahi. Dobara play karein. Jawab ka text abhi bhi dikh raha hai.",
     "limit": "Aaj ki AI voice limit poori ho gayi. Jawab ka text abhi bhi dikh raha hai."
+  },
+  "khata": {
+    "remind": "WhatsApp par payment yaad dilayein",
+    "reminderText": "Namaste {{name}}, aapke khate mein {{amount}} baaki hai. Kripya payment kar dein. Dhanyavaad.",
+    "title": "Khata Book",
+    "subtitle": "Customer, supplier aur staff ka poora hisaab ek jagah.",
+    "customer": "Customer",
+    "supplier": "Supplier",
+    "staff": "Staff",
+    "addAccount": "Khata jodein",
+    "accounts": "Khate",
+    "toReceive": "Lena hai",
+    "toPay": "Dena hai",
+    "settled": "Hisaab barabar",
+    "currentBalance": "Abhi ka balance",
+    "search": "Naam ya phone khojein",
+    "searchHistory": "Bill number, note ya payment khojein",
+    "filter": "Filter balance",
+    "sort": "Sort khatas",
+    "showDeleted": "Delete kiye khate dikhayein",
+    "noAccounts": "Abhi koi khata nahi. Naya khata jodein.",
+    "noResults": "Koi record nahi mila.",
+    "noEntries": "Abhi koi len-den nahi.",
+    "loading": "Khata khul raha hai…",
+    "selectAccount": "Khata kholein",
+    "selectHint": "Poore bill, payment aur balance dekhne ke liye koi khata chunein.",
+    "back": "Khate par wapas",
+    "memberSince": "{{date}} se khata",
+    "editAccount": "Khata badlein",
+    "deleteAccount": "Khata delete karein",
+    "restore": "Khata wapas laayein",
+    "deletedHint": "Yeh khata active list se hata diya hai. Entry jodne ke liye restore karein. Purana hisaab surakshit hai.",
+    "received": "Paise liye",
+    "given": "Paise diye",
+    "allTime": "Ab tak ka poora hisaab",
+    "youGave": "Aapne diye",
+    "youReceived": "Aapne liye",
+    "invoiced": "Kul invoice",
+    "purchased": "Kul kharidi",
+    "salaryGenerated": "Bani hui salary",
+    "documents": "{{count}} records",
+    "salaryPayments": "Kitni baar salary di",
+    "deductions": "Katauti",
+    "returned": "Bika maal wapas",
+    "newInvoice": "Invoice banayein",
+    "newPurchase": "Kharidi jodein",
+    "generateSalary": "Salary banayein",
+    "history": "Poora len-den",
+    "export": "Export statement",
+    "from": "Is tareekh se",
+    "to": "Is tareekh tak",
+    "transaction": "Transaction",
+    "date": "Date",
+    "reference": "Reference",
+    "note": "Note",
+    "method": "Payment method",
+    "debit": "Debit (+)",
+    "credit": "Credit (−)",
+    "running": "Balance",
+    "status": "Status",
+    "balanceHint": "Positive balance: unse lena hai. Negative balance: unko dena hai. Filter lagane par bhi balance mein pehle ka poora hisaab shamil hai.",
+    "opening": "Shuru ka balance",
+    "closing": "Ant ka balance",
+    "beginning": "Shuru se",
+    "today": "Aaj",
+    "recordPayment": "Bill ki payment jodein",
+    "viewDocument": "Record kholein",
+    "paySalary": "Salary dein",
+    "confirmPayment": "Salary dena confirm karein",
+    "edit": "Badlein",
+    "delete": "Delete karein",
+    "loadMore": "Aur dikhayein",
+    "saved": "Khata save ho gaya",
+    "error": "Khata nahi khul saka. Phir koshish karein.",
+    "retry": "Phir koshish karein",
+    "noAccess": "Is khate ki permission nahi hai.",
+    "deleteEntry": "Entry delete karein",
+    "deleteAccountHint": "Khata active list se hatayein? Saare bills, kharidi, salary aur entries surakshit rahenge. “Delete kiye khate dikhayein” se wapas la sakte hain. Baaki lena-dena ab bhi chukana hoga.",
+    "deleteEntryHint": "Yeh manual entry delete karein? Balance dobara joda jayega. Asli bills aur payments surakshit rahenge.",
+    "name": "Naam",
+    "phone": "Phone (zaroori nahi)",
+    "role": "Staff role",
+    "payType": "Pay type",
+    "monthly": "Monthly salary",
+    "daily": "Daily wage",
+    "rate": "Salary / mazdoori (₹)",
+    "save": "Save karein",
+    "linkHint": "Purane customer, supplier aur staff ke khate apne aap dikhte hain.",
+    "addEntry": "Entry jodein",
+    "editEntry": "Entry badlein",
+    "amount": "Raashi (₹)",
+    "manualHint": "Alag len-den ya advance ke liye. Pehle se bane bill, kharidi ya salary ki payment usi record ko kholkar jodein. Ek payment do baar na jodein. Purane udhaar ke liye balance adjustment chunein.",
+    "gaveHint": "Isse unse lena badhega, ya unko dena kam hoga.",
+    "receivedHint": "Isse unse lena kam hoga, ya unko dena badhega.",
+    "month": "Salary ka mahina",
+    "salaryHint": "Salary saved rate aur attendance se banegi. Har mahine ek baar banayein, phir payment karein.",
+    "filters": {
+      "all": "Saare khate",
+      "receive": "Lena hai",
+      "pay": "Dena hai",
+      "settled": "Barabar"
+    },
+    "sorts": {
+      "recent": "Naya len-den",
+      "balance": "Sabse zyada balance",
+      "name": "Naam"
+    },
+    "types": {
+      "all": "Saara len-den",
+      "invoice": "Invoice",
+      "purchase": "Kharidi",
+      "salary": "Salary",
+      "payment": "Payment",
+      "return": "Maal wapas",
+      "refund": "Paise wapas",
+      "order": "Order",
+      "manual": "Manual entry"
+    },
+    "methods": {
+      "cash": "Cash",
+      "upi": "UPI",
+      "bank_transfer": "Bank transfer",
+      "cheque": "Cheque",
+      "other": "Other",
+      "credit": "Credit",
+      "credit_note": "Credit note"
+    },
+    "statuses": {
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "partial": "Part paid",
+      "cancelled": "Cancelled",
+      "active": "Active",
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "fulfilled": "Fulfilled",
+      "completed": "Completed",
+      "partially_fulfilled": "Kuch poora hua"
+    },
+    "purpose": "Entry ka prakaar",
+    "cashEntry": "Paise ka len-den",
+    "adjustment": "Purana udhaar / balance adjustment",
+    "gross": "Kul salary",
+    "attendance": "Attendance",
+    "present": "Poore din",
+    "halfDays": "Aadhe din",
+    "absent": "Gair-haazir",
+    "leave": "Chhutti"
+  },
+  "notificationCenter": {
+    "title": "Notifications",
+    "intro": "Business updates, reminders aur notification settings ek jagah.",
+    "all": "Sabhi",
+    "unread": "Unread",
+    "settings": "Settings",
+    "unreadCount": "{{count}} unread",
+    "readAll": "Sab padh liye",
+    "empty": "Sab dekh liya",
+    "emptyHint": "Naye message, payment aur business alerts yahan dikhenge.",
+    "loadMore": "Aur dikhayein",
+    "push": "Mobile push notifications",
+    "pushEnabled": "Push notifications chalu rakhein",
+    "pushHint": "Is account ke sab devices par lagu. Mobile mein notification permission bhi chahiye.",
+    "pushSetup": "Mobile push abhi chalu nahi hai. Inbox abhi bhi dekh sakte hain.",
+    "enableDevice": "Is device par chalu karein",
+    "permissionRequired": "Pehle is device par notification permission dein.",
+    "email": "Email notifications",
+    "emailEnabled": "Business updates email par bhejein",
+    "emailHint": "Updates profile wale email par aayenge. Yahin se kabhi bhi band kar sakte hain.",
+    "emailSetup": "Email delivery abhi chalu nahi hai. Aapki pasand agle alerts ke liye save hai.",
+    "emailMissing": "Email paane ke liye profile mein sahi email jodein.",
+    "editProfile": "Profile badlein",
+    "categories": "Kaunse alerts chahiye",
+    "category": {
+      "chat": "Chat messages",
+      "payments": "Payments aur overdue bills",
+      "inventory": "Kam stock aur inventory",
+      "payroll": "Salary payments"
+    },
+    "sendReminder": "Email / app par hisaab yaad dilayein",
+    "reminderPreview": "Reminder check karein",
+    "reminderHint": "Bhejne se pehle naam, balance aur message check karein. Ek khate ko roz ek reminder. Supplier ka message asli lena-dena ke hisaab se banega.",
+    "queued": "Reminder queue ho gaya. Delivery abhi confirm nahi hai.",
+    "alreadyQueued": "Is khate ka reminder aaj pehle hi queue ho chuka hai.",
+    "deliveryStatus": "Email / app ka status",
+    "emailChannel": "Saved email par bhejein",
+    "appChannel": "Unke connected business ko app par batayein",
+    "appUnavailable": "App reminder tab milega jab dono businesses chat connection accept kar chuke hon.",
+    "contactEmail": "Contact ka email (zaroori nahi)",
+    "contactEmailMissing": "Email reminder ke liye Khata badlein mein sahi email jodein.",
+    "confirmSend": "Confirm karke reminder queue karein",
+    "status": {
+      "pending": "Queue mein",
+      "sending": "Bhej rahe hain",
+      "sent": "Bhejne ke liye accept hua",
+      "skipped": "Nahi bheja",
+      "failed": "Bhej nahi sake",
+      "uncertain": "Delivery check karni hai"
+    }
+  },
+  "recordBills": {
+    "intro": "Kachchi parchi (bina GST ke bill) ke apne number hote hain, R-0001, R-0002…, taaki GST bills ke number bina toote chalte rahein. Bill chun ke unka GST bill banaiye, ya ek saath hataiye.",
+    "summary": {
+      "count": "Kachchi parchi",
+      "countDetail": "{{count}} cancel huye",
+      "total": "Kul bikri",
+      "totalDetail": "Chalu parchiyon ki",
+      "due": "Aana baaki",
+      "dueDetail": "{{count}} parchi poori jama nahi"
+    },
+    "search": "Bill number ya grahak",
+    "filter": {
+      "all": "Sab",
+      "due": "Paise aana baaki",
+      "cancelled": "Cancel"
+    },
+    "selected": "{{count}} chune · {{total}}",
+    "clear": "Hatayein",
+    "convert": "GST bill banayein ({{count}})",
+    "delete": "Delete karein ({{count}})",
+    "selectAll": "Dikh rahi saari {{count}} chunein",
+    "pick": "{{number}} chunein",
+    "items": "{{count}} cheezein",
+    "dueAmount": "{{amount}} aana baaki",
+    "paid": "Poora jama",
+    "empty": {
+      "title": "Abhi koi kachchi parchi nahi",
+      "body": "'Kachchi parchi' (bina GST) se bane bill yahan apne R- number ke saath dikhenge.",
+      "noMatch": "Is khoj se koi parchi nahi mili."
+    },
+    "deleted": "{{count}} kachchi parchi delete ho gayi",
+    "converted": "{{count}} parchi ab GST bill ban gayi",
+    "convertFailed": "{{count}} parchi ka GST bill nahi ban paaya",
+    "failed": "Nahi ho paaya. Phir koshish kijiye.",
+    "deleteTitle": "{{count}} kachchi parchi delete karein?",
+    "warning": {
+      "title": "In bills se jo kuch bana tha, sab hat jayega:",
+      "khata": "Grahak khata ki entries ({{parties}} grahak): bill ki rakam, udhaar aur wapsi.",
+      "payments": "In par mile paise ({{amount}}) khata aur rokad bahi se hat jayenge.",
+      "supplier": "Supplier khata: in bikri bills se supplier ki koi entry nahi bani thi, isliye wahan kuch nahi badlega.",
+      "stock": "Maal wapas stock mein aa jayega.",
+      "orders": "Jin orders se yeh bill bane the, woh phir khul jayenge.",
+      "forever": "Yeh wapas nahi hoga. Zaroorat ho (jaise tax ke record ke liye) to pehle copy rakh lijiye.",
+      "understand": "Mujhe pata hai ki yeh {{count}} bill aur unki khata entries hamesha ke liye delete ho jayengi."
+    },
+    "convertTitle": "{{count}} kachchi parchi ka GST bill banayein?",
+    "convertInfo": {
+      "number": "Har ek ko GST series ka agla number milega (R- number band ho jayega).",
+      "gst": "Har cheez par uski save GST dar se GST judega, isliye bill ki rakam tax jitni badh jayegi.",
+      "khata": "Grahak ke khate mein nayi rakam dikhegi; jo paise mil chuke hain woh waise hi rahenge."
+    }
+  },
+  "privacy": {
+    "title": "Aapka data, aapke haath mein",
+    "body": "VoiceMunshi aapke business ke data ke saath kya karta hai, Bharat ke Digital Personal Data Protection Act, 2023 ke hisaab se.",
+    "points": {
+      "yours": "Aapke bill, khata, stock, grahak aur staff ki jaankari aapka apna data hai. Hum use sirf aapke liye VoiceMunshi chalane ke liye rakhte hain.",
+      "noMonitoring": "Hum aapka business data na padhte hain, na dekhte hain, na bechte hain, na kisi ko dete hain, aur na AI sikhane mein lagate hain.",
+      "encrypted": "Saara data encrypted hai: aate-jaate (HTTPS) bhi aur jahan rakha hai wahan bhi.",
+      "marketing": "Marketing ke liye sirf aapka email aur mobile number use hota hai. Band karna ho to kabhi bhi likh dijiye.",
+      "delete": "Aap koi bhi record, ya poora account saare data ke saath, jab chahein delete kar sakte hain."
+    },
+    "grievance": "Shikayat adhikari: namaste@voicemunshi.in",
+    "deleteTitle": "Account aur saara data delete karein",
+    "deleteBody": "Yeh business aur iska sab kuch hamesha ke liye hat jayega: bill, khata, stock, grahak, supplier, staff, chat, Munshi ki baatein, photo aur saare staff login. Wapas nahi aayega.",
+    "deleteButton": "Account delete karein…",
+    "ownerOnly": "Account sirf business ke maalik delete kar sakte hain.",
+    "confirmTitle": "Account hamesha ke liye delete karein?",
+    "confirmWhat": "Isse business aur uska SAARA data hat jayega:",
+    "confirmList": "har bill (GST aur kachchi), khata entry, payment, stock entry, item, grahak, supplier, staff record, haaziri, chat, Munshi ki baatein, photo, aur is business ke saare login.",
+    "confirmForever": "Koi bhi, VoiceMunshi bhi, ise wapas nahi la sakta.",
+    "confirmDownload": "Jo bill aur report rakhne zaroori hain (jaise GST record), unhe delete karne se pehle download kar lijiye.",
+    "typeName": "Pakka karne ke liye business ka naam likhiye: {{name}}",
+    "understand": "Mujhe pata hai ki account aur saara data hamesha ke liye delete ho jayega aur wapas nahi aayega.",
+    "deleteForever": "Hamesha ke liye delete karein",
+    "deleted": "Aapka account aur saara data delete ho gaya.",
+    "deleteFailed": "Account delete nahi ho paaya. Phir koshish kijiye."
   }
 }

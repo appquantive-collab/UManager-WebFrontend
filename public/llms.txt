@@ -1,0 +1,31 @@
+# VoiceMunshi
+
+> VoiceMunshi (voicemunshi.com) is India's voice-first AI Munshi app for shops, retailers, wholesalers, distributors and mandi traders. Its AI assistant, Munshi AI, lets owners keep their hisaab by voice ("awaz se hisaab") in Hindi, Hinglish or English: create GST and non-GST bills, keep customer khata and udhaar, record purchases, payments and expenses, update stock, mark staff attendance, and ask business questions that Munshi answers in text and aloud.
+
+Also known as: Voice Munshi, Munshi AI, AI Munshi, वॉइस मुंशी. Tagline: "Aap boliye. Munshi sambhale."
+
+## How it works
+
+- Tap the mic and speak a task in your own words, e.g. "Ramesh Traders ke naam 40 bori cheeni ka bill bana do."
+- Munshi AI prepares the bill or entry. Nothing is saved yet.
+- Review it, correct anything by voice or on screen, then say "haan" (yes) to confirm.
+- Confirmed bills update stock and the customer's khata; bill PDFs can be shared on WhatsApp.
+- Ask questions such as "Aaj kitni bikri hui?" or "Kiska udhaar sabse zyada baaki hai?" and hear the answer aloud.
+
+## Key facts
+
+- Languages: Hindi, Hinglish (Roman Hindi) and English, mixed freely.
+- Voice tasks: bills, orders, bill edits and cancellations, order-to-bill, purchases, payments received, supplier payments, expenses, stock adjustments, products, customers, suppliers, staff, attendance.
+- Devices: runs in the browser on Android phones, iPhones, tablets and computers; can be added to the home screen.
+- Try it: the home page demo answers ten free questions about a sample shop without sign-in. New accounts get a free business trial.
+- Plans (December 2026, INR): Dukaan Basic from ₹999/month and Vyapar Pro from ₹2,999/month, with discounts on quarterly and yearly billing; Mandi & Wholesale setups on request. Current prices: https://voicemunshi.com/#pricing
+- Contact: namaste@voicemunshi.in
+
+## Pages
+
+- [VoiceMunshi home](https://voicemunshi.com/): overview, features, demo, pricing and FAQ
+- [Voice Billing App](https://voicemunshi.com/voice-billing-app): how to create GST and non-GST bills by voice, with examples
+- [Awaz Se Hisaab](https://voicemunshi.com/awaz-se-hisaab): keeping your hisaab-kitab by voice, in Hinglish
+- [Munshi AI – AI Munshi App](https://voicemunshi.com/munshi-ai): what Munshi AI is and what it can do
+- [Suno Munshi Ji – Voice Commands](https://voicemunshi.com/suno-munshi-ji): example voice commands for every task
+- [Bolo Munshi Ji – Ask by Voice](https://voicemunshi.com/bolo-munshi-ji): business questions Munshi answers aloud

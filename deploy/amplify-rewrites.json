@@ -1,5 +1,30 @@
 [
   {
+    "source": "/voice-billing-app",
+    "target": "/voice-billing-app.html",
+    "status": "200"
+  },
+  {
+    "source": "/awaz-se-hisaab",
+    "target": "/awaz-se-hisaab.html",
+    "status": "200"
+  },
+  {
+    "source": "/munshi-ai",
+    "target": "/munshi-ai.html",
+    "status": "200"
+  },
+  {
+    "source": "/suno-munshi-ji",
+    "target": "/suno-munshi-ji.html",
+    "status": "200"
+  },
+  {
+    "source": "/bolo-munshi-ji",
+    "target": "/bolo-munshi-ji.html",
+    "status": "200"
+  },
+  {
     "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|jpeg|js|mjs|png|txt|svg|woff|woff2|ttf|eot|map|json|webp|avif|webmanifest|pdf|mp3|mp4|wav|webm|ogg|xml|csv|xlsx|wasm)$)([^.]+$)/>",
     "target": "/index.html",
     "status": "200"

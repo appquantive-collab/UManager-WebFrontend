@@ -13,16 +13,18 @@ export function LandingNav({ appControls, onAppMenuClick }: { appControls?: Reac
   const checking = Boolean(token) && !checked;
   const location = useLocation();
   useEffect(() => setOpen(false), [location]);
+  // Section links point at the home page when shown on a keyword page.
+  const base = location.pathname === "/" ? "" : "/";
 
   return (
     <header className="vm-header">
       <div className="vm-container vm-nav">
-        <a href={onAppMenuClick ? "/" : "#top"} className="vm-brand" aria-label="VoiceMunshi home" onClick={() => setOpen(false)}>
+        <a href={onAppMenuClick || base ? "/" : "#top"} className="vm-brand" aria-label="VoiceMunshi home" onClick={() => setOpen(false)}>
           <img src="/logo-192.png" alt="" width="44" height="44" />
           <span>Voice<span>Munshi</span></span>
         </a>
         {!onAppMenuClick && <nav aria-label="Primary navigation" className="vm-desktop-nav">
-          {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          {links.map(([label, href]) => <a key={href} href={base + href}>{label}</a>)}
         </nav>}
         <div className="vm-nav-actions">
           {onAppMenuClick ? <>
@@ -37,7 +39,7 @@ export function LandingNav({ appControls, onAppMenuClick }: { appControls?: Reac
       </div>
       {open && (
         <nav id="vm-mobile-nav" className="vm-mobile-nav vm-container" aria-label="Mobile navigation" onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}>
-          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+          {links.map(([label, href]) => <a key={href} href={base + href} onClick={() => setOpen(false)}>{label}</a>)}
           {checking ? <span role="status">Checking session…</span> : <Link to={signedIn ? "/app" : "/login"} onClick={() => setOpen(false)}>{signedIn ? "Go to Dashboard" : "Sign In"}</Link>}
           {!token && <Link to="/register" className="vm-button" onClick={() => setOpen(false)}>Start Free Trial</Link>}
         </nav>

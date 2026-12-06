@@ -145,10 +145,13 @@
       "home": "Home",
       "sales": "Sales",
       "stock": "Stock",
-      "accounts": "Accounts"
+      "accounts": "Accounts",
+      "khata": "Khata"
     },
     "catalogue": "Catalogue",
-    "chats": "Chats"
+    "chats": "Chats",
+    "khata": "Khata Book",
+    "recordBills": "Record bills"
   },
   "language": {
     "label": "Language",
@@ -238,7 +241,8 @@
       "team": "Team",
       "activity": "Activity",
       "plan": "Plan",
-      "allPlans": "All businesses"
+      "allPlans": "All businesses",
+      "privacy": "Data & privacy"
     },
     "businessName": "Business name",
     "businessType": "Business type",
@@ -344,6 +348,18 @@
     "chats": {
       "title": "Chats",
       "subtitle": "Talk to customers and suppliers who use VoiceMunshi"
+    },
+    "khata": {
+      "title": "Khata Book",
+      "subtitle": "Customers, suppliers and staff. Every bill, payment and balance, together."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "subtitle": "Business updates, reminders and delivery preferences in one place."
+    },
+    "recordBills": {
+      "title": "Record bills",
+      "subtitle": "Simple bills (R-0001…) kept apart from GST invoices"
     }
   },
   "auth": {
@@ -445,6 +461,11 @@
         "TOO_MANY_ATTEMPTS": "Too many wrong attempts. Please request a new code.",
         "ACCOUNT_SUSPENDED": "This business account is suspended. Please contact VoiceMunshi."
       }
+    },
+    "legal": {
+      "prefix": "By continuing, you agree to our",
+      "dataNote": "Your data is yours: encrypted, never sold, deletable any time.",
+      "suffix": ""
     }
   },
   "onboarding": {
@@ -1711,7 +1732,11 @@
         "update_supplier": "Change supplier {{name}}{{changes}}",
         "update_product": "Change item {{name}}{{changes}}",
         "update_staff": "Change staff {{name}}{{changes}}",
-        "adjust_stock": "Stock: {{name}} {{change}}"
+        "adjust_stock": "Stock: {{name}} {{change}}",
+        "request_supplier": "Ask {{party}} to send: {{items}}",
+        "message_customer": "Message for {{party}}",
+        "remove_staff": "Remove {{name}} from staff",
+        "remove_customer": "Remove {{name}} from customers"
       },
       "done": {
         "create_customer": "Customer added",
@@ -1732,7 +1757,11 @@
         "update_supplier": "Supplier changed",
         "update_product": "Item changed",
         "update_staff": "Staff changed",
-        "adjust_stock": "Stock fixed"
+        "adjust_stock": "Stock fixed",
+        "request_supplier": "Request ready for the supplier",
+        "message_customer": "Message ready",
+        "remove_staff": "Removed from staff",
+        "remove_customer": "Customer removed"
       },
       "fields": {
         "name": "Name",
@@ -1760,11 +1789,14 @@
         "note": "Note",
         "billNumber": "Bill no.",
         "reason": "Reason",
-        "direction": "In / out"
+        "direction": "In / out",
+        "supplies": "Buy from them",
+        "message": "Message"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
-        "CREDIT_LIMIT": "This takes the customer over their credit limit. Make the bill anyway?"
+        "CREDIT_LIMIT": "This takes the customer over their credit limit. Make the bill anyway?",
+        "CUSTOMER_HAS_DUES": "This customer still owes money. Remove them anyway?"
       },
       "replaced": "Changed: see the new list below",
       "listReplaced": "List changed",
@@ -1782,7 +1814,48 @@
       "viewOrder": "View order",
       "view": "View",
       "openEdit": "View / change",
-      "edit": "Change"
+      "edit": "Change",
+      "request": {
+        "prepare": "Make request",
+        "whatsapp": "Send on WhatsApp",
+        "inApp": "Send in app",
+        "sent": "Sent to {{name}} in the app",
+        "openChat": "Open chat",
+        "noPhone": "No mobile saved for this supplier: choose the contact in WhatsApp.",
+        "sendFailed": "Couldn't send. Try again.",
+        "greeting": "Hello {{name}},",
+        "ask": "Please send these items:",
+        "reply": "Please confirm the rate and when you can deliver.",
+        "note": "Note",
+        "askPhone": "{{name}}'s mobile number isn't saved. Add it to send the request straight to them, or continue without it.",
+        "phone": "{{name}}'s mobile",
+        "withoutPhone": "Continue without number",
+        "addPhone": "Add {{name}}'s mobile number — WhatsApp will open straight to them, and you can send in the app if they're on VoiceMunshi.",
+        "savePhone": "Save number"
+      },
+      "supplier": {
+        "askSupplies": "What do you buy from {{name}}? (optional — helps Munshi know whom to ask for what)"
+      },
+      "bill": {
+        "before": "{{bill}} now: {{items}} · {{total}}",
+        "open": "Open bill"
+      },
+      "message": {
+        "prepare": "Get message ready",
+        "askPhone": "{{name}}'s mobile number isn't saved. Add it so the message goes straight to them, or go on without it."
+      }
+    },
+    "chatUi": {
+      "doneEditing": "Done",
+      "setMinimum": "Set minimum",
+      "currentStock": "In stock",
+      "currentMinimum": "Min level",
+      "proposedMinimum": "New minimum",
+      "lowStock": "Low stock",
+      "minimumStock": "Stock minimum",
+      "stockUnavailable": "Current stock could not be loaded.",
+      "copyReply": "Copy reply",
+      "copied": "Reply copied"
     }
   },
   "reports": {
@@ -2201,7 +2274,9 @@
       "gstinLabel": "GSTIN (optional)",
       "gstinPlaceholder": "e.g. 09ABCDE1234F1Z5",
       "submit": "Add supplier",
-      "addError": "Could not add supplier. Please try again."
+      "addError": "Could not add supplier. Please try again.",
+      "suppliesLabel": "What do you buy from them? (optional)",
+      "suppliesPlaceholder": "e.g. wood, polish, ghungroo"
     },
     "hub": {
       "intro": "Everyone you buy stock from — how much you've bought and how much you still owe.",
@@ -4252,5 +4327,282 @@
   "voiceOutput": {
     "unavailable": "Munshi's selected voice is unavailable. Please retry playback. Your reply text is still available.",
     "limit": "Today's AI voice allowance is used up. Your reply text is still available."
+  },
+  "khata": {
+    "remind": "WhatsApp payment reminder",
+    "reminderText": "Hello {{name}}, your outstanding khata balance is {{amount}}. Please arrange payment. Thank you.",
+    "title": "Khata Book",
+    "subtitle": "Customers, suppliers and staff. Every bill, payment and balance, together.",
+    "customer": "Customers",
+    "supplier": "Suppliers",
+    "staff": "Staff",
+    "addAccount": "Add khata",
+    "accounts": "Khatas",
+    "toReceive": "You will receive",
+    "toPay": "You will pay",
+    "settled": "Settled",
+    "currentBalance": "Current balance",
+    "search": "Search name or phone",
+    "searchHistory": "Search reference, note or payment method",
+    "filter": "Filter balance",
+    "sort": "Sort khatas",
+    "showDeleted": "Show deleted khatas",
+    "noAccounts": "No khatas yet. Add a khata to get started.",
+    "noResults": "No matching records.",
+    "noEntries": "No transactions yet.",
+    "loading": "Loading khata…",
+    "selectAccount": "Open a khata",
+    "selectHint": "Select a person to see their complete history, bills, payments and running balance.",
+    "back": "Back to khatas",
+    "memberSince": "Khata since {{date}}",
+    "editAccount": "Edit khata",
+    "deleteAccount": "Delete khata",
+    "restore": "Restore khata",
+    "deletedHint": "This khata is deleted from your active list. Restore it to add entries. Its history is preserved.",
+    "received": "Money received",
+    "given": "Money given",
+    "allTime": "All time",
+    "youGave": "You gave",
+    "youReceived": "You received",
+    "invoiced": "Total invoiced",
+    "purchased": "Total purchased",
+    "salaryGenerated": "Salary generated",
+    "documents": "{{count}} records",
+    "salaryPayments": "Salary payments made",
+    "deductions": "Deductions",
+    "returned": "Sales returns",
+    "newInvoice": "Create invoice",
+    "newPurchase": "Record purchase",
+    "generateSalary": "Generate salary",
+    "history": "Complete history",
+    "export": "Export statement",
+    "from": "From date",
+    "to": "To date",
+    "transaction": "Transaction",
+    "date": "Date",
+    "reference": "Reference",
+    "note": "Note",
+    "method": "Payment method",
+    "debit": "Debit (+)",
+    "credit": "Credit (−)",
+    "running": "Balance",
+    "status": "Status",
+    "balanceHint": "Positive balance: they owe you. Negative balance: you owe them. Running balances include earlier history, even when filtered.",
+    "opening": "Opening balance",
+    "closing": "Closing balance",
+    "beginning": "Beginning",
+    "today": "Today",
+    "recordPayment": "Record bill payment",
+    "viewDocument": "Open document",
+    "paySalary": "Pay salary",
+    "confirmPayment": "Confirm salary paid",
+    "edit": "Edit",
+    "delete": "Delete",
+    "loadMore": "Load more",
+    "saved": "Khata saved",
+    "error": "Could not load khata. Please try again.",
+    "retry": "Retry",
+    "noAccess": "You do not have access to this khata.",
+    "deleteEntry": "Delete entry",
+    "deleteAccountHint": "Remove this khata from the active list? All invoices, purchases, salary records and entries remain saved. You can restore it from “Show deleted khatas”. Any outstanding balance still remains payable.",
+    "deleteEntryHint": "Delete this manual entry? The running balance will be recalculated. Original bills and payments remain saved.",
+    "name": "Name",
+    "phone": "Phone (optional)",
+    "role": "Staff role",
+    "payType": "Pay type",
+    "monthly": "Monthly salary",
+    "daily": "Daily wage",
+    "rate": "Pay rate (₹)",
+    "save": "Save",
+    "linkHint": "Existing customers, suppliers and staff already appear automatically.",
+    "addEntry": "Add entry",
+    "editEntry": "Edit entry",
+    "amount": "Amount (₹)",
+    "manualHint": "For separate cash entries or advances. To pay an existing invoice, purchase or salary, open that record and record its payment there. Do not enter the same payment twice. For older dues, choose balance adjustment.",
+    "gaveHint": "This increases the amount they owe you, or reduces what you owe them.",
+    "receivedHint": "This reduces the amount they owe you, or increases what you owe them.",
+    "month": "Salary month",
+    "salaryHint": "Salary uses the saved pay rate and attendance. Generate once per month, then record the payment.",
+    "filters": {
+      "all": "All balances",
+      "receive": "To receive",
+      "pay": "To pay",
+      "settled": "Settled"
+    },
+    "sorts": {
+      "recent": "Recent activity",
+      "balance": "Highest balance",
+      "name": "Name"
+    },
+    "types": {
+      "all": "All transactions",
+      "invoice": "Invoice",
+      "purchase": "Purchase",
+      "salary": "Salary",
+      "payment": "Payment",
+      "return": "Sales return",
+      "refund": "Refund",
+      "order": "Order",
+      "manual": "Manual entry"
+    },
+    "methods": {
+      "cash": "Cash",
+      "upi": "UPI",
+      "bank_transfer": "Bank transfer",
+      "cheque": "Cheque",
+      "other": "Other",
+      "credit": "Credit",
+      "credit_note": "Credit note"
+    },
+    "statuses": {
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "partial": "Part paid",
+      "cancelled": "Cancelled",
+      "active": "Active",
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "fulfilled": "Fulfilled",
+      "completed": "Completed",
+      "partially_fulfilled": "Part fulfilled"
+    },
+    "purpose": "Entry type",
+    "cashEntry": "Money transaction",
+    "adjustment": "Opening dues / balance adjustment",
+    "gross": "Gross salary",
+    "attendance": "Attendance",
+    "present": "Full days",
+    "halfDays": "Half days",
+    "absent": "Absent",
+    "leave": "Leave"
+  },
+  "notificationCenter": {
+    "title": "Notifications",
+    "intro": "Business updates, reminders and delivery preferences in one place.",
+    "all": "All",
+    "unread": "Unread",
+    "settings": "Settings",
+    "unreadCount": "{{count}} unread",
+    "readAll": "Mark all read",
+    "empty": "You are all caught up",
+    "emptyHint": "New messages, payments and business alerts will appear here.",
+    "loadMore": "Load more",
+    "push": "Mobile push notifications",
+    "pushEnabled": "Allow push notifications",
+    "pushHint": "Applies to this account across devices. The mobile app also needs notification permission.",
+    "pushSetup": "Mobile push notifications are not enabled yet. You can still use your inbox.",
+    "enableDevice": "Enable on this device",
+    "permissionRequired": "Allow notifications on this device first.",
+    "email": "Email notifications",
+    "emailEnabled": "Email me business updates",
+    "emailHint": "Updates go to your profile email. You can turn them off here at any time.",
+    "emailSetup": "Email delivery is not enabled yet. Your preference is saved for future alerts.",
+    "emailMissing": "Add a real email address to your profile to receive emails.",
+    "editProfile": "Edit profile",
+    "categories": "What you receive",
+    "category": {
+      "chat": "Chat messages",
+      "payments": "Payments and overdue invoices",
+      "inventory": "Low stock and inventory",
+      "payroll": "Salary payments"
+    },
+    "sendReminder": "Email / app account reminder",
+    "reminderPreview": "Review account reminder",
+    "reminderHint": "Review the recipient, balance and message before confirming. One reminder per account per Indian business day. Supplier messages follow the actual account direction.",
+    "queued": "Reminder queued. This is not a delivery receipt.",
+    "alreadyQueued": "A reminder was already queued for this account today.",
+    "deliveryStatus": "Email / app queue status",
+    "emailChannel": "Send to saved email address",
+    "appChannel": "Notify their connected business in the app",
+    "appUnavailable": "App reminders are available after both businesses have accepted their chat connection.",
+    "contactEmail": "Contact email (optional)",
+    "contactEmailMissing": "Add a valid contact email in Edit khata to send an email reminder.",
+    "confirmSend": "Confirm and queue reminder",
+    "status": {
+      "pending": "Queued",
+      "sending": "Sending",
+      "sent": "Accepted for sending",
+      "skipped": "Not sent",
+      "failed": "Failed",
+      "uncertain": "Delivery needs checking"
+    }
+  },
+  "recordBills": {
+    "intro": "Record bills (simple bills, no GST) have their own numbers, R-0001, R-0002…, so your GST invoice numbers stay in an unbroken series. Pick bills to make them GST bills, or to delete them.",
+    "summary": {
+      "count": "Record bills",
+      "countDetail": "{{count}} cancelled",
+      "total": "Billed",
+      "totalDetail": "Active record bills",
+      "due": "Still to come",
+      "dueDetail": "{{count}} bills not fully paid"
+    },
+    "search": "Bill number or customer",
+    "filter": {
+      "all": "All",
+      "due": "Money to come",
+      "cancelled": "Cancelled"
+    },
+    "selected": "{{count}} selected · {{total}}",
+    "clear": "Clear",
+    "convert": "Make GST bill ({{count}})",
+    "delete": "Delete ({{count}})",
+    "selectAll": "Select all {{count}} shown",
+    "pick": "Select {{number}}",
+    "items": "{{count}} items",
+    "dueAmount": "{{amount}} to come",
+    "paid": "Paid",
+    "empty": {
+      "title": "No record bills yet",
+      "body": "Bills made as 'Record bill' (no GST) show here with their own R- numbers.",
+      "noMatch": "No record bill matches this search."
+    },
+    "deleted": "{{count}} record bills deleted",
+    "converted": "{{count}} bills are now GST bills",
+    "convertFailed": "{{count}} bills could not be made GST bills",
+    "failed": "That didn't work. Please try again.",
+    "deleteTitle": "Delete {{count}} record bills?",
+    "warning": {
+      "title": "Everything these bills made goes with them:",
+      "khata": "Their entries in customer khata ({{parties}} customers): the bill amount, udhaar and returns.",
+      "payments": "Money received on them ({{amount}}) leaves the khata and the cash book.",
+      "supplier": "Supplier khata: these sale bills made no supplier entries, so nothing changes there.",
+      "stock": "The items go back into stock.",
+      "orders": "Orders they were made from open again.",
+      "forever": "This can't be undone. Keep a copy first if you need these bills (e.g. for tax records).",
+      "understand": "I understand that these {{count}} bills and their khata entries will be deleted for ever."
+    },
+    "convertTitle": "Make {{count}} record bills into GST bills?",
+    "convertInfo": {
+      "number": "Each gets the next number in your GST series (the R- number is no longer used).",
+      "gst": "GST is added on each item at its saved GST rate, so the bill total goes up by the tax.",
+      "khata": "The customer's khata shows the new total; money already received stays."
+    }
+  },
+  "privacy": {
+    "title": "Your data, your control",
+    "body": "How VoiceMunshi treats your business's data, under India's Digital Personal Data Protection Act, 2023.",
+    "points": {
+      "yours": "Your bills, khata, stock, customers' and staff's details are your own data. We store them only to run VoiceMunshi for you.",
+      "noMonitoring": "We don't read, monitor, sell or share your business data, and we don't use it to train AI.",
+      "encrypted": "Everything is encrypted, both on the way (HTTPS) and where it is stored.",
+      "marketing": "For marketing we use only your email and mobile number. Write to us any time to stop it.",
+      "delete": "You can delete any record, or your whole account with all its data, whenever you want."
+    },
+    "grievance": "Grievance Officer: namaste@voicemunshi.in",
+    "deleteTitle": "Delete account and all data",
+    "deleteBody": "Permanently deletes this business and everything in it: bills, khata, stock, customers, suppliers, staff, chats, Munshi history, pictures and every staff login. It can't be recovered.",
+    "deleteButton": "Delete account…",
+    "ownerOnly": "Only the business owner can delete the account.",
+    "confirmTitle": "Delete the account for ever?",
+    "confirmWhat": "This deletes the business and ALL its data:",
+    "confirmList": "every bill (GST and record), khata entry, payment, stock entry, item, customer, supplier, staff record, attendance, chat, Munshi conversation, picture, and all logins of this business.",
+    "confirmForever": "Nobody, not even VoiceMunshi, can bring it back.",
+    "confirmDownload": "Download the bills and reports you must keep (for example GST records) before you delete.",
+    "typeName": "Type your business name to confirm: {{name}}",
+    "understand": "I understand that the account and all its data will be deleted for ever and can't be recovered.",
+    "deleteForever": "Delete for ever",
+    "deleted": "Your account and all its data have been deleted.",
+    "deleteFailed": "Couldn't delete the account. Please try again."
   }
 }

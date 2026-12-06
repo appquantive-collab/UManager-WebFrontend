@@ -113,11 +113,11 @@ export function RegisterPage() {
           />
           <span>
             {t("auth.register.agreeToTermsPrefix")}{" "}
-            <a href="#" className="font-medium text-primary hover:underline">
+            <a href="/terms" target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">
               {t("auth.register.terms")}
             </a>{" "}
             &amp;{" "}
-            <a href="#" className="font-medium text-primary hover:underline">
+            <a href="/privacy" target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">
               {t("auth.register.privacyPolicy")}
             </a>
           </span>

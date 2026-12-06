@@ -1,0 +1,56 @@
+/* Keyword pages reuse the home page's container, section rhythm and palette
+   (landing-layout.css). Only the pieces the home page has no equivalent for live here. */
+.vm-seo-page .vm-seo-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: -8px; font-size: 14px; line-height: 20px; color: var(--vm-muted); }
+.vm-seo-page .vm-seo-breadcrumb a { color: var(--vm-primary); font-weight: 600; }
+.vm-seo-page .vm-seo-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Hero voice card: sits in the same arch frame as the home demo. */
+.vm-seo-page .vm-seo-voice-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--vm-border); border-radius: 16px; background: var(--vm-ivory); }
+.vm-seo-page .vm-seo-mic { display: grid; place-items: center; width: 64px; height: 64px; margin: -56px auto 8px; border-radius: 50%; background: var(--vm-primary); color: white; box-shadow: 0 0 0 8px #ffede9; }
+.vm-seo-page .vm-seo-quote, .vm-seo-page .vm-seo-result { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; font-size: 16px; line-height: 26px; }
+.vm-seo-page .vm-seo-quote { background: var(--vm-paper); border: 1px solid var(--vm-border); color: var(--vm-ink); font-weight: 500; }
+.vm-seo-page .vm-seo-quote svg, .vm-seo-page .vm-seo-result svg { margin-top: 3px; }
+.vm-seo-page .vm-seo-result { background: var(--color-vm-light-secondary-container); color: var(--vm-ink); }
+
+/* Section content, matching the home page's feature cards. */
+.vm-seo-page .vm-seo-lead { max-width: 65ch; margin-top: 12px; color: var(--vm-muted); font-size: 18px; line-height: 28px; }
+.vm-seo-page .vm-seo-lead + .vm-seo-lead { margin-top: 16px; }
+.vm-seo-page .vm-section-intro > div > .vm-seo-lead { margin-top: 0; }
+.vm-seo-page .vm-seo-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0; list-style: none; }
+.vm-seo-page .vm-seo-card { min-width: 0; padding: 24px; border: 1px solid var(--vm-border); border-radius: 16px; background: var(--vm-ivory); }
+.vm-seo-page .vm-seo-card > p { font-size: 16px; line-height: 26px; color: var(--vm-ink); }
+.vm-seo-page .vm-seo-steps .vm-seo-card { display: flex; flex-direction: column; gap: 16px; }
+.vm-seo-page .vm-seo-step-number { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--vm-primary); color: white; font-size: 18px; font-weight: 700; }
+.vm-seo-page .vm-seo-bullet { display: flex; gap: 14px; align-items: flex-start; }
+.vm-seo-page .vm-seo-bullet svg { margin-top: 3px; }
+
+.vm-seo-page .vm-seo-table-wrap { overflow-x: auto; border: 1px solid var(--vm-border); border-radius: 16px; background: var(--vm-ivory); }
+.vm-seo-page .vm-seo-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 26px; }
+.vm-seo-page .vm-seo-table :is(th, td) { padding: 16px 24px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--vm-border); }
+.vm-seo-page .vm-seo-table thead th { background: var(--vm-paper); color: var(--vm-primary); font-size: 14px; font-weight: 600; }
+.vm-seo-page .vm-seo-table tbody th { font-weight: 600; color: var(--vm-ink); }
+.vm-seo-page .vm-seo-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.vm-seo-page .vm-seo-table td { color: var(--vm-muted); }
+
+/* Related pages and closing call to action. */
+.vm-seo-page .vm-seo-related { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 0; list-style: none; }
+.vm-seo-page .vm-seo-related-card { display: flex; flex-direction: column; gap: 8px; height: 100%; color: var(--vm-ink); transition: border-color 120ms ease-out; }
+.vm-seo-page .vm-seo-related-card:hover { border-color: var(--vm-primary); }
+.vm-seo-page .vm-seo-related-card .vm-eyebrow { font-size: 12px; line-height: 18px; }
+.vm-seo-page .vm-seo-related-card strong { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.2px; }
+.vm-seo-page .vm-seo-related-text { flex: 1; font-size: 14px; line-height: 22px; color: var(--vm-muted); }
+.vm-seo-page .vm-seo-related-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--vm-primary); }
+.vm-seo-page .vm-seo-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding: 20px 24px; border: 1px solid var(--color-vm-haldi-gold); border-radius: 16px; background: var(--color-vm-light-tertiary-container); }
+
+/* Roman Hindi (hi-Latn) copy keeps the Latin website font; only Devanagari lines (lang="hi") switch fonts. */
+.vm-landing :lang(hi-Latn) { font-family: inherit; }
+
+@media (max-width: 1023px) {
+  .vm-seo-page .vm-seo-card-grid, .vm-seo-page .vm-seo-related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .vm-seo-page .vm-seo-card-grid, .vm-seo-page .vm-seo-related { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .vm-seo-page .vm-seo-card { padding: 20px; }
+  .vm-seo-page .vm-seo-table :is(th, td) { padding: 12px 16px; font-size: 15px; }
+  .vm-seo-page .vm-seo-cta { padding: 20px; }
+}

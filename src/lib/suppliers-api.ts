@@ -5,7 +5,10 @@ export interface Supplier {
   tenantId: string;
   name: string;
   phone?: string;
+  email?: string;
   gstin?: string;
+  /** What is bought from them ("lakdi, polish"). */
+  supplies?: string;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
@@ -19,7 +22,9 @@ export interface Supplier {
 export interface CreateSupplierInput {
   name: string;
   phone?: string;
+  email?: string;
   gstin?: string;
+  supplies?: string;
 }
 
 export function listSuppliers(query?: string): Promise<Supplier[]> {

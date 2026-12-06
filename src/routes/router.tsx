@@ -4,8 +4,12 @@ import { DashboardPage } from "../pages/DashboardPage";
 import { InventoryPage } from "../pages/inventory/InventoryPage";
 import { ProductFormPage } from "../pages/inventory/ProductFormPage";
 import { SalesPage } from "../pages/sales/SalesPage";
+import { RecordBillsPage } from "../pages/sales/RecordBillsPage";
 import { PurchasesPage } from "../pages/purchases/PurchasesPage";
 import { CustomersPage } from "../pages/customers/CustomersPage";
+import { KhataPage } from "../pages/khata/KhataPage";
+import { NotificationsPage } from "../pages/notifications/NotificationsPage";
+import { NotificationDocumentPage } from "../pages/notifications/NotificationDocumentPage";
 import { SuppliersPage } from "../pages/suppliers/SuppliersPage";
 import { WarehousesPage } from "../pages/warehouses/WarehousesPage";
 import { ReportsPage } from "../pages/reports/ReportsPage";
@@ -34,10 +38,17 @@ import { AdminCostsPage } from "../pages/admin/AdminCostsPage";
 import { CataloguesPage } from "../pages/catalogue/CataloguesPage";
 import { ChatsPage } from "../pages/chats/ChatsPage";
 import { PublicCataloguePage } from "../pages/catalogue/PublicCataloguePage";
+import { SeoPage } from "../pages/seo/SeoPage";
+import { LegalPage } from "../pages/legal/LegalPage";
+import { SEO_PAGES } from "../lib/seo-pages";
 
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
+  // Public keyword pages (voice billing, awaz se hisaab, Munshi AI…); pre-rendered at build.
+  ...SEO_PAGES.map(page => ({ path: page.path, element: <SeoPage page={page} /> })),
   { path: "/welcome", element: <WelcomePage /> },
+  { path: "/privacy", element: <LegalPage kind="privacy" /> },
+  { path: "/terms", element: <LegalPage kind="terms" /> },
   { path: "/demo", element: <DemoPage /> },
   { element: <GuestRoute />, children: [
     { path: "/login", element: <LoginPage /> },
@@ -70,11 +81,16 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <DashboardPage /> },
           { path: "sales", element: <SalesPage /> },
+          { path: "record-bills", element: <RecordBillsPage /> },
           { path: "purchases", element: <PurchasesPage /> },
           { path: "inventory", element: <InventoryPage /> },
           { path: "inventory/new", element: <ProductFormPage /> },
           { path: "inventory/:id/edit", element: <ProductFormPage /> },
           { path: "customers", element: <CustomersPage /> },
+          { path: "khata", element: <KhataPage /> },
+          { path: "notifications", element: <NotificationsPage /> },
+          { path: "invoices/:id", element: <NotificationDocumentPage kind="invoice" /> },
+          { path: "purchases/:id", element: <NotificationDocumentPage kind="purchase" /> },
           { path: "suppliers", element: <SuppliersPage /> },
           { path: "warehouses", element: <WarehousesPage /> },
           { path: "reports", element: <ReportsPage /> },

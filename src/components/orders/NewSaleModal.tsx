@@ -124,7 +124,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
   const productsQuery = useQuery({ queryKey: ["products"], queryFn: () => listProducts(), enabled: open });
   const stockQuery = useQuery({ queryKey: ["stock-levels"], queryFn: getStockLevels, enabled: open });
   const profileQuery = useQuery({ queryKey: ["profile"], queryFn: getProfile, enabled: open, staleTime: 60_000 });
-  const nextNumberQuery = useQuery({ queryKey: ["invoices", "next-number"], queryFn: getNextBillNumber, enabled: open && step === "items", staleTime: 0 });
+  const nextNumberQuery = useQuery({ queryKey: ["invoices", "next-number", billType], queryFn: () => getNextBillNumber(billType), enabled: open && step === "items", staleTime: 0 });
 
   const customers = useMemo(() => (allCustomersQuery.data ?? []).filter((c) => !c.isWalkIn), [allCustomersQuery.data]);
   const selectedCustomer = customers.find((c) => c._id === customerId) ?? null;
@@ -191,6 +191,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
   const createBillMutation = useMutation({
     mutationFn: (input: CreateBillInput) => (editInvoice ? editBill(editInvoice._id, input) : createBill(input)),
     onSuccess: (inv) => {
+      void queryClient.invalidateQueries({ queryKey: ["khata"] });
       if (editInvoice) {
         queryClient.setQueryData(["invoices", "one", inv._id], inv);
         for (const key of ["invoices", "orders", "products", "stock-levels", "stock-level", "customers", "dashboard", "daybook"]) {
@@ -231,6 +232,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
     mutationFn: ({ invoiceId, amount, method }: { invoiceId: string; amount: number; method: PaymentMethod }) =>
       recordPayment(invoiceId, { amount, method }),
     onSuccess: (inv) => {
+      void queryClient.invalidateQueries({ queryKey: ["khata"] });
       setInvoice(inv);
       queryClient.invalidateQueries({ queryKey: ["invoices"] });
       queryClient.invalidateQueries({ queryKey: ["customers"] });

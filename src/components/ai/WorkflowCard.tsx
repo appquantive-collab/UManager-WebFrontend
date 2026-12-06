@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, Check, FileText, Loader2, Pencil, Plus, X } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { AlertTriangle, Check, FileText, Loader2, MessageCircle, MessagesSquare, Pencil, Plus, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { InvoiceDetailModal } from "../orders/InvoiceDetailModal";
 import { OrderDetailModal } from "../orders/OrderDetailModal";
@@ -16,7 +16,11 @@ import clsx from "clsx";
 import { ApiError } from "../../lib/api";
 import { formatCurrency } from "../../lib/format";
 import { showError } from "../../lib/toast";
-import { confirmStep, dismissStep, type AiChatMessage, type StepLine, type StepType, type WorkflowStep } from "../../lib/ai-chat-api";
+import { addSupplierPhone, confirmStep, customerMessageText, dismissStep, supplierRequestText, type AiChatMessage, type StepBill, type StepLine, type StepType, type WorkflowStep } from "../../lib/ai-chat-api";
+import { sendChatMessage, startChat } from "../../lib/chat-api";
+import { indianMobile, whatsappLink } from "../../lib/phone";
+import { listProducts } from "../../lib/products-api";
+import { getStockLevels } from "../../lib/stock-api";
 
 /**
  * A Munshi AI workflow inside a chat reply: the steps it made from the
@@ -25,7 +29,8 @@ import { confirmStep, dismissStep, type AiChatMessage, type StepLine, type StepT
  * skipped, and the next one opens. Nothing is saved until the user confirms.
  */
 
-const FORCE_CODES = new Set(["INSUFFICIENT_STOCK", "CREDIT_LIMIT"]);
+const FORCE_CODES = new Set(["INSUFFICIENT_STOCK", "CREDIT_LIMIT", "CUSTOMER_HAS_DUES"]);
+const FIELD_LABELS: Record<string, string> = { customerName: "customer", supplierName: "supplier", staffName: "name", productName: "item", quantity: "qty", paymentMethod: "method", monthlySalary: "salary", purchasePrice: "cost", supplierPhone: "phone", customerPhone: "phone", supplies: "supplies", message: "message" };
 
 function useStepText() {
   const { t } = useTranslation();
@@ -66,6 +71,8 @@ function useStepText() {
         return t("ai.workflow.title.create_product", { name: p.name });
       case "record_purchase":
         return t("ai.workflow.title.record_purchase", { party: p.supplierName, items: items(step.payload.items) });
+      case "request_supplier":
+        return t("ai.workflow.title.request_supplier", { party: p.supplierName, items: items(step.payload.items) });
       case "create_bill":
         return t("ai.workflow.title.create_bill", { party: p.customerName || t("ai.workflow.counterSale"), items: items(step.payload.items) });
       case "create_order":
@@ -95,6 +102,11 @@ function useStepText() {
       case "update_product":
       case "update_staff":
         return t(`ai.workflow.title.${step.type}`, { name: p.name, changes: changes(step.payload) });
+      case "message_customer":
+        return t("ai.workflow.title.message_customer", { party: p.customerName });
+      case "remove_staff":
+      case "remove_customer":
+        return t(`ai.workflow.title.${step.type}`, { name: p.name });
       case "adjust_stock": {
         const qty = Math.abs(Number(step.payload.quantity ?? 0));
         const out = p.reason === "damage" || p.direction === "out" || (p.direction === undefined && Number(step.payload.quantity) < 0);
@@ -107,6 +119,39 @@ function useStepText() {
 const inputClass =
   "h-10 w-full min-w-0 rounded-lg border border-border bg-surface px-2.5 text-sm text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/15";
 
+function StepPreview({ payload }: { payload: Record<string, unknown> }) {
+  const { t } = useTranslation();
+  return <div className="vm-ai-step-preview">
+    {Object.entries(payload).filter(([key, value]) => !/Id$/.test(key) && key !== "wholeBill" && value !== "" && value !== null && (typeof value === "string" || typeof value === "number" || typeof value === "boolean")).map(([key, value]) => <div key={key}>
+      <span>{t(`ai.workflow.fields.${FIELD_LABELS[key] ?? key}`, { defaultValue: key.replace(/([A-Z])/g, " $1") })}</span>
+      <strong>{String(value)}</strong>
+    </div>)}
+    {(payload.items as StepLine[] | undefined)?.map((item, index) => <div className="vm-ai-preview-line" key={index}><strong>{item.productName}</strong><span>{item.quantity} {item.unit}{item.price != null ? ` × ${formatCurrency(item.price)}` : ""}</span></div>)}
+  </div>;
+}
+
+function ReorderPreview({ draft, onChange }: { draft: Record<string, unknown>; onChange: (value: string | number) => void }) {
+  const { t } = useTranslation();
+  const products = useQuery({ queryKey: ["products"], queryFn: () => listProducts(), staleTime: 30_000 });
+  const stock = useQuery({ queryKey: ["stock-levels"], queryFn: getStockLevels, staleTime: 30_000 });
+  const product = products.data?.find(item => draft.productId ? item._id === draft.productId : item.name.trim().toLowerCase() === String(draft.name ?? "").trim().toLowerCase());
+  const quantity = product && stock.data ? stock.data[product._id]?.total ?? 0 : undefined;
+  const minimum = product?.reorderLevel;
+  const low = quantity !== undefined && minimum !== undefined && quantity <= minimum;
+  const proposed = Number(draft.reorderLevel);
+  const [presets] = useState(() => Number.isFinite(proposed) && proposed > 0 ? [...new Set([Math.round(proposed * .8), proposed, Math.round(proposed * 1.2)])] : [0, 5, 10]);
+  return <div className="vm-ai-reorder">
+    <div className="vm-ai-reorder-caption"><span>{product?.sku ? `SKU #${product.sku}` : t("ai.workflow.fields.reorderLevel")}</span><span className={low ? "vm-ai-stock-badge is-low" : "vm-ai-stock-badge"}>{t(low ? "ai.chatUi.lowStock" : "ai.chatUi.minimumStock")}</span></div>
+    <div className="vm-ai-stock-stats">
+      <div><span>{t("ai.chatUi.currentStock")}</span><strong>{quantity ?? "—"} <small>{product?.unit}</small></strong></div>
+      <div><span>{t("ai.chatUi.currentMinimum")}</span><strong>{minimum ?? "—"} <small>{product?.unit}</small></strong></div>
+      <label><span>{t("ai.chatUi.proposedMinimum")}</span><input aria-label={t("ai.chatUi.proposedMinimum")} inputMode="decimal" type="number" min="0" value={String(draft.reorderLevel ?? "")} onChange={event => onChange(event.target.value)} /></label>
+    </div>
+    <div className="vm-ai-quantity-presets">{presets.map(value => <button type="button" key={value} aria-pressed={proposed === value} onClick={() => onChange(value)}>{value}</button>)}</div>
+    {(products.isError || stock.isError || (!products.isPending && !product)) && <p className="vm-ai-stock-unavailable">{t("ai.chatUi.stockUnavailable")}</p>}
+  </div>;
+}
+
 /** Editable details of the open step. */
 function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Record<string, unknown>; setDraft: (next: Record<string, unknown>) => void }) {
   const { t } = useTranslation();
@@ -116,7 +161,7 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
       {label}
       <input
         value={draft[key] === undefined || draft[key] === null ? "" : String(draft[key])}
-        onChange={(e) => set(key, opts.inputMode === "decimal" ? (e.target.value === "" ? undefined : e.target.value) : e.target.value)}
+        onChange={(e) => set(key, opts.inputMode === "decimal" && e.target.value === "" && key !== "reorderLevel" ? undefined : e.target.value)}
         inputMode={opts.inputMode}
         placeholder={opts.placeholder}
         className={clsx(inputClass, "mt-1")}
@@ -129,6 +174,9 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {text("name", t("ai.workflow.fields.name"))}
         {text("phone", t("ai.workflow.fields.phone"), { inputMode: "tel", placeholder: "98230 45812" })}
+        {step.type === "create_supplier" && !step.askSupplies ? (
+          <div className="sm:col-span-2">{text("supplies", t("ai.workflow.fields.supplies"), { placeholder: t("suppliers.addSupplierModal.suppliesPlaceholder") })}</div>
+        ) : null}
       </div>
     );
   }
@@ -187,6 +235,7 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
         {text("newName", t("ai.workflow.fields.newName"))}
         {text("phone", t("ai.workflow.fields.phone"), { inputMode: "tel" })}
         {step.type === "update_customer" ? text("address", t("ai.workflow.fields.address")) : text("gstin", "GSTIN")}
+        {step.type === "update_supplier" ? <div className="sm:col-span-2">{text("supplies", t("ai.workflow.fields.supplies"))}</div> : null}
       </div>
     );
   }
@@ -197,6 +246,7 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
         {text("newName", t("ai.workflow.fields.newName"))}
         {text("salePrice", t("ai.workflow.fields.salePrice"), { inputMode: "decimal" })}
         {text("purchasePrice", t("ai.workflow.fields.cost"), { inputMode: "decimal" })}
+        {draft.reorderLevel !== undefined && text("reorderLevel", t("ai.workflow.fields.reorderLevel"), { inputMode: "decimal" })}
       </div>
     );
   }
@@ -268,14 +318,15 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
       </div>
     );
   }
-  if (step.type === "record_purchase" || step.type === "create_bill" || step.type === "create_order" || step.type === "edit_bill") {
-    const partyKey = step.type === "record_purchase" ? "supplierName" : step.type === "edit_bill" ? "billNumber" : "customerName";
+  if (step.type === "record_purchase" || step.type === "request_supplier" || step.type === "create_bill" || step.type === "create_order" || step.type === "edit_bill") {
+    const toSupplier = step.type === "record_purchase" || step.type === "request_supplier";
+    const partyKey = toSupplier ? "supplierName" : step.type === "edit_bill" ? "billNumber" : "customerName";
     const lines = (draft.items as StepLine[] | undefined) ?? [];
     const setLine = (i: number, patch: Partial<StepLine>) => set("items", lines.map((l, j) => (j === i ? { ...l, ...patch } : l)));
     const num = (v: string) => (v === "" ? undefined : Number(v));
     return (
       <div className="space-y-2">
-        {text(partyKey, step.type === "record_purchase" ? t("ai.workflow.fields.supplier") : step.type === "edit_bill" ? t("ai.workflow.fields.billNumber") : t("ai.workflow.fields.customer"), {
+        {text(partyKey, toSupplier ? t("ai.workflow.fields.supplier") : step.type === "edit_bill" ? t("ai.workflow.fields.billNumber") : t("ai.workflow.fields.customer"), {
           placeholder: step.type === "create_bill" ? t("ai.workflow.counterSale") : undefined,
         })}
         <div className="space-y-1.5">
@@ -295,6 +346,23 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
             </div>
           ))}
         </div>
+        {step.type === "request_supplier" ? text("note", t("ai.workflow.fields.note")) : null}
+      </div>
+    );
+  }
+  if (step.type === "message_customer") {
+    return (
+      <div className="space-y-2">
+        {text("customerName", t("ai.workflow.fields.customer"))}
+        <label className="block text-xs font-medium text-text-muted">
+          {t("ai.workflow.fields.message")}
+          <textarea
+            value={String(draft.message ?? "")}
+            onChange={(e) => set("message", e.target.value)}
+            rows={4}
+            className={clsx(inputClass, "mt-1 h-auto py-2 leading-relaxed")}
+          />
+        </label>
       </div>
     );
   }
@@ -326,6 +394,7 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
   const stepText = useStepText();
   const [draft, setDraft] = useState<Record<string, unknown>>(() => structuredClone(step.payload));
   const [warning, setWarning] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: ["ai-chat-messages"] });
     // What a step changes shows up elsewhere in the app right away.
@@ -335,14 +404,15 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
   };
 
   const confirm = useMutation({
-    mutationFn: (force: boolean) => confirmStep(message._id, step.id, { payload: cleanPayload(draft), force }),
+    mutationFn: ({ force, payload }: { force: boolean; payload?: Record<string, unknown> }) =>
+      confirmStep(message._id, step.id, { payload: payload ?? cleanPayload(draft), force }),
     onSuccess: () => {
       setWarning(null);
       refresh();
     },
     onError: (err) => {
       if (err instanceof ApiError && err.code && FORCE_CODES.has(err.code)) {
-        setWarning(t(`ai.workflow.warning.${err.code}`));
+        setWarning(t(`ai.workflow.warning.${err.code}`, { defaultValue: err.message }));
         return;
       }
       showError(err instanceof ApiError ? err.message : t("ai.aiChatPanel.couldNotConfirmAction"));
@@ -354,14 +424,17 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
     onError: (err) => showError(err instanceof ApiError ? err.message : t("ai.aiChatPanel.couldNotDismissAction")),
   });
   const busy = confirm.isPending || skip.isPending;
-  const editable = step.type !== "mark_attendance";
+  const editable = step.type !== "mark_attendance" && step.type !== "remove_staff" && step.type !== "remove_customer";
+  // A ready message needs a mobile to go straight to the person: supplier request or customer message.
+  const phoneKey = step.type === "message_customer" ? "customerPhone" : "supplierPhone";
+  const partyName = String(draft.supplierName ?? draft.customerName ?? "");
 
   return (
-    <li className="rounded-xl border border-primary/40 bg-surface p-3">
-      <div className="flex items-start gap-2.5">
+    <li data-single={total === 1} className="vm-ai-active-step rounded-xl border border-primary/40 bg-surface p-3">
+      <div className="vm-ai-step-heading flex items-start gap-2.5">
         <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-on-primary">{index + 1}</span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-text">{stepText({ ...step, payload: draft as WorkflowStep["payload"] })}</p>
+          <p className="text-sm font-semibold text-text">{step.type === "update_product" && draft.reorderLevel !== undefined ? String(draft.name ?? "") : stepText({ ...step, payload: draft as WorkflowStep["payload"] })}</p>
           {step.auto ? <p className="mt-0.5 text-xs text-text-muted">{t("ai.workflow.autoAdded")}</p> : null}
         </div>
         <span className="shrink-0 text-xs font-medium tabular-nums text-text-muted">
@@ -370,8 +443,54 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
       </div>
 
       {editable ? (
-        <div className="mt-3">
-          <StepEditor step={step} draft={draft} setDraft={setDraft} />
+        <div className="vm-ai-step-details mt-3">
+          {editing ? <StepEditor step={step} draft={draft} setDraft={setDraft} /> : step.type === "update_product" && draft.reorderLevel !== undefined ? <><ReorderPreview draft={draft} onChange={value => setDraft(previous => ({ ...previous, reorderLevel: value }))} /><StepPreview payload={Object.fromEntries(Object.entries(draft).filter(([key]) => !["name", "reorderLevel"].includes(key)))} /></> : <StepPreview payload={draft} />}
+        </div>
+      ) : null}
+
+      {step.bill ? <BillBefore bill={step.bill} /> : null}
+
+      {step.type === "create_supplier" && step.askSupplies ? (
+        <div className="mt-3 rounded-lg border border-primary/30 bg-primary/5 p-2.5">
+          <label className="block min-w-0 text-sm text-text">
+            {t("ai.workflow.supplier.askSupplies", { name: String(draft.name ?? "") })}
+            <input
+              value={String(draft.supplies ?? "")}
+              onChange={(e) => setDraft({ ...draft, supplies: e.target.value })}
+              placeholder={t("suppliers.addSupplierModal.suppliesPlaceholder")}
+              className={clsx(inputClass, "mt-1.5")}
+            />
+          </label>
+        </div>
+      ) : null}
+
+      {(step.type === "request_supplier" || step.type === "message_customer") && step.askPhone ? (
+        <div className="mt-3 rounded-lg border border-warning/40 bg-warning/10 p-2.5">
+          <p className="text-sm text-text">{t(step.type === "message_customer" ? "ai.workflow.message.askPhone" : "ai.workflow.request.askPhone", { name: partyName })}</p>
+          <div className="mt-2 flex flex-wrap items-end gap-2">
+            <label className="block min-w-0 flex-1 text-xs font-medium text-text-muted">
+              {t("ai.workflow.request.phone", { name: partyName })}
+              <input
+                value={String(draft[phoneKey] ?? "")}
+                onChange={(e) => setDraft({ ...draft, [phoneKey]: e.target.value })}
+                inputMode="tel"
+                placeholder="98230 45812"
+                className={clsx(inputClass, "mt-1")}
+              />
+            </label>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                const rest = cleanPayload(draft);
+                delete rest[phoneKey];
+                confirm.mutate({ force: false, payload: rest });
+              }}
+              className="vm-ai-step-skip flex min-h-10 items-center justify-center rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text-muted outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
+            >
+              {t("ai.workflow.request.withoutPhone")}
+            </button>
+          </div>
         </div>
       ) : null}
 
@@ -382,30 +501,168 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
         </div>
       ) : null}
 
-      <div className="mt-3 flex gap-2">
+      <div className="vm-ai-step-actions mt-3 flex flex-wrap gap-2">
+        {editable && <button type="button" className="vm-ai-step-edit" disabled={busy} onClick={() => setEditing(value => !value)} aria-expanded={editing}><Pencil size={12} aria-hidden="true" />{t(editing ? "ai.chatUi.doneEditing" : "ai.workflow.edit")}</button>}
         <button
           type="button"
           onClick={() => skip.mutate()}
           disabled={busy}
-          className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text-muted outline-none transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
+          className="vm-ai-step-skip flex min-h-10 items-center justify-center gap-1 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text-muted outline-none transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
         >
-          {skip.isPending ? <Loader2 size={14} className="animate-spin" /> : <X size={14} aria-hidden="true" />}
+          {skip.isPending ? <Loader2 size={14} className="animate-spin" /> : null}
           {t("ai.workflow.skip")}
         </button>
         <button
           type="button"
-          onClick={() => confirm.mutate(Boolean(warning))}
-          disabled={busy}
+          onClick={() => confirm.mutate({ force: Boolean(warning) })}
+          disabled={busy || (step.type === "update_product" && draft.reorderLevel !== undefined && (!String(draft.reorderLevel).trim() || !Number.isFinite(Number(draft.reorderLevel)) || Number(draft.reorderLevel) < 0))}
           className={clsx(
-            "flex min-h-10 flex-[1.4] items-center justify-center gap-1 rounded-lg px-3 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50",
+            "vm-ai-step-confirm flex min-h-10 flex-[1.4] items-center justify-center gap-1 rounded-lg px-3 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50",
             warning ? "bg-danger text-white hover:bg-danger/90" : "bg-primary text-on-primary hover:bg-primary-hover"
           )}
         >
           {confirm.isPending ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} aria-hidden="true" />}
-          {warning ? t("ai.workflow.anyway") : t("ai.workflow.confirm")}
+          {warning
+            ? t("ai.workflow.anyway")
+            : step.type === "update_product" && draft.reorderLevel !== undefined
+              ? t("ai.chatUi.setMinimum")
+              : step.type === "request_supplier"
+                ? t("ai.workflow.request.prepare")
+                : step.type === "message_customer"
+                  ? t("ai.workflow.message.prepare")
+                  : t("ai.workflow.confirm")}
         </button>
       </div>
     </li>
+  );
+}
+
+/**
+ * A supplier request that's ready: send it on WhatsApp (to their saved mobile,
+ * or pick the contact there) or, when the supplier's number is a VoiceMunshi
+ * business, straight into the in-app chat with them.
+ */
+const whatsappClass =
+  "inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#25D366] px-3 text-xs font-semibold text-white shadow-sm outline-none transition-colors hover:bg-[#1EBE5A] focus-visible:ring-2 focus-visible:ring-[#25D366]/40";
+const inAppClass =
+  "inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-on-primary shadow-sm outline-none transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60";
+
+function SupplierRequestActions({ message, step }: { message: AiChatMessage; step: WorkflowStep }) {
+  const toCustomer = step.type === "message_customer";
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [chatId, setChatId] = useState<string | null>(null);
+  const [phone, setPhone] = useState("");
+  const savePhone = useMutation({
+    mutationFn: () => addSupplierPhone(message._id, step.id, phone),
+    onSuccess: () => {
+      setPhone("");
+      void queryClient.invalidateQueries({ queryKey: ["ai-chat-messages"] });
+      void queryClient.invalidateQueries({ queryKey: [toCustomer ? "customers" : "suppliers"] });
+    },
+    onError: (err) => showError(err instanceof ApiError ? err.message : t("ai.workflow.request.sendFailed")),
+  });
+  const supplier = String(step.payload.supplierName ?? step.payload.customerName ?? "");
+  const text = toCustomer
+    ? customerMessageText(step)
+    : supplierRequestText(step, {
+        greeting: t("ai.workflow.request.greeting", { name: supplier }),
+        ask: t("ai.workflow.request.ask"),
+        reply: t("ai.workflow.request.reply"),
+        note: t("ai.workflow.request.note"),
+      });
+  const mobile = indianMobile(step.share?.phone);
+
+  const sendInApp = useMutation({
+    mutationFn: async () => {
+      const conversation = await startChat({ contactKind: toCustomer ? "customer" : "supplier", contactId: step.resultId! });
+      // The step id keeps a double tap from sending the request twice.
+      await sendChatMessage(conversation._id, { clientId: `${toCustomer ? "customer-message" : "supplier-request"}-${step.id}`, kind: "text", text });
+      return conversation._id;
+    },
+    onSuccess: (id) => setChatId(id),
+    onError: (err) => showError(err instanceof ApiError ? err.message : t("ai.workflow.request.sendFailed")),
+  });
+
+  return (
+    <div className="mt-1.5 space-y-1.5">
+      <div className="flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          className={whatsappClass}
+          onClick={() => window.open(mobile ? whatsappLink(mobile, text) : `https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener")}
+        >
+          <MessageCircle size={14} aria-hidden="true" />
+          {t("ai.workflow.request.whatsapp")}
+        </button>
+        {step.share?.onApp && step.resultId ? (
+          chatId ? (
+            <button type="button" className={inAppClass} onClick={() => navigate(`/app/chats/${chatId}`)}>
+              <MessagesSquare size={14} aria-hidden="true" />
+              {t("ai.workflow.request.openChat")}
+            </button>
+          ) : (
+            <button type="button" className={inAppClass} disabled={sendInApp.isPending} onClick={() => sendInApp.mutate()}>
+              {sendInApp.isPending ? <Loader2 size={14} className="animate-spin" /> : <MessagesSquare size={14} aria-hidden="true" />}
+              {t("ai.workflow.request.inApp")}
+            </button>
+          )
+        ) : null}
+      </div>
+      {chatId ? <p className="text-xs font-medium text-success">{t("ai.workflow.request.sent", { name: supplier })}</p> : null}
+      {!mobile ? (
+        <form
+          className="rounded-lg border border-warning/40 bg-warning/10 p-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (phone.trim()) savePhone.mutate();
+          }}
+        >
+          <label className="block text-xs text-text">
+            {t("ai.workflow.request.addPhone", { name: supplier })}
+            <div className="mt-1.5 flex gap-1.5">
+              <input
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                inputMode="tel"
+                placeholder="98230 45812"
+                aria-label={t("ai.workflow.request.phone", { name: supplier })}
+                className={clsx(inputClass, "h-9")}
+              />
+              <button type="submit" disabled={!phone.trim() || savePhone.isPending} className={clsx(linkClass, "shrink-0")}>
+                {savePhone.isPending ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} className="text-icon" aria-hidden="true" />}
+                {t("ai.workflow.request.savePhone")}
+              </button>
+            </div>
+          </label>
+        </form>
+      ) : null}
+    </div>
+  );
+}
+
+/** edit_bill / cancel_bill: what the bill says now, and the bill itself one tap away (it can be edited there too). */
+function BillBefore({ bill }: { bill: StepBill }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState<Invoice | null>(null);
+  const load = useMutation({
+    mutationFn: () => getInvoice(bill.id),
+    onSuccess: setOpen,
+    onError: (err) => showError(err instanceof ApiError ? err.message : t("ai.workflow.openFailed")),
+  });
+  const lines = bill.items.map((i) => `${i.productName} ${i.quantity}${i.unit ? ` ${i.unit}` : ""}${i.price != null ? ` @ ₹${i.price}` : ""}`).join(", ");
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-muted p-2.5">
+      <p className="min-w-0 flex-1 text-xs text-text-muted">
+        {t("ai.workflow.bill.before", { bill: bill.number, items: lines, total: `₹${Math.round(bill.total).toLocaleString("en-IN")}` })}
+      </p>
+      <button type="button" onClick={() => load.mutate()} disabled={load.isPending} className={linkClass}>
+        {load.isPending ? <Loader2 size={13} className="animate-spin" /> : <FileText size={13} className="text-icon" aria-hidden="true" />}
+        {t("ai.workflow.bill.open")}
+      </button>
+      <InvoiceDetailModal invoice={open} onClose={() => setOpen(null)} />
+    </div>
   );
 }
 
@@ -507,7 +764,7 @@ export function WorkflowCard({ message }: { message: AiChatMessage }) {
 
   return (
     <div className="vm-ai-workflow mt-2.5">
-      <div className="vm-ai-workflow-heading mb-2 flex items-center gap-2">
+      <div className={clsx("vm-ai-workflow-heading mb-2 flex items-center gap-2", steps.length === 1 && "vm-ai-workflow-heading--single")}>
         <span className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t("ai.workflow.heading")}</span>
         <div className="vm-ai-workflow-progress h-1 flex-1 overflow-hidden rounded-full bg-surface-variant" role="progressbar" aria-label={t("ai.workflow.heading")} aria-valuemin={0} aria-valuemax={Math.max(1, live.length)} aria-valuenow={done}>
           <div className="h-full rounded-full bg-success transition-all duration-300" style={{ width: `${(done / Math.max(1, live.length)) * 100}%` }} />
@@ -541,7 +798,7 @@ export function WorkflowCard({ message }: { message: AiChatMessage }) {
                     {step.resultSummary ? ` · ${step.resultSummary}` : ""}
                   </p>
                 ) : null}
-                {step.status === "confirmed" ? <StepLinks step={step} /> : null}
+                {step.status === "confirmed" ? step.type === "request_supplier" || step.type === "message_customer" ? <SupplierRequestActions message={message} step={step} /> : <StepLinks step={step} /> : null}
                 {step.status === "dismissed" ? <p className="text-xs text-text-muted">{step.replaced ? t("ai.workflow.replaced") : t("ai.workflow.skipped")}</p> : null}
               </div>
               {step.status === "pending" && step.auto ? <Plus size={14} className="mt-1 shrink-0 text-icon" aria-label={t("ai.workflow.autoAdded")} /> : null}

@@ -8,10 +8,13 @@ export interface PageMeta {
 const routeKeys: Record<string, string> = {
   "/app": "dashboard",
   "/app/sales": "sales",
+  "/app/record-bills": "recordBills",
   "/app/purchases": "purchases",
   "/app/inventory": "inventory",
   "/app/inventory/new": "inventoryNew",
   "/app/customers": "customers",
+  "/app/khata": "khata",
+  "/app/notifications": "notifications",
   "/app/suppliers": "suppliers",
   "/app/warehouses": "warehouses",
   "/app/reports": "reports",

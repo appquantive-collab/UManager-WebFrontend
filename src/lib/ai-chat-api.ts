@@ -16,6 +16,7 @@ export type StepType =
   | "create_supplier"
   | "create_product"
   | "record_purchase"
+  | "request_supplier"
   | "create_bill"
   | "create_order"
   | "mark_attendance"
@@ -30,7 +31,10 @@ export type StepType =
   | "update_supplier"
   | "update_product"
   | "update_staff"
-  | "adjust_stock";
+  | "adjust_stock"
+  | "message_customer"
+  | "remove_staff"
+  | "remove_customer";
 
 export interface StepLine {
   productName: string;
@@ -51,6 +55,56 @@ export interface WorkflowStep {
   replaced?: boolean;
   resultSummary?: string;
   resultId?: string;
+  /** request_supplier, once ready: where the request can be sent. */
+  share?: StepShare;
+  /** request_supplier: the supplier has no mobile saved; the card asks for it (or goes on without). */
+  askPhone?: boolean;
+  /** create_supplier: nothing said about what's bought from them; the card asks (optional). */
+  askSupplies?: boolean;
+  /** edit_bill / cancel_bill: the bill as it is now, to open it and show what changes. */
+  bill?: StepBill;
+}
+
+/** A bill as it was before Munshi changes it. */
+export interface StepBill {
+  id: string;
+  number: string;
+  total: number;
+  items: StepLine[];
+}
+
+/** A supplier request's ways out: WhatsApp (their mobile) and, if they're on VoiceMunshi, the in-app chat. */
+export interface StepShare {
+  /** Supplier's 10-digit mobile, if saved. */
+  phone?: string;
+  onApp: boolean;
+  /** This business's name, to sign the message. */
+  from: string;
+}
+
+/**
+ * The order request a supplier gets (WhatsApp or in-app chat), in the app's
+ * language: the items asked for, a request for rate and delivery, the shop's name.
+ */
+export function supplierRequestText(
+  step: Pick<WorkflowStep, "payload" | "share">,
+  labels: { greeting: string; ask: string; reply: string; note: string }
+): string {
+  const lines = [labels.greeting, "", labels.ask];
+  for (const item of step.payload.items ?? []) {
+    lines.push(`• ${item.productName} — ${item.quantity}${item.unit ? ` ${item.unit}` : ""}${item.price != null ? ` @ ₹${item.price}` : ""}`);
+  }
+  const note = typeof step.payload.note === "string" ? step.payload.note.trim() : "";
+  if (note) lines.push("", `${labels.note}: ${note}`);
+  lines.push("", labels.reply);
+  if (step.share?.from) lines.push(`— ${step.share.from}`);
+  return lines.join("\n");
+}
+
+/** A message to a customer, ready to send: what Munshi wrote, signed with the shop's name. */
+export function customerMessageText(step: Pick<WorkflowStep, "payload" | "share">): string {
+  const text = typeof step.payload.message === "string" ? step.payload.message.trim() : "";
+  return step.share?.from ? `${text}\n\n— ${step.share.from}` : text;
 }
 
 export interface AiChatMessage {
@@ -69,6 +123,11 @@ export interface AiChatMessage {
 /** Do a step; `payload` carries the user's edits, `force` goes ahead after a stock/credit warning. */
 export function confirmStep(messageId: string, stepId: string, body: { payload?: Record<string, unknown>; force?: boolean } = {}): Promise<AiChatMessage> {
   return apiFetch(`/ai-chat/messages/${messageId}/steps/${stepId}/confirm`, { method: "POST", body: JSON.stringify(body) });
+}
+
+/** A ready supplier request: save the supplier's mobile typed on the card (WhatsApp / in-app then go straight to them). */
+export function addSupplierPhone(messageId: string, stepId: string, phone: string): Promise<AiChatMessage> {
+  return apiFetch(`/ai-chat/messages/${messageId}/steps/${stepId}/supplier-phone`, { method: "POST", body: JSON.stringify({ phone }) });
 }
 
 export function dismissStep(messageId: string, stepId: string): Promise<AiChatMessage> {

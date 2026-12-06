@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { HOME_DESCRIPTION, HOME_STRUCTURED_DATA, HOME_TITLE, SITE_URL } from "../lib/site-seo";
+import { getPageMeta, SHARE_DESCRIPTION, SHARE_TITLE, SITE_URL } from "../lib/site-seo";
 
 const titles: Record<string, string> = { "/login": "Sign In", "/register": "Start Your Free Trial", "/forgot-password": "Reset Password", "/demo": "Voice Billing Demo", "/welcome": "Welcome", "/app/ai": "Munshi AI", "/admin/login": "Team Sign In" };
 
@@ -7,22 +7,25 @@ const titles: Record<string, string> = { "/login": "Sign In", "/register": "Star
 export function SiteMetadata({ pathname }: { pathname: string }) {
   useEffect(() => {
     const path = pathname.replace(/\/+$/, "") || "/";
-    const home = path === "/";
-    document.title = home ? HOME_TITLE : `${titles[path] ?? "Business Workspace"} | VoiceMunshi`;
+    const page = getPageMeta(path, `${titles[path] ?? "Business Workspace"} | VoiceMunshi`);
+    document.title = page.title;
     const meta = (name: string, content: string) => {
       let tag = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
       if (!tag) { tag = document.createElement("meta"); tag.name = name; document.head.appendChild(tag); }
       tag.content = content;
     };
-    meta("description", home ? HOME_DESCRIPTION : "Sign in to your VoiceMunshi business workspace for billing, stock, customer khata and Munshi AI.");
-    meta("robots", home ? "index, follow, max-image-preview:large" : "noindex, follow");
+    meta("description", page.indexable ? page.description : "Sign in to your VoiceMunshi business workspace for billing, stock, customer khata and Munshi AI.");
+    meta("robots", page.indexable ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow");
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = home ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+    canonical.href = page.url ?? `${SITE_URL}${path}`;
+    for (const [property, value] of [["og:url", page.url], ["og:title", path === "/" ? SHARE_TITLE : page.indexable ? page.title : undefined], ["og:description", path === "/" ? SHARE_DESCRIPTION : page.indexable ? page.description : undefined]] as const) {
+      if (value) document.head.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)?.setAttribute("content", value);
+    }
     let schema = document.getElementById("vm-structured-data");
-    if (home) {
+    if (page.structuredData) {
       if (!schema) { schema = document.createElement("script"); schema.id = "vm-structured-data"; schema.setAttribute("type", "application/ld+json"); document.head.appendChild(schema); }
-      schema.textContent = JSON.stringify(HOME_STRUCTURED_DATA);
+      schema.textContent = JSON.stringify(page.structuredData);
     } else schema?.remove();
   }, [pathname]);
   return null;

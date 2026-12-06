@@ -80,3 +80,42 @@ Validation includes JavaScript-disabled HTML, matching FAQ/schema, noindex
 account HTML, responsive interaction, and HTTP responses for WhatsApp and Meta
 crawler user agents. Actual WhatsApp client rendering and third-party cache
 refresh timing are outside the website's control.
+
+## Keyword pages and AI search (added 5 December 2026)
+
+Target queries: voice billing app, awaz se hisaab, suno munshi ji, bolo munshi
+ji, munshi app, new munshi app, AI munshi app, Munshi AI. Each has a dedicated,
+pre-rendered page with its own title, description, canonical, H1, FAQ and
+`WebPage` + `BreadcrumbList` + `FAQPage` schema:
+
+| Path | Main queries |
+| --- | --- |
+| `/voice-billing-app` | voice billing app, bolkar bill, GST bill by voice |
+| `/awaz-se-hisaab` | awaz se hisaab, hisaab-kitab app (Hinglish copy, `hi-Latn`) |
+| `/munshi-ai` | Munshi AI, AI munshi app, munshi app, new munshi app |
+| `/suno-munshi-ji` | suno munshi ji, voice commands list |
+| `/bolo-munshi-ji` | bolo munshi ji, ask business questions by voice |
+
+All page copy lives in `src/lib/seo-pages.ts`; `site-seo.ts#getPageMeta`
+derives the server head and the client `SiteMetadata` from it. Voice examples
+are limited to real `STEP_TYPES` in `backend/src/modules/ai-chat/workflow.ts`
+and question examples to facts in `business-context.ts`. There is no wake word,
+so the pages say "tap the mic" rather than implying hands-free activation.
+
+The build writes `dist/<slug>.html`; `amplify.jsonc` (and the classic
+`amplify-rewrites.json` / `vercel.json`) map each clean URL to that file.
+When adding a page: add it to `SEO_PAGES`, the three hosting files, the
+sitemap and `public/llms.txt`.
+
+Home title/description now include "AI Munshi App", "Munshi AI" and "awaz se
+hisaab"; schema adds `alternateName` values. `robots.txt` explicitly allows
+AI search crawlers (OpenAI, Anthropic, Perplexity, Google-Extended, Apple,
+Bing, DuckDuckGo, Meta) on public pages. `public/llms.txt` summarises the
+product for LLM crawlers; its plan prices come from `FALLBACK_PRICES` and
+must be updated if live prices change.
+
+Owner actions outside the code: submit the sitemap in Google Search Console
+and Bing Webmaster Tools (Bing feeds ChatGPT search and Copilot), request
+indexing for the five URLs, create a Google Business Profile, and publish
+genuine mentions on YouTube (tutorial videos titled with these phrases),
+Instagram/Facebook pages, and Play Store/listing sites that link back.

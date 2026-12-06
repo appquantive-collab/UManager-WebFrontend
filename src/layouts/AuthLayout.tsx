@@ -48,6 +48,9 @@ export function AuthLayout({ title, subtitle, children, variant = "default", foo
           </div>
         </main>
         {footer && <footer className="vm-auth-footer">{footer}</footer>}
+        <p className="vm-auth-legal">
+          {t("auth.legal.prefix")} <Link to="/terms" target="_blank">{t("auth.register.terms")}</Link> &amp; <Link to="/privacy" target="_blank">{t("auth.register.privacyPolicy")}</Link>{t("auth.legal.suffix")}. {t("auth.legal.dataNote")}
+        </p>
       </div>
     </div>
   );

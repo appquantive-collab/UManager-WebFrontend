@@ -61,6 +61,9 @@ html.vm-auth-page, html.vm-auth-page[data-text-size], html.vm-auth-page[data-den
 .vm-auth-footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; padding-bottom: 4px; font-size: 12px; line-height: 18px; color: var(--color-text-muted); }
 .vm-auth-footer a { color: var(--color-primary); font-weight: 500; text-decoration: none; }
 .vm-auth-footer a:hover { text-decoration: underline; }
+.vm-auth-legal { position: relative; margin: 6px auto 0; max-width: 360px; padding: 0 12px 8px; text-align: center; font-size: 11px; line-height: 16px; color: var(--color-text-muted); }
+.vm-auth-legal a { color: var(--color-primary); font-weight: 500; text-decoration: none; }
+.vm-auth-legal a:hover { text-decoration: underline; }
 .vm-auth-security { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 270px; margin: 36px auto 0; text-align: center; font-size: 12px; line-height: 18px; color: var(--color-text-muted); }
 .vm-auth-security > span { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; background: #fff1ed; color: var(--color-primary); }
 .vm-auth-resend { flex-shrink: 0; min-height: 24px; padding-inline: 2px; color: var(--color-primary); font: 500 12px/18px var(--font-sans); white-space: nowrap; }

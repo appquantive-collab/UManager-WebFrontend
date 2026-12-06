@@ -15,6 +15,7 @@ const schema = z.object({
   name: z.string().min(1, { error: () => i18n.t("suppliers.addSupplierModal.nameRequired") }),
   phone: z.string().optional(),
   gstin: z.string().optional(),
+  supplies: z.string().optional(),
 });
 type FormValues = z.infer<typeof schema>;
 
@@ -30,14 +31,14 @@ export function AddSupplierModal({ open, onClose }: { open: boolean; onClose: ()
     resolver: zodResolver(schema),
     mode: "onChange",
     reValidateMode: "onChange",
-    defaultValues: { name: "", phone: "", gstin: "" },
+    defaultValues: { name: "", phone: "", gstin: "", supplies: "" },
   });
 
   const mutation = useMutation({
     mutationFn: createSupplier,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["suppliers"] });
-      reset({ name: "", phone: "", gstin: "" });
+      reset({ name: "", phone: "", gstin: "", supplies: "" });
       onClose();
     },
     onError: (err) => {
@@ -50,11 +51,12 @@ export function AddSupplierModal({ open, onClose }: { open: boolean; onClose: ()
       name: values.name.trim(),
       phone: values.phone?.trim() || undefined,
       gstin: values.gstin?.trim() || undefined,
+      supplies: values.supplies?.trim() || undefined,
     });
   };
 
   const handleClose = () => {
-    reset({ name: "", phone: "", gstin: "" });
+    reset({ name: "", phone: "", gstin: "", supplies: "" });
     onClose();
   };
 
@@ -79,6 +81,11 @@ export function AddSupplierModal({ open, onClose }: { open: boolean; onClose: ()
           placeholder={t("suppliers.addSupplierModal.gstinPlaceholder")}
           error={errors.gstin?.message}
           {...register("gstin")}
+        />
+        <TextField
+          label={t("suppliers.addSupplierModal.suppliesLabel")}
+          placeholder={t("suppliers.addSupplierModal.suppliesPlaceholder")}
+          {...register("supplies")}
         />
         <div className="flex gap-3 pt-1">
           <Button type="button" variant="secondary" className="flex-1" onClick={handleClose}>

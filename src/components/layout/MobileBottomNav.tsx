@@ -14,7 +14,7 @@ interface MobileBottomNavProps {
   quickActionsOpen?: boolean;
 }
 
-// Phone dock: Home · Bikri · [Munshi voice] · Stock · Hisaab. The current tab sits
+// Phone dock: Home · Bikri · [Munshi voice] · Khata · Hisaab. The current tab sits
 // in a soft orange pill; Munshi is the raised orange button in the middle.
 
 function CountBadge({ count, tone }: { count: number; tone: "danger" | "warning" }) {
@@ -48,8 +48,6 @@ export function MobileBottomNav(_props: MobileBottomNavProps) {
   const badgeFor = (path: string) => {
     if (path === "/app/sales" && summary?.pendingOrderCount)
       return { count: summary.pendingOrderCount, tone: "danger" as const, label: t("layout.navBadge.ordersToBill", { count: summary.pendingOrderCount }) };
-    if (path === "/app/inventory" && summary?.lowStockCount)
-      return { count: summary.lowStockCount, tone: "warning" as const, label: t("layout.navBadge.lowStock", { count: summary.lowStockCount }) };
     return null;
   };
 

@@ -1,3 +1,28 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/voice-billing-app",
+      "destination": "/voice-billing-app.html"
+    },
+    {
+      "source": "/awaz-se-hisaab",
+      "destination": "/awaz-se-hisaab.html"
+    },
+    {
+      "source": "/munshi-ai",
+      "destination": "/munshi-ai.html"
+    },
+    {
+      "source": "/suno-munshi-ji",
+      "destination": "/suno-munshi-ji.html"
+    },
+    {
+      "source": "/bolo-munshi-ji",
+      "destination": "/bolo-munshi-ji.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

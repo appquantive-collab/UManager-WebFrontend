@@ -164,8 +164,27 @@ export function cancelBill(invoiceId: string, reason?: string): Promise<Invoice>
   });
 }
 
-export function getNextBillNumber(): Promise<{ invoiceNumber: string }> {
-  return apiFetch("/invoices/next-number");
+/** Next number in the bill's own series: GST bills (INV-0012) and record bills (R-0004) are counted apart. */
+export function getNextBillNumber(billType: BillType = "gst"): Promise<{ invoiceNumber: string }> {
+  return apiFetch(`/invoices/next-number?billType=${billType}`);
+}
+
+export interface ConvertedBill {
+  id: string;
+  /** The record bill number it had (R-0004). */
+  from: string;
+  invoiceNumber: string;
+  totalAmount: number;
+}
+
+/** Record bills made into GST tax invoices: GST added on each item, next GST number. */
+export function convertToGstBills(ids: string[]): Promise<{ converted: ConvertedBill[]; failed: { id: string; error: string; code?: string }[] }> {
+  return apiFetch("/invoices/record/convert-gst", { method: "POST", body: JSON.stringify({ ids }) });
+}
+
+/** Record bills deleted for good, with everything they put in the khata (owner only). */
+export function deleteRecordBills(ids: string[]): Promise<{ deleted: number }> {
+  return apiFetch("/invoices/record/delete", { method: "POST", body: JSON.stringify({ ids }) });
 }
 
 /** Change a bill's items, rates, GST, discount, type or number (owner/manager). */

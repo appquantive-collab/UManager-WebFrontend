@@ -1,11 +1,11 @@
 @import "../../layouts/auth-fonts.css";
 
 html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-density] { font-size: 16px; --spacing: .25rem; --icon-scale: 1; }
-.vm-ai-layout { --font-sans: "VM Auth Instrument Sans", "VM Noto Sans Devanagari", sans-serif; --font-headline: "VM Auth Wix Madefor Display", "VM Noto Sans Devanagari", sans-serif; --font-label: var(--font-sans); --color-primary: #9b2f00; --color-primary-hover: #c2410c; --color-on-primary: #fff; --color-primary-container: #fff1ed; --color-on-primary-container: #9b2f00; --color-background: #fff; --color-surface: #fff; --color-surface-muted: #fff8f6; --color-surface-variant: #ffe9e3; --color-border: #e1bfb5; --color-border-strong: #cda293; --color-text: #261814; --color-text-muted: #59413a; --color-text-subtle: #59413a; --color-icon: #924a31; background: #fff; color: #261814; font: 400 14px/20px var(--font-sans); }
+.vm-ai-layout { --font-sans: "VM Auth Instrument Sans", "VM Noto Sans Devanagari", sans-serif; --font-headline: "VM Auth Wix Madefor Display", "VM Noto Sans Devanagari", sans-serif; --font-label: var(--font-sans); --color-primary: #9b2f00; --color-primary-hover: #c2410c; --color-on-primary: #fff; --color-primary-container: #fff1ed; --color-on-primary-container: #9b2f00; --color-background: #fff8f5; --color-surface: #fff; --color-surface-muted: #fff8f6; --color-surface-variant: #ffe9e3; --color-border: #e1bfb5; --color-border-strong: #cda293; --color-text: #261814; --color-text-muted: #59413a; --color-text-subtle: #59413a; --color-icon: #924a31; background: #fff8f5; color: #261814; font: 400 14px/20px var(--font-sans); }
 .vm-ai-layout button, .vm-ai-layout textarea { font-family: inherit; }
 .vm-ai-layout button { -webkit-tap-highlight-color: transparent; }
 .vm-ai-layout :is(button, a, textarea):focus-visible { outline: 2px solid #9b2f00; outline-offset: 3px; }
-.vm-ai-layout > div { background: #fff; }
+.vm-ai-layout > div { background: #fff8f5; }
 /* Use the same navigation component and brand styling as the public homepage. */
 .vm-ai-shared-header { position: relative; z-index: 20; flex-shrink: 0; }
 .vm-ai-shared-header .vm-header { padding-top: env(safe-area-inset-top); }
@@ -13,9 +13,9 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-shared-header .vm-ai-header-voice, .vm-ai-shared-header .vm-ai-header-account { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 1px solid var(--vm-border); border-radius: 50%; background: var(--vm-ivory); color: var(--vm-muted); cursor: pointer; font-family: inherit; }
 .vm-ai-shared-header .vm-ai-header-voice[aria-pressed="true"] { background: var(--vm-paper); color: var(--vm-primary); }
 .vm-ai-shared-header .vm-ai-header-account { background: var(--vm-paper); color: var(--vm-primary); font-size: 12px; font-weight: 600; }
-.vm-ai-layout .vm-ai-main { display: flex; flex: 1; flex-direction: column; min-height: 0; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; overflow: hidden; }
+.vm-ai-layout .vm-ai-main { display: flex; flex: 1; flex-direction: column; min-height: 0; width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; overflow: hidden; }
 .vm-ai-chat { display: flex; flex: 1; flex-direction: column; min-height: 0; width: 100%; }
-.vm-ai-conversation { flex: 1; min-height: 0; padding: 12px 0 20px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.vm-ai-conversation { flex: 1; min-height: 0; padding: 18px 0 16px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .vm-ai-welcome { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #e1bfb5; border-radius: 24px; background: linear-gradient(135deg, #fff1ed, #ffe9e3); }
 .vm-ai-welcome > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .vm-ai-assistant { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -36,24 +36,24 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-prompts > button > span:nth-child(2) { flex: 1; }
 .vm-ai-prompts > button:hover { border-color: #9b2f00; background: #fff8f6; }
 .vm-ai-prompt-icon { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #fff1ed; color: #9b2f00; }
-.vm-ai-user { display: flex; justify-content: flex-end; margin: 14px 0 20px; }
-.vm-ai-user > p { max-width: 85%; margin: 0; padding: 10px 14px; border: 1px solid #edd0c5; border-radius: 20px 7px 20px 20px; background: #fff5f1; color: #261814; font-size: 14px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vm-ai-user { display: flex; justify-content: flex-end; margin: 0 0 16px; padding-left: 36px; }
+.vm-ai-user-bubble { max-width: 88%; padding: 9px 12px 6px; border: 1px solid #a43808; border-radius: 18px 18px 5px 18px; background: #a43808; color: #fff; box-shadow: 0 1px 1px #71301008; }
+.vm-ai-user-bubble > p { margin: 0; font-size: 14px; line-height: 21px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vm-ai-user-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; margin-top: 4px; color: #ffebe3; font: 400 10px/14px 'VM Auth Spline Sans Mono', monospace; }
 .vm-ai-user--pending { opacity: .75; }
-.vm-ai-answer { position: relative; margin: 28px 0 20px; padding: 24px 16px 14px; border: 1px solid #edd0c5; border-radius: 24px; background: #fff3ef; }
-.vm-ai-answer-avatar { position: absolute; left: 12px; top: -18px; width: 44px; height: 44px; padding: 3px; border: 1px solid #e1bfb5; background: #fff; }
-.vm-ai-answer > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px 40px; color: #9b2f00; font-size: 10px; line-height: 16px; text-transform: uppercase; letter-spacing: .45px; }
-.vm-ai-answer-label { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-weight: 600; }
-.vm-ai-answer-label svg { flex-shrink: 0; }
-.vm-ai-answer-body { color: #34241e; font-size: 14px; line-height: 23px; overflow-wrap: anywhere; }
-.vm-ai-answer-body > div:first-child { white-space: pre-wrap; }
+.vm-ai-answer { display: flex; align-items: flex-start; gap: 9px; position: relative; margin: 0 0 14px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.vm-ai-answer-avatar { flex-shrink: 0; position: static; width: 26px; height: 26px; margin-top: 3px; padding: 1px; border: 1px solid #efd2c6; background: #fff8f2; }
+.vm-ai-assistant-content { flex: 1; min-width: 0; }
+.vm-ai-answer-body { padding: 11px 12px; border: 1px solid #efd0c4; border-radius: 5px 18px 18px 18px; background: #fff; color: #34241e; font-size: 13px; line-height: 21px; overflow-wrap: anywhere; box-shadow: 0 1px 1px #71301005; }
 .vm-ai-answer-body p { margin: 0; }
-.vm-ai-answer-body strong, .vm-ai-amount { padding: 1px 4px; border-radius: 5px; background: #fffaf7; color: #93380f; font-family: inherit; font-size: inherit; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.vm-ai-rich-text > * + * { margin-top: 10px; }
-.vm-ai-rich-text li + li { margin-top: 5px; }
-.vm-ai-answer > footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; }
-.vm-ai-answer time { flex-shrink: 0; color: #805348; font: 400 10px/16px "VM Auth Spline Sans Mono", monospace; letter-spacing: 0; white-space: nowrap; }
-.vm-ai-answer footer > div { display: flex; gap: 6px; }
-.vm-ai-answer footer button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid #edd0c5; border-radius: 50%; background: #fffdfa; color: #93462b; cursor: pointer; }
+.vm-ai-answer-body strong, .vm-ai-amount { padding: 0; background: transparent; color: #68331e; font-family: inherit; font-size: inherit; font-weight: 650; }
+.vm-ai-rich-text > * + * { margin-top: 7px; }
+.vm-ai-rich-text li + li { margin-top: 3px; }
+.vm-ai-assistant-content > footer { display: flex; align-items: center; gap: 6px; min-height: 30px; padding-left: 3px; color: #8e6656; }
+.vm-ai-answer time { flex-shrink: 0; color: #8e6656; font: 400 10px/16px 'VM Auth Spline Sans Mono', monospace; white-space: nowrap; }
+.vm-ai-answer footer > div { display: flex; align-items: center; gap: 2px; }
+.vm-ai-answer footer button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #8e6656; cursor: pointer; }
+.vm-ai-answer footer button svg { width: 14px; height: 14px; }
 .vm-ai-follow-ups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; padding: 0 0 4px; }
 .vm-ai-follow-ups button { display: flex; align-items: center; gap: 4px; min-height: 34px; padding: 5px 11px; border: 1px solid #edd0c5; border-radius: 999px; background: #fffdfa; color: #723a25; font-size: 12px; line-height: 18px; text-align: left; cursor: pointer; }
 .vm-ai-follow-ups button:hover { background: #fff1ed; }
@@ -61,11 +61,11 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-history-error { padding: 12px; margin-bottom: 12px; border: 1px solid #e1bfb5; border-radius: 12px; background: #fff8f6; font-size: 12px; }
 .vm-ai-history-error button { margin-top: 8px; color: #9b2f00; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .vm-ai-return-greeting { padding: 12px 16px; margin: 12px 0; border-radius: 24px; background: #fff1ed; }
-.vm-ai-composer-area { flex-shrink: 0; padding: 12px 0 max(16px, env(safe-area-inset-bottom)); background: white; }
+.vm-ai-composer-area { flex-shrink: 0; padding: 10px 0 max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #f2ded6; background: #fff8f5; }
 .vm-ai-composer-row { display: flex; align-items: flex-end; gap: 10px; }
-.vm-ai-home { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border: 1px solid #e1bfb5; border-radius: 50%; background: #fff8f6; color: #9b2f00; transition: background .15s, border-color .15s; }
+.vm-ai-home { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border: 1px solid #e1bfb5; border-radius: 50%; background: #fff; color: #9b2f00; transition: background .15s, border-color .15s; }
 .vm-ai-home:hover { background: #fff1ed; border-color: #9b2f00; }
-.vm-ai-composer { display: flex; flex: 1; min-width: 0; align-items: flex-end; gap: 8px; min-height: 48px; padding: 5px; border: 1px solid #e1bfb5; border-radius: 26px; background: #fff1ed; }
+.vm-ai-composer { display: flex; flex: 1; min-width: 0; align-items: flex-end; gap: 8px; min-height: 48px; padding: 5px; border: 1px solid #e1bfb5; border-radius: 26px; background: #fff; }
 .vm-ai-composer:focus-within { border-color: #9b2f00; }
 .vm-ai-composer textarea { width: 100%; min-width: 0; min-height: 36px; max-height: 168px; padding: 8px 0; border: 0; outline: 0; background: transparent; resize: none; color: #261814; font-size: 16px; line-height: 20px; }
 .vm-ai-composer textarea::placeholder { color: #924a31; opacity: 1; }
@@ -79,25 +79,55 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-recording > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vm-ai-hear-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 6px; color: #59413a; font-size: 12px; line-height: 18px; }
 @media (max-width: 359px) { .vm-ai-layout .vm-ai-main { padding-inline: 12px; } .vm-ai-welcome { padding: 14px; } .vm-ai-assistant small { font-size: 11px; } .vm-ai-shared-header .vm-ai-header-voice, .vm-ai-shared-header .vm-ai-header-account { width: 34px; height: 34px; } }
-@media (min-width: 768px) { .vm-ai-prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vm-ai-prompts > button { border-radius: 20px; min-height: 80px; } .vm-ai-welcome { padding: 24px; } .vm-ai-welcome h1 { font-size: 22px; line-height: 28px; text-wrap: auto; } .vm-ai-welcome > p { font-size: 14px; line-height: 20px; } .vm-ai-starters { margin-top: 24px; } .vm-ai-user > p { max-width: 75%; } .vm-ai-answer { max-width: 88%; padding: 26px 22px 16px; } .vm-ai-answer-body { font-size: 15px; line-height: 25px; } .vm-ai-conversation { padding-top: 24px; } .vm-ai-composer-area { padding-block: 12px 16px; } }
+@media (min-width: 768px) { .vm-ai-prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vm-ai-prompts > button { border-radius: 20px; min-height: 80px; } .vm-ai-welcome { padding: 24px; } .vm-ai-welcome h1 { font-size: 22px; line-height: 28px; text-wrap: auto; } .vm-ai-welcome > p { font-size: 14px; line-height: 20px; } .vm-ai-starters { margin-top: 24px; } .vm-ai-user-bubble { max-width: 72%; } .vm-ai-answer { max-width: 82%; } .vm-ai-answer-body { padding: 14px 16px; font-size: 14px; line-height: 23px; } .vm-ai-conversation { padding-top: 24px; } .vm-ai-composer-area { padding-block: 12px 16px; } }
 @media (min-width: 1024px) { .vm-ai-layout .vm-ai-main { padding-inline: 28px; } }
 
 /* Task details sit on a quiet white inset, with real workflow status. */
 .vm-ai-answer footer button:hover, .vm-ai-answer footer button[aria-pressed="true"] { border-color: #bc7255; background: #ffe8dd; color: #9b2f00; }
-.vm-ai-answer .vm-ai-workflow { margin-top: 12px; padding: 12px; border: 1px solid #edd0c5; border-radius: 17px; background: #fffefd; }
-.vm-ai-answer .vm-ai-workflow-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px 10px; margin-bottom: 12px; }
+.vm-ai-answer .vm-ai-workflow { margin-top: 10px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.vm-ai-answer .vm-ai-workflow-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; margin-bottom: 8px; }
 .vm-ai-answer .vm-ai-workflow-heading > span:first-child { color: #8b3b1d; font-size: 10px; font-weight: 500; letter-spacing: .5px; }
 .vm-ai-answer .vm-ai-workflow-heading > span:last-child { color: #167352; font-size: 10px; font-weight: 500; }
-.vm-ai-answer .vm-ai-workflow-progress { grid-column: 1 / -1; grid-row: 2; height: 4px; background: #e9efea; }
+.vm-ai-answer .vm-ai-workflow-progress { grid-column: 1 / -1; grid-row: 2; height: 3px; background: #e9efea; }
 .vm-ai-answer .vm-ai-workflow-progress > div { background: #188454; }
 .vm-ai-answer .vm-ai-workflow-step { gap: 8px; padding: 2px 0; }
 .vm-ai-answer .vm-ai-workflow-step > span { width: 17px; height: 17px; }
 .vm-ai-answer .vm-ai-workflow-step[data-status="confirmed"] > span { background: #188454; }
 .vm-ai-answer .vm-ai-step-title { color: #34241e; font-size: 13px; line-height: 21px; font-weight: 500; }
 .vm-ai-answer .vm-ai-step-result { margin-top: 5px; color: #187353; font: 400 11px/18px "VM Auth Spline Sans Mono", "VM Noto Sans Devanagari", monospace; }
-.vm-ai-answer .vm-ai-workflow-step button { border-color: #edd0c5; border-radius: 999px; background: #fff5f0; color: #923b19; font-size: 11px; font-weight: 500; }
-.vm-ai-answer .vm-ai-workflow-step button:hover { border-color: #bf795d; background: #ffebe1; }
+.vm-ai-answer .vm-ai-workflow-step button:not(.vm-ai-step-confirm) { border-color: #edd0c5; border-radius: 999px; background: #fff5f0; color: #923b19; font-size: 11px; font-weight: 500; }
+.vm-ai-answer .vm-ai-workflow-step button:not(.vm-ai-step-confirm):hover { border-color: #bf795d; background: #ffebe1; }
 .vm-ai-answer .vm-ai-workflow-done { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f2e4dd; color: #167352; font-size: 11px; font-weight: 500; text-align: right; }
-@media (max-width: 359px) { .vm-ai-answer > header { gap: 6px; font-size: 9px; letter-spacing: .1px; } .vm-ai-answer time { font-size: 9px; } .vm-ai-answer-label { gap: 3px; } .vm-ai-answer-label svg { width: 12px; } .vm-ai-answer .vm-ai-workflow { padding: 10px; } }
+.vm-ai-answer .vm-ai-active-step { padding: 11px; border: 1px solid #efcfc2; border-radius: 14px; background: #fff4ef; }
+.vm-ai-answer .vm-ai-workflow-heading--single { display: none; }
+.vm-ai-active-step[data-single="true"] .vm-ai-step-heading > span { display: none; }
+.vm-ai-step-heading > span:first-child { width: 20px; height: 20px; font-size: 10px; background: #ffe3d5; color: #9b370e; }
+.vm-ai-step-heading > span:last-child { font-size: 10px; color: #8e6656; }
+.vm-ai-step-heading p { font-size: 13px; line-height: 19px; }
+.vm-ai-step-details { margin-top: 8px; }
+.vm-ai-step-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.vm-ai-step-preview > div { display: flex; flex-direction: column; min-width: 0; }
+.vm-ai-step-preview span { font-size: 10px; line-height: 16px; color: #8a6453; }
+.vm-ai-step-preview strong { font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
+.vm-ai-step-preview .vm-ai-preview-line { grid-column: 1 / -1; padding-top: 7px; border-top: 1px solid #f0d9ce; }
+.vm-ai-reorder-caption { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 10px; color: #85533c; }
+.vm-ai-stock-badge { padding: 2px 7px; border-radius: 999px; background: #ffe5d6; color: #923b19; font-size: 9px; line-height: 14px; }
+.vm-ai-stock-badge.is-low { background: #ffdbd8; color: #a12525; }
+.vm-ai-stock-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 7px; border-top: 1px solid #efd5c9; }
+.vm-ai-stock-stats > * { min-width: 0; }
+.vm-ai-stock-stats span { display: block; color: #85533c; font-size: 10px; line-height: 16px; }
+.vm-ai-stock-stats strong { display: block; color: #9b370e; font-size: 13px; line-height: 23px; font-variant-numeric: tabular-nums; }
+.vm-ai-stock-stats small { font-size: 10px; font-weight: 500; }
+.vm-ai-stock-stats input { width: 100%; min-width: 0; height: 30px; padding: 2px 5px; border: 1px solid #d7c7ab; border-radius: 6px; background: #fffdf9; color: #167352; font-size: 13px; font-weight: 650; }
+.vm-ai-quantity-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.vm-ai-quantity-presets button { min-width: 36px; min-height: 32px; padding: 3px 8px; border: 1px solid #edcaba; border-radius: 999px; background: white; color: #794027; font-size: 11px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.vm-ai-quantity-presets button[aria-pressed="true"] { background: #a43808; border-color: #a43808; color: white; }
+.vm-ai-stock-unavailable { margin-top: 7px !important; font-size: 10px; color: #85533c; }
+.vm-ai-step-actions { gap: 6px; margin-top: 10px; }
+.vm-ai-step-actions > button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-height: 36px; padding: 6px 9px; border: 1px solid #edcaba; border-radius: 999px; background: white; color: #873c1c; font-size: 11px; line-height: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.vm-ai-step-actions > .vm-ai-step-confirm { flex: 1 0 auto; background: #a43808; border-color: #a43808; color: white; }
+.vm-ai-step-actions > .vm-ai-step-confirm.bg-danger { background: #b42318; border-color: #b42318; }
+.vm-ai-step-actions > .vm-ai-step-confirm:hover { background: #8c2d04; }
+@media (max-width: 359px) { .vm-ai-answer > header { gap: 6px; font-size: 9px; letter-spacing: .1px; } .vm-ai-answer time { font-size: 9px; } .vm-ai-answer-label { gap: 3px; } .vm-ai-answer-label svg { width: 12px; } .vm-ai-answer .vm-ai-workflow { padding: 0; } }
 
 @media (max-width: 600px) { .vm-ai-answer .vm-ai-line-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; } .vm-ai-answer .vm-ai-line-item { grid-column: 1 / -1; } }

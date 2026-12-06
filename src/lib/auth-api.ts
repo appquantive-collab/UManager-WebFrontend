@@ -237,6 +237,14 @@ export function getProfile(): Promise<Profile> {
   return apiFetch<Profile>("/auth/me");
 }
 
+/**
+ * Owner only: deletes the business and ALL its data for good (DPDP Act right to
+ * erasure). `confirmName` must be the business name, typed again.
+ */
+export function deleteAccount(confirmName: string): Promise<{ deleted: true }> {
+  return apiFetch("/account/delete", { method: "POST", body: JSON.stringify({ confirmName }) });
+}
+
 /** Your own login details. Blank email / phone clears it (one of the two must stay). */
 export interface ProfilePatch {
   preferredLanguage?: AuthUser["preferredLanguage"];

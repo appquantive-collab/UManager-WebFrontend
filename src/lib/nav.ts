@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   BarChart3,
   BookOpen,
-  Box,
   Boxes,
   ChartColumn,
   Building2,
@@ -11,6 +10,7 @@ import {
   MessagesSquare,
   Package,
   ReceiptText,
+  NotebookPen,
   Settings,
   ShoppingCart,
   Sparkles,
@@ -53,6 +53,8 @@ export const tenantNav: NavItem[] = [
   // Shop-to-shop chat: owner and managers only (see backend chat.roles).
   { labelKey: "nav.chats", path: "/app/chats", icon: MessagesSquare, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], group: "main" },
   { labelKey: "nav.sales", path: "/app/sales", icon: ShoppingCart, hiddenFor: ["WAREHOUSE_STAFF"], group: "sell" },
+  // Kachchi parchi on their own series (R-0001): make GST bills of them, or delete them together.
+  { labelKey: "nav.recordBills", path: "/app/record-bills", icon: NotebookPen, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], group: "sell" },
   { labelKey: "nav.customers", path: "/app/customers", icon: Users, hiddenFor: ["WAREHOUSE_STAFF"], group: "sell" },
   { labelKey: "nav.inventory", path: "/app/inventory", icon: Package, group: "stock" },
   { labelKey: "nav.purchases", path: "/app/purchases", icon: Truck, hiddenFor: ["SALESMAN"], feature: "purchases", group: "stock" },
@@ -60,6 +62,7 @@ export const tenantNav: NavItem[] = [
   { labelKey: "nav.catalogue", path: "/app/catalogue", icon: BookOpen, hiddenFor: ["WAREHOUSE_STAFF"], group: "stock" },
   { labelKey: "nav.warehouses", path: "/app/warehouses", icon: Warehouse, feature: "warehouses", group: "stock" },
   { labelKey: "nav.cashbook", path: "/app/cashbook", icon: Wallet, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], feature: "cashbook", group: "money" },
+  { labelKey: "nav.khata", path: "/app/khata", icon: BookOpen, hiddenFor: ["WAREHOUSE_STAFF"], group: "money" },
   { labelKey: "nav.reports", path: "/app/reports", icon: BarChart3, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], group: "money" },
   { labelKey: "nav.staff", path: "/app/staff", icon: UserCog, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], feature: "staff", group: "manage" },
   { labelKey: "nav.settings", path: "/app/settings", icon: Settings, group: "manage" },
@@ -70,10 +73,10 @@ export const inventorySubNav: NavItem[] = [
 ];
 
 // Condensed set for the mobile bottom bar — the full nav lives in the drawer.
-// Home · Bikri · [Munshi] · Stock · Hisaab (the Munshi button sits in the middle).
+// Home · Bikri · [Munshi] · Khata · Hisaab (the Munshi button sits in the middle).
 export const mobileBottomNav: NavItem[] = [
   { labelKey: "nav.bottom.home", path: "/app", icon: House },
   { labelKey: "nav.bottom.sales", path: "/app/sales", icon: ReceiptText, hiddenFor: ["WAREHOUSE_STAFF"] },
-  { labelKey: "nav.bottom.stock", path: "/app/inventory", icon: Box },
+  { labelKey: "nav.bottom.khata", path: "/app/khata", icon: BookOpen, hiddenFor: ["WAREHOUSE_STAFF"] },
   { labelKey: "nav.bottom.accounts", path: "/app/reports", icon: ChartColumn, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"] },
 ];
