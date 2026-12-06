@@ -7,6 +7,7 @@ import type { SupportedLanguageCode } from "../../lib/i18n";
 import "./landing-demo.css";
 
 const LANGUAGE_KEY = "vm-demo-language";
+const VOICE_KEY = "vm-demo-voice";
 const LANGUAGES: { code: SupportedLanguageCode; label: string }[] = [
   { code: "hi-Latn", label: "Hinglish" },
   { code: "hi", label: "हिंदी" },
@@ -55,6 +56,11 @@ function savedLanguage(): SupportedLanguageCode {
   return "hi-Latn";
 }
 
+/** Munshi reads every reply aloud, like in the app, unless the visitor turned it off. */
+function savedVoiceOn(): boolean {
+  try { return localStorage.getItem(VOICE_KEY) !== "0"; } catch { return true; }
+}
+
 export function LandingDemo() {
   const [state, setState] = useState(readSavedDemo);
   const [draft, setDraft] = useState("");
@@ -66,8 +72,11 @@ export function LandingDemo() {
   const [transcribing, setTranscribing] = useState(false);
   const [startingMic, setStartingMic] = useState(false);
   const [language, setLanguageState] = useState<SupportedLanguageCode>(savedLanguage);
+  const [voiceOn, setVoiceOnState] = useState(savedVoiceOn);
   const copy = COPY[language];
   const activeVoiceId = useVoiceStore((s) => s.speakingId);
+  const waitingForTap = useVoiceStore((s) => s.waitingForTap);
+  const voiceError = useVoiceStore((s) => s.error);
   const speakingId = activeVoiceId?.startsWith("demo:") ? activeVoiceId.slice(5) : null;
   const messages = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -83,6 +92,11 @@ export function LandingDemo() {
   const busy = sending || restoring || transcribing || startingMic;
 
   const update = useCallback((next: SavedDemo) => { saveDemo(next); setState(next); }, []);
+  const setVoiceOn = (next: boolean) => {
+    setVoiceOnState(next);
+    if (!next && useVoiceStore.getState().speakingId?.startsWith("demo:")) useVoiceStore.getState().stop();
+    try { localStorage.setItem(VOICE_KEY, next ? "1" : "0"); } catch { /* ignore */ }
+  };
   const setLanguage = (next: SupportedLanguageCode) => {
     setLanguageState(next);
     try { localStorage.setItem(LANGUAGE_KEY, next); } catch { /* ignore */ }
@@ -168,7 +182,7 @@ export function LandingDemo() {
       setState(next);
       requestRef.current = null;
       const reply = [...next.messages].reverse().find((m) => m.role === "assistant" && m.requestId === requestId);
-      if (options.spoken && reply) speak(reply.requestId, reply.content);
+      if ((voiceOn || options.spoken) && reply) speak(reply.requestId, reply.content);
     } catch (cause) {
       if (!active.current) return;
       if (cause instanceof DemoApiError && cause.code === "DEMO_LIMIT") {
@@ -239,6 +253,9 @@ export function LandingDemo() {
         <div className="vm-demo-brand">
           <img src="/logo-192.png" alt="" width="40" height="40" />
           <div><strong>VoiceMunshi</strong><span><i className="vm-demo-live" aria-hidden="true" />Try it live</span></div>
+          <button type="button" className={`vm-demo-voice${voiceOn ? " vm-demo-voice-on" : ""}`} aria-pressed={voiceOn} aria-label={voiceOn ? "Munshi's voice is on. Turn off" : "Munshi's voice is off. Turn on"} title={voiceOn ? "Voice on" : "Voice off"} onClick={() => setVoiceOn(!voiceOn)}>
+            {voiceOn ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
+          </button>
         </div>
         <div className="vm-demo-langs" role="radiogroup" aria-label="Language">
           {LANGUAGES.map((option) => (
@@ -271,6 +288,8 @@ export function LandingDemo() {
 
       {state.used === 0 && !sending && <div className="vm-demo-summary" aria-label="Sample shop overview"><div><span>Sample sales today</span><strong>₹24,850</strong></div><div><span>Sample GST bills</span><strong>18 bills</strong></div></div>}
       {!atLimit && state.used === 0 && !sending && <div className="vm-demo-suggestions" aria-label="Try a question">{copy.suggestions.map((question) => <button key={question} type="button" disabled={busy || recorder.recording} onClick={() => { void send(question); }}>{question}</button>)}</div>}
+      {speakingId && waitingForTap ? <button type="button" className="vm-demo-tap" onClick={() => undefined}><Volume2 size={15} aria-hidden="true" />{language === "en" ? "Tap to hear Munshi" : language === "hi" ? "मुंशी को सुनने के लिए टैप करें" : "Munshi ko sunne ke liye tap kariye"}</button> : null}
+      {voiceError && !speakingId ? <p className="vm-demo-voice-note" role="status">{voiceError === "limit" ? "Munshi's voice is resting for now; the reply is above." : "Munshi's voice couldn't play just now. Tap the speaker to try again."}</p> : null}
       {error && (
         <div className="vm-demo-error" role="alert">
           <p>{error}</p>

@@ -5,6 +5,10 @@
 .vm-landing .vm-demo-brand strong { display: block; font-size: 14px; line-height: 20px; font-weight: 600; }
 .vm-landing .vm-demo-brand span { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; color: #68765a; }
 .vm-landing .vm-demo-live { width: 7px; height: 7px; border-radius: 50%; background: #2f9e44; box-shadow: 0 0 0 3px rgb(47 158 68 / .18); animation: vm-demo-pulse 1.8s ease-in-out infinite; }
+.vm-landing .vm-demo-voice { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border: 1px solid var(--vm-border); border-radius: 50%; background: var(--vm-paper); color: var(--vm-muted); transition: background-color .15s, color .15s; }
+.vm-landing .vm-demo-voice-on { border-color: transparent; background: #ffeed9; color: var(--vm-primary); }
+.vm-landing .vm-demo-tap { display: inline-flex; align-self: center; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 99px; background: var(--vm-primary); color: white; font-size: 13px; font-weight: 600; animation: vm-demo-in .28s ease-out both; }
+.vm-landing .vm-demo-voice-note { color: var(--vm-muted); font-size: 12px; line-height: 18px; text-align: center; }
 .vm-landing .vm-demo-langs { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--vm-border); border-radius: 99px; background: var(--vm-paper); }
 .vm-landing .vm-demo-langs button { min-height: 30px; padding: 4px 11px; border-radius: 99px; color: var(--vm-muted); font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; transition: background-color .15s, color .15s; }
 .vm-landing .vm-demo-langs button[aria-checked="true"] { background: var(--vm-primary); color: white; }
