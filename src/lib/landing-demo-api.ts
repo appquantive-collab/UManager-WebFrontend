@@ -14,8 +14,13 @@ export type SavedDemo = z.infer<typeof savedSchema>;
 
 export class DemoApiError extends Error {
   code?: string;
-  constructor(message: string, code?: string) { super(message); this.code = code; }
+  /** HTTP status; 0 when the network or the server could not be reached. */
+  status: number;
+  constructor(message: string, code?: string, status = 0) { super(message); this.code = code; this.status = status; }
 }
+
+/** Worth sending the same message again (same request ID, so it never costs an extra chat). */
+export const isRetryable = (error: unknown) => error instanceof DemoApiError && [0, 409, 502, 503, 504].includes(error.status);
 
 export function readSavedDemo(): SavedDemo {
   try {
@@ -38,7 +43,7 @@ async function request(path: string, body: unknown) {
     // Anonymous requests never carry a signed-in business's credentials or data.
     const response = await fetch(`${BASE_URL}/munshi/demo${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: controller.signal });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new DemoApiError(typeof result.error === "string" ? result.error : "Munshi couldn’t connect. Please try again.", result.code);
+    if (!response.ok) throw new DemoApiError(typeof result.error === "string" ? result.error : "Munshi couldn’t connect. Please try again.", result.code, response.status);
     return result;
   } catch (error) {
     if (error instanceof DemoApiError) throw error;

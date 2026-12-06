@@ -62,9 +62,9 @@ export function LandingHero() {
         </div>
 
         <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-full max-w-md pt-8 px-6 pb-6 rounded-t-full rounded-b-xl bg-vm-light-surface-container-low border border-vm-light-outline-variant">
+          <div className="relative w-full max-w-md sm:pt-8 sm:px-6 sm:pb-6 sm:rounded-t-full sm:rounded-b-xl sm:bg-vm-light-surface-container-low sm:border sm:border-vm-light-outline-variant">
 
-            <svg className="absolute top-6 left-1/2 -translate-x-1/2 w-56 h-20 opacity-20 pointer-events-none" viewBox="0 0 224 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg className="hidden sm:block absolute top-6 left-1/2 -translate-x-1/2 w-56 h-20 opacity-20 pointer-events-none" viewBox="0 0 224 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M112 8L128 24L112 40L96 24L112 8Z" stroke="#A63F22" strokeWidth="1.2"></path>
               <path d="M80 24L96 40L80 56L64 40L80 24Z" stroke="#D6A34A" strokeWidth="1.2"></path>
               <path d="M144 24L160 40L144 56L128 40L144 24Z" stroke="#D6A34A" strokeWidth="1.2"></path>

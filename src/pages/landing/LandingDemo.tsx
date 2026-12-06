@@ -1,25 +1,73 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { AudioLines, LoaderCircle, Mic, Send, Square, Volume2 } from "lucide-react";
-import { DEMO_LIMIT, DEMO_STORAGE_KEY, DemoApiError, getDemoState, readSavedDemo, saveDemo, sendDemoMessage, transcribeDemoVoice, type DemoMessage, type SavedDemo } from "../../lib/landing-demo-api";
+import { LoaderCircle, Mic, RotateCcw, Send, Square, Volume2, VolumeX } from "lucide-react";
+import { DEMO_LIMIT, DEMO_STORAGE_KEY, DemoApiError, getDemoState, isRetryable, readSavedDemo, saveDemo, sendDemoMessage, transcribeDemoVoice, type DemoMessage, type SavedDemo } from "../../lib/landing-demo-api";
 import { useVoiceRecorder, useVoiceStore, voiceRecordingSupported } from "../../lib/speech";
 import type { SupportedLanguageCode } from "../../lib/i18n";
 import "./landing-demo.css";
 
-const suggestions = ["आज कितनी बिक्री हुई?", "Which stock is running low?", "Who has unpaid dues?"];
-const greeting = "नमस्ते! Try asking me about this sample shop’s sales, stock, or udhaar. You have 10 free messages.";
+const LANGUAGE_KEY = "vm-demo-language";
+const LANGUAGES: { code: SupportedLanguageCode; label: string }[] = [
+  { code: "hi-Latn", label: "Hinglish" },
+  { code: "hi", label: "हिंदी" },
+  { code: "en", label: "English" },
+];
+
+/** What the demo says and suggests, in the visitor's chosen language (Hinglish first, like the app). */
+const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: string[]; placeholder: string; thinking: string; left: (n: number) => string; listening: string; hearing: string }> = {
+  "hi-Latn": {
+    greeting: "Namaste! Main Munshi hoon. Is sample dukaan ki bikri, stock ya udhaar ke baare mein kuch bhi poochhiye — bolkar ya likhkar.",
+    suggestions: ["Aaj kitni bikri hui?", "Kaunsa stock khatam hone wala hai?", "Kiska udhaar baaki hai?"],
+    placeholder: "Kuch bhi poochhiye…",
+    thinking: "Munshi soch rahe hain…",
+    left: (n) => `${n} free message baaki`,
+    listening: "Sun raha hoon… ho jaaye to stop dabaiye",
+    hearing: "Aapki baat likh raha hoon…",
+  },
+  hi: {
+    greeting: "नमस्ते! मैं मुंशी हूँ। इस सैंपल दुकान की बिक्री, स्टॉक या उधार के बारे में कुछ भी पूछिए — बोलकर या लिखकर।",
+    suggestions: ["आज कितनी बिक्री हुई?", "कौन सा स्टॉक खत्म होने वाला है?", "किसका उधार बाकी है?"],
+    placeholder: "कुछ भी पूछिए…",
+    thinking: "मुंशी सोच रहे हैं…",
+    left: (n) => `${n} मुफ़्त मैसेज बाकी`,
+    listening: "सुन रहा हूँ… बोल चुकें तो स्टॉप दबाइए",
+    hearing: "आपकी बात लिख रहा हूँ…",
+  },
+  en: {
+    greeting: "Namaste! I’m Munshi. Ask me anything about this sample shop’s sales, stock or udhaar — by voice or by typing.",
+    suggestions: ["How much did we sell today?", "Which stock is running low?", "Who has unpaid dues?"],
+    placeholder: "Ask anything…",
+    thinking: "Munshi is thinking…",
+    left: (n) => `${n} free message${n === 1 ? "" : "s"} left`,
+    listening: "Listening… tap stop when done",
+    hearing: "Turning your voice into text…",
+  },
+};
+
+const DEVANAGARI = /[ऀ-ॿ]/;
+const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+function savedLanguage(): SupportedLanguageCode {
+  try {
+    const value = localStorage.getItem(LANGUAGE_KEY);
+    if (value === "hi" || value === "en" || value === "hi-Latn") return value;
+  } catch { /* Private browsing may disable storage. */ }
+  return "hi-Latn";
+}
 
 export function LandingDemo() {
   const [state, setState] = useState(readSavedDemo);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
+  const [failedQuestion, setFailedQuestion] = useState("");
   const [sending, setSending] = useState(false);
   const [pendingQuestion, setPendingQuestion] = useState("");
   const [restoring, setRestoring] = useState(true);
   const [transcribing, setTranscribing] = useState(false);
   const [startingMic, setStartingMic] = useState(false);
-  const [speechLanguage, setSpeechLanguage] = useState<SupportedLanguageCode>("hi");
-  const activeVoiceId = useVoiceStore(state => state.speakingId);
+  const [language, setLanguageState] = useState<SupportedLanguageCode>(savedLanguage);
+  const copy = COPY[language];
+  const activeVoiceId = useVoiceStore((s) => s.speakingId);
   const speakingId = activeVoiceId?.startsWith("demo:") ? activeVoiceId.slice(5) : null;
   const messages = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -28,13 +76,17 @@ export function LandingDemo() {
   const requestRef = useRef<{ question: string; requestId: string } | null>(null);
   const processingVoice = useRef(false);
   const atLimit = state.used >= DEMO_LIMIT;
-  const recorder = useVoiceRecorder(reason => {
+  const recorder = useVoiceRecorder((reason) => {
     setStartingMic(false);
     setError(reason === "denied" ? "Microphone access was denied. Allow it in your browser, or type your message below." : "Couldn’t start the microphone. You can still type your message.");
   });
   const busy = sending || restoring || transcribing || startingMic;
 
   const update = useCallback((next: SavedDemo) => { saveDemo(next); setState(next); }, []);
+  const setLanguage = (next: SupportedLanguageCode) => {
+    setLanguageState(next);
+    try { localStorage.setItem(LANGUAGE_KEY, next); } catch { /* ignore */ }
+  };
 
   useEffect(() => {
     active.current = true;
@@ -46,9 +98,19 @@ export function LandingDemo() {
 
   useEffect(() => {
     let cancelled = false;
-    void getDemoState(state.sessionId).then(result => { if (!cancelled) update({ ...result, sessionId: state.sessionId }); })
-      .catch(() => { if (!cancelled) setError("Couldn’t refresh your demo. Please try sending your message again shortly."); })
-      .finally(() => { if (!cancelled) setRestoring(false); });
+    const restore = async () => {
+      // Two tries: a cold start or a blip shouldn't leave the demo stuck.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const result = await getDemoState(state.sessionId);
+          if (!cancelled) update({ ...result, sessionId: state.sessionId });
+          return;
+        } catch {
+          if (attempt === 0) await wait(1500);
+        }
+      }
+    };
+    void restore().finally(() => { if (!cancelled) setRestoring(false); });
     return () => { cancelled = true; };
     // Restore once on arrival; subsequent replies already include authoritative usage.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -66,41 +128,58 @@ export function LandingDemo() {
 
   useEffect(() => {
     const box = messages.current;
-    if (box) box.scrollTop = box.scrollHeight;
+    if (box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
   }, [state.messages, sending, error]);
 
-  const send = async (text: string) => {
+  /** Munshi's voice, exactly as in the app: the same server voice for the same language. */
+  const speakLanguage = (text: string): SupportedLanguageCode => (DEVANAGARI.test(text) ? "hi" : language === "en" ? "en" : "hi-Latn");
+  const speak = (id: string, text: string) => useVoiceStore.getState().speak(`demo:${id}`, text, speakLanguage(text), { interrupt: true, anonymous: true });
+
+  const send = async (text: string, options: { spoken?: boolean } = {}) => {
     const question = text.trim();
     if (!question || sendingRef.current || atLimit || restoring) return;
     if (question.length > 500) { setError("Please keep your message to 500 characters."); return; }
     sendingRef.current = true;
     setSending(true);
     setPendingQuestion(question);
+    setDraft("");
     setError("");
+    setFailedQuestion("");
     if (useVoiceStore.getState().speakingId?.startsWith("demo:")) useVoiceStore.getState().stop();
     if (requestRef.current?.question !== question) requestRef.current = { question, requestId: crypto.randomUUID() };
     const requestId = requestRef.current.requestId;
+    const lang: SupportedLanguageCode = DEVANAGARI.test(question) ? "hi" : language;
     try {
-      const lang: SupportedLanguageCode = /[\u0900-\u097f]/.test(question) ? "hi" : "en";
-      const result = await sendDemoMessage({ sessionId: state.sessionId, requestId, question, lang });
+      let result: Awaited<ReturnType<typeof sendDemoMessage>> | null = null;
+      // The same request ID makes retries safe: the server answers it once and never counts it twice.
+      for (let attempt = 0; ; attempt++) {
+        try {
+          result = await sendDemoMessage({ sessionId: state.sessionId, requestId, question, lang });
+          break;
+        } catch (cause) {
+          if (!isRetryable(cause) || attempt >= 2 || !active.current) throw cause;
+          await wait(attempt === 0 ? 1200 : 2500);
+        }
+      }
       // Save the result even if the visitor navigated away while it was arriving.
-      const next = { ...result, sessionId: state.sessionId };
+      const next = { ...result!, sessionId: state.sessionId };
       saveDemo(next);
       if (!active.current) return;
       setState(next);
-      setDraft("");
       requestRef.current = null;
+      const reply = [...next.messages].reverse().find((m) => m.role === "assistant" && m.requestId === requestId);
+      if (options.spoken && reply) speak(reply.requestId, reply.content);
     } catch (cause) {
       if (!active.current) return;
-      setDraft(question);
       if (cause instanceof DemoApiError && cause.code === "DEMO_LIMIT") {
         try { update({ ...await getDemoState(state.sessionId), sessionId: state.sessionId }); }
         catch { update({ ...state, used: DEMO_LIMIT, remaining: 0 }); }
-      }
+        setDraft(question);
+      } else setFailedQuestion(question);
       setError(cause instanceof Error ? cause.message : "Couldn’t send your message. Please try again.");
     } finally {
       sendingRef.current = false;
-      if (active.current) { setSending(false); setPendingQuestion(""); input.current?.focus({ preventScroll: true }); }
+      if (active.current) { setSending(false); setPendingQuestion(""); }
     }
   };
 
@@ -112,12 +191,12 @@ export function LandingDemo() {
     try {
       const clip = await recorder.stop();
       if (!clip || !active.current) return;
-      const text = await transcribeDemoVoice(clip.blob, clip.durationMs, speechLanguage);
+      const text = await transcribeDemoVoice(clip.blob, clip.durationMs, language);
       if (!active.current) return;
-      setDraft(text);
-      await send(text);
+      setTranscribing(false);
+      await send(text, { spoken: true });
     } catch (cause) {
-      if (active.current) setError(cause instanceof Error ? cause.message : "Couldn’t transcribe your voice. Please type your message.");
+      if (active.current) setError(cause instanceof Error ? cause.message : "Couldn’t hear that clearly. Please type your message.");
     } finally { processingVoice.current = false; if (active.current) setTranscribing(false); }
   };
 
@@ -139,36 +218,77 @@ export function LandingDemo() {
   }, [recorder.recording]);
 
   const replay = (message: Pick<DemoMessage, "requestId" | "content">) => {
-    const voice = useVoiceStore.getState();
-    if (speakingId === message.requestId) { voice.stop(); return; }
-    voice.speak(`demo:${message.requestId}`, message.content, /[\u0900-\u097f]/.test(message.content) ? "hi" : "en", { interrupt: true, anonymous: true });
+    if (speakingId === message.requestId) { useVoiceStore.getState().stop(); return; }
+    speak(message.requestId, message.content);
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void send(draft); };
+  const speakerButton = (message: Pick<DemoMessage, "requestId" | "content">) => {
+    const on = speakingId === message.requestId;
+    return (
+      <button type="button" className={on ? "vm-demo-speaking" : undefined} aria-label={on ? "Stop reading aloud" : "Read aloud"} onClick={() => replay(message)}>
+        {on ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
+      </button>
+    );
+  };
+  const status = restoring ? "…" : recorder.recording ? copy.listening : transcribing ? copy.hearing : copy.left(state.remaining);
 
   return (
     <section className="vm-demo" aria-label="Try Munshi live demo" id="try-munshi">
-      <div className="vm-demo-header"><div className="vm-demo-brand"><img src="/logo-192.png" alt="" width="40" height="40" /><div><strong>VoiceMunshi</strong><span>Try it live · हिंदी + EN</span></div></div><span className="vm-demo-count" aria-label={`${state.used} of 10 demo messages used`}>{state.used} / 10 chats</span></div>
-      <p className="vm-demo-note">Sample shop data · Your real accounts stay private</p>
+      <div className="vm-demo-header">
+        <div className="vm-demo-brand">
+          <img src="/logo-192.png" alt="" width="40" height="40" />
+          <div><strong>VoiceMunshi</strong><span><i className="vm-demo-live" aria-hidden="true" />Try it live</span></div>
+        </div>
+        <div className="vm-demo-langs" role="radiogroup" aria-label="Language">
+          {LANGUAGES.map((option) => (
+            <button key={option.code} type="button" role="radio" aria-checked={language === option.code} disabled={recorder.recording || transcribing} onClick={() => setLanguage(option.code)} lang={option.code === "hi" ? "hi" : undefined}>
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="vm-demo-note">Sample shop data · Your real accounts stay private · <span className="vm-demo-count">{state.used}/{DEMO_LIMIT}</span></p>
 
       <div className="vm-demo-messages" ref={messages} role="log" aria-label="Demo conversation" aria-live="polite" aria-relevant="additions text" aria-busy={sending}>
-        <div className="vm-demo-message vm-demo-assistant"><div className="vm-demo-message-label"><span>VoiceMunshi</span><button type="button" aria-label={speakingId === "greeting" ? "Stop reading welcome" : "Read welcome aloud"} onClick={() => replay({ requestId: "greeting", content: greeting })}><Volume2 size={17} aria-hidden="true" /></button></div><p>{greeting}</p></div>
-        {state.messages.map(message => <div key={`${message.requestId}-${message.role}`} className={`vm-demo-message vm-demo-${message.role}`}><div className="vm-demo-message-label"><span>{message.role === "user" ? "You" : "VoiceMunshi"}</span>{message.role === "assistant" && <button type="button" aria-label={speakingId === message.requestId ? "Stop reading reply" : "Read reply aloud"} onClick={() => replay(message)}><Volume2 size={17} aria-hidden="true" /></button>}</div><p lang={/[\u0900-\u097f]/.test(message.content) ? "hi" : "en"}>{message.content}</p></div>)}
-        {sending && <><div className="vm-demo-message vm-demo-user"><div className="vm-demo-message-label">You</div><p>{pendingQuestion}</p></div><div className="vm-demo-waiting" role="status"><AudioLines size={18} aria-hidden="true" />Munshi is thinking…</div></>}
+        <div className="vm-demo-message vm-demo-assistant">
+          <div className="vm-demo-message-label"><span>Munshi</span>{speakerButton({ requestId: `greeting-${language}`, content: copy.greeting })}</div>
+          <p lang={language === "hi" ? "hi" : "en"}>{copy.greeting}</p>
+        </div>
+        {state.messages.map((message) => (
+          <div key={`${message.requestId}-${message.role}`} className={`vm-demo-message vm-demo-${message.role}`}>
+            {message.role === "assistant" ? <div className="vm-demo-message-label"><span>Munshi</span>{speakerButton(message)}</div> : null}
+            <p lang={DEVANAGARI.test(message.content) ? "hi" : "en"}>{message.content}</p>
+          </div>
+        ))}
+        {sending && (
+          <>
+            <div className="vm-demo-message vm-demo-user"><p>{pendingQuestion}</p></div>
+            <div className="vm-demo-waiting" role="status"><span className="vm-demo-dots" aria-hidden="true"><i /><i /><i /></span>{copy.thinking}</div>
+          </>
+        )}
       </div>
 
-      {state.used === 0 && <div className="vm-demo-summary" aria-label="Sample shop overview"><div><span>Sample Sales Today</span><strong>₹24,850</strong></div><div><span>Sample GST Bills</span><strong>18 Bills</strong></div></div>}
-      {!atLimit && state.used === 0 && <div className="vm-demo-suggestions" aria-label="Try a question">{suggestions.map(question => <button key={question} type="button" disabled={busy || recorder.recording} onClick={() => { void send(question); }}>{question}</button>)}</div>}
-      {error && <p className="vm-demo-error" role="alert">{error}</p>}
+      {state.used === 0 && !sending && <div className="vm-demo-summary" aria-label="Sample shop overview"><div><span>Sample sales today</span><strong>₹24,850</strong></div><div><span>Sample GST bills</span><strong>18 bills</strong></div></div>}
+      {!atLimit && state.used === 0 && !sending && <div className="vm-demo-suggestions" aria-label="Try a question">{copy.suggestions.map((question) => <button key={question} type="button" disabled={busy || recorder.recording} onClick={() => { void send(question); }}>{question}</button>)}</div>}
+      {error && (
+        <div className="vm-demo-error" role="alert">
+          <p>{error}</p>
+          {failedQuestion && !atLimit ? <button type="button" disabled={busy} onClick={() => { void send(failedQuestion); }}><RotateCcw size={15} aria-hidden="true" />Try again</button> : null}
+        </div>
+      )}
 
       {atLimit ? <div className="vm-demo-trial" role="status"><strong>You’ve tried your 10 free chats.</strong><p>Bring Munshi to your own dukaan. Start your free trial to keep chatting with your business data.</p><Link to="/register" className="vm-button">Start Free Trial</Link></div> : <>
         <form className="vm-demo-composer" onSubmit={submit}>
           <label className="sr-only" htmlFor="vm-demo-question">Ask Munshi about the sample shop</label>
-          <textarea ref={input} id="vm-demo-question" value={draft} onChange={event => setDraft(event.target.value)} placeholder="Ask anything in Hindi or English…" rows={1} maxLength={500} disabled={busy || recorder.recording} onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(draft); } }} />
-          {draft.trim() && <button className="vm-demo-send" type="submit" disabled={busy || recorder.recording} aria-label="Send demo message"><Send size={18} aria-hidden="true" /></button>}
-          <button className={`vm-demo-mic${recorder.recording ? " vm-demo-recording" : ""}`} type="button" onClick={() => { void toggleMic(); }} disabled={busy || !voiceRecordingSupported} aria-label={recorder.recording ? "Stop recording and send" : "Speak to Munshi"} aria-pressed={recorder.recording} title={voiceRecordingSupported ? "Tap to start or stop recording" : "Voice input isn’t supported here. Type your question instead."}>{startingMic || transcribing ? <LoaderCircle size={20} className="vm-demo-spinner" aria-hidden="true" /> : recorder.recording ? <Square size={18} fill="currentColor" aria-hidden="true" /> : <Mic size={20} aria-hidden="true" />}</button>
+          <textarea ref={input} id="vm-demo-question" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={recorder.recording ? copy.listening : copy.placeholder} rows={1} maxLength={500} disabled={restoring || transcribing || recorder.recording} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(draft); } }} />
+          {draft.trim() ? (
+            <button className="vm-demo-send" type="submit" disabled={busy || recorder.recording} aria-label="Send message"><Send size={18} aria-hidden="true" /></button>
+          ) : (
+            <button className={`vm-demo-mic${recorder.recording ? " vm-demo-recording" : ""}`} type="button" onClick={() => { void toggleMic(); }} disabled={busy || !voiceRecordingSupported} aria-label={recorder.recording ? "Stop recording and send" : "Speak to Munshi"} aria-pressed={recorder.recording} title={voiceRecordingSupported ? "Tap to start or stop recording" : "Voice input isn’t supported here. Type your question instead."}>{startingMic || transcribing ? <LoaderCircle size={20} className="vm-demo-spinner" aria-hidden="true" /> : recorder.recording ? <Square size={18} fill="currentColor" aria-hidden="true" /> : <Mic size={20} aria-hidden="true" />}</button>
+          )}
         </form>
-        <div className="vm-demo-controls"><span role="status">{restoring ? "Restoring your conversation…" : recorder.recording ? "Listening… tap stop when done" : transcribing ? "Turning your voice into text…" : `${state.remaining} free message${state.remaining === 1 ? "" : "s"} left`}</span><label>Mic language<select value={speechLanguage} disabled={busy || recorder.recording} onChange={event => setSpeechLanguage(event.target.value as SupportedLanguageCode)} aria-label="Voice input language"><option value="hi">हिंदी</option><option value="en">English</option><option value="hi-Latn">Hinglish</option></select></label></div>
+        <p className="vm-demo-controls" role="status">{status}</p>
       </>}
     </section>
   );
