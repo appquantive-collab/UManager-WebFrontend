@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => readFile(path.join(root, file), "utf8");
@@ -54,8 +55,22 @@ for (const { url, updated } of entries) {
   assert(llms.includes(`](${url})`), `Reader summary link missing: ${url}`);
 }
 const home = await read("dist/index.html");
+const social = (attribute, name) => home.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
+const imageUrl = social("property", "og:image");
+assert(imageUrl && new URL(imageUrl).origin === origin, "Share image must have a public absolute URL");
+assert.equal(social("property", "og:image:secure_url"), imageUrl);
+assert.equal(social("name", "twitter:image"), imageUrl);
+assert.equal(social("name", "twitter:title"), social("property", "og:title"));
+assert.equal(social("name", "twitter:description"), social("property", "og:description"));
+const image = await sharp(path.join(root, "dist", new URL(imageUrl).pathname)).metadata();
+assert.equal(image.format, "jpeg");
+assert.equal(image.width, Number(social("property", "og:image:width")));
+assert.equal(image.height, Number(social("property", "og:image:height")));
+assert.equal(image.width, 1200);
+assert.equal(image.height, 630);
+assert.equal(social("property", "og:image:type"), "image/jpeg");
 for (const { url } of entries.filter(entry => entry.url !== origin + "/")) assert(home.includes(`href="${new URL(url).pathname}"`), `Page not linked from home: ${url}`);
 const shell = await read("dist/app-shell.html");
 assert(/name="robots" content="noindex, follow"/.test(shell), "Account shell must remain noindex");
 assert(!shell.includes('rel="canonical"'), "Account shell must not inherit the home canonical");
-console.log(`SEO checks passed: ${entries.length} public canonical URLs, content dates, hosting routes, static content, visible FAQ schema, internal links and private-page exclusion.`);
+console.log(`SEO checks passed: ${entries.length} public canonical URLs, static content, FAQ schema, private-page exclusion and a valid 1200×630 share image with matching social metadata.`);

@@ -4,10 +4,10 @@ export const SITE_URL = "https://voicemunshi.com";
 export const HOME_UPDATED = "2026-12-07";
 export const HOME_TITLE = "VoiceMunshi – AI Munshi App for Voice Billing & Hisaab";
 export const HOME_DESCRIPTION = "VoiceMunshi is India's voice-first AI Munshi app. Awaz se hisaab: create GST bills, manage stock, khata and payments by voice in Hindi, Hinglish or English.";
-export const SHARE_TITLE = "VoiceMunshi — India's Voice-First AI Munshi";
-export const SHARE_DESCRIPTION = "Run your daily business by voice. Create bills, manage stock and khata, record payments and ask Munshi AI in Hindi, Hinglish or English.";
-export const SHARE_IMAGE = `${SITE_URL}/social/voicemunshi-voice-first-v2.jpg`;
-export const SHARE_IMAGE_ALT = "VoiceMunshi: India's voice-first AI Munshi. Run your daily business by voice: GST bills, stock, khata and payments in Hindi, Hinglish or English.";
+export const SHARE_TITLE = "Voice Munshi - India ka Pehla AI Voice Munshi";
+export const SHARE_DESCRIPTION = "Aap boliye, Munshi sambhale. Bill banaiye, stock aur khata sambhaliye, payments likhiye — Hindi, Hinglish ya English mein.";
+export const SHARE_IMAGE = `${SITE_URL}/social/voicemunshi-hero-20261207-v3.jpg`;
+export const SHARE_IMAGE_ALT = "Voice Munshi ke latest homepage ka snapshot: AI Munshi, voice billing, khata aur live demo.";
 
 export const BRAND_ALTERNATE_NAMES = ["Voice Munshi", "Munshi AI", "AI Munshi", "वॉइस मुंशी", "मुंशी AI"];
 
