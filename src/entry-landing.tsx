@@ -7,6 +7,7 @@ import { SEO_PAGES } from "./lib/seo-pages";
 
 export { renderSeoHead } from "./lib/site-seo";
 export { SEO_PAGES } from "./lib/seo-pages";
+export { renderSeoSitemap, renderLlmsPageIndex } from "./lib/seo-assets";
 
 /** Build-time public marketing HTML; no accounts, sessions, or API calls. */
 export function renderLandingPage() {

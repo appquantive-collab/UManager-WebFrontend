@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender-landing.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender-landing.mjs && node scripts/check-seo.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "voice:generate": "node scripts/generate-voice.mjs",

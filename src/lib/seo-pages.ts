@@ -5,6 +5,8 @@
  * see backend/src/modules/ai-chat/workflow.ts (STEP_TYPES) for voice tasks.
  */
 
+import { FEATURE_SEO_PAGES } from "./seo-feature-pages.ts";
+
 export interface SeoTable { columns: string[]; rows: string[][]; }
 export interface SeoSection {
   id: string;
@@ -430,6 +432,7 @@ export const SEO_PAGES: SeoPageContent[] = [
     published: PUBLISHED,
     updated: UPDATED,
   },
+  ...FEATURE_SEO_PAGES,
 ];
 
 export const SEO_PAGE_PATHS = SEO_PAGES.map(page => page.path);

@@ -41,6 +41,7 @@
 .vm-seo-page .vm-seo-related-text { flex: 1; font-size: 14px; line-height: 22px; color: var(--vm-muted); }
 .vm-seo-page .vm-seo-related-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--vm-primary); }
 .vm-seo-page .vm-seo-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding: 20px 24px; border: 1px solid var(--color-vm-haldi-gold); border-radius: 16px; background: var(--color-vm-light-tertiary-container); }
+.vm-seo-page .vm-seo-cta > div { min-width: 0; max-width: 100%; flex-shrink: 1; }
 
 /* Roman Hindi (hi-Latn) copy keeps the Latin website font; only Devanagari lines (lang="hi") switch fonts. */
 .vm-landing :lang(hi-Latn) { font-family: inherit; }
