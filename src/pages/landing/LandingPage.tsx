@@ -8,6 +8,7 @@ import { LandingContact } from "./LandingContact";
 import { LandingFooter } from "./LandingFooter";
 import { LandingFaq } from "./LandingFaq";
 import "./landing-layout.css";
+import "./bazaar.css";
 
 /** Public voicemunshi.com website. App onboarding lives at /welcome. */
 export function LandingPage() {
@@ -27,7 +28,7 @@ export function LandingPage() {
       <LandingNav />
       <main id="top">
         <LandingHero />
-        <div className="jaali-divider h-6" aria-hidden="true" />
+        <div className="vm-bz-jaali" aria-hidden="true" />
         <LandingFeatures />
         <LandingTutorials />
         <LandingPricing />

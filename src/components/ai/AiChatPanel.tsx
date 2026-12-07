@@ -169,7 +169,7 @@ function RichText({ text, highlightAmounts = false }: { text: string; highlightA
   };
   for (const raw of text.split("\n")) {
     const line = raw.trimEnd();
-    const bullet = line.match(/^\s*[-•*]\s+(.*)$/);
+    const bullet = line.match(/^\s*[-•*·–]\s+(.*)$/);
     const numbered = line.match(/^\s*\d+[.)]\s+(.*)$/);
     if (bullet || numbered) {
       const ordered = Boolean(numbered);

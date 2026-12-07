@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Mail, PhoneCall } from "lucide-react";
+import { SignPlate } from "./bazaar";
+
+const LANGUAGES = ["Hindi", "Hinglish", "English", "Gujarati", "Marathi"];
 
 export function LandingContact() {
   const [emailLink, setEmailLink] = useState("");
@@ -14,17 +16,31 @@ export function LandingContact() {
     setEmailLink(`mailto:namaste@voicemunshi.in?subject=${encodeURIComponent("VoiceMunshi demo request")}&body=${encodeURIComponent(body)}`);
   };
   return (
-    <section id="contact" className="vm-section">
-      <div className="vm-container vm-contact-grid">
-        <div className="vm-contact-copy"><p className="vm-heritage" lang="hi">पुराना भरोसा। नई समझ।</p><h2>Speak with our merchant support team in Hindi or English.</h2><p>Need help moving your old khata or setting up billing? Tell us about your business and let’s find the right way to get started.</p>
-          <div className="vm-contact-methods"><a href="tel:+919820041230"><PhoneCall size={20} aria-hidden="true" /><span><small>Helpline & WhatsApp</small><strong>+91 98200 41230</strong></span></a><a href="mailto:namaste@voicemunshi.in"><Mail size={20} aria-hidden="true" /><span><small>Merchant Desk</small><strong>namaste@voicemunshi.in</strong></span></a></div>
+    <section id="contact" className="vm-bz-section vm-bz-beige">
+      <div className="vm-container vm-bz-contact">
+        <div>
+          <SignPlate><span lang="hi">नमस्ते</span> · Merchant desk</SignPlate>
+          <h2 className="vm-bz-title">Baat kijiye, hum set up karenge.</h2>
+          <dl>
+            <div><dt>Helpline &amp; WhatsApp</dt><dd><a href="tel:+919820041230">+91 98200 41230</a></dd></div>
+            <div><dt>Merchant desk</dt><dd><a href="mailto:namaste@voicemunshi.in">namaste@voicemunshi.in</a></dd></div>
+          </dl>
         </div>
-        <div className="vm-contact-form bahi-margin"><h3>Request a Free 1-on-1 Demo</h3><p>Share your details to prepare a demo request. Send it using your email app.</p>
+        <div className="vm-bz-form">
+          <h3>Request a demo</h3>
           <form onSubmit={prepareRequest} onChange={() => { setEmailLink(""); setError(""); }}>
-            <label>Shop or Business Name<input required name="business" type="text" autoComplete="organization" maxLength={150} placeholder="e.g., Agarwal Wholesale Mart" /></label>
-            <div className="vm-form-row"><label>Mobile Number<input required name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={18} aria-describedby={error ? "vm-phone-error" : undefined} aria-invalid={Boolean(error)} placeholder="+91 98XXX XXXXX" /></label><label>Preferred Language<select name="language" defaultValue="Hindi"><option value="Hindi">Hindi (हिंदी)</option><option>English</option><option>Hinglish</option><option>Gujarati / Marathi</option></select></label></div>
+            <label>Shop name<input required name="business" type="text" autoComplete="organization" maxLength={150} placeholder="e.g. Sharma Kirana Store" /></label>
+            <label>Mobile number<input required name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={18} aria-describedby={error ? "vm-phone-error" : undefined} aria-invalid={Boolean(error)} placeholder="+91" /></label>
             {error && <p className="vm-form-error" id="vm-phone-error" role="alert">{error}</p>}
-            <button type="submit" className="vm-button">Prepare Demo Request</button>
+            <fieldset>
+              <legend>Preferred language</legend>
+              <div className="vm-bz-langs">
+                {LANGUAGES.map((language, index) => (
+                  <label key={language}><input type="radio" name="language" value={language} defaultChecked={index === 0} /><span>{language}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <button type="submit" className="vm-button !min-h-[52px] !text-[17px]">Request Demo</button>
             {emailLink && <div className="vm-request-ready" role="status"><p>Your request is ready. Open your email app to send it to our team.</p><a href={emailLink} className="vm-button">Send by Email</a></div>}
           </form>
         </div>

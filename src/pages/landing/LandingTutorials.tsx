@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
+import { SignPlate } from "./bazaar";
 
 const tutorials = [
-  { id: "voice", topic: "Voice Billing", hindi: "बोलकर अपना हिसाब संभालें", title: "Manage your business with your voice", description: "See how to speak naturally to Munshi in Hindi and get help with your shop’s daily work." },
-  { id: "billing", topic: "Bills & Inventory", hindi: "बिल बनाएं, स्टॉक संभालें", title: "Create bills and manage stock", description: "A quick walkthrough of billing, product entries, and keeping your business records together." },
-  { id: "ai", topic: "Munshi AI", hindi: "अपने मुंशी से कुछ भी पूछें", title: "Meet your AI business assistant", description: "Discover how Munshi helps you understand your sales, customer balances, and business." },
+  { id: "voice", duration: "0:08", topic: "Voice Billing", hindi: "बोलकर अपना हिसाब संभालें", title: "Manage your business with your voice", description: "See how to speak naturally to Munshi in Hindi and get help with your shop’s daily work." },
+  { id: "billing", duration: "0:07", topic: "Bills & Inventory", hindi: "बिल बनाएं, स्टॉक संभालें", title: "Create bills and manage stock", description: "A quick walkthrough of billing, product entries, and keeping your business records together." },
+  { id: "ai", duration: "0:15", topic: "Munshi AI", hindi: "अपने मुंशी से कुछ भी पूछें", title: "Meet your AI business assistant", description: "Discover how Munshi helps you understand your sales, customer balances, and business." },
 ] as const;
 
 export function LandingTutorials() {
   const [active, setActive] = useState<(typeof tutorials)[number] | null>(null);
+  const [slide, setSlide] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!active) return;
     const modal = dialog.current;
@@ -19,23 +23,40 @@ export function LandingTutorials() {
     return () => { modal?.close(); document.body.style.overflow = previousOverflow; };
   }, [active]);
 
+  // On phones the cards are a swipe row: the dot under it follows the card in view.
+  const onScroll = () => {
+    const el = row.current;
+    const first = el?.firstElementChild as HTMLElement | null;
+    if (!el || !first) return;
+    setSlide(Math.min(tutorials.length - 1, Math.round(el.scrollLeft / (first.offsetWidth + 16))));
+  };
+
   return (
-    <section id="tutorials" className="vm-section">
+    <section id="tutorials" className="vm-bz-section vm-bz-ivory">
       <div className="vm-container">
-        <div className="vm-section-intro vm-intro-row">
-          <div><p className="vm-eyebrow">Quick Video Guides · <span lang="hi">आसान वीडियो ट्यूटोरियल</span></p><h2>Learn to run your business by voice.</h2></div>
-          <p>Short Hindi walkthroughs for billing, stock and khata. Speak a task, review the details and confirm it with Munshi.</p>
+        <div className="vm-bz-intro">
+          <SignPlate short={<span lang="hi">हिंदी में सीखिए</span>}>
+            <span lang="hi">हिंदी में सीखिए</span> · Video tutorials
+          </SignPlate>
+          <h2 className="vm-bz-title">Seekhiye apni bhasha mein.</h2>
         </div>
-        <div className="vm-tutorial-grid">
+        <div className="vm-bz-three vm-bz-videos" ref={row} onScroll={onScroll}>
           {tutorials.map(tutorial => (
-            <article className="vm-tutorial-card" key={tutorial.id}>
-              <button className="vm-tutorial-cover" type="button" onClick={() => setActive(tutorial)} aria-label={`Play ${tutorial.topic} tutorial`}>
-                <img src={`/tutorial/${tutorial.id}.jpg`} alt="" loading="lazy" width="480" height="270" />
-                <span className="vm-play"><Play size={24} fill="currentColor" aria-hidden="true" /></span><span className="vm-video-label">Hindi video guide</span>
+            <article className="vm-bz-card vm-bz-video" key={tutorial.id}>
+              <button className="vm-bz-video-cover vm-bz-shutter" type="button" onClick={() => setActive(tutorial)} aria-label={`Play ${tutorial.topic} tutorial, ${tutorial.duration}`}>
+                <span className="vm-bz-play"><Play size={26} fill="currentColor" aria-hidden="true" /></span>
+                <span className="vm-bz-duration" aria-hidden="true">{tutorial.duration}</span>
               </button>
-              <div className="vm-tutorial-copy"><p className="vm-eyebrow">{tutorial.topic}</p><h3 lang="hi">{tutorial.hindi}</h3><p>{tutorial.description}</p></div>
+              <div className="vm-bz-video-copy">
+                <span>{tutorial.topic}</span>
+                <h3 lang="hi">{tutorial.hindi}</h3>
+                <p>{tutorial.description}</p>
+              </div>
             </article>
           ))}
+        </div>
+        <div className="vm-bz-dots" aria-hidden="true">
+          {tutorials.map((tutorial, index) => <span key={tutorial.id} data-active={index === slide} />)}
         </div>
       </div>
       {active && (

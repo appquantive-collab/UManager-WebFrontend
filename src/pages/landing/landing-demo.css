@@ -1,4 +1,5 @@
 .vm-landing .vm-demo { position: relative; z-index: 10; display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 18px; border: 2px solid var(--vm-ink); border-radius: 24px; background: var(--vm-ivory); box-shadow: 0 2px 4px rgb(41 39 34 / .1); scroll-margin-top: 100px; }
+.vm-landing .vm-demo:focus-visible { outline: 2px solid var(--vm-primary); outline-offset: 4px; }
 .vm-landing .vm-demo-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px; padding-bottom: 14px; border-bottom: 1px solid var(--vm-border); }
 .vm-landing .vm-demo-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .vm-landing .vm-demo-brand img { width: 40px; height: 40px; border: 1px solid var(--vm-border); border-radius: 50%; }

@@ -38,15 +38,18 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-prompt-icon { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #fff1ed; color: #9b2f00; }
 .vm-ai-user { display: flex; justify-content: flex-end; margin: 0 0 16px; padding-left: 36px; }
 .vm-ai-user-bubble { max-width: 88%; padding: 9px 12px 6px; border: 1px solid #a43808; border-radius: 18px 18px 5px 18px; background: #a43808; color: #fff; box-shadow: 0 1px 1px #71301008; }
-.vm-ai-user-bubble > p { margin: 0; font-size: 14px; line-height: 21px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vm-ai-user-bubble > p { margin: 0; font-size: 15px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .vm-ai-user-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; margin-top: 4px; color: #ffebe3; font: 400 10px/14px 'VM Auth Spline Sans Mono', monospace; }
 .vm-ai-user--pending { opacity: .75; }
 .vm-ai-answer { display: flex; align-items: flex-start; gap: 9px; position: relative; margin: 0 0 14px; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .vm-ai-answer-avatar { flex-shrink: 0; position: static; width: 26px; height: 26px; margin-top: 3px; padding: 1px; border: 1px solid #efd2c6; background: #fff8f2; }
 .vm-ai-assistant-content { flex: 1; min-width: 0; }
-.vm-ai-answer-body { padding: 11px 12px; border: 1px solid #efd0c4; border-radius: 5px 18px 18px 18px; background: #fff; color: #34241e; font-size: 13px; line-height: 21px; overflow-wrap: anywhere; box-shadow: 0 1px 1px #71301005; }
+.vm-ai-answer-body { padding: 12px 14px; border: 1px solid #efd0c4; border-radius: 5px 18px 18px 18px; background: #fff; color: #2b201b; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; box-shadow: 0 1px 1px #71301005; }
 .vm-ai-answer-body p { margin: 0; }
-.vm-ai-answer-body strong, .vm-ai-amount { padding: 0; background: transparent; color: #68331e; font-family: inherit; font-size: inherit; font-weight: 650; }
+.vm-ai-answer-body strong { color: #1f1612; font-weight: 600; }
+.vm-ai-answer-body strong, .vm-ai-amount { padding: 0; background: transparent; font-family: inherit; font-size: inherit; font-weight: 600; }
+.vm-ai-amount { color: #9b2f00; }
+.vm-ai-rich-text li::marker { color: #c2410c; }
 .vm-ai-rich-text > * + * { margin-top: 7px; }
 .vm-ai-rich-text li + li { margin-top: 3px; }
 .vm-ai-assistant-content > footer { display: flex; align-items: center; gap: 6px; min-height: 30px; padding-left: 3px; color: #8e6656; }
@@ -79,7 +82,7 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-recording > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vm-ai-hear-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 6px; color: #59413a; font-size: 12px; line-height: 18px; }
 @media (max-width: 359px) { .vm-ai-layout .vm-ai-main { padding-inline: 12px; } .vm-ai-welcome { padding: 14px; } .vm-ai-assistant small { font-size: 11px; } .vm-ai-shared-header .vm-ai-header-voice, .vm-ai-shared-header .vm-ai-header-account { width: 34px; height: 34px; } }
-@media (min-width: 768px) { .vm-ai-prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vm-ai-prompts > button { border-radius: 20px; min-height: 80px; } .vm-ai-welcome { padding: 24px; } .vm-ai-welcome h1 { font-size: 22px; line-height: 28px; text-wrap: auto; } .vm-ai-welcome > p { font-size: 14px; line-height: 20px; } .vm-ai-starters { margin-top: 24px; } .vm-ai-user-bubble { max-width: 72%; } .vm-ai-answer { max-width: 82%; } .vm-ai-answer-body { padding: 14px 16px; font-size: 14px; line-height: 23px; } .vm-ai-conversation { padding-top: 24px; } .vm-ai-composer-area { padding-block: 12px 16px; } }
+@media (min-width: 768px) { .vm-ai-prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vm-ai-prompts > button { border-radius: 20px; min-height: 80px; } .vm-ai-welcome { padding: 24px; } .vm-ai-welcome h1 { font-size: 22px; line-height: 28px; text-wrap: auto; } .vm-ai-welcome > p { font-size: 14px; line-height: 20px; } .vm-ai-starters { margin-top: 24px; } .vm-ai-user-bubble { max-width: 72%; } .vm-ai-answer { max-width: 82%; } .vm-ai-answer-body { padding: 14px 16px; font-size: 15px; line-height: 23px; } .vm-ai-conversation { padding-top: 24px; } .vm-ai-composer-area { padding-block: 12px 16px; } }
 @media (min-width: 1024px) { .vm-ai-layout .vm-ai-main { padding-inline: 28px; } }
 
 /* Task details sit on a quiet white inset, with real workflow status. */

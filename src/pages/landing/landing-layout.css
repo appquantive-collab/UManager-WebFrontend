@@ -1,6 +1,6 @@
 /* Only the public website opts into this typography and palette. */
 html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 100px; --spacing: .25rem; --icon-scale: 1; }
-.vm-landing { --vm-ink: #292722; --vm-muted: #5c5852; --vm-primary: #a63f22; --vm-border: #ddd5c8; --vm-paper: #f7f1e6; --vm-ivory: #fffcf6; background: var(--vm-ivory); color: var(--vm-ink); font: 400 16px/1.5 "VM Plus Jakarta Sans", "VM Noto Sans Devanagari", sans-serif; overflow-wrap: break-word; }
+.vm-landing { --vm-nav-height: 68px; --vm-header-height: calc(var(--vm-nav-height) + 1px); --vm-ink: #292722; --vm-muted: #5c5852; --vm-primary: #a63f22; --vm-border: #ddd5c8; --vm-paper: #f7f1e6; --vm-ivory: #fffcf6; background: var(--vm-ivory); color: var(--vm-ink); font: 400 16px/1.5 "VM Plus Jakarta Sans", "VM Noto Sans Devanagari", sans-serif; overflow-wrap: break-word; }
 .vm-landing *, .vm-landing *::before, .vm-landing *::after { box-sizing: border-box; }
 .vm-landing :is(a, button, input, select):focus-visible { outline: 2px solid var(--vm-primary); outline-offset: 4px; }
 .vm-landing button, .vm-landing a { -webkit-tap-highlight-color: transparent; }
@@ -15,7 +15,8 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
 .vm-landing .vm-skip-link { position: fixed; top: 8px; left: 16px; z-index: 100; padding: 12px 20px; border-radius: 8px; background: var(--vm-primary); color: white; transform: translateY(-160%); }
 .vm-landing .vm-skip-link:focus { transform: translateY(0); }
 .vm-landing .vm-header { position: sticky; top: 0; z-index: 30; background: var(--vm-ivory); border-bottom: 1px solid var(--vm-border); }
-.vm-landing .vm-nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.vm-landing .vm-header::before { content: ""; position: absolute; top: 0; right: 0; z-index: -1; width: min(36%, 560px); height: var(--vm-nav-height); background: url("/patterns/header-floral.svg") no-repeat right center / auto 100%; pointer-events: none; }
+.vm-landing .vm-nav { min-height: var(--vm-nav-height); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .vm-landing .vm-brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; color: var(--vm-ink); }
 .vm-landing .vm-brand img { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1px solid var(--vm-border); }
 .vm-landing .vm-brand > span { font-size: 20px; font-weight: 700; letter-spacing: -.5px; }
@@ -159,9 +160,10 @@ html.vm-website, html.vm-website[data-text-size], html.vm-website[data-density] 
   .vm-landing .vm-footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
+  .vm-landing { --vm-nav-height: 61px; }
   .vm-landing .vm-dashboard-link { padding-inline: 8px; font-size: 12px; }
   .vm-landing .vm-container { padding-inline: 16px; }
-  .vm-landing .vm-nav { min-height: 72px; gap: 12px; }
+  .vm-landing .vm-nav { gap: 12px; }
   .vm-landing .vm-brand { gap: 8px; }
   .vm-landing .vm-brand > span { font-size: 18px; }
   .vm-landing .vm-brand img { width: 36px; height: 36px; }

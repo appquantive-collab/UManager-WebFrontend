@@ -1,13 +1,11 @@
-import { AudioLines } from "lucide-react";
 import clsx from "clsx";
+import { BrandIcon } from "./BrandIcon";
 
-/** VoiceMunshi logo: an orange voice badge and the two-tone wordmark. */
+/** VoiceMunshi logo: the round Munshi badge and the two-tone wordmark. */
 export function BrandMark({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={clsx("flex min-w-0 items-center gap-2", className)}>
-      <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-white">
-        <AudioLines size={17} strokeWidth={2.2} />
-      </span>
+      <BrandIcon width={32} height={32} className="h-8 w-8" />
       {compact ? null : (
         <span className="truncate text-[1.1875rem] font-extrabold tracking-tight">
           <span className="text-text">Voice</span>

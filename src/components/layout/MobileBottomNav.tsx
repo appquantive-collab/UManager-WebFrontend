@@ -2,7 +2,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
-import { AudioLines } from "lucide-react";
+import { Mic } from "lucide-react";
 import { canSee, mobileBottomNav, type NavItem } from "../../lib/nav";
 import { useAuthStore } from "../../lib/auth-store";
 import { useAppSetup } from "../../lib/use-app-setup";
@@ -102,7 +102,7 @@ export function MobileBottomNav(_props: MobileBottomNavProps) {
               )
             }
           >
-            <AudioLines size={28} strokeWidth={2.2} className="relative" aria-hidden="true" />
+            <Mic size={28} strokeWidth={2.2} className="relative" aria-hidden="true" />
           </NavLink>
         </div>
 

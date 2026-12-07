@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from "react";
 import { Link } from "react-router-dom";
 import { LoaderCircle, Mic, RotateCcw, Send, Square, Volume2, VolumeX } from "lucide-react";
 import { DEMO_LIMIT, DEMO_STORAGE_KEY, DemoApiError, getDemoState, isRetryable, readSavedDemo, saveDemo, sendDemoMessage, transcribeDemoVoice, type DemoMessage, type SavedDemo } from "../../lib/landing-demo-api";
@@ -17,7 +17,7 @@ const LANGUAGES: { code: SupportedLanguageCode; label: string }[] = [
 /** What the demo says and suggests, in the visitor's chosen language (Hinglish first, like the app). */
 const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: string[]; placeholder: string; thinking: string; left: (n: number) => string; listening: string; hearing: string }> = {
   "hi-Latn": {
-    greeting: "Namaste! Main Munshi hoon. Is sample dukaan ki bikri, stock ya udhaar ke baare mein kuch bhi poochhiye — bolkar ya likhkar.",
+    greeting: "Namaste ji! Main aapki kaise madad kar sakta hoon?",
     suggestions: ["Aaj kitni bikri hui?", "Kaunsa stock khatam hone wala hai?", "Kiska udhaar baaki hai?"],
     placeholder: "Kuch bhi poochhiye…",
     thinking: "Munshi soch rahe hain…",
@@ -26,7 +26,7 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     hearing: "Aapki baat likh raha hoon…",
   },
   hi: {
-    greeting: "नमस्ते! मैं मुंशी हूँ। इस सैंपल दुकान की बिक्री, स्टॉक या उधार के बारे में कुछ भी पूछिए — बोलकर या लिखकर।",
+    greeting: "नमस्ते जी! मैं आपकी कैसे मदद कर सकता हूँ?",
     suggestions: ["आज कितनी बिक्री हुई?", "कौन सा स्टॉक खत्म होने वाला है?", "किसका उधार बाकी है?"],
     placeholder: "कुछ भी पूछिए…",
     thinking: "मुंशी सोच रहे हैं…",
@@ -35,7 +35,7 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     hearing: "आपकी बात लिख रहा हूँ…",
   },
   en: {
-    greeting: "Namaste! I’m Munshi. Ask me anything about this sample shop’s sales, stock or udhaar — by voice or by typing.",
+    greeting: "Namaste ji! How can I help you?",
     suggestions: ["How much did we sell today?", "Which stock is running low?", "Who has unpaid dues?"],
     placeholder: "Ask anything…",
     thinking: "Munshi is thinking…",
@@ -61,7 +61,9 @@ function savedVoiceOn(): boolean {
   try { return localStorage.getItem(VOICE_KEY) !== "0"; } catch { return true; }
 }
 
-export function LandingDemo() {
+export interface LandingDemoHandle { start: () => void; }
+
+export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } = {}) {
   const [state, setState] = useState(readSavedDemo);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
@@ -79,6 +81,7 @@ export function LandingDemo() {
   const voiceError = useVoiceStore((s) => s.error);
   const speakingId = activeVoiceId?.startsWith("demo:") ? activeVoiceId.slice(5) : null;
   const messages = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const active = useRef(true);
   const sendingRef = useRef(false);
@@ -148,6 +151,23 @@ export function LandingDemo() {
   /** Munshi's voice, exactly as in the app: the same server voice for the same language. */
   const speakLanguage = (text: string): SupportedLanguageCode => (DEVANAGARI.test(text) ? "hi" : language === "en" ? "en" : "hi-Latn");
   const speak = (id: string, text: string) => useVoiceStore.getState().speak(`demo:${id}`, text, speakLanguage(text), { interrupt: true, anonymous: true });
+
+  useImperativeHandle(startRef, () => ({
+    start() {
+      const section = panel.current;
+      if (section) {
+        section.focus({ preventScroll: true });
+        const frame = section.closest<HTMLElement>(".vm-bz-stall") ?? section;
+        const headerHeight = document.querySelector(".vm-header")?.getBoundingClientRect().height ?? 0;
+        window.scrollTo({ top: Math.max(0, window.scrollY + frame.getBoundingClientRect().top - headerHeight - 12), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      }
+      if (atLimit || recorder.recording || startingMic || transcribing || sendingRef.current) return;
+      messages.current?.scrollTo({ top: 0, behavior: "instant" });
+      setVoiceOn(true);
+      // Use the normal server-selected voice; greeting never creates a demo turn.
+      if (useVoiceStore.getState().speakingId !== `demo:greeting-${language}`) speak(`greeting-${language}`, copy.greeting);
+    },
+  }));
 
   const send = async (text: string, options: { spoken?: boolean } = {}) => {
     const question = text.trim();
@@ -248,7 +268,7 @@ export function LandingDemo() {
   const status = restoring ? "…" : recorder.recording ? copy.listening : transcribing ? copy.hearing : copy.left(state.remaining);
 
   return (
-    <section className="vm-demo" aria-label="Try Munshi live demo" id="try-munshi">
+    <section ref={panel} className="vm-demo" aria-label="Try Munshi live demo" id="try-munshi" tabIndex={-1}>
       <div className="vm-demo-header">
         <div className="vm-demo-brand">
           <img src="/logo-192.png" alt="" width="40" height="40" />
