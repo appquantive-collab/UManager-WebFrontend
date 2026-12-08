@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { BrandIcon } from "../layout/BrandIcon";
 import { useAuthStore } from "../../lib/auth-store";
-import type { AiChatMessage } from "../../lib/ai-chat-api";
+import { replyMatchesLanguage, type AiChatMessage } from "../../lib/ai-chat-api";
 import { voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
 import { useAiPageCopy } from "./ai-page-copy";
 
@@ -36,15 +36,16 @@ interface AiPageViewProps {
 }
 
 export function AiPageView(props: AiPageViewProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const copy = useAiPageCopy();
   const name = useAuthStore((state) => state.user?.name)?.trim().split(/\s+/)[0];
   const [expanded, setExpanded] = useState(false);
   const { messages, busy, pendingText, input, recording, transcribing } = props;
   const empty = messages.length === 0 && !pendingText;
   const last = messages[messages.length - 1];
-  const replies = last?.role === "assistant" ? last.quickReplies ?? [] : [];
-  const followUps = last?.role === "assistant" ? last.followUps?.length ? last.followUps : copy.followUps : [];
+  const matchingLanguage = replyMatchesLanguage(last, i18n.resolvedLanguage ?? "en");
+  const replies = last?.role === "assistant" && matchingLanguage ? last.quickReplies ?? [] : [];
+  const followUps = last?.role === "assistant" ? matchingLanguage && last.followUps?.length ? last.followUps : copy.followUps : [];
   const promptIcons = [TrendingUp, ReceiptText, Package];
 
   return <div className="vm-ai-chat">

@@ -1,5 +1,5 @@
 import { apiFetch } from "./api";
-import { currentLanguage } from "./i18n";
+import { currentLanguage, type SupportedLanguageCode } from "./i18n";
 
 export type ActionStatus = "pending" | "confirmed" | "dismissed";
 export type ActionType = "mark_attendance" | "create_order";
@@ -111,6 +111,7 @@ export interface AiChatMessage {
   _id: string;
   role: "user" | "assistant";
   content: string;
+  language?: SupportedLanguageCode;
   proposedAction?: ProposedAction;
   steps?: WorkflowStep[];
   /** Answers the user can tap (Munshi asked a question). */
@@ -118,6 +119,11 @@ export interface AiChatMessage {
   /** Questions to ask next about this answer (suggestion chips). */
   followUps?: string[];
   createdAt: string;
+}
+
+/** Older suggestions may be Hinglish; English must never inherit them after a language switch. */
+export function replyMatchesLanguage(message: AiChatMessage | undefined, language: string): boolean {
+  return Boolean(message && (message.language ? message.language === language : language !== "en"));
 }
 
 /** Do a step; `payload` carries the user's edits, `force` goes ahead after a stock/credit warning. */

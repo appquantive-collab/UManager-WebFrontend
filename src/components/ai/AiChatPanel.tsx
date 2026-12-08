@@ -11,7 +11,7 @@ import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
 import { currentLanguage } from "../../lib/i18n";
 import { transcribeVoice, useVoiceRecorder, useVoiceStore, voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
-import { confirmAction, dismissAction, listMessages, sendMessage, type AiChatMessage } from "../../lib/ai-chat-api";
+import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendMessage, type AiChatMessage } from "../../lib/ai-chat-api";
 import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
 import { WorkflowCard } from "./WorkflowCard";
@@ -205,7 +205,7 @@ const timeOf = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "nu
  */
 export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => void; variant?: "default" | "page" } = {}) {
   const fullScreen = Boolean(onBack);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const [input, setInput] = useState("");
   const [pendingText, setPendingText] = useState<string | null>(null);
@@ -432,9 +432,9 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
   const enterSends = typeof window !== "undefined" && !window.matchMedia("(pointer: coarse)").matches;
   const hasText = input.trim().length > 0;
   const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
-  const lastFollowUps = lastAssistant?.followUps ?? [];
+  const lastFollowUps = replyMatchesLanguage(lastAssistant, i18n.resolvedLanguage ?? "en") ? lastAssistant?.followUps ?? [] : [];
   // Munshi asked a question with tap-answers: those show instead of suggestions.
-  const lastAsked = Boolean(messages[messages.length - 1]?.role === "assistant" && messages[messages.length - 1]?.quickReplies?.length);
+  const lastAsked = Boolean(messages[messages.length - 1]?.role === "assistant" && replyMatchesLanguage(messages[messages.length - 1], i18n.resolvedLanguage ?? "en") && messages[messages.length - 1]?.quickReplies?.length);
   const busy = sendMutation.isPending;
 
   if (variant === "page") return <AiPageView
@@ -577,7 +577,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
             )}
             {(() => {
               const last = messages[messages.length - 1];
-              return last?.role === "assistant" && last.quickReplies?.length && !pendingText && !busy ? (
+              return last?.role === "assistant" && replyMatchesLanguage(last, i18n.resolvedLanguage ?? "en") && last.quickReplies?.length && !pendingText && !busy ? (
                 <div className="flex flex-wrap gap-2 ps-1" aria-label={t("ai.workflow.quickReplies")}>
                   {last.quickReplies.map((reply) => (
                     <button

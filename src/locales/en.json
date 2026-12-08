@@ -1664,7 +1664,7 @@
       "askAboutBusiness": "Ask me about your business",
       "askAboutBusinessDescription": "Sales, dues, stock levels — or ask me to mark attendance or create an order.",
       "thinking": "Thinking…",
-      "inputPlaceholder": "Ask about your business, e.g. Aaj kitni sale hui?",
+      "inputPlaceholder": "Ask about your business, e.g. How much did I sell today?",
       "send": "Send",
       "disclaimer": "AI-drafted actions always require your review and confirmation before affecting your business data.",
       "couldNotReachAssistant": "Couldn't reach the AI assistant. Please try again."
@@ -1672,7 +1672,7 @@
     "chat": {
       "online": "Online · knows your business",
       "typing": "typing…",
-      "welcomeTitle": "Namaste! Ask me anything about your business",
+      "welcomeTitle": "Hello! Ask me anything about your business",
       "welcomeBody": "Sales, stock, dues, profit, GST, staff — or how to do something in VoiceMunshi. Type or tap the mic to speak.",
       "suggestions": [
         "How much did I sell today?",
@@ -1701,8 +1701,8 @@
       "usageUnlimited": "Unlimited",
       "usageExhausted": "Used up · refills at midnight",
       "usageAria": "Munshi AI today: {{left}} of {{total}} tokens left. Open plan.",
-      "returnGreeting": "Namaste {{name}} ji 🙏 How can I help you today? Just tell me.",
-      "returnGreetingNoName": "Namaste ji 🙏 How can I help you today? Just tell me."
+      "returnGreeting": "Hello {{name}}! How can I help you today?",
+      "returnGreetingNoName": "Hello! How can I help you today?"
     },
     "workflow": {
       "heading": "To do",
