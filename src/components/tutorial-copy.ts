@@ -28,10 +28,37 @@ const copy = {
       { title: "रोज़ का ", accent: "मुनाफ़ा", description: "दिन भर की बिक्री, खर्च और मुनाफ़ा एक नज़र में देखें और व्यापार बढ़ाएँ।" },
     ],
   },
+  pa: {
+    tagline: "ਬੋਲ ਕੇ ਖਾਤਾ ਲਿਖੋ", skip: "ਛੱਡੋ", next: "ਅੱਗੇ ਵਧੋ", finish: "ਸ਼ੁਰੂ ਕਰੋ",
+    account: "ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ?", signIn: "ਸਾਈਨ ਇਨ", play: "ਡੈਮੋ ਵੀਡੀਓ ਚਲਾਓ", pause: "ਡੈਮੋ ਵੀਡੀਓ ਰੋਕੋ",
+    slides: [
+      { title: "ਬੋਲ ਕੇ ਬਿੱਲ ", accent: "ਬਣਾਓ", description: "ਬੱਸ ਬੋਲ ਕੇ ਕੁਝ ਸਕਿੰਟਾਂ ਵਿੱਚ GST ਜਾਂ ਕੱਚਾ ਬਿੱਲ ਬਣਾਓ ਅਤੇ ਸਿੱਧਾ WhatsApp ਉੱਤੇ ਭੇਜੋ।" },
+      { title: "ਉਧਾਰ ਅਤੇ ", accent: "ਵਸੂਲੀ", description: "ਹਰ ਗਾਹਕ ਦਾ ਹਿਸਾਬ ਅਤੇ ਪੇਮੈਂਟ ਰਿਮਾਈਂਡਰ ਇੱਕ ਥਾਂ — ਬਿਨਾਂ ਕਿਸੇ ਝੰਜਟ ਦੇ।" },
+      { title: "ਰੋਜ਼ ਦਾ ", accent: "ਮੁਨਾਫ਼ਾ", description: "ਦਿਨ ਭਰ ਦੀ ਵਿਕਰੀ, ਖ਼ਰਚਾ ਅਤੇ ਮੁਨਾਫ਼ਾ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਦੇਖੋ ਅਤੇ ਕਾਰੋਬਾਰ ਵਧਾਓ।" },
+    ],
+  },
+  gu: {
+    tagline: "બોલીને ખાતું લખો", skip: "છોડો", next: "આગળ વધો", finish: "શરૂ કરો",
+    account: "પહેલેથી ખાતું છે?", signIn: "સાઇન ઇન", play: "ડેમો વીડિયો ચલાવો", pause: "ડેમો વીડિયો રોકો",
+    slides: [
+      { title: "બોલીને બિલ ", accent: "બનાવો", description: "બસ બોલીને થોડી સેકન્ડમાં GST કે કાચું બિલ બનાવો અને સીધું WhatsApp પર મોકલો." },
+      { title: "ઉધાર અને ", accent: "વસૂલી", description: "દરેક ગ્રાહકનો હિસાબ અને પેમેન્ટ રિમાઇન્ડર એક જગ્યાએ — કોઈ ઝંઝટ વગર." },
+      { title: "રોજનો ", accent: "નફો", description: "આખા દિવસનું વેચાણ, ખર્ચ અને નફો એક નજરે જુઓ અને ધંધો વધારો." },
+    ],
+  },
+  ar: {
+    tagline: "أدِر تجارتك بصوتك، ببساطة.", skip: "تخطَّ", next: "التالي", finish: "ابدأ الآن",
+    account: "لديك حساب بالفعل؟", signIn: "تسجيل الدخول", play: "تشغيل الفيديو التوضيحي", pause: "إيقاف الفيديو التوضيحي",
+    slides: [
+      { title: "أنشئ الفواتير ", accent: "بصوتك", description: "تحدّث فقط لإنشاء فاتورة ضريبية أو بسيطة في ثوانٍ، ثم شاركها مباشرة على WhatsApp." },
+      { title: "الديون ", accent: "والتحصيل", description: "رصيد كل عميل وتذكيرات الدفع في مكان واحد، دون عناء." },
+      { title: "ربحك ", accent: "اليومي", description: "شاهد مبيعاتك ومصروفاتك وأرباحك بنظرة واحدة واتخذ قرارات أفضل لتجارتك." },
+    ],
+  },
 } as const;
 
 export function useTutorialCopy() {
   const { i18n } = useTranslation();
   const language = i18n.resolvedLanguage;
-  return copy[language === "hi" || language === "hi-Latn" ? language : "en"];
+  return copy[language && language in copy ? (language as keyof typeof copy) : "en"];
 }

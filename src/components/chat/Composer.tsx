@@ -190,7 +190,7 @@ export function Composer({
   return (
     <div className="shrink-0 border-t border-border bg-surface pb-[max(0.5rem,env(safe-area-inset-bottom))]">
       {replyTo ? (
-        <div className="mx-3 mt-2 flex items-start gap-2 rounded-xl border-l-4 border-primary bg-surface-muted px-3 py-2 sm:mx-4">
+        <div className="mx-3 mt-2 flex items-start gap-2 rounded-xl border-s-4 border-primary bg-surface-muted px-3 py-2 sm:mx-4">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold text-primary">{replyName}</p>
             <p className="line-clamp-2 text-sm text-text-muted">{replyTo.text || replyTo.attachment?.name || t(`chat.kind.${replyTo.kind}`)}</p>
@@ -228,7 +228,7 @@ export function Composer({
               <Paperclip size={20} className={clsx("transition-transform", menuOpen && "rotate-45")} aria-hidden="true" />
             </button>
             {menuOpen ? (
-              <div className="absolute bottom-full left-0 z-20 mb-2 grid w-[min(20rem,calc(100vw-1.5rem))] grid-cols-3 gap-y-4 rounded-2xl border border-border bg-surface p-4 shadow-elevation-3" role="menu">
+              <div className="absolute bottom-full start-0 z-20 mb-2 grid w-[min(20rem,calc(100vw-1.5rem))] grid-cols-3 gap-y-4 rounded-2xl border border-border bg-surface p-4 shadow-elevation-3" role="menu">
                 {shareItems.map((item) => (
                   <button
                     key={item.key}
@@ -269,7 +269,7 @@ export function Composer({
                 }
               }}
               placeholder={t("chat.placeholder")}
-              className="max-h-[8.25rem] min-h-11 min-w-0 flex-1 resize-none bg-transparent py-3 pr-4 text-[0.9375rem] leading-5 text-text outline-none placeholder:text-text-muted"
+              className="max-h-[8.25rem] min-h-11 min-w-0 flex-1 resize-none bg-transparent py-3 pe-4 text-[0.9375rem] leading-5 text-text outline-none placeholder:text-text-muted"
             />
           </div>
         )}

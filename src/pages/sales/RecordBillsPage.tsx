@@ -15,6 +15,7 @@ import { formatCurrency } from "../../lib/format";
 import { ApiError } from "../../lib/api";
 import { showError, showSuccess } from "../../lib/toast";
 import { useAuthStore } from "../../lib/auth-store";
+import { intlLocale } from "../../lib/i18n";
 
 type Filter = "all" | "due" | "cancelled";
 
@@ -31,7 +32,7 @@ export function RecordBillsPage() {
   const role = useAuthStore((state) => state.user?.role);
   const canConvert = role === "OWNER" || role === "MANAGER" || role === "SUPER_ADMIN";
   const canDelete = role === "OWNER" || role === "SUPER_ADMIN";
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
@@ -148,7 +149,7 @@ export function RecordBillsPage() {
 
       {selected.size > 0 ? (
         <div className="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-2xl border border-primary/30 bg-surface p-3 shadow-elevation-2">
-          <p className="mr-auto text-sm font-semibold text-text">
+          <p className="me-auto text-sm font-semibold text-text">
             {t("recordBills.selected", { count: selected.size, total: formatCurrency(pickedTotal) })}
           </p>
           <Button variant="ghost" onClick={() => setSelected(new Set())}>
@@ -156,13 +157,13 @@ export function RecordBillsPage() {
           </Button>
           {canConvert ? (
             <Button variant="secondary" disabled={pickedActive === 0} onClick={() => setConfirm("convert")}>
-              <FileCheck2 size={16} className="mr-1.5" aria-hidden="true" />
+              <FileCheck2 size={16} className="me-1.5" aria-hidden="true" />
               {t("recordBills.convert", { count: pickedActive })}
             </Button>
           ) : null}
           {canDelete ? (
             <Button variant="danger" onClick={() => setConfirm("delete")}>
-              <Trash2 size={16} className="mr-1.5" aria-hidden="true" />
+              <Trash2 size={16} className="me-1.5" aria-hidden="true" />
               {t("recordBills.delete", { count: selected.size })}
             </Button>
           ) : null}
@@ -194,7 +195,7 @@ export function RecordBillsPage() {
                       aria-label={t("recordBills.pick", { number: bill.invoiceNumber })}
                       className="h-4 w-4 shrink-0 rounded border-border text-primary"
                     />
-                    <button type="button" onClick={() => setOpen(bill)} className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+                    <button type="button" onClick={() => setOpen(bill)} className="flex min-w-0 flex-1 items-center gap-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold text-text">
                           {bill.invoiceNumber} · {partyName(bill) || t("ai.workflow.counterSale")}
@@ -203,7 +204,7 @@ export function RecordBillsPage() {
                           {new Date(bill.createdAt).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" })} · {t("recordBills.items", { count: bill.items.length })}
                         </p>
                       </div>
-                      <div className="shrink-0 text-right">
+                      <div className="shrink-0 text-end">
                         <p className={clsx("text-sm font-bold tabular-nums", isCancelled(bill) ? "text-text-muted line-through" : "text-text")}>{formatCurrency(bill.totalAmount)}</p>
                         {isCancelled(bill) ? (
                           <StatusPill tone="neutral">{t("recordBills.filter.cancelled")}</StatusPill>
@@ -231,7 +232,7 @@ export function RecordBillsPage() {
             <AlertTriangle size={18} className="mt-0.5 shrink-0 text-danger" aria-hidden="true" />
             <div className="space-y-1.5">
               <p className="font-semibold text-danger">{t("recordBills.warning.title")}</p>
-              <ul className="list-disc space-y-1 pl-4">
+              <ul className="list-disc space-y-1 ps-4">
                 <li>{t("recordBills.warning.khata", { parties: pickedParties })}</li>
                 <li>{t("recordBills.warning.payments", { amount: formatCurrency(pickedPaid) })}</li>
                 <li>{t("recordBills.warning.supplier")}</li>
@@ -250,7 +251,7 @@ export function RecordBillsPage() {
               {t("common.cancel")}
             </Button>
             <Button variant="danger" disabled={!understood || remove.isPending} onClick={() => remove.mutate()}>
-              {remove.isPending ? <Loader2 size={16} className="mr-1.5 animate-spin" /> : <Trash2 size={16} className="mr-1.5" aria-hidden="true" />}
+              {remove.isPending ? <Loader2 size={16} className="me-1.5 animate-spin" /> : <Trash2 size={16} className="me-1.5" aria-hidden="true" />}
               {t("recordBills.delete", { count: selected.size })}
             </Button>
           </div>
@@ -259,7 +260,7 @@ export function RecordBillsPage() {
 
       <Dialog open={confirm === "convert"} onClose={() => (convert.isPending ? undefined : closeConfirm())} title={t("recordBills.convertTitle", { count: pickedActive })}>
         <div className="space-y-4 text-sm text-text">
-          <ul className="list-disc space-y-1.5 pl-4">
+          <ul className="list-disc space-y-1.5 ps-4">
             <li>{t("recordBills.convertInfo.number")}</li>
             <li>{t("recordBills.convertInfo.gst")}</li>
             <li>{t("recordBills.convertInfo.khata")}</li>
@@ -269,7 +270,7 @@ export function RecordBillsPage() {
               {t("common.cancel")}
             </Button>
             <Button disabled={convert.isPending} onClick={() => convert.mutate()}>
-              {convert.isPending ? <Loader2 size={16} className="mr-1.5 animate-spin" /> : <FileCheck2 size={16} className="mr-1.5" aria-hidden="true" />}
+              {convert.isPending ? <Loader2 size={16} className="me-1.5 animate-spin" /> : <FileCheck2 size={16} className="me-1.5" aria-hidden="true" />}
               {t("recordBills.convert", { count: pickedActive })}
             </Button>
           </div>

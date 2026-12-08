@@ -63,10 +63,10 @@ export function AppNotificationPrompt() {
 
   return (
     <div className="fixed inset-x-3 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-[110] mx-auto max-w-md rounded-2xl border border-border bg-surface p-4 shadow-elevation-3 motion-safe:animate-[sheet-up_250ms_ease-out]" role="dialog" aria-labelledby="notify-title">
-      <button type="button" onClick={close} aria-label={t("appNotify.later")} className="absolute right-2 top-2 rounded-full p-1.5 text-icon hover:bg-surface-muted">
+      <button type="button" onClick={close} aria-label={t("appNotify.later")} className="absolute end-2 top-2 rounded-full p-1.5 text-icon hover:bg-surface-muted">
         <X size={16} aria-hidden="true" />
       </button>
-      <div className="flex items-start gap-3 pr-6">
+      <div className="flex items-start gap-3 pe-6">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-container text-primary">
           <BellRing size={22} aria-hidden="true" />
         </span>

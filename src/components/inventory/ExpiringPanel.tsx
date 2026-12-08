@@ -4,13 +4,14 @@ import { CalendarClock } from "lucide-react";
 import clsx from "clsx";
 import { getExpiring } from "../../lib/stock-api";
 import { formatCurrency, formatQty } from "../../lib/format";
+import { intlLocale } from "../../lib/i18n";
 
 /** Batches expiring in the next 60 days (or already expired) — sell or return these first. */
 export function ExpiringPanel() {
   const { t, i18n } = useTranslation();
   const { data } = useQuery({ queryKey: ["stock-expiring"], queryFn: () => getExpiring(60), staleTime: 60_000 });
   if (!data || data.length === 0) return null;
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
   const value = data.reduce((s, b) => s + b.value, 0);
   const daysLeft = (iso: string) => Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000);
 

@@ -16,7 +16,7 @@ import { usePlan } from "../../lib/use-plan";
 // profile, so it follows them to other devices — same as Settings → Language.
 
 const itemClass =
-  "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium text-text outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted";
+  "flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm font-medium text-text outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted";
 
 export function UserMenuPanel({ onClose, onLogout, className }: { onClose: () => void; onLogout: () => void; className?: string }) {
   const { t } = useTranslation();
@@ -88,7 +88,7 @@ export function UserMenuPanel({ onClose, onLogout, className }: { onClose: () =>
                 aria-checked={lang.code === currentLanguage}
                 disabled={changeLanguage.isPending}
                 onClick={() => (lang.code === currentLanguage ? onClose() : changeLanguage.mutate(lang.code))}
-                className={clsx(itemClass, "pl-12 disabled:opacity-60", lang.code === currentLanguage && "font-semibold")}
+                className={clsx(itemClass, "ps-12 disabled:opacity-60", lang.code === currentLanguage && "font-semibold")}
               >
                 <span className="flex-1">{lang.label}</span>
                 {lang.code === currentLanguage ? <Check size={15} className="text-primary" aria-hidden="true" /> : null}

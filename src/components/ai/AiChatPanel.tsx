@@ -110,7 +110,7 @@ function AiUsageBar() {
     <button
       type="button"
       onClick={() => navigate("/app/settings?tab=plan")}
-      className="block w-full shrink-0 border-b border-border bg-surface px-4 py-2 text-left outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
+      className="block w-full shrink-0 border-b border-border bg-surface px-4 py-2 text-start outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
       aria-label={t("ai.chat.usageAria", { left: num(usage.remainingTokens), total: num(usage.dailyTokens) })}
     >
       <span className="flex items-center justify-between gap-2 text-xs">
@@ -159,7 +159,7 @@ function RichText({ text, highlightAmounts = false }: { text: string; highlightA
     if (!list) return;
     const Tag = list.ordered ? "ol" : "ul";
     blocks.push(
-      <Tag key={`l${blocks.length}`} className={clsx("my-1 space-y-0.5 pl-5", list.ordered ? "list-decimal" : "list-disc")}>
+      <Tag key={`l${blocks.length}`} className={clsx("my-1 space-y-0.5 ps-5", list.ordered ? "list-decimal" : "list-disc")}>
         {list.items.map((item, i) => (
           <li key={i}>{inline(item)}</li>
         ))}
@@ -454,7 +454,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
       <div
         className={clsx(
           "flex items-center gap-3 border-b border-border px-4 py-3",
-          fullScreen && "gap-2 bg-surface pl-1.5 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-elevation-1"
+          fullScreen && "gap-2 bg-surface ps-1.5 pt-[max(0.75rem,env(safe-area-inset-top))] shadow-elevation-1"
         )}
       >
         {onBack ? (
@@ -504,7 +504,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
         {messagesQuery.isLoading ? (
           <div className="space-y-3" aria-busy="true">
             <div className="h-10 w-2/3 animate-pulse rounded-2xl bg-surface-variant" />
-            <div className="ml-auto h-10 w-1/2 animate-pulse rounded-2xl bg-surface-variant" />
+            <div className="ms-auto h-10 w-1/2 animate-pulse rounded-2xl bg-surface-variant" />
           </div>
         ) : messages.length === 0 && !pendingText && !greeting ? (
           <div className="flex h-full flex-col items-center justify-center px-2 text-center">
@@ -517,7 +517,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
                   key={s}
                   type="button"
                   onClick={() => handleSend(s)}
-                  className="rounded-xl border border-border bg-background px-3 py-2.5 text-left text-sm text-text outline-none transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/40"
+                  className="rounded-xl border border-border bg-background px-3 py-2.5 text-start text-sm text-text outline-none transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/40"
                 >
                   {s}
                 </button>
@@ -529,21 +529,21 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
             {messages.map((message) =>
               message.role === "user" ? (
                 <div key={message._id} className="flex min-w-0 justify-end">
-                  <div className="min-w-0 max-w-[85%] rounded-2xl rounded-br-md bg-primary px-3.5 py-2 text-[0.9375rem] text-on-primary shadow-elevation-1 sm:max-w-md">
+                  <div className="min-w-0 max-w-[85%] rounded-2xl rounded-ee-md bg-primary px-3.5 py-2 text-[0.9375rem] text-on-primary shadow-elevation-1 sm:max-w-md">
                     <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.content}</p>
-                    <p className="mt-0.5 text-right text-[0.6875rem] text-on-primary/75">{timeOf(message.createdAt)}</p>
+                    <p className="mt-0.5 text-end text-[0.6875rem] text-on-primary/75">{timeOf(message.createdAt)}</p>
                   </div>
                 </div>
               ) : (
                 <div key={message._id} className="flex min-w-0 justify-start">
                   <div className="min-w-0 max-w-[88%] sm:max-w-lg">
-                    <div className="min-w-0 rounded-2xl rounded-bl-md border border-border bg-surface px-3.5 py-2 text-[0.9375rem] leading-relaxed text-text shadow-elevation-1 [overflow-wrap:anywhere]">
+                    <div className="min-w-0 rounded-2xl rounded-es-md border border-border bg-surface px-3.5 py-2 text-[0.9375rem] leading-relaxed text-text shadow-elevation-1 [overflow-wrap:anywhere]">
                       <RichText text={message.content} />
                       {message.proposedAction ? <ActionCard message={message} /> : null}
                       {message.steps?.length ? <WorkflowCard message={message} /> : null}
                     </div>
-                    <div className="mt-1 flex items-center gap-0.5 pl-1 text-text-muted">
-                      <span className="mr-1 text-[0.6875rem]">{timeOf(message.createdAt)}</span>
+                    <div className="mt-1 flex items-center gap-0.5 ps-1 text-text-muted">
+                      <span className="me-1 text-[0.6875rem]">{timeOf(message.createdAt)}</span>
                       {voiceOutputSupported ? (
                         <button
                           type="button"
@@ -578,7 +578,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
             {(() => {
               const last = messages[messages.length - 1];
               return last?.role === "assistant" && last.quickReplies?.length && !pendingText && !busy ? (
-                <div className="flex flex-wrap gap-2 pl-1" aria-label={t("ai.workflow.quickReplies")}>
+                <div className="flex flex-wrap gap-2 ps-1" aria-label={t("ai.workflow.quickReplies")}>
                   {last.quickReplies.map((reply) => (
                     <button
                       key={reply}
@@ -594,21 +594,21 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
             })()}
             {greeting ? (
               <div className="flex min-w-0 justify-start">
-                <div className="min-w-0 max-w-[88%] rounded-2xl rounded-bl-md border border-primary/20 bg-primary-container px-3.5 py-2 text-[0.9375rem] leading-relaxed text-text shadow-elevation-1 sm:max-w-lg">
+                <div className="min-w-0 max-w-[88%] rounded-2xl rounded-es-md border border-primary/20 bg-primary-container px-3.5 py-2 text-[0.9375rem] leading-relaxed text-text shadow-elevation-1 sm:max-w-lg">
                   {greeting}
                 </div>
               </div>
             ) : null}
             {pendingText ? (
               <div className="flex justify-end">
-                <div className="min-w-0 max-w-[85%] rounded-2xl rounded-br-md bg-primary px-3.5 py-2 text-[0.9375rem] text-on-primary opacity-80 sm:max-w-md">
+                <div className="min-w-0 max-w-[85%] rounded-2xl rounded-ee-md bg-primary px-3.5 py-2 text-[0.9375rem] text-on-primary opacity-80 sm:max-w-md">
                   <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{pendingText}</p>
                 </div>
               </div>
             ) : null}
             {busy ? (
               <div className="flex justify-start">
-                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-surface px-4 py-3" role="status">
+                <div className="flex items-center gap-1 rounded-2xl rounded-es-md border border-border bg-surface px-4 py-3" role="status">
                   <span className="sr-only">{t("ai.aiChatPanel.thinking")}</span>
                   {[0, 1, 2].map((i) => (
                     <span
@@ -715,7 +715,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
                 disabled={transcribing}
                 className="max-h-[10.5rem] w-full resize-none bg-transparent py-1.5 text-base leading-6 text-text outline-none placeholder:text-text-muted disabled:opacity-60"
               />
-              {transcribing ? <Loader2 size={18} className="mb-2 ml-2 shrink-0 animate-spin text-icon" aria-hidden="true" /> : null}
+              {transcribing ? <Loader2 size={18} className="mb-2 ms-2 shrink-0 animate-spin text-icon" aria-hidden="true" /> : null}
             </div>
           )}
 

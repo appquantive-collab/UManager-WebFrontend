@@ -216,7 +216,7 @@ export function NewOrderModal({ open, onClose }: { open: boolean; onClose: () =>
           type="button"
           onClick={resetAndClose}
           aria-label={t("common.close")}
-          className="absolute right-4 top-4 z-10 rounded-full p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute end-4 top-4 z-10 rounded-full p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <X size={18} />
         </button>
@@ -231,7 +231,7 @@ export function NewOrderModal({ open, onClose }: { open: boolean; onClose: () =>
                 type="button"
                 // Munshi AI reading orders is Pro: on Basic this explains and opens the plan page.
                 onClick={() => (proGate.locked ? (onClose(), proGate.guard(() => undefined)) : setMode("ai"))}
-                className="mt-5 flex w-full items-start gap-3 rounded-xl border border-primary/30 bg-primary-container/40 p-4 text-left outline-none transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
+                className="mt-5 flex w-full items-start gap-3 rounded-xl border border-primary/30 bg-primary-container/40 p-4 text-start outline-none transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
                   <Sparkles size={18} />
@@ -250,7 +250,7 @@ export function NewOrderModal({ open, onClose }: { open: boolean; onClose: () =>
               <button
                 type="button"
                 onClick={startManual}
-                className="mt-3 flex w-full items-start gap-3 rounded-xl border border-border p-4 text-left outline-none transition-colors hover:border-primary/30 focus-visible:ring-2 focus-visible:ring-primary/40"
+                className="mt-3 flex w-full items-start gap-3 rounded-xl border border-border p-4 text-start outline-none transition-colors hover:border-primary/30 focus-visible:ring-2 focus-visible:ring-primary/40"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center text-icon">
                   <Plus size={18} />
@@ -288,7 +288,7 @@ export function NewOrderModal({ open, onClose }: { open: boolean; onClose: () =>
                     disabled={transcribing}
                     aria-label={recorder.recording ? t("orders.newOrderModal.micStop") : t("orders.newOrderModal.micStart")}
                     className={clsx(
-                      "absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60",
+                      "absolute bottom-3 end-3 flex h-10 w-10 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60",
                       recorder.recording ? "bg-danger text-white" : "bg-primary text-on-primary hover:bg-primary-hover"
                     )}
                   >
@@ -369,7 +369,7 @@ export function NewOrderModal({ open, onClose }: { open: boolean; onClose: () =>
                   <button
                     type="button"
                     onClick={() => setShowCustomerPicker(true)}
-                    className="flex w-full items-center gap-2 rounded-lg border border-warning bg-warning-container/40 px-3.5 py-2.5 text-left text-sm font-medium text-text outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="flex w-full items-center gap-2 rounded-lg border border-warning bg-warning-container/40 px-3.5 py-2.5 text-start text-sm font-medium text-text outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
                     <AlertTriangle size={15} className="shrink-0 text-warning" />
                     {t("orders.newOrderModal.selectOrAddCustomer")}
@@ -394,7 +394,7 @@ export function NewOrderModal({ open, onClose }: { open: boolean; onClose: () =>
                             setCustomerId(c._id);
                             setShowCustomerPicker(false);
                           }}
-                          className="flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-sm outline-none transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+                          className="flex w-full items-center justify-between rounded-md px-2.5 py-2 text-start text-sm outline-none transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
                         >
                           <span className="font-medium text-text">{c.name}</span>
                           {c.phone ? <span className="text-xs text-text-muted">{c.phone}</span> : null}

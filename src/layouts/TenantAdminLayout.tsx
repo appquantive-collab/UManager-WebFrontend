@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Search, Settings, X } from "lucide-react";
 import { BrandIcon } from "../components/layout/BrandIcon";
 import { canSee, tenantNav } from "../lib/nav";
 import { useAppSetup } from "../lib/use-app-setup";
@@ -11,7 +11,6 @@ import { PLAN_PATH, usePlan } from "../lib/use-plan";
 import { useAuthStore } from "../lib/auth-store";
 import { getPageMeta } from "../lib/pageMeta";
 import { getProfile } from "../lib/auth-api";
-import { Avatar } from "../components/ui/Avatar";
 import { MobileBottomNav } from "../components/layout/MobileBottomNav";
 import { MobileTopBar } from "../components/layout/MobileTopBar";
 import { QuickActionSheet } from "../components/layout/QuickActionSheet";
@@ -54,6 +53,18 @@ function isFullPageForm(pathname: string): boolean {
 function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/);
   return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase() || "?";
+}
+
+/** Desktop sidebar: the business's initials on a brand-orange disc. */
+function BusinessBadge({ name, className }: { name: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={clsx("h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-on-primary", className)}
+    >
+      {initialsFor(name)}
+    </span>
+  );
 }
 
 export function TenantAdminLayout() {
@@ -220,7 +231,7 @@ export function TenantAdminLayout() {
         : t(`plan.name.${plan.plan ?? "basic"}`) + " · " + t("layout.planDays", { count: plan.daysLeft });
 
   return (
-    <div className={clsx("flex h-dvh overflow-hidden bg-background lg:bg-surface-muted", aiRoute && "vm-ai-layout")}
+    <div className={clsx("flex h-dvh overflow-hidden bg-background lg:bg-desk-backdrop", aiRoute && "vm-ai-layout")}
       style={aiRoute && viewport ? { height: `min(100dvh, ${viewport.height}px)`, transform: `translateY(${viewport.top}px)` } : undefined}>
       {drawerOpen && (
         <button
@@ -233,20 +244,29 @@ export function TenantAdminLayout() {
 
       <aside
         className={clsx(
-          "z-40 flex shrink-0 flex-col border-r border-surface-variant bg-surface transition-transform",
-          "max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-72",
-          drawerOpen ? "max-lg:translate-x-0" : "max-lg:-translate-x-full",
-          collapsed ? "lg:w-20" : "lg:w-72"
+          "z-40 flex shrink-0 flex-col bg-surface transition-transform",
+          "max-lg:fixed max-lg:inset-y-0 max-lg:start-0 max-lg:w-72 max-lg:border-e max-lg:border-surface-variant",
+          // Desktop: a frosted card floating on the warm canvas.
+          "lg:glass-card lg:my-3 lg:ms-3 lg:p-1.5 lg:transition-[width]",
+          drawerOpen ? "max-lg:translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full",
+          collapsed ? "lg:w-20" : "lg:w-68"
         )}
       >
-        <div className="flex shrink-0 items-center justify-between gap-2 px-4 pb-3 pt-4">
+        <div
+          className={clsx(
+            "flex shrink-0 items-center justify-between gap-2 px-4 pb-3 pt-4",
+            "lg:m-1.5 lg:mb-2 lg:rounded-3xl lg:p-2.5 lg:glass-tile lg:shadow-sm",
+            collapsed && "lg:flex-col lg:px-1.5"
+          )}
+        >
           {collapsed ? (
-            <BrandIcon alt={t("brand.name")} className="hidden h-9 w-9 lg:block" />
+            <BusinessBadge name={profile?.tenant?.businessName ?? t("brand.name")} className="hidden lg:flex" />
           ) : (
             <div className="flex min-w-0 items-center gap-2.5">
-              <BrandIcon className="h-9 w-9" />
+              <BrandIcon className="h-9 w-9 lg:hidden" />
+              <BusinessBadge name={profile?.tenant?.businessName ?? t("brand.name")} className="hidden lg:flex" />
               <div className="min-w-0">
-                <div className="truncate text-base font-extrabold leading-tight tracking-tight text-text">
+                <div className="truncate text-base font-extrabold leading-tight tracking-tight text-text lg:text-sm lg:font-bold">
                   {profile?.tenant?.businessName ?? t("brand.name")}
                 </div>
                 <NavLink
@@ -262,9 +282,9 @@ export function TenantAdminLayout() {
             type="button"
             onClick={() => setCollapsed((value) => !value)}
             aria-label={collapsed ? t("layout.expandSidebar") : t("layout.collapseSidebar")}
-            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-surface-variant bg-surface text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40 lg:flex"
+            className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-variant text-text-muted outline-none transition-colors hover:bg-surface-container-high hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40 lg:flex"
           >
-            {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+            {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
           </button>
           <button
             type="button"
@@ -277,9 +297,9 @@ export function TenantAdminLayout() {
         </div>
 
 
-        <nav aria-label={t("layout.mainNavigation")} className="scrollbar-hide flex-1 overflow-y-auto border-t border-surface-variant px-3 py-2 lg:border-t-0">
+        <nav aria-label={t("layout.mainNavigation")} className="scrollbar-hide flex-1 overflow-y-auto border-t border-surface-variant px-3 py-2 lg:border-t-0 lg:px-1.5">
           {navGroups.map(({ group, items }, groupIndex) => (
-            <div key={group} className={clsx(groupIndex > 0 && "mt-2 border-t border-surface-variant pt-2 lg:mt-4 lg:border-t-0 lg:pt-0", collapsed && "lg:mt-1 lg:pt-1")}>
+            <div key={group} className={clsx(groupIndex > 0 && "mt-2 border-t border-surface-variant pt-2 lg:mt-3 lg:border-t-0 lg:pt-0", collapsed && "lg:mt-1 lg:pt-1")}>
               {group !== "main" ? (
                 <p className={clsx("px-3 pb-1 pt-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-text-muted", collapsed && "lg:hidden")}>
                   {t(`nav.group.${group}`)}
@@ -294,27 +314,25 @@ export function TenantAdminLayout() {
                     title={collapsed ? t(item.labelKey) : undefined}
                     className={({ isActive }) =>
                       clsx(
-                        "relative flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition-colors",
+                        "relative flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition-colors lg:min-h-9 lg:rounded-full",
                         "focus-visible:ring-2 focus-visible:ring-primary/40",
                         collapsed && "lg:justify-center lg:px-0",
                         isActive
-                          ? "bg-primary font-semibold text-on-primary lg:bg-primary-container lg:text-primary"
-                          : "font-medium text-text-muted hover:bg-surface-muted hover:text-text lg:text-text-subtle"
+                          ? "bg-primary font-semibold text-on-primary lg:shadow-sm"
+                          : "font-medium text-text-muted hover:bg-surface-muted hover:text-text lg:text-text-subtle lg:hover:bg-white/80"
                       )
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        {/* Desktop: a thin orange bar marks the open page. */}
-                        {isActive ? <span aria-hidden="true" className="absolute -left-3 bottom-2 top-2 hidden w-1 rounded-r-full bg-primary lg:block" /> : null}
                         <item.icon size={18} strokeWidth={isActive ? 2.1 : 1.75} className="shrink-0" />
                         <span className={clsx("truncate", collapsed && "lg:hidden")}>{t(item.labelKey)}</span>
                         {item.path === "/app/chats" && chatUnread ? (
                           <span
                             className={clsx(
-                              "ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[0.6875rem] font-bold",
-                              isActive ? "bg-on-primary text-primary lg:bg-primary lg:text-on-primary" : "bg-primary text-on-primary",
-                              collapsed && "lg:absolute lg:right-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[0.625rem]"
+                              "ms-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[0.6875rem] font-bold",
+                              isActive ? "bg-on-primary text-primary" : "bg-primary text-on-primary",
+                              collapsed && "lg:absolute lg:end-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[0.625rem]"
                             )}
                             aria-label={t("chat.unreadCount", { count: chatUnread })}
                           >
@@ -330,51 +348,81 @@ export function TenantAdminLayout() {
           ))}
         </nav>
 
-        <div className="shrink-0 border-t border-surface-variant px-3 py-2">
+        <div className="shrink-0 border-t border-surface-variant px-3 py-2 lg:border-t-0 lg:p-1.5">
           <UserMenu
             onLogout={handleLogout}
-            menuClassName="bottom-full left-0 mb-2"
+            menuClassName="bottom-full start-0 mb-2"
             trigger={({ open, toggle }) => (
-              <button
-                type="button"
-                onClick={toggle}
-                aria-haspopup="menu"
-                aria-expanded={open}
+              <div
                 className={clsx(
-                  "flex w-full items-center gap-3 rounded-xl p-2 text-left outline-none transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40",
-                  open && "bg-surface-muted",
-                  collapsed && "lg:justify-center"
+                  "flex items-center gap-1 rounded-2xl border border-primary/15 bg-linear-to-br from-primary-container to-[#ffe4d3] p-1.5 shadow-sm transition-shadow",
+                  "lg:rounded-full",
+                  open && "ring-2 ring-primary/25",
+                  collapsed && "lg:justify-center lg:p-1"
                 )}
               >
-                <Avatar name={user?.name ?? "?"} size={34} variant="neutral" />
-                <div className={clsx("min-w-0 flex-1", collapsed && "lg:hidden")}>
-                  <div className="truncate text-sm font-semibold leading-tight text-text">{user?.name ?? t("layout.account")}</div>
-                  <div className="mt-0.5 truncate text-xs leading-tight text-text-muted">
-                    {user?.role ? t(`team.role.${user.role}`, { defaultValue: user.email ?? "" }) : (user?.email ?? "")}
-                  </div>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-haspopup="menu"
+                  aria-expanded={open}
+                  title={collapsed ? (user?.name ?? t("layout.account")) : undefined}
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-full p-0.5 pe-1.5 text-start outline-none transition-colors hover:bg-white/60 focus-visible:ring-2 focus-visible:ring-primary/40"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-on-primary shadow-sm ring-2 ring-white"
+                  >
+                    {initialsFor(user?.name ?? "?")}
+                  </span>
+                  <span className={clsx("min-w-0 flex-1", collapsed && "lg:hidden")}>
+                    <span className="block truncate text-sm font-semibold leading-tight text-text">{user?.name ?? t("layout.account")}</span>
+                    <span className="mt-0.5 block truncate text-xs font-medium leading-tight text-on-primary-container">
+                      {user?.role ? t(`team.role.${user.role}`, { defaultValue: user.email ?? "" }) : (user?.email ?? "")}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    aria-hidden="true"
+                    className={clsx("shrink-0 text-on-primary-container transition-transform", open && "rotate-180", collapsed && "lg:hidden")}
+                  />
+                </button>
+                <NavLink
+                  to="/app/settings"
+                  aria-label={t("layout.userMenu.settings")}
+                  title={t("layout.userMenu.settings")}
+                  className={({ isActive }) =>
+                    clsx(
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+                      isActive ? "bg-primary text-on-primary" : "bg-white/80 text-on-primary-container hover:bg-white hover:text-primary",
+                      collapsed && "lg:hidden"
+                    )
+                  }
+                >
+                  <Settings size={16} strokeWidth={1.9} aria-hidden="true" />
+                </NavLink>
+              </div>
             )}
           />
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="vm-app-column flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Desktop header: page title + utility icons. */}
-        {aiRoute ? <AiPageHeader onMenuClick={() => window.matchMedia("(min-width: 1024px)").matches ? setCollapsed(value => !value) : setDrawerOpen(true)} onLogout={handleLogout} /> : <header className="hidden shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-8 py-4 lg:flex">
+        {aiRoute ? <AiPageHeader onMenuClick={() => window.matchMedia("(min-width: 1024px)").matches ? setCollapsed(value => !value) : setDrawerOpen(true)} onLogout={handleLogout} /> : <header className="glass-card mx-8 mt-3 hidden shrink-0 items-center justify-between gap-3 px-5 py-2.5 lg:flex">
           <div className="min-w-0">
-            <h1 className="truncate text-2xl font-bold leading-tight text-text">{title}</h1>
-            {subtitle ? <p className="mt-1 text-sm text-text-muted">{subtitle}</p> : null}
+            <h1 className="truncate text-lg font-bold leading-tight text-text">{title}</h1>
+            {subtitle ? <p className="mt-0.5 truncate text-xs text-text-muted">{subtitle}</p> : null}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => navigate("/app/search")}
-              className="flex h-12 w-72 items-center gap-3 rounded-xl border border-border bg-surface px-3.5 text-left text-sm text-text-muted shadow-[0_1px_2px_rgba(16,24,40,0.025)] outline-none transition-colors hover:border-border-strong focus-visible:border-primary/35 focus-visible:ring-2 focus-visible:ring-primary/5"
+              className="flex h-10 w-72 items-center gap-2.5 rounded-full border border-border bg-surface/85 px-4 text-start text-sm text-text-muted shadow-[0_1px_2px_rgba(16,24,40,0.025)] outline-none transition-colors hover:border-border-strong focus-visible:border-primary/35 focus-visible:ring-2 focus-visible:ring-primary/5"
             >
               <Search size={17} strokeWidth={1.75} className="shrink-0 text-icon" aria-hidden="true" />
               <span className="flex-1 truncate">{t("search.headerPlaceholder")}</span>
-              <kbd className="rounded-md border border-border px-1.5 py-0.5 font-sans text-xs text-text-muted">Ctrl K</kbd>
+              <kbd className="rounded-md bg-surface-variant px-1.5 py-0.5 font-mono text-xs text-text-muted">Ctrl K</kbd>
             </button>
             <NotificationsMenu variant="desktop" />
           </div>
@@ -399,7 +447,7 @@ export function TenantAdminLayout() {
           className={clsx(
             aiRoute ? "vm-ai-main" : chatRoute
               ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:px-8 lg:pb-6 lg:pt-6"
-              : "min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 lg:px-8 lg:pb-6 lg:pt-6",
+              : "min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 lg:px-8 lg:pb-6 lg:pt-4",
             !aiRoute && (hideMobileBars ? (chatRoute ? "pb-0" : "pb-4") : "pb-[calc(6.5rem+max(0.75rem,env(safe-area-inset-bottom)))]")
           )}
         >

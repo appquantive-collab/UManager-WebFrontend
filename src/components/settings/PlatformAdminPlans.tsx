@@ -11,6 +11,7 @@ import type { BillingPeriod, PlanKey } from "../../lib/auth-api";
 import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
 import { SpeechEngineCard } from "./SpeechEngineCard";
+import { intlLocale } from "../../lib/i18n";
 
 /**
  * VoiceMunshi team only (PLATFORM_ADMIN_EMAILS): every business with its plan,
@@ -22,7 +23,7 @@ export function PlatformAdminPlans() {
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [granting, setGranting] = useState<AdminTenantRow | null>(null);
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
 
   useEffect(() => {
     const id = setTimeout(() => setDebounced(query.trim()), 300);

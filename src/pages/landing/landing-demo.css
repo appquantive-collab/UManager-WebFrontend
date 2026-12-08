@@ -10,7 +10,7 @@
 .vm-landing .vm-demo-voice-on { border-color: transparent; background: #ffeed9; color: var(--vm-primary); }
 .vm-landing .vm-demo-tap { display: inline-flex; align-self: center; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 99px; background: var(--vm-primary); color: white; font-size: 13px; font-weight: 600; animation: vm-demo-in .28s ease-out both; }
 .vm-landing .vm-demo-voice-note { color: var(--vm-muted); font-size: 12px; line-height: 18px; text-align: center; }
-.vm-landing .vm-demo-langs { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--vm-border); border-radius: 99px; background: var(--vm-paper); }
+.vm-landing .vm-demo-langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 100%; padding: 3px; gap: 2px; border: 1px solid var(--vm-border); border-radius: 18px; background: var(--vm-paper); }
 .vm-landing .vm-demo-langs button { min-height: 30px; padding: 4px 11px; border-radius: 99px; color: var(--vm-muted); font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; transition: background-color .15s, color .15s; }
 .vm-landing .vm-demo-langs button[aria-checked="true"] { background: var(--vm-primary); color: white; }
 .vm-landing .vm-demo-langs button:not([aria-checked="true"]):hover { color: var(--vm-primary); }
@@ -33,11 +33,11 @@
 .vm-landing .vm-demo-dots i:nth-child(2) { animation-delay: .15s; }
 .vm-landing .vm-demo-dots i:nth-child(3) { animation-delay: .3s; }
 .vm-landing .vm-demo-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border: 1px solid var(--vm-border); border-radius: 12px; padding: 12px; background: var(--vm-paper); }
-.vm-landing .vm-demo-summary > div + div { border-left: 1px solid var(--vm-border); padding-left: 12px; }
+.vm-landing .vm-demo-summary > div + div { border-inline-start: 1px solid var(--vm-border); padding-inline-start: 12px; }
 .vm-landing .vm-demo-summary span { display: block; font-size: 12px; color: var(--vm-muted); }
 .vm-landing .vm-demo-summary strong { display: block; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .vm-landing .vm-demo-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
-.vm-landing .vm-demo-suggestions button { min-height: 36px; padding: 7px 12px; border: 1px solid var(--vm-border); border-radius: 99px; background: var(--vm-paper); color: var(--vm-primary); font-size: 12px; line-height: 18px; text-align: left; }
+.vm-landing .vm-demo-suggestions button { min-height: 36px; padding: 7px 12px; border: 1px solid var(--vm-border); border-radius: 99px; background: var(--vm-paper); color: var(--vm-primary); font-size: 12px; line-height: 18px; text-align: start; }
 .vm-landing .vm-demo-suggestions button:hover { border-color: var(--vm-primary); }
 .vm-landing .vm-demo-composer { display: flex; align-items: center; gap: 8px; }
 .vm-landing .vm-demo-composer textarea { display: block; flex: 1; min-width: 0; width: 100%; min-height: 46px; max-height: 110px; resize: vertical; padding: 12px 14px; border: 1px solid var(--vm-border); border-radius: 20px; background: var(--vm-paper); color: var(--vm-ink); font: inherit; font-size: 14px; line-height: 22px; }

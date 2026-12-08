@@ -52,7 +52,7 @@ function LanguageSettings() {
             disabled={mutation.isPending}
             onClick={() => mutation.mutate(lang.code)}
             className={clsx(
-              "flex items-center justify-between gap-2 rounded-xl border p-3.5 text-left outline-none transition-colors",
+              "flex items-center justify-between gap-2 rounded-xl border p-3.5 text-start outline-none transition-colors",
               "focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60",
               currentLanguage === lang.code
                 ? "border-primary bg-primary-container text-primary"

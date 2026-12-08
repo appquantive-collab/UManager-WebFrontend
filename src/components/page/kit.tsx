@@ -47,7 +47,7 @@ export function SummaryTile({
       {detail ? <p className="mt-0.5 line-clamp-1 text-xs text-text-muted lg:line-clamp-none lg:text-sm">{detail}</p> : null}
     </>
   );
-  const className = "block w-full rounded-2xl border border-border bg-surface p-3 text-left shadow-elevation-1 lg:p-4";
+  const className = "block w-full rounded-2xl border border-border bg-surface p-3 text-start shadow-elevation-1 lg:p-4";
   return onClick ? (
     <button
       type="button"
@@ -189,7 +189,7 @@ export function TableShell({ children, footer, pager }: { children: ReactNode; f
 
 export function Th({ children, align = "left" }: { children?: ReactNode; align?: "left" | "right" }) {
   return (
-    <th className={clsx("px-4 py-3 text-xs font-bold uppercase tracking-wide text-text-muted", align === "right" ? "text-right" : "text-left")}>
+    <th className={clsx("px-4 py-3 text-xs font-bold uppercase tracking-wide text-text-muted", align === "right" ? "text-end" : "text-start")}>
       {children}
     </th>
   );
@@ -288,14 +288,14 @@ export function PageGuide({
         // A soft warm shine that sweeps across every few seconds (off with "reduce motion").
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-primary/10 to-transparent motion-safe:block motion-safe:animate-[guide-shine_4s_ease-in-out_infinite]"
+          className="pointer-events-none absolute inset-y-0 start-0 hidden w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-primary/10 to-transparent motion-safe:block motion-safe:animate-[guide-shine_4s_ease-in-out_infinite]"
         />
       ) : null}
       <button
         type="button"
         onClick={toggle}
         aria-expanded={!collapsed}
-        className="relative flex w-full items-center gap-3 px-5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="relative flex w-full items-center gap-3 px-5 py-4 text-start outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         <Lightbulb
           size={20}

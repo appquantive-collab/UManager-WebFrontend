@@ -13,6 +13,7 @@ import { formatMoney } from "../../lib/format";
 import { errorMessage } from "../../lib/api-errors";
 import { initialParam } from "../../lib/url-params";
 import { showError, showSuccess } from "../../lib/toast";
+import { intlLocale } from "../../lib/i18n";
 
 const METHODS = ["cash", "upi", "bank_transfer", "cheque", "card", "credit", "other"];
 
@@ -72,7 +73,7 @@ export function CashbookPage() {
     onError: (err) => showError(errorMessage(err, t)),
   });
 
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
   const dateLabel = new Date(`${date}T12:00:00+05:30`).toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
   const methodLabel = (m: string) => t(`cashbook.method.${METHODS.includes(m) ? m : "other"}`);
 

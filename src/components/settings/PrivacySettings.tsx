@@ -55,7 +55,7 @@ export function PrivacySettings() {
             <p className="mt-0.5 text-sm text-text-muted">{t("privacy.body")}</p>
           </div>
         </div>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-text">
+        <ul className="list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-text">
           <li>{t("privacy.points.yours")}</li>
           <li>{t("privacy.points.noMonitoring")}</li>
           <li>{t("privacy.points.encrypted")}</li>
@@ -87,7 +87,7 @@ export function PrivacySettings() {
             </div>
           </div>
           <Button variant="danger" onClick={() => setOpen(true)}>
-            <Trash2 size={16} className="mr-1.5" aria-hidden="true" />
+            <Trash2 size={16} className="me-1.5" aria-hidden="true" />
             {t("privacy.deleteButton")}
           </Button>
         </div>

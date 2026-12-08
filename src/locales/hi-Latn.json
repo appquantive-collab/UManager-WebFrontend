@@ -1560,6 +1560,9 @@
       "weekTotal": "Hafte ka total",
       "sales": "Bikri",
       "noSalesThisWeek": "Is hafte abhi koi bikri nahi",
+      "peakDay": "Sabse achha din",
+      "weekend": "Shani–Ravi",
+      "dailyAvg": "Roz ka average",
       "recentOrders": "Haal ke orders",
       "viewAll": "Sab dekhein",
       "noOrdersYet": "Abhi koi order nahi. “Naya order” par tap karein.",
@@ -2775,7 +2778,8 @@
     "accountSuspended": "Yeh business account band kiya gaya hai. VoiceMunshi se sampark karein.",
     "accountDisabled": "Aapka login rok diya gaya hai. Apne business ke maalik ya VoiceMunshi se sampark karein.",
     "wrongPassword": "Abhi wala password galat hai.",
-    "needEmailOrPhone": "Mobile number ya email mein se ek rakhein, taaki login kar sakein."
+    "needEmailOrPhone": "Mobile number ya email mein se ek rakhein, taaki login kar sakein.",
+    "autopayRequired": "Free mahina chalu rakhne ke liye Settings → Plan mein autopay jodiye. Trial khatam hone tak koi paisa nahi katega."
   },
   "businessSettings": {
     "saved": "Save ho gaya. Naye bill par yeh vivaran dikhega.",
@@ -3526,7 +3530,38 @@
       "other": "Baaki"
     },
     "aiScale": "1 sawaal ≈ {{perQuestion}} tokens · 1 minute bolna ≈ {{perMinute}} tokens. Roz raat 12 baje phir se poore.",
-    "aiMonthTokens": "Is mahine: {{used}} / {{total}} tokens."
+    "aiMonthTokens": "Is mahine: {{used}} / {{total}} tokens.",
+    "advanced": "Advanced business ke liye",
+    "autopay": {
+      "title": "Autopay",
+      "setupTitle": "Free mahina chalu rakhne ke liye autopay jodiye",
+      "setupBody": "Pehla mahina free hai. {{due}} tak card ya UPI autopay jodiye. {{start}} tak koi paisa nahi katega; uske baad har {{cycle}} {{amount}}. Usse pehle kabhi bhi band kar sakte hain.",
+      "requiredTitle": "Aage chalane ke liye autopay jodiye",
+      "renewTitle": "Renewal kabhi na chhootey",
+      "renewBody": "Autopay chalu kijiye — {{start}} se har {{cycle}} {{amount}} apne aap jama hoga, plan kabhi nahi rukega.",
+      "expiredBody": "Abhi {{amount}} dijiye, phir autopay har {{cycle}} ise renew karega.",
+      "button": "{{plan}} ke saath autopay jodiye",
+      "switchButton": "Autopay ko {{plan}} par badliye",
+      "onTitle": "Autopay chalu hai",
+      "onBody": "{{plan}} · har {{cycle}} {{amount}}. Agla payment {{date}} ko.",
+      "pending": "PayU se autopay ki pushti ka intezaar…",
+      "failed": "Autopay payment nahi hua. Doosre card ya UPI se phir jodiye.",
+      "cancelled": "Autopay band hai. Plan apne aap renew nahi hoga.",
+      "turnOff": "Autopay band karein",
+      "turnOffConfirm": "Autopay band karein? Plan apne aap renew nahi hoga.",
+      "turnedOff": "Autopay band ho gaya.",
+      "done": "Autopay chalu ho gaya. Shukriya!",
+      "notDone": "Autopay nahi juda. Koi paisa nahi kata — phir koshish kijiye.",
+      "opened": "PayU ke page par poora kijiye, phir yahan lautiye.",
+      "note": "PayU dwara surakshit card ya UPI autopay. Har payment se pehle reminder milega, aur kabhi bhi band kar sakte hain.",
+      "ownerOnly": "Autopay sirf owner jod sakte hain.",
+      "using": "{{instrument}} se payment",
+      "cycle": {
+        "monthly": "mahine",
+        "quarterly": "3 mahine",
+        "annual": "saal"
+      }
+    }
   },
   "planBanner": {
     "expired": "Aapka plan khatam ho gaya. Purana hisaab dekh sakte hain, par naya bill ya badlav save nahi hoga.",
@@ -3535,7 +3570,13 @@
     "trialEnding_other": "Free trial {{count}} din mein khatam. Chalate rehne ke liye plan chunein.",
     "planEnding_one": "Plan {{count}} din mein khatam. Renew karein.",
     "planEnding_other": "Plan {{count}} din mein khatam. Renew karein.",
-    "choose": "Plan chunein"
+    "choose": "Plan chunein",
+    "autopayDue_one": "Free mahina chalu rakhne ke liye {{count}} din mein autopay jodiye. {{date}} tak koi paisa nahi katega.",
+    "autopayDue_other": "Free mahina chalu rakhne ke liye {{count}} din mein autopay jodiye. {{date}} tak koi paisa nahi katega.",
+    "autopayRequired": "Free mahina chalu rakhne ke liye autopay jodiye. Tab tak naye bill aur badlav save nahi honge — {{date}} tak koi paisa nahi katega.",
+    "autopayRequiredStaff": "Free mahina chalu rakhne ke liye owner ko autopay jodna hoga. Tab tak kuch naya save nahi hoga.",
+    "autopayFailed": "Aapka autopay payment nahi hua. Plan chalu rakhne ke liye card ya UPI badaliye.",
+    "setupAutopay": "Autopay jodiye"
   },
   "planAdmin": {
     "title": "Saare business (VoiceMunshi team)",

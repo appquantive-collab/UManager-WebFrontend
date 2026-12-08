@@ -23,6 +23,7 @@ import { listProducts } from "../../lib/products-api";
 import { getStockLevels } from "../../lib/stock-api";
 import { listCustomers } from "../../lib/customers-api";
 import { listSuppliers } from "../../lib/suppliers-api";
+import { intlLocale } from "../../lib/i18n";
 
 // Business reports built from real records: bills, purchases, products/stock,
 // customer and supplier balances. Every table can be downloaded as CSV.
@@ -84,7 +85,7 @@ function RankTable({ head, rows, emptyText }: { head: [string, string, string]; 
           <tr key={`${row.name}-${i}`}>
             <td className="px-4 py-3">
               <p className="font-semibold text-text">
-                <span className="mr-2 text-xs font-bold text-text-muted">{i + 1}.</span>
+                <span className="me-2 text-xs font-bold text-text-muted">{i + 1}.</span>
                 {row.name}
               </p>
               <div className="mt-1.5 h-1.5 w-40 overflow-hidden rounded-full bg-surface-variant">
@@ -92,7 +93,7 @@ function RankTable({ head, rows, emptyText }: { head: [string, string, string]; 
               </div>
             </td>
             <td className="px-4 py-3 text-text-muted">{row.detail}</td>
-            <td className="px-4 py-3 text-right font-bold tabular-nums text-text">{formatCurrency(row.amount)}</td>
+            <td className="px-4 py-3 text-end font-bold tabular-nums text-text">{formatCurrency(row.amount)}</td>
           </tr>
         ))}
       </tbody>
@@ -110,7 +111,7 @@ export function ReportsPage() {
   const [expenseOpen, setExpenseOpen] = useState(false);
   const proGate = useProGate();
   const queryClient = useQueryClient();
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
 
   const invoicesQuery = useQuery({ queryKey: ["invoices"], queryFn: listInvoices });
   const purchasesQuery = useQuery({ queryKey: ["purchases"], queryFn: listPurchases });
@@ -509,10 +510,10 @@ export function ReportsPage() {
                   {profit.rows.map((r) => (
                     <tr key={r.name}>
                       <td className="px-4 py-3 font-semibold text-text">{r.name}</td>
-                      <td className="px-4 py-3 text-right tabular-nums text-text">{r.qty}</td>
-                      <td className="px-4 py-3 text-right tabular-nums text-text">{formatCurrency(r.revenue)}</td>
-                      <td className="px-4 py-3 text-right tabular-nums text-text-muted">{formatCurrency(r.cost)}</td>
-                      <td className={clsx("px-4 py-3 text-right font-bold tabular-nums", r.profit >= 0 ? "text-success" : "text-danger")}>{formatCurrency(r.profit)}</td>
+                      <td className="px-4 py-3 text-end tabular-nums text-text">{r.qty}</td>
+                      <td className="px-4 py-3 text-end tabular-nums text-text">{formatCurrency(r.revenue)}</td>
+                      <td className="px-4 py-3 text-end tabular-nums text-text-muted">{formatCurrency(r.cost)}</td>
+                      <td className={clsx("px-4 py-3 text-end font-bold tabular-nums", r.profit >= 0 ? "text-success" : "text-danger")}>{formatCurrency(r.profit)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -552,11 +553,11 @@ export function ReportsPage() {
                 {stockReport.rows.map((r) => (
                   <tr key={r.name}>
                     <td className="px-4 py-3 font-semibold text-text">{r.name}</td>
-                    <td className={clsx("px-4 py-3 text-right tabular-nums", r.qty <= r.reorder ? "font-bold text-danger" : "text-text")}>
+                    <td className={clsx("px-4 py-3 text-end tabular-nums", r.qty <= r.reorder ? "font-bold text-danger" : "text-text")}>
                       {r.qty} {r.unit}
                     </td>
-                    <td className="px-4 py-3 text-right tabular-nums text-text">{formatCurrency(r.cost)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums text-text">{formatCurrency(r.wholesale)}</td>
+                    <td className="px-4 py-3 text-end tabular-nums text-text">{formatCurrency(r.cost)}</td>
+                    <td className="px-4 py-3 text-end tabular-nums text-text">{formatCurrency(r.wholesale)}</td>
                     <td className="px-4 py-3 text-sm">
                       {r.qty > 0 && !r.sold ? (
                         <span className="font-semibold text-danger">{t("reports.hub.stock.notSelling")}</span>
@@ -645,10 +646,10 @@ export function ReportsPage() {
                   {gst.rows.map((r) => (
                     <tr key={r.rate}>
                       <td className="px-4 py-3 font-bold text-text">{r.rate}%</td>
-                      <td className="px-4 py-3 text-right tabular-nums text-text">{formatCurrency(r.salesTaxable)}</td>
-                      <td className="px-4 py-3 text-right font-semibold tabular-nums text-text">{formatCurrency(r.salesTax)}</td>
-                      <td className="px-4 py-3 text-right tabular-nums text-text">{formatCurrency(r.buyTaxable)}</td>
-                      <td className="px-4 py-3 text-right font-semibold tabular-nums text-text">{formatCurrency(r.buyTax)}</td>
+                      <td className="px-4 py-3 text-end tabular-nums text-text">{formatCurrency(r.salesTaxable)}</td>
+                      <td className="px-4 py-3 text-end font-semibold tabular-nums text-text">{formatCurrency(r.salesTax)}</td>
+                      <td className="px-4 py-3 text-end tabular-nums text-text">{formatCurrency(r.buyTaxable)}</td>
+                      <td className="px-4 py-3 text-end font-semibold tabular-nums text-text">{formatCurrency(r.buyTax)}</td>
                     </tr>
                   ))}
                 </tbody>

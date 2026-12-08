@@ -107,7 +107,7 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
             <ul className="divide-y divide-border">
               {onPlatform.map((c) => (
                 <li key={`${c.kind}-${c.id}`}>
-                  <button type="button" onClick={() => open1(c)} disabled={start.isPending} className="flex w-full items-center gap-3 py-2.5 text-left outline-none hover:bg-surface-muted focus-visible:bg-surface-muted">
+                  <button type="button" onClick={() => open1(c)} disabled={start.isPending} className="flex w-full items-center gap-3 py-2.5 text-start outline-none hover:bg-surface-muted focus-visible:bg-surface-muted">
                     <ChatAvatar name={c.name} size={40} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold text-text">{c.name}</span>
@@ -214,7 +214,7 @@ export function ShareCardDialog({
           <ul className="divide-y divide-border">
             {billRows.map((b) => (
               <li key={b._id}>
-                <button type="button" onClick={() => onSend({ type: "bill", refId: b._id })} className="flex w-full items-center gap-3 py-2.5 text-left outline-none hover:bg-surface-muted focus-visible:bg-surface-muted">
+                <button type="button" onClick={() => onSend({ type: "bill", refId: b._id })} className="flex w-full items-center gap-3 py-2.5 text-start outline-none hover:bg-surface-muted focus-visible:bg-surface-muted">
                   <ReceiptText size={20} className="shrink-0 text-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-text">
@@ -222,7 +222,7 @@ export function ShareCardDialog({
                     </span>
                     <span className="block text-xs text-text-muted">{new Date(b.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
                   </span>
-                  <span className="text-right">
+                  <span className="text-end">
                     <span className="block text-sm font-bold tabular-nums text-text">{formatCurrency(b.totalAmount)}</span>
                     {due(b) > 0 ? <span className="block text-xs font-semibold text-warning">{t("chat.card.due", { amount: formatCurrency(due(b)) })}</span> : null}
                   </span>
@@ -238,7 +238,7 @@ export function ShareCardDialog({
           <ul className="divide-y divide-border">
             {(catalogues.data ?? []).map((c) => (
               <li key={c._id}>
-                <button type="button" onClick={() => onSend({ type: "catalogue", refId: c._id })} className="flex w-full items-center gap-3 py-2.5 text-left outline-none hover:bg-surface-muted focus-visible:bg-surface-muted">
+                <button type="button" onClick={() => onSend({ type: "catalogue", refId: c._id })} className="flex w-full items-center gap-3 py-2.5 text-start outline-none hover:bg-surface-muted focus-visible:bg-surface-muted">
                   <BookOpen size={20} className="shrink-0 text-primary" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-text">{c.title}</span>
@@ -266,23 +266,23 @@ export function BillCardDialog({ data, onClose }: { data: BillCardData | null; o
       </p>
       <table className="mt-3 w-full text-sm">
         <thead>
-          <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-text-muted">
+          <tr className="border-b border-border text-start text-xs uppercase tracking-wide text-text-muted">
             <th className="py-2 font-semibold">{t("chat.bill.item")}</th>
-            <th className="py-2 text-right font-semibold">{t("chat.bill.qty")}</th>
-            <th className="py-2 text-right font-semibold">{t("chat.bill.amount")}</th>
+            <th className="py-2 text-end font-semibold">{t("chat.bill.qty")}</th>
+            <th className="py-2 text-end font-semibold">{t("chat.bill.amount")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {data.items.map((item, i) => (
             <tr key={i}>
-              <td className="py-2 pr-2 text-text">
+              <td className="py-2 pe-2 text-text">
                 {item.name}
                 <span className="block text-xs text-text-muted">@ {formatCurrency(item.price)}</span>
               </td>
-              <td className="py-2 text-right tabular-nums text-text">
+              <td className="py-2 text-end tabular-nums text-text">
                 {item.qty} {item.unit}
               </td>
-              <td className="py-2 text-right font-semibold tabular-nums text-text">{formatCurrency(item.total)}</td>
+              <td className="py-2 text-end font-semibold tabular-nums text-text">{formatCurrency(item.total)}</td>
             </tr>
           ))}
         </tbody>
@@ -417,18 +417,18 @@ export function ChatProfileDialog({
 
       <div className="mt-4 divide-y divide-border rounded-xl border border-border">
         {isCustomer ? (
-          <button type="button" onClick={() => navigate(`/app/customers?q=${encodeURIComponent(conversation.other.savedName ?? name)}`)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-text hover:bg-surface-muted">
+          <button type="button" onClick={() => navigate(`/app/customers?q=${encodeURIComponent(conversation.other.savedName ?? name)}`)} className="flex w-full items-center gap-3 px-4 py-3 text-start text-sm text-text hover:bg-surface-muted">
             <Users size={17} className="text-icon" aria-hidden="true" />
             {t("chat.menu.viewCustomer")}
           </button>
         ) : null}
         {isSupplier ? (
-          <button type="button" onClick={() => navigate(`/app/suppliers?q=${encodeURIComponent(conversation.other.savedName ?? name)}`)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-text hover:bg-surface-muted">
+          <button type="button" onClick={() => navigate(`/app/suppliers?q=${encodeURIComponent(conversation.other.savedName ?? name)}`)} className="flex w-full items-center gap-3 px-4 py-3 text-start text-sm text-text hover:bg-surface-muted">
             <Building2 size={17} className="text-icon" aria-hidden="true" />
             {t("chat.menu.viewSupplier")}
           </button>
         ) : null}
-        <button type="button" onClick={onToggleRestrict} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-danger hover:bg-surface-muted">
+        <button type="button" onClick={onToggleRestrict} className="flex w-full items-center gap-3 px-4 py-3 text-start text-sm text-danger hover:bg-surface-muted">
           <Ban size={17} aria-hidden="true" />
           {conversation.blockedByMe ? t("chat.unblock") : t("chat.block")}
         </button>

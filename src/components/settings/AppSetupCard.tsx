@@ -105,7 +105,7 @@ export function AppSetupCard() {
                   features[key] ? "bg-primary" : "bg-surface-container-high"
                 )}
               >
-                <span className={clsx("absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all", features[key] ? "left-6" : "left-1")} />
+                <span className={clsx("absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all", features[key] ? "start-6" : "start-1")} />
               </button>
             </li>
           ))}

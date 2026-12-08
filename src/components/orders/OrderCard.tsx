@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "../ui/Badge";
 import { formatCurrency, formatMoney, formatQty } from "../../lib/format";
 import type { Order } from "../../lib/orders-api";
+import { intlLocale } from "../../lib/i18n";
 
 const tones = { pending: "warning", confirmed: "info", delivered: "success", cancelled: "neutral" } as const;
 const money = (value: number) => Number.isInteger(value) ? formatCurrency(value) : formatMoney(value);
@@ -13,14 +14,14 @@ export function OrderCard({ order, invoiceNumber, onClick }: { order: Order; inv
   const name = customer?.name || t("sales.mobileSalesOrders.unknownCustomer");
   const initials = name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("");
   const reference = t("sales.orderCard.reference", { id: order._id.slice(-6).toUpperCase() });
-  const date = new Date(order.createdAt).toLocaleDateString(i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const date = new Date(order.createdAt).toLocaleDateString(intlLocale(i18n.resolvedLanguage), { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={`${t("sales.orderCard.view")}: ${name}, ${reference}`}
-      className="group block w-full overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-card outline-none transition-[border-color,box-shadow] hover:border-primary/35 focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-[0.995]"
+      className="group block w-full overflow-hidden rounded-2xl border border-border bg-surface text-start shadow-card outline-none transition-[border-color,box-shadow] hover:border-primary/35 focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-[0.995]"
     >
       <div className="space-y-3.5 p-4">
         <div className="flex items-center justify-between gap-3">

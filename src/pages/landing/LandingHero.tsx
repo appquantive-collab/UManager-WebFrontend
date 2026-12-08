@@ -27,7 +27,7 @@ export function LandingHero() {
             <span>Built for India. Built around your voice.</span>
           </div>
 
-          <div className="vm-bz-hero-heading flex flex-col gap-4 border-l-[3px] border-[#d99a86] pl-6">
+          <div className="vm-bz-hero-heading flex flex-col gap-4 border-s-[3px] border-[#d99a86] ps-6">
             <h1 className="text-balance">
               <span className="block">India’s Voice-First</span>
               <span className="vm-bz-hero-accent block">AI Munshi.</span>

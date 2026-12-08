@@ -29,7 +29,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
               "outline-none transition-colors placeholder:text-text-muted",
               error ? "border-danger" : "border-transparent focus:border-primary",
               "disabled:cursor-not-allowed disabled:opacity-50",
-              isPassword && "pr-10",
+              isPassword && "pe-10",
               className
             )}
             {...props}
@@ -40,7 +40,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
               onClick={() => setRevealed((v) => !v)}
               tabIndex={-1}
               aria-label={revealed ? "Hide password" : "Show password"}
-              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-text-muted outline-none transition-colors hover:text-text focus-visible:text-text"
+              className="absolute inset-y-0 end-0 flex w-10 items-center justify-center text-text-muted outline-none transition-colors hover:text-text focus-visible:text-text"
             >
               {revealed ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>

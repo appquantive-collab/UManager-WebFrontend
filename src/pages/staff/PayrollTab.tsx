@@ -127,7 +127,7 @@ export function PayrollTab() {
 
                 {record ? (
                   <div className="flex items-center gap-3">
-                    <div className="text-right">
+                    <div className="text-end">
                       <p className="text-sm font-semibold text-text">{formatCurrency(record.netAmount)}</p>
                       <Badge tone={record.status === "paid" ? "success" : "warning"}>
                         {record.status === "paid" ? t("staff.payrollTab.paid") : t("staff.payrollTab.unpaid")}
@@ -139,7 +139,7 @@ export function PayrollTab() {
                         isLoading={payMutation.isPending}
                         onClick={() => payMutation.mutate(record._id)}
                       >
-                        <Wallet size={14} className="mr-1.5" />
+                        <Wallet size={14} className="me-1.5" />
                         {t("staff.payrollTab.markPaid")}
                       </Button>
                     ) : (

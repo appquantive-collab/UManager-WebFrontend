@@ -64,7 +64,7 @@ export function PartyPortfolioModal({ customerId, onClose }: { customerId: strin
           type="button"
           onClick={onClose}
           aria-label={t("common.close")}
-          className="absolute right-4 top-4 z-10 rounded-full bg-surface/80 p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute end-4 top-4 z-10 rounded-full bg-surface/80 p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <X size={18} />
         </button>
@@ -83,7 +83,7 @@ export function PartyPortfolioModal({ customerId, onClose }: { customerId: strin
               <div className="flex items-center gap-4">
                 <Avatar name={data.customer.name} size={56} />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 pr-8">
+                  <div className="flex items-center gap-2 pe-8">
                     <h2 className="truncate text-lg font-bold text-text">{data.customer.name}</h2>
                     {!data.customer.isWalkIn ? (
                       <button
@@ -180,7 +180,7 @@ export function PartyPortfolioModal({ customerId, onClose }: { customerId: strin
                     <button
                       type="button"
                       onClick={() => setEditing(true)}
-                      className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left font-semibold text-primary outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
+                      className="flex w-full items-center gap-2 px-3.5 py-2.5 text-start font-semibold text-primary outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
                     >
                       <Plus size={15} aria-hidden="true" />
                       {t("customers.partyPortfolioModal.details.addMissing")}
@@ -226,7 +226,7 @@ export function PartyPortfolioModal({ customerId, onClose }: { customerId: strin
                         key={o._id}
                         type="button"
                         onClick={() => openOrder(o._id)}
-                        className="flex w-full items-center justify-between rounded-xl border border-border bg-surface p-3.5 text-left outline-none transition-shadow hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-primary/40"
+                        className="flex w-full items-center justify-between rounded-xl border border-border bg-surface p-3.5 text-start outline-none transition-shadow hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-primary/40"
                       >
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-text">
@@ -256,7 +256,7 @@ export function PartyPortfolioModal({ customerId, onClose }: { customerId: strin
                         key={inv._id}
                         type="button"
                         onClick={() => openInvoice(inv._id)}
-                        className="flex w-full items-center justify-between rounded-xl border border-border bg-surface p-3.5 text-left outline-none transition-shadow hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-primary/40"
+                        className="flex w-full items-center justify-between rounded-xl border border-border bg-surface p-3.5 text-start outline-none transition-shadow hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-primary/40"
                       >
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-text">{inv.invoiceNumber}</p>

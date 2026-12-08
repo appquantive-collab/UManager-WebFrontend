@@ -54,7 +54,7 @@ export function ExportMenu({ label, onExport, badge, align = "right" }: { label:
           role="menu"
           className={clsx(
             "absolute top-full z-30 mt-1 w-52 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-elevation-3",
-            align === "right" ? "right-0" : "left-0"
+            align === "right" ? "end-0" : "start-0"
           )}
         >
           {FORMATS.map(({ key, icon: Icon }) => (
@@ -66,7 +66,7 @@ export function ExportMenu({ label, onExport, badge, align = "right" }: { label:
                 setOpen(false);
                 onExport(key);
               }}
-              className="flex w-full items-start gap-3 px-3.5 py-2.5 text-left text-sm text-text outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
+              className="flex w-full items-start gap-3 px-3.5 py-2.5 text-start text-sm text-text outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
             >
               <Icon size={17} className={clsx("mt-0.5 shrink-0", key === "excel" ? "text-success" : key === "pdf" ? "text-danger" : "text-icon")} aria-hidden="true" />
               <span className="flex-1">

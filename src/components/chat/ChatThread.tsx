@@ -368,7 +368,7 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
           type="button"
           onClick={() => c && setProfileOpen(true)}
           aria-label={t("chat.profile.open", { name })}
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-xl py-0.5 pr-2 text-left outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-xl py-0.5 pe-2 text-start outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
         >
         {c ? <ChatAvatar name={name} online={presence?.online} size={42} /> : <span className="h-10.5 w-10.5 animate-pulse rounded-full bg-surface-variant" />}
         <div className="min-w-0 flex-1 px-1">
@@ -391,13 +391,13 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
           {headerMenu && c ? (
             <>
               <button type="button" aria-hidden="true" tabIndex={-1} className="fixed inset-0 z-10 cursor-default" onClick={() => setHeaderMenu(false)} />
-              <div role="menu" className="absolute right-0 top-full z-20 mt-1 w-60 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-elevation-3">
-                <button type="button" role="menuitem" onClick={() => (setHeaderMenu(false), setProfileOpen(true))} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-text hover:bg-surface-muted">
+              <div role="menu" className="absolute end-0 top-full z-20 mt-1 w-60 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-elevation-3">
+                <button type="button" role="menuitem" onClick={() => (setHeaderMenu(false), setProfileOpen(true))} className="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm text-text hover:bg-surface-muted">
                   <UserRound size={17} className="text-icon" aria-hidden="true" />
                   {t("chat.profile.view")}
                 </button>
                 {!c.other.kind ? (
-                  <button type="button" role="menuitem" onClick={() => (setHeaderMenu(false), setProfileOpen(true))} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-text hover:bg-surface-muted">
+                  <button type="button" role="menuitem" onClick={() => (setHeaderMenu(false), setProfileOpen(true))} className="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm text-text hover:bg-surface-muted">
                     <UserPlus size={17} className="text-icon" aria-hidden="true" />
                     {t("chat.profile.saveTitle")}
                   </button>
@@ -407,19 +407,19 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
                     type="button"
                     role="menuitem"
                     onClick={() => navigate(`/app/${c.other.kind === "customer" ? "customers" : "suppliers"}?q=${encodeURIComponent(c.other.savedName ?? "")}`)}
-                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-text hover:bg-surface-muted"
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm text-text hover:bg-surface-muted"
                   >
                     <UserRound size={17} className="text-icon" aria-hidden="true" />
                     {t(c.other.kind === "customer" ? "chat.menu.viewCustomer" : "chat.menu.viewSupplier")}
                   </button>
                 ) : null}
                 {pushNow === "default" ? (
-                  <button type="button" role="menuitem" onClick={() => void turnOnNotifications()} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-text hover:bg-surface-muted">
+                  <button type="button" role="menuitem" onClick={() => void turnOnNotifications()} className="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm text-text hover:bg-surface-muted">
                     <Bell size={17} className="text-icon" aria-hidden="true" />
                     {t("chat.push.turnOn")}
                   </button>
                 ) : null}
-                <button type="button" role="menuitem" onClick={() => void toggleBlock()} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-danger hover:bg-surface-muted">
+                <button type="button" role="menuitem" onClick={() => void toggleBlock()} className="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm text-danger hover:bg-surface-muted">
                   <Ban size={17} aria-hidden="true" />
                   {c.blockedByMe ? t("chat.unblock") : t("chat.block")}
                 </button>
@@ -498,7 +498,7 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
         })}
         {isTyping ? (
           <div className="mt-2 flex px-3 sm:px-6">
-            <span className="flex items-center gap-1 rounded-2xl rounded-tl-md bg-surface px-3 py-3 shadow-sm" aria-label={t("chat.typing")}>
+            <span className="flex items-center gap-1 rounded-2xl rounded-ss-md bg-surface px-3 py-3 shadow-sm" aria-label={t("chat.typing")}>
               {[0, 1, 2].map((d) => (
                 <span key={d} className="h-2 w-2 rounded-full bg-text-muted motion-safe:animate-bounce" style={{ animationDelay: `${d * 150}ms` }} />
               ))}
@@ -512,10 +512,10 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
           type="button"
           onClick={() => scrollToBottom(true)}
           aria-label={t("chat.scrollDown")}
-          className="absolute bottom-24 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-surface text-icon shadow-elevation-3 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:right-8"
+          className="absolute bottom-24 end-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-surface text-icon shadow-elevation-3 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:end-8"
         >
           <ArrowDown size={20} aria-hidden="true" />
-          {newBelow > 0 ? <span className="absolute -top-1.5 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[0.6875rem] font-bold text-on-primary">{newBelow}</span> : null}
+          {newBelow > 0 ? <span className="absolute -top-1.5 -end-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[0.6875rem] font-bold text-on-primary">{newBelow}</span> : null}
         </button>
       ) : null}
 
@@ -543,7 +543,7 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
           <div role="menu" aria-label={t("chat.menu.open")} className="w-full max-w-sm overflow-hidden rounded-t-2xl bg-surface pb-[env(safe-area-inset-bottom)] shadow-elevation-3 sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
             <p className="line-clamp-2 border-b border-border px-5 py-3 text-sm text-text-muted">{menu.text || menu.attachment?.name || t(`chat.kind.${menu.kind}`)}</p>
             {!menu.deleted ? (
-              <button type="button" role="menuitem" onClick={() => (setReplyTo(menu), setMenu(null))} className="flex w-full items-center gap-3 px-5 py-3.5 text-left text-[0.9375rem] text-text hover:bg-surface-muted">
+              <button type="button" role="menuitem" onClick={() => (setReplyTo(menu), setMenu(null))} className="flex w-full items-center gap-3 px-5 py-3.5 text-start text-[0.9375rem] text-text hover:bg-surface-muted">
                 <CornerUpLeft size={19} className="text-icon" aria-hidden="true" />
                 {t("chat.menu.reply")}
               </button>
@@ -556,7 +556,7 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
                   void navigator.clipboard?.writeText(menu.text).then(() => showSuccess(t("chat.copied")));
                   setMenu(null);
                 }}
-                className="flex w-full items-center gap-3 px-5 py-3.5 text-left text-[0.9375rem] text-text hover:bg-surface-muted"
+                className="flex w-full items-center gap-3 px-5 py-3.5 text-start text-[0.9375rem] text-text hover:bg-surface-muted"
               >
                 <Copy size={19} className="text-icon" aria-hidden="true" />
                 {t("chat.menu.copy")}
@@ -575,7 +575,7 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
                     showError(errorText(t, err));
                   }
                 }}
-                className="flex w-full items-center gap-3 px-5 py-3.5 text-left text-[0.9375rem] text-danger hover:bg-surface-muted"
+                className="flex w-full items-center gap-3 px-5 py-3.5 text-start text-[0.9375rem] text-danger hover:bg-surface-muted"
               >
                 <Trash2 size={19} aria-hidden="true" />
                 {t("chat.menu.deleteForEveryone")}

@@ -20,6 +20,9 @@ export function usePlan(): PlanState & { loaded: boolean; platformAdmin: boolean
     daysLeft: sub?.daysLeft ?? 0,
     aiBudgetKey: sub?.aiBudgetKey ?? null,
     aiUnlimited: sub?.aiUnlimited ?? false,
+    autopay: sub?.autopay ?? null,
+    autopayDueAt: sub?.autopayDueAt ?? null,
+    autopayRequired: sub?.autopayRequired ?? false,
     loaded: Boolean(sub),
     platformAdmin: Boolean(data?.platformAdmin),
   };

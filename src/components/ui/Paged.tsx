@@ -108,7 +108,7 @@ export function LoadMoreSentinel({ onLoad, label }: { onLoad: () => void; label?
       {label ?? t("pager.loadingMore")}
       {/* Fallback for very old browsers without IntersectionObserver. */}
       {typeof IntersectionObserver === "undefined" ? (
-        <button type="button" onClick={onLoad} className="ml-2 font-semibold text-primary">
+        <button type="button" onClick={onLoad} className="ms-2 font-semibold text-primary">
           {t("pager.loadMore")}
         </button>
       ) : null}

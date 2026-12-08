@@ -24,13 +24,12 @@ import { NeedsAttention } from "../components/dashboard/NeedsAttention";
 import { getProfile, type AiDashboardLayout } from "../lib/auth-api";
 import { getDashboardSummary, type DashboardSummary } from "../lib/dashboard-api";
 import { useAuthStore } from "../lib/auth-store";
+import { intlLocale } from "../lib/i18n";
 import { useNewOrderModalStore } from "../lib/new-order-store";
 import { useNewSaleModalStore } from "../lib/new-sale-store";
 
-/** en-IN for English and Hinglish, hi-IN for Hindi: Indian digit grouping and day names. */
-function dateLocale(language: string): string {
-  return language === "hi" ? "hi-IN" : "en-IN";
-}
+/** Each language's own day and month names, with Indian digit grouping. */
+const dateLocale = intlLocale;
 
 const compactRupees = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -41,39 +40,47 @@ const compactRupees = new Intl.NumberFormat("en-IN", {
 
 // ---------- Headline numbers ----------
 
-type Tone = "primary" | "success" | "danger" | "warning";
-
 function KpiCard({
   label,
   value,
   detail,
   icon,
   to,
+  highlight,
 }: {
   label: string;
   value: string;
   detail?: ReactNode;
   icon: ReactNode;
-  /** Kept for callers; icons are always plain grey now. */
-  tone?: Tone;
   to?: string;
+  /** The one tile tinted brand-orange, so the eye lands on it first. */
+  highlight?: boolean;
 }) {
   const body = (
     <>
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-semibold text-text-muted">{label}</p>
-        <span className="shrink-0 text-icon" aria-hidden="true">
+      <div className="flex items-center justify-between gap-3">
+        <p className={clsx("text-sm font-medium", highlight ? "text-on-primary-container" : "text-text-subtle")}>{label}</p>
+        <span className={clsx("shrink-0", highlight ? "text-primary" : "text-icon")} aria-hidden="true">
           {icon}
         </span>
       </div>
-      <p className="mt-2 text-[1.75rem] font-extrabold leading-tight tracking-tight tabular-nums text-text">{value}</p>
-      {detail ? <div className="mt-1.5 text-sm text-text-muted">{detail}</div> : null}
+      <div className="mt-3">
+        <p className="text-[1.625rem] font-bold leading-tight tracking-tight tabular-nums text-text">{value}</p>
+        {detail ? (
+          <div className={clsx("mt-1 text-xs tabular-nums", highlight ? "text-on-primary-container" : "text-text-muted")}>{detail}</div>
+        ) : null}
+      </div>
     </>
   );
-  const className =
-    "block rounded-2xl border border-border bg-surface p-5 shadow-elevation-1 outline-none transition-[border-color,box-shadow]";
+  const className = clsx(
+    "glass-card flex h-full flex-col justify-between p-4 outline-none transition-[box-shadow,transform]",
+    highlight && "border-primary/20! bg-primary-container/85!"
+  );
   return to ? (
-    <Link to={to} className={clsx(className, "hover:border-primary/50 hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-primary/40")}>
+    <Link
+      to={to}
+      className={clsx(className, "hover:-translate-y-0.5 hover:shadow-elevation-3 focus-visible:ring-2 focus-visible:ring-primary/40")}
+    >
       {body}
     </Link>
   ) : (
@@ -86,8 +93,8 @@ function SalesChange({ percent }: { percent: number | null | undefined }) {
   if (percent == null) return <span>{t("dashboard.desk.noComparison")}</span>;
   const up = percent >= 0;
   return (
-    <span className={clsx("inline-flex items-center gap-1 font-semibold", up ? "text-success" : "text-danger")}>
-      {up ? <ArrowUpRight size={15} aria-hidden="true" /> : <ArrowDownRight size={15} aria-hidden="true" />}
+    <span className={clsx("inline-flex items-center gap-0.5 font-semibold", up ? "text-success" : "text-danger")}>
+      {up ? <ArrowUpRight size={14} aria-hidden="true" /> : <ArrowDownRight size={14} aria-hidden="true" />}
       {t("dashboard.desk.vsYesterday", { sign: up ? "+" : "", percent: Math.abs(percent).toFixed(1) })}
     </span>
   );
@@ -95,59 +102,100 @@ function SalesChange({ percent }: { percent: number | null | undefined }) {
 
 // ---------- Sales chart ----------
 
+function InsightPill({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
+  return (
+    <div
+      className={clsx(
+        "flex min-w-0 flex-col rounded-2xl border px-3 py-2",
+        highlight ? "border-primary/15 bg-primary-container/80" : "glass-tile"
+      )}
+    >
+      <span className={clsx("text-[0.6875rem] font-semibold tracking-wide", highlight ? "text-on-primary-container" : "text-text-subtle")}>
+        {label}
+      </span>
+      <span className="truncate text-sm font-bold tabular-nums text-text">{value}</span>
+    </div>
+  );
+}
+
+type ChartPoint = { label: string; sales: number; weekday: number | null };
+
 function SalesTrendChart({ data, weekSales, language }: { data: DashboardSummary["salesTrend"]; weekSales: number; language: string }) {
   const { t } = useTranslation();
   const locale = dateLocale(language);
-  const points = data.map((d) => ({
-    ...d,
-    label: d.date ? new Date(`${d.date}T00:00:00`).toLocaleDateString(locale, { weekday: "short" }) : d.day,
-  }));
+  const points: ChartPoint[] = data.map((d) => {
+    const date = d.date ? new Date(`${d.date}T00:00:00`) : null;
+    return {
+      sales: d.sales,
+      label: date ? date.toLocaleDateString(locale, { weekday: "short" }) : d.day,
+      weekday: date ? date.getDay() : null,
+    };
+  });
   const hasSales = points.some((p) => p.sales > 0);
+  const peakIndex = hasSales ? points.reduce((best, p, i) => (p.sales > points[best].sales ? i : best), 0) : -1;
+  const peak = peakIndex >= 0 ? points[peakIndex] : null;
+  const weekend = points.filter((p) => p.weekday === 0 || p.weekday === 6).reduce((sum, p) => sum + p.sales, 0);
+  const dailyAvg = points.length ? weekSales / points.length : 0;
+  const range = points.length > 1 ? ` · ${points[0].label}–${points[points.length - 1].label}` : "";
 
   return (
-    <section className="rounded-2xl border border-border bg-surface p-5 shadow-elevation-1" aria-labelledby="sales-trend">
-      <div className="flex flex-wrap items-end justify-between gap-2">
+    <section className="glass-card flex h-full flex-col gap-4 p-5" aria-labelledby="sales-trend">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id="sales-trend" className="text-base font-bold text-text">
+          <h2 id="sales-trend" className="text-[0.9375rem] font-bold text-text">
             {t("dashboard.desk.salesTrend")}
           </h2>
-          <p className="mt-0.5 text-sm text-text-muted">{t("dashboard.desk.last7Days")}</p>
+          <p className="mt-0.5 text-xs text-text-muted">
+            {t("dashboard.desk.last7Days")}
+            {range}
+          </p>
         </div>
-        <p className="text-right">
-          <span className="block text-xs font-semibold uppercase tracking-wide text-text-muted">{t("dashboard.desk.weekTotal")}</span>
-          <span className="text-xl font-extrabold tabular-nums text-text">{formatCurrency(weekSales)}</span>
+        <p className="text-end">
+          <span className="block text-[0.6875rem] font-semibold uppercase tracking-wide text-text-subtle">{t("dashboard.desk.weekTotal")}</span>
+          <span className="text-2xl font-bold tracking-tight tabular-nums text-text">{formatCurrency(weekSales)}</span>
         </p>
       </div>
 
-      <div className="relative mt-4 h-60">
+      <div className="grid grid-cols-3 gap-2.5">
+        <InsightPill
+          label={t("dashboard.desk.peakDay")}
+          value={peak ? `${peak.label} · ${formatCurrency(peak.sales)}` : "—"}
+        />
+        <InsightPill label={t("dashboard.desk.weekend")} value={hasSales ? formatCurrency(weekend) : "—"} />
+        <InsightPill label={t("dashboard.desk.dailyAvg")} value={formatCurrency(Math.round(dailyAvg))} highlight />
+      </div>
+
+      <div className="relative min-h-64 flex-1">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={points} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+          <AreaChart data={points} margin={{ top: 30, right: 28, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--color-primary)" stopOpacity={0.22} />
+                <stop offset="0%" stopColor="var(--color-primary)" stopOpacity={0.28} />
+                <stop offset="65%" stopColor="var(--color-primary)" stopOpacity={0.08} />
                 <stop offset="100%" stopColor="var(--color-primary)" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid vertical={false} stroke="var(--color-border)" strokeDasharray="4 4" />
+            <CartesianGrid vertical={false} stroke="#d1d5db" strokeDasharray="4 4" />
             <XAxis
               dataKey="label"
-              axisLine={false}
+              axisLine={{ stroke: "#d1d5db" }}
               tickLine={false}
-              tick={{ fill: "var(--color-text-muted)", fontSize: 13, fontWeight: 600 }}
+              tick={{ fill: "var(--color-text)", fontSize: 12, fontWeight: 500 }}
+              tickMargin={8}
             />
             <YAxis
-              width={56}
+              width={52}
               axisLine={false}
               tickLine={false}
               tickFormatter={(value: number) => compactRupees.format(value)}
-              tick={{ fill: "var(--color-text-muted)", fontSize: 12 }}
+              tick={{ fill: "var(--color-text-subtle)", fontSize: 11 }}
             />
             <Tooltip
-              cursor={{ stroke: "var(--color-primary)", strokeDasharray: "4 4" }}
+              cursor={{ stroke: "var(--color-primary)", strokeOpacity: 0.35, strokeDasharray: "3 3" }}
               contentStyle={{
-                background: "var(--color-surface)",
-                border: "1px solid var(--color-border)",
-                borderRadius: 12,
+                background: "rgba(255, 255, 255, 0.95)",
+                border: "1px solid #ffffff",
+                borderRadius: 16,
                 fontSize: 13,
                 color: "var(--color-text)",
                 boxShadow: "0 12px 32px 0 rgba(59, 31, 18, 0.16)",
@@ -159,10 +207,28 @@ function SalesTrendChart({ data, weekSales, language }: { data: DashboardSummary
               type="monotone"
               dataKey="sales"
               stroke="var(--color-primary)"
-              strokeWidth={2.5}
+              strokeWidth={2.75}
+              strokeLinecap="round"
               fill="url(#salesFill)"
-              dot={{ r: 3, fill: "var(--color-primary)" }}
-              activeDot={{ r: 5 }}
+              dot={(props: { cx?: number; cy?: number; index?: number; value?: number }) => {
+                const { cx, cy, index } = props;
+                if (cx == null || cy == null) return <g key={`dot-${index}`} />;
+                const isPeak = index === peakIndex;
+                return (
+                  <g key={`dot-${index}`}>
+                    {isPeak ? (
+                      <>
+                        <rect x={cx - 27} y={cy - 30} width={54} height={20} rx={10} fill="#111315" />
+                        <text x={cx} y={cy - 16.5} fill="#ffffff" fontSize={10.5} fontWeight={600} textAnchor="middle">
+                          {compactRupees.format(points[index].sales)}
+                        </text>
+                      </>
+                    ) : null}
+                    <circle cx={cx} cy={cy} r={isPeak ? 5 : 4} fill="var(--color-primary)" stroke="#ffffff" strokeWidth={2} />
+                  </g>
+                );
+              }}
+              activeDot={{ r: 6, fill: "var(--color-primary)", stroke: "#ffffff", strokeWidth: 2 }}
             />
           </AreaChart>
         </ResponsiveContainer>
@@ -189,44 +255,46 @@ function RecentOrders({ orders, language }: { orders: DashboardSummary["recentOr
   const { t } = useTranslation();
   const locale = dateLocale(language);
   return (
-    <section className="rounded-2xl border border-border bg-surface shadow-elevation-1" aria-labelledby="recent-orders">
-      <div className="flex items-center justify-between border-b border-border px-5 py-4">
-        <h2 id="recent-orders" className="text-base font-bold text-text">
+    <section className="glass-card h-full p-5" aria-labelledby="recent-orders">
+      <div className="flex items-center justify-between">
+        <h2 id="recent-orders" className="text-[0.9375rem] font-bold text-text">
           {t("dashboard.desk.recentOrders")}
         </h2>
-        <Link to="/app/sales" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+        <Link to="/app/sales" className="inline-flex items-center gap-1 text-xs font-semibold text-on-primary-container hover:text-primary">
           {t("dashboard.desk.viewAll")}
-          <ArrowRight size={15} aria-hidden="true" />
+          <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
       {orders.length === 0 ? (
-        <p className="px-5 py-8 text-center text-sm text-text-muted">{t("dashboard.desk.noOrdersYet")}</p>
+        <p className="py-8 text-center text-sm text-text-muted">{t("dashboard.desk.noOrdersYet")}</p>
       ) : (
-        <table className="w-full text-sm">
+        <table className="mt-3 w-full border-separate border-spacing-y-1.5 text-sm">
           <thead>
-            <tr className="text-left text-xs font-bold uppercase tracking-wide text-text-muted">
-              <th className="px-5 py-2.5 font-bold">{t("dashboard.desk.customer")}</th>
-              <th className="px-3 py-2.5 font-bold">{t("dashboard.desk.items")}</th>
-              <th className="px-3 py-2.5 font-bold">{t("dashboard.desk.status")}</th>
-              <th className="px-5 py-2.5 text-right font-bold">{t("dashboard.desk.amount")}</th>
+            <tr className="text-start text-[0.6875rem] font-semibold uppercase tracking-wide text-text-subtle">
+              <th className="px-3 pb-0.5 text-start font-semibold">{t("dashboard.desk.customer")}</th>
+              <th className="px-3 pb-0.5 text-start font-semibold">{t("dashboard.desk.items")}</th>
+              <th className="px-3 pb-0.5 text-start font-semibold">{t("dashboard.desk.status")}</th>
+              <th className="px-3 pb-0.5 text-end font-semibold">{t("dashboard.desk.amount")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody>
             {orders.map((order) => (
-              <tr key={order.id}>
-                <td className="px-5 py-3">
+              <tr key={order.id} className="[&>td]:border-y [&>td]:border-white/90 [&>td]:bg-white/75">
+                <td className="rounded-s-2xl border-s border-white/90 px-3 py-2">
                   <p className="font-semibold text-text">{order.customerName}</p>
                   <p className="text-xs text-text-muted">
                     {new Date(order.createdAt).toLocaleDateString(locale, { day: "numeric", month: "short" })}
                   </p>
                 </td>
-                <td className="px-3 py-3 tabular-nums text-text">{order.itemCount}</td>
-                <td className="px-3 py-3">
-                  <span className={clsx("rounded-full px-2.5 py-1 text-xs font-bold", statusTone[order.status] ?? statusTone.pending)}>
+                <td className="px-3 py-2 tabular-nums text-text">{order.itemCount}</td>
+                <td className="px-3 py-2">
+                  <span className={clsx("rounded-full px-2.5 py-0.5 text-xs font-semibold", statusTone[order.status] ?? statusTone.pending)}>
                     {t(`dashboard.mobileDashboard.statusLabel.${order.status}`)}
                   </span>
                 </td>
-                <td className="px-5 py-3 text-right font-bold tabular-nums text-text">{formatCurrency(order.amount)}</td>
+                <td className="rounded-e-2xl border-e border-white/90 px-3 py-2 text-end font-bold tabular-nums text-text">
+                  {formatCurrency(order.amount)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -242,8 +310,8 @@ function TopProducts({ products }: { products: DashboardSummary["topProducts"] }
   const { t } = useTranslation();
   const maxRevenue = Math.max(1, ...products.map((p) => p.revenue));
   return (
-    <section className="rounded-2xl border border-border bg-surface p-5 shadow-elevation-1" aria-labelledby="top-products">
-      <h2 id="top-products" className="text-base font-bold text-text">
+    <section className="glass-card p-5" aria-labelledby="top-products">
+      <h2 id="top-products" className="text-[0.9375rem] font-bold text-text">
         {t("dashboard.desk.topProducts")}
       </h2>
       {products.length === 0 ? (
@@ -260,7 +328,7 @@ function TopProducts({ products }: { products: DashboardSummary["topProducts"] }
                 <span className="shrink-0 text-sm font-bold tabular-nums text-text">{formatCurrency(product.revenue)}</span>
               </div>
               <div className="mt-1.5 flex items-center gap-2">
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-variant">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-primary-container">
                   <div className="h-full rounded-full bg-primary" style={{ width: `${(product.revenue / maxRevenue) * 100}%` }} />
                 </div>
                 <span className="shrink-0 text-xs font-medium tabular-nums text-text-muted">
@@ -363,17 +431,19 @@ function DesktopDashboard({
   ];
 
   return (
-    <div className="hidden space-y-6 lg:block">
+    <div className="hidden space-y-4 lg:block">
       {/* Greeting + the day's most common actions */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-text-muted">
-            <CalendarDays size={15} className="text-icon" aria-hidden="true" />
+      <section className="glass-card flex flex-wrap items-center justify-between gap-4 p-4">
+        <div className="min-w-0">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-text-subtle">
+            <CalendarDays size={13} className="text-icon" aria-hidden="true" />
             {today}
           </p>
-          <p className="mt-1 text-xl font-bold text-text">
-            {firstName ? t("dashboard.desk.greeting", { name: firstName }) : t("dashboard.desk.greetingNoName")}
-            {businessName ? <span className="font-semibold text-text-muted"> · {businessName}</span> : null}
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+            <span className="text-2xl font-bold tracking-tight text-text">
+              {firstName ? t("dashboard.desk.greeting", { name: firstName }) : t("dashboard.desk.greetingNoName")}
+            </span>
+            {businessName ? <span className="text-sm text-text-subtle">· {businessName}</span> : null}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -383,29 +453,28 @@ function DesktopDashboard({
               type="button"
               onClick={action.onClick}
               className={clsx(
-                "inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+                "inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
                 action.primary
-                  ? "bg-primary text-on-primary hover:bg-primary-hover"
-                  : "border border-border bg-surface text-text hover:border-primary/50 hover:text-primary"
+                  ? "bg-primary text-on-primary shadow-sm hover:bg-primary-hover"
+                  : "glass-tile text-text hover:bg-white"
               )}
             >
-              <action.icon size={17} aria-hidden="true" />
+              <action.icon size={15} strokeWidth={action.primary ? 2 : 1.75} aria-hidden="true" />
               {action.label}
             </button>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Headline numbers — each opens the page to act on it */}
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-2 items-stretch gap-4 xl:grid-cols-4">
         <KpiCard
           label={t("dashboard.desk.todaysSales")}
           value={formatCurrency(summary?.todaySales ?? 0)}
-          tone="primary"
-          icon={<IndianRupee size={18} />}
+          icon={<IndianRupee size={16} strokeWidth={1.75} />}
           to="/app/sales"
           detail={
-            <span className="flex flex-wrap items-center gap-x-2">
+            <span className="flex flex-wrap items-center gap-x-1.5">
               <span>{t("dashboard.desk.bills", { count: summary?.todayOrderCount ?? 0 })}</span>
               <span aria-hidden="true">·</span>
               <SalesChange percent={summary?.salesChangePercent} />
@@ -415,16 +484,15 @@ function DesktopDashboard({
         <KpiCard
           label={t("dashboard.desk.thisMonth")}
           value={formatCurrency(summary?.monthSales ?? 0)}
-          tone="success"
-          icon={<CalendarDays size={18} />}
+          icon={<CalendarDays size={16} strokeWidth={1.75} />}
           to="/app/reports"
+          highlight
           detail={t("dashboard.desk.inventoryWorth", { amount: formatCurrency(summary?.inventoryValue ?? 0) })}
         />
         <KpiCard
           label={t("dashboard.desk.toCollect")}
           value={formatCurrency(summary?.receivables ?? 0)}
-          tone="danger"
-          icon={<Wallet size={18} />}
+          icon={<Wallet size={16} strokeWidth={1.75} />}
           to="/app/customers"
           detail={
             summary && summary.overdueCustomerCount > 0
@@ -435,40 +503,41 @@ function DesktopDashboard({
         <KpiCard
           label={t("dashboard.desk.lowStock")}
           value={String(summary?.lowStockCount ?? 0)}
-          tone="warning"
-          icon={<AlertTriangle size={18} />}
+          icon={<AlertTriangle size={16} strokeWidth={1.75} />}
           to="/app/inventory"
           detail={t("dashboard.desk.ofProducts", { count: summary?.totalSkus ?? 0 })}
         />
       </div>
 
-      {/* Trend + today's to-do list */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-2">
+      {/* Trend + today's to-do list (asymmetric 7/5 bento) */}
+      <div className="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-12">
+        <div className="xl:col-span-7">
           <SalesTrendChart data={summary?.salesTrend ?? []} weekSales={summary?.weekSales ?? 0} language={language} />
         </div>
-        <NeedsAttention summary={summary} businessName={businessName} />
+        <div className="xl:col-span-5">
+          <NeedsAttention summary={summary} businessName={businessName} />
+        </div>
       </div>
 
       {/* Orders, best sellers, Munshi's note */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-2">
+      <div className="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-12">
+        <div className="xl:col-span-7">
           <RecentOrders orders={summary?.recentOrders ?? []} language={language} />
         </div>
-        <div className="space-y-4">
+        <div className="space-y-4 xl:col-span-5">
           <TopProducts products={summary?.topProducts ?? []} />
-          <section className="rounded-2xl border border-primary/25 bg-primary-container p-5" aria-labelledby="munshi-note">
-            <h2 id="munshi-note" className="flex items-center gap-2 text-base font-bold text-on-primary-container">
-              <Sparkles size={17} className="text-icon" aria-hidden="true" />
+          <section className="glass-card border-primary/20! bg-primary-container/85! p-5" aria-labelledby="munshi-note">
+            <h2 id="munshi-note" className="flex items-center gap-2 text-[0.9375rem] font-bold text-on-primary-container">
+              <Sparkles size={16} className="text-primary" aria-hidden="true" />
               {t("dashboard.desk.munshiNote")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-text">{(language === "en" && aiLayout?.welcomeMessage) || munshiNote}</p>
             <Link
               to="/app/ai"
-              className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-on-primary-container hover:underline"
+              className="mt-3 inline-flex h-8 items-center gap-1 rounded-full bg-primary px-3.5 text-xs font-semibold text-on-primary shadow-sm hover:bg-primary-hover"
             >
               {t("dashboard.desk.askMunshi")}
-              <ArrowRight size={15} aria-hidden="true" />
+              <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </section>
         </div>

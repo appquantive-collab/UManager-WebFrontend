@@ -38,7 +38,7 @@ export function ConfirmDeleteModal({
           <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <div>
             <p className="font-bold">This can't be undone.</p>
-            <ul className="mt-1 list-disc space-y-0.5 pl-4">
+            <ul className="mt-1 list-disc space-y-0.5 ps-4">
               {lines.map((line) => (
                 <li key={line}>{line}</li>
               ))}

@@ -1560,6 +1560,9 @@
       "weekTotal": "Week total",
       "sales": "Sales",
       "noSalesThisWeek": "No sales recorded this week yet",
+      "peakDay": "Peak day",
+      "weekend": "Weekend",
+      "dailyAvg": "Daily avg",
       "recentOrders": "Recent orders",
       "viewAll": "View all",
       "noOrdersYet": "No orders yet. Tap “New order” to create one.",
@@ -2775,7 +2778,8 @@
     "accountSuspended": "This business account is suspended. Please contact VoiceMunshi.",
     "accountDisabled": "Your login has been stopped. Please contact your business owner or VoiceMunshi.",
     "wrongPassword": "Current password is wrong.",
-    "needEmailOrPhone": "Keep a mobile number or an email, so you can log in."
+    "needEmailOrPhone": "Keep a mobile number or an email, so you can log in.",
+    "autopayRequired": "Add autopay in Settings → Plan to keep using your free month. Nothing is charged until the trial ends."
   },
   "businessSettings": {
     "saved": "Saved. New bills will show these details.",
@@ -3526,7 +3530,38 @@
       "other": "Other"
     },
     "aiScale": "1 question ≈ {{perQuestion}} tokens · 1 minute of speaking ≈ {{perMinute}} tokens. Refills every night at 12.",
-    "aiMonthTokens": "This month: {{used}} / {{total}} tokens."
+    "aiMonthTokens": "This month: {{used}} / {{total}} tokens.",
+    "advanced": "For advanced business",
+    "autopay": {
+      "title": "Autopay",
+      "setupTitle": "Add autopay to keep your free month",
+      "setupBody": "Your first month is free. Add card or UPI autopay by {{due}}. Nothing is charged until {{start}}; then {{amount}} every {{cycle}}. Turn it off anytime before that.",
+      "requiredTitle": "Add autopay to continue",
+      "renewTitle": "Never miss a renewal",
+      "renewBody": "Turn on autopay and {{amount}} is paid every {{cycle}} from {{start}}, so your plan never stops.",
+      "expiredBody": "Pay {{amount}} now and autopay renews it every {{cycle}}.",
+      "button": "Set up autopay with {{plan}}",
+      "switchButton": "Switch autopay to {{plan}}",
+      "onTitle": "Autopay is on",
+      "onBody": "{{plan}} · {{amount}} every {{cycle}}. Next payment on {{date}}.",
+      "pending": "Waiting for PayU to confirm your autopay…",
+      "failed": "Your autopay payment didn't go through. Set it up again with another card or UPI.",
+      "cancelled": "Autopay is off. Your plan won't renew on its own.",
+      "turnOff": "Turn off autopay",
+      "turnOffConfirm": "Turn off autopay? Your plan won't renew on its own.",
+      "turnedOff": "Autopay turned off.",
+      "done": "Autopay is on. Thank you!",
+      "notDone": "Autopay wasn't set up. No money was taken — please try again.",
+      "opened": "Finish on PayU's page, then come back here.",
+      "note": "Secure autopay by PayU with card or UPI. You get a reminder before every payment, and can turn it off anytime.",
+      "ownerOnly": "Only the owner can set up autopay.",
+      "using": "Paying with {{instrument}}",
+      "cycle": {
+        "monthly": "month",
+        "quarterly": "3 months",
+        "annual": "year"
+      }
+    }
   },
   "planBanner": {
     "expired": "Your plan has ended. You can still see your records, but new bills and changes can't be saved.",
@@ -3535,7 +3570,13 @@
     "trialEnding_other": "Your free trial ends in {{count}} days. Choose a plan to keep going.",
     "planEnding_one": "Your plan ends in {{count}} day. Renew to keep going.",
     "planEnding_other": "Your plan ends in {{count}} days. Renew to keep going.",
-    "choose": "Choose plan"
+    "choose": "Choose plan",
+    "autopayDue_one": "Add autopay within {{count}} day to keep your free month. Nothing is charged until {{date}}.",
+    "autopayDue_other": "Add autopay within {{count}} days to keep your free month. Nothing is charged until {{date}}.",
+    "autopayRequired": "Add autopay to keep using your free month. Until then new bills and changes can't be saved — nothing is charged until {{date}}.",
+    "autopayRequiredStaff": "The owner needs to add autopay to keep the free month going. Until then nothing new can be saved.",
+    "autopayFailed": "Your autopay payment didn't go through. Update your card or UPI to keep your plan.",
+    "setupAutopay": "Set up autopay"
   },
   "planAdmin": {
     "title": "All businesses (VoiceMunshi team)",

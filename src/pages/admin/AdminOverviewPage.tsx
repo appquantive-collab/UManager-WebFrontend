@@ -85,7 +85,7 @@ export function AdminOverviewPage() {
                   <thead>
                     <tr className="bg-surface-muted">
                       <th className={th}>Business</th>
-                      <th className={clsx(th, "text-right")}>Status</th>
+                      <th className={clsx(th, "text-end")}>Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -105,7 +105,7 @@ export function AdminOverviewPage() {
                             {b.ownerName ?? "—"} · {adminDate(b.createdAt)}
                           </span>
                         </td>
-                        <td className={clsx(td, "text-right")}>
+                        <td className={clsx(td, "text-end")}>
                           <StatusPill tone={b.status === "active" ? "success" : b.status === "trial" ? "neutral" : "danger"}>{t(`admin.status.${b.status}`)}</StatusPill>
                         </td>
                       </tr>

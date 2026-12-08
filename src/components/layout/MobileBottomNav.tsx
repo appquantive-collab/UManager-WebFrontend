@@ -23,7 +23,7 @@ function CountBadge({ count, tone }: { count: number; tone: "danger" | "warning"
     <span
       aria-hidden="true"
       className={clsx(
-        "absolute -right-2.5 -top-1.5 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold leading-none tabular-nums text-white ring-2 ring-surface",
+        "absolute -end-2.5 -top-1.5 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full px-1 text-[0.6875rem] font-bold leading-none tabular-nums text-white ring-2 ring-surface",
         tone === "danger" ? "bg-danger" : "bg-warning"
       )}
     >

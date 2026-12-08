@@ -23,11 +23,11 @@ export function WarehousesPage() {
     <div className="space-y-5">
       <PageIntro text={t("warehouses.hub.intro")}>
         <Button variant="secondary" onClick={() => navigate("/app/inventory")}>
-          <Boxes size={16} className="mr-1.5" aria-hidden="true" />
+          <Boxes size={16} className="me-1.5" aria-hidden="true" />
           {t("warehouses.hub.openInventory")}
         </Button>
         <Button onClick={() => setAddOpen(true)}>
-          <Plus size={16} className="mr-1.5" aria-hidden="true" />
+          <Plus size={16} className="me-1.5" aria-hidden="true" />
           {t("warehouses.warehousesPage.addWarehouse")}
         </Button>
       </PageIntro>

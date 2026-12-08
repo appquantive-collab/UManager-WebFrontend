@@ -102,7 +102,7 @@ export function AttendanceTab() {
             {t("staff.attendanceTab.markAllPresent")}
           </Button>
           <Button disabled={!canSave} isLoading={bulkMutation.isPending} onClick={handleSaveAll}>
-            <Check size={15} className="mr-1.5" />
+            <Check size={15} className="me-1.5" />
             {pendingEntries.length > 0
               ? t("staff.attendanceTab.saveWithCount", { count: pendingEntries.length })
               : t("staff.attendanceTab.save")}

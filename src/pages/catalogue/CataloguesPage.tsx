@@ -210,7 +210,7 @@ function CatalogueBuilder({ initial, onClose }: { initial: Catalogue | null; onC
       title={initial ? t("catalogue.editTitle") : t("catalogue.newTitle")}
       footer={
         <>
-          <span className="mr-auto text-sm font-medium text-text-muted">{t("catalogue.pickedCount", { count: picked.size })}</span>
+          <span className="me-auto text-sm font-medium text-text-muted">{t("catalogue.pickedCount", { count: picked.size })}</span>
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
@@ -298,7 +298,7 @@ function CatalogueBuilder({ initial, onClose }: { initial: Catalogue | null; onC
                 const on = picked.has(p._id);
                 return (
                   <li key={p._id}>
-                    <button type="button" onClick={() => toggle(p._id)} aria-pressed={on} className={clsx("flex w-full items-center gap-3 px-3 py-2 text-left outline-none hover:bg-surface-muted focus-visible:bg-surface-muted", on && "bg-primary-container/40")}>
+                    <button type="button" onClick={() => toggle(p._id)} aria-pressed={on} className={clsx("flex w-full items-center gap-3 px-3 py-2 text-start outline-none hover:bg-surface-muted focus-visible:bg-surface-muted", on && "bg-primary-container/40")}>
                       <span className={clsx("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border", on ? "border-primary bg-primary text-white" : "border-border bg-surface")}>
                         {on ? <Check size={13} strokeWidth={3} aria-hidden="true" /> : null}
                       </span>

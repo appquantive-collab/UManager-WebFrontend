@@ -8,6 +8,7 @@ import type { PaymentMethod } from "../../lib/invoices-api";
 import { formatCurrency } from "../../lib/format";
 import { ApiError } from "../../lib/api";
 import { showError, showSuccess } from "../../lib/toast";
+import { intlLocale } from "../../lib/i18n";
 
 export function PurchaseDetailModal({ purchase, onClose }: { purchase: Purchase | null; onClose: () => void }) {
   if (!purchase) return null;
@@ -24,7 +25,7 @@ function PurchaseDetail({ initial, onClose }: { initial: Purchase; onClose: () =
   const [method, setMethod] = useState<PaymentMethod>("cash");
   const [note, setNote] = useState("");
 
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
   const supplier = supplierOf(purchase);
   const warehouseName = typeof purchase.warehouseId === "string" ? "" : purchase.warehouseId.name;
@@ -63,31 +64,31 @@ function PurchaseDetail({ initial, onClose }: { initial: Purchase; onClose: () =
         <div className="overflow-x-auto rounded-xl border border-border">
           <table className="w-full min-w-max text-sm">
             <thead>
-              <tr className="border-b border-border bg-surface-muted text-left text-xs font-bold uppercase tracking-wide text-text-muted">
+              <tr className="border-b border-border bg-surface-muted text-start text-xs font-bold uppercase tracking-wide text-text-muted">
                 <th className="px-3 py-2">{t("purchases.form.product")}</th>
-                <th className="px-3 py-2 text-right">{t("purchases.form.quantity")}</th>
-                <th className="px-3 py-2 text-right">{t("purchases.form.costEach")}</th>
-                <th className="px-3 py-2 text-right">GST</th>
-                <th className="px-3 py-2 text-right">{t("purchases.form.total")}</th>
+                <th className="px-3 py-2 text-end">{t("purchases.form.quantity")}</th>
+                <th className="px-3 py-2 text-end">{t("purchases.form.costEach")}</th>
+                <th className="px-3 py-2 text-end">GST</th>
+                <th className="px-3 py-2 text-end">{t("purchases.form.total")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {purchase.items.map((item, i) => (
                 <tr key={`${item.productId}-${i}`}>
                   <td className="px-3 py-2 font-semibold text-text">{item.productName}</td>
-                  <td className="px-3 py-2 text-right tabular-nums text-text">
+                  <td className="px-3 py-2 text-end tabular-nums text-text">
                     {item.quantity} {item.unit}
                   </td>
-                  <td className="px-3 py-2 text-right tabular-nums text-text">{formatCurrency(item.unitCost)}</td>
-                  <td className="px-3 py-2 text-right tabular-nums text-text-muted">{item.gstPercent}%</td>
-                  <td className="px-3 py-2 text-right font-bold tabular-nums text-text">{formatCurrency(item.lineTotal)}</td>
+                  <td className="px-3 py-2 text-end tabular-nums text-text">{formatCurrency(item.unitCost)}</td>
+                  <td className="px-3 py-2 text-end tabular-nums text-text-muted">{item.gstPercent}%</td>
+                  <td className="px-3 py-2 text-end font-bold tabular-nums text-text">{formatCurrency(item.lineTotal)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <dl className="ml-auto max-w-xs space-y-1 text-sm">
+        <dl className="ms-auto max-w-xs space-y-1 text-sm">
           <div className="flex justify-between">
             <dt className="text-text-muted">{t("purchases.form.subtotal")}</dt>
             <dd className="tabular-nums text-text">{formatCurrency(purchase.subtotal)}</dd>

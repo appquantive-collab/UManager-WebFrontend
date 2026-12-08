@@ -191,7 +191,7 @@ export function GstSettings() {
 
       <div className={card}>
         <h3 className="text-base font-bold text-text">{t("businessSettings.howGstTitle")}</h3>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm text-text">
+        <ul className="list-disc space-y-1.5 ps-5 text-sm text-text">
           <li>{t("businessSettings.howGst1")}</li>
           <li>{t("businessSettings.howGst2")}</li>
           <li>{t("businessSettings.howGst3")}</li>

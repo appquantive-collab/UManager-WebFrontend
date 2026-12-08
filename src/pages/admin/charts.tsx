@@ -29,7 +29,7 @@ export function BarChart({ data, format, height = 140, caption }: { data: BarDat
         {/* Recessive guide at the top value */}
         {max > 0 ? (
           <div className="pointer-events-none absolute inset-x-0 top-5 border-t border-dashed border-border" aria-hidden="true">
-            <span className="absolute -top-2.5 right-0 bg-surface pl-1 text-[11px] tabular-nums text-text-muted">{format(max)}</span>
+            <span className="absolute -top-2.5 end-0 bg-surface ps-1 text-[11px] tabular-nums text-text-muted">{format(max)}</span>
           </div>
         ) : null}
         <div className="absolute inset-x-0 bottom-0 top-5 flex items-end gap-[2px] border-b border-border" aria-hidden="true">
@@ -70,7 +70,7 @@ export function BarChart({ data, format, height = 140, caption }: { data: BarDat
       </div>
       <div className="mt-1.5 flex text-[11px] text-text-muted" aria-hidden="true">
         {data.map((d, i) => (
-          <span key={d.key} className={clsx("min-w-0 flex-1 truncate", i === data.length - 1 ? "text-right" : i === 0 ? "text-left" : "text-center")}>
+          <span key={d.key} className={clsx("min-w-0 flex-1 truncate", i === data.length - 1 ? "text-end" : i === 0 ? "text-start" : "text-center")}>
             {tickIdx.has(i) ? d.label : ""}
           </span>
         ))}

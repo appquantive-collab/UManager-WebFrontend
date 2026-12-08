@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Banknote, FileText, History, Package, Settings, Undo2, Users, Wallet, type LucideIcon } from "lucide-react";
 import { FilterChips } from "../page/kit";
 import { listAudit, type AuditEntry } from "../../lib/team-api";
+import { intlLocale } from "../../lib/i18n";
 
 const GROUPS = ["all", "bill", "purchase", "stock", "product", "return", "expense", "cash", "team", "settings"] as const;
 type Group = (typeof GROUPS)[number];
@@ -25,7 +26,7 @@ const ICONS: Record<string, LucideIcon> = {
 export function ActivityLog() {
   const { t, i18n } = useTranslation();
   const [group, setGroup] = useState<Group>("all");
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
 
   const query = useInfiniteQuery({
     queryKey: ["audit", group],

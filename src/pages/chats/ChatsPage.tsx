@@ -22,7 +22,7 @@ export function ChatsPage() {
 
   return (
     <div className="flex h-full min-h-0 overflow-hidden bg-surface lg:rounded-2xl lg:border lg:border-border lg:shadow-card">
-      <aside className={clsx("min-h-0 w-full flex-col border-border lg:flex lg:w-[24rem] lg:shrink-0 lg:border-r", conversationId ? "hidden" : "flex")}>
+      <aside className={clsx("min-h-0 w-full flex-col border-border lg:flex lg:w-[24rem] lg:shrink-0 lg:border-e", conversationId ? "hidden" : "flex")}>
         <ConversationList conversations={conversations.data ?? []} loading={conversations.isLoading} activeId={conversationId ?? null} onNewChat={() => setNewOpen(true)} />
       </aside>
       <section className={clsx("min-h-0 min-w-0 flex-1", conversationId ? "flex flex-col" : "hidden lg:flex lg:flex-col")}>

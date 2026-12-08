@@ -178,7 +178,7 @@ function PurchaseForm({ onClose, presetSupplierId }: { onClose: () => void; pres
               <span className="text-text-muted">{t("purchases.form.total")}: </span>
               <span className="text-lg font-extrabold tabular-nums text-text">{formatCurrency(total)}</span>
               {total > 0 ? (
-                <span className="ml-2 text-text-muted">
+                <span className="ms-2 text-text-muted">
                   · {t("purchases.form.willOwe", { amount: formatCurrency(Math.max(0, total - paid)) })}
                 </span>
               ) : null}
@@ -416,7 +416,7 @@ function PurchaseForm({ onClose, presetSupplierId }: { onClose: () => void; pres
               {t("purchases.form.addItem")}
             </button>
 
-            <dl className="ml-auto max-w-xs space-y-1 text-sm">
+            <dl className="ms-auto max-w-xs space-y-1 text-sm">
               <div className="flex justify-between">
                 <dt className="text-text-muted">{t("purchases.form.subtotal")}</dt>
                 <dd className="tabular-nums text-text">{formatCurrency(totals.subtotal)}</dd>

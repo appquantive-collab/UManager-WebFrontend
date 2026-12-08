@@ -130,7 +130,7 @@ export function OrderDetailModal({ order, onClose }: { order: Order | null; onCl
           type="button"
           onClick={onClose}
           aria-label={t("orders.orderDetailModal.close")}
-          className="absolute right-4 top-4 z-10 rounded-full p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute end-4 top-4 z-10 rounded-full p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <X size={18} />
         </button>
@@ -268,7 +268,7 @@ export function OrderDetailModal({ order, onClose }: { order: Order | null; onCl
                     isLoading={statusMutation.isPending}
                     onClick={() => statusMutation.mutate("confirmed")}
                   >
-                    <CheckCircle2 size={16} className="mr-1.5" strokeWidth={2} />
+                    <CheckCircle2 size={16} className="me-1.5" strokeWidth={2} />
                     {t("orders.orderDetailModal.confirm")}
                   </Button>
                 ) : null}
@@ -278,7 +278,7 @@ export function OrderDetailModal({ order, onClose }: { order: Order | null; onCl
                   isLoading={statusMutation.isPending}
                   onClick={() => statusMutation.mutate("cancelled")}
                 >
-                  <Ban size={16} className="mr-1.5" strokeWidth={2} />
+                  <Ban size={16} className="me-1.5" strokeWidth={2} />
                   {t("orders.orderDetailModal.cancelOrder")}
                 </Button>
               </div>

@@ -1,6 +1,6 @@
-import i18n from "../../lib/i18n";
+import i18n, { intlLocale } from "../../lib/i18n";
 
-const locale = () => (i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN");
+const locale = () => (intlLocale(i18n.resolvedLanguage));
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 const DAY = 86_400_000;
 

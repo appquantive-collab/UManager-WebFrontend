@@ -102,7 +102,7 @@ export function PublicCataloguePage() {
                     </div>
                   )}
                   {item.inStock !== null ? (
-                    <span className={clsx("absolute left-2 top-2 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold", item.inStock ? "bg-success-container text-success" : "bg-danger text-white")}>
+                    <span className={clsx("absolute start-2 top-2 rounded-full px-2 py-0.5 text-[0.6875rem] font-bold", item.inStock ? "bg-success-container text-success" : "bg-danger text-white")}>
                       {item.inStock ? t("catalogue.public.inStock") : t("catalogue.public.outOfStock")}
                     </span>
                   ) : null}

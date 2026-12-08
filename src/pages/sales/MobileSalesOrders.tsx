@@ -238,7 +238,7 @@ export function MobileSalesOrders({
       {tab === "invoices" && (
         <section className="space-y-3" aria-label={t("sales.mobileSalesOrders.tabs.invoices")}>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-bold tracking-tight text-text">{t("sales.mobileSalesOrders.tabs.invoices")} <span className="ml-1 text-sm font-medium text-text-muted">{matchingInvoices.length}</span></h2>
+            <h2 className="text-lg font-bold tracking-tight text-text">{t("sales.mobileSalesOrders.tabs.invoices")} <span className="ms-1 text-sm font-medium text-text-muted">{matchingInvoices.length}</span></h2>
             <button type="button" onClick={onNewSale} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-sm font-semibold text-white outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary/40"><FileText size={16} aria-hidden="true" />{t("sales.invoiceUi.new")}</button>
           </div>
           <div className="grid grid-cols-3 gap-2 rounded-2xl border border-border bg-surface p-3 shadow-card">

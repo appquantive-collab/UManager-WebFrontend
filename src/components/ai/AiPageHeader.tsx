@@ -15,7 +15,7 @@ export function AiPageHeader({ onMenuClick, onLogout }: { onMenuClick: () => voi
   return <div className="vm-landing vm-ai-shared-header" lang="en">
     <LandingNav onAppMenuClick={onMenuClick} appControls={<>
       {voiceOutputSupported && <button type="button" className="vm-ai-header-voice" onClick={() => setEnabled(!enabled)} aria-pressed={enabled} aria-label={t(enabled ? "welcomeChat.voice.speakerOff" : "welcomeChat.voice.speakerOn")}>{enabled ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}</button>}
-      <UserMenu onLogout={onLogout} menuClassName="right-0 top-full mt-2" trigger={({ open, toggle }) => <button type="button" className="vm-ai-header-account" onClick={toggle} aria-expanded={open} aria-haspopup="menu" aria-label={t("layout.account")}>{initials}</button>} />
+      <UserMenu onLogout={onLogout} menuClassName="end-0 top-full mt-2" trigger={({ open, toggle }) => <button type="button" className="vm-ai-header-account" onClick={toggle} aria-expanded={open} aria-haspopup="menu" aria-label={t("layout.account")}>{initials}</button>} />
     </>} />
   </div>;
 }

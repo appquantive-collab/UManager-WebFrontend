@@ -28,12 +28,12 @@ function OptionButton({
       aria-pressed={selected}
       onClick={onClick}
       className={clsx(
-        "relative rounded-xl border p-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+        "relative rounded-xl border p-3 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
         selected ? "border-primary bg-primary-container text-on-primary-container" : "border-border bg-surface text-text hover:border-primary/40",
         className
       )}
     >
-      {selected ? <Check size={16} className="absolute right-2.5 top-2.5 text-primary" aria-hidden="true" /> : null}
+      {selected ? <Check size={16} className="absolute end-2.5 top-2.5 text-primary" aria-hidden="true" /> : null}
       {children}
     </button>
   );

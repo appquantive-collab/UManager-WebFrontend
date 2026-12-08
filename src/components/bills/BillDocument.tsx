@@ -146,7 +146,7 @@ export function BillDocument({
         <p className="text-[10px]">{amountInWords(invoice.totalAmount)}</p>
         {payBlock}
         {seller.terms ? <p className="mt-2 whitespace-pre-line text-center text-[10px]">{seller.terms}</p> : null}
-        {invoice.signature && !cancelled ? <div className="mt-2 text-right"><img src={invoice.signature.image} alt={t("bill.authorisedSignatory")} className="ml-auto h-12 w-36 object-contain" /><p>{invoice.signature.name}</p></div> : null}
+        {invoice.signature && !cancelled ? <div className="mt-2 text-end"><img src={invoice.signature.image} alt={t("bill.authorisedSignatory")} className="ms-auto h-12 w-36 object-contain" /><p>{invoice.signature.name}</p></div> : null}
         <p className="mt-2 text-center">{t("bill.thankYou")}</p>
       </div>
     );
@@ -203,7 +203,7 @@ export function BillDocument({
       <div className="border border-neutral-700">
         {/* Seller | invoice details */}
         <div className="grid grid-cols-1 sm:grid-cols-[1.4fr_1fr]">
-          <div className="border-b border-neutral-400 p-3 sm:border-b-0 sm:border-r">
+          <div className="border-b border-neutral-400 p-3 sm:border-b-0 sm:border-e">
             <p className="text-[18px] font-extrabold leading-tight">{seller.name}</p>
             {seller.address ? <p className="mt-0.5 whitespace-pre-line">{seller.address}</p> : null}
             {seller.phone ? (
@@ -226,7 +226,7 @@ export function BillDocument({
             {metaRows.map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="text-neutral-600">{k}</dt>
-                <dd className="text-right font-semibold">{v}</dd>
+                <dd className="text-end font-semibold">{v}</dd>
               </div>
             ))}
           </dl>
@@ -267,51 +267,51 @@ export function BillDocument({
         <div className="overflow-x-auto border-t border-neutral-400">
           <table className="w-full border-collapse text-[11.5px] [&_td]:tabular-nums">
             <thead>
-              <tr className="text-left">
-                <th className={head + " w-7 border-l-0"}>#</th>
+              <tr className="text-start">
+                <th className={head + " w-7 border-s-0"}>#</th>
                 <th className={head}>{L("bill.itemDescription")}</th>
                 {isGst ? <th className={head}>HSN</th> : null}
-                <th className={head + " text-right"}>{L("bill.qty")}</th>
-                <th className={head + " text-right"}>{L("bill.rate")}</th>
-                {hasDiscount ? <th className={head + " text-right"}>{L("bill.disc")}</th> : null}
-                {isGst ? <th className={head + " text-right"}>{L("bill.taxable")}</th> : null}
-                {isGst && !inter ? <th className={head + " text-right"}>CGST</th> : null}
-                {isGst && !inter ? <th className={head + " text-right"}>SGST</th> : null}
-                {isGst && inter ? <th className={head + " text-right"}>IGST</th> : null}
-                <th className={head + " border-r-0 text-right"}>{L("bill.amount")}</th>
+                <th className={head + " text-end"}>{L("bill.qty")}</th>
+                <th className={head + " text-end"}>{L("bill.rate")}</th>
+                {hasDiscount ? <th className={head + " text-end"}>{L("bill.disc")}</th> : null}
+                {isGst ? <th className={head + " text-end"}>{L("bill.taxable")}</th> : null}
+                {isGst && !inter ? <th className={head + " text-end"}>CGST</th> : null}
+                {isGst && !inter ? <th className={head + " text-end"}>SGST</th> : null}
+                {isGst && inter ? <th className={head + " text-end"}>IGST</th> : null}
+                <th className={head + " border-e-0 text-end"}>{L("bill.amount")}</th>
               </tr>
             </thead>
             <tbody>
               {invoice.items.map((item, i) => (
                 <tr key={i}>
-                  <td className={cell + " border-l-0"}>{i + 1}</td>
+                  <td className={cell + " border-s-0"}>{i + 1}</td>
                   <td className={cell}>
                     <span className="font-semibold">{item.productName}</span>
                     {item.serials?.length ? <span className="block text-[10px] text-neutral-600">IMEI/S.No: {item.serials.join(", ")}</span> : null}
                   </td>
                   {isGst ? <td className={cell}>{item.hsn ?? ""}</td> : null}
-                  <td className={cell + " whitespace-nowrap text-right"}>
+                  <td className={cell + " whitespace-nowrap text-end"}>
                     {formatQty(item.quantity)} {item.unit}
                   </td>
-                  <td className={cell + " whitespace-nowrap text-right"}>{formatMoney(item.unitPrice)}</td>
-                  {hasDiscount ? <td className={cell + " text-right"}>{item.discountPercent ? `${item.discountPercent}%` : "—"}</td> : null}
-                  {isGst ? <td className={cell + " whitespace-nowrap text-right"}>{formatMoney(item.lineSubtotal)}</td> : null}
+                  <td className={cell + " whitespace-nowrap text-end"}>{formatMoney(item.unitPrice)}</td>
+                  {hasDiscount ? <td className={cell + " text-end"}>{item.discountPercent ? `${item.discountPercent}%` : "—"}</td> : null}
+                  {isGst ? <td className={cell + " whitespace-nowrap text-end"}>{formatMoney(item.lineSubtotal)}</td> : null}
                   {isGst && !inter ? <TaxCell rate={item.gstPercent / 2} amount={lineCgst(item)} className={cell} /> : null}
                   {isGst && !inter ? <TaxCell rate={item.gstPercent / 2} amount={lineSgst(item)} className={cell} /> : null}
                   {isGst && inter ? <TaxCell rate={item.gstPercent} amount={lineIgst(item)} className={cell} /> : null}
-                  <td className={cell + " whitespace-nowrap border-r-0 text-right font-semibold"}>{formatMoney(item.lineTotal)}</td>
+                  <td className={cell + " whitespace-nowrap border-e-0 text-end font-semibold"}>{formatMoney(item.lineTotal)}</td>
                 </tr>
               ))}
               <tr className="bg-neutral-100 font-bold">
-                <td className={cell + " border-l-0"} />
+                <td className={cell + " border-s-0"} />
                 <td className={cell} colSpan={1 + (isGst ? 1 : 0) + 2 + (hasDiscount ? 1 : 0)}>
                   {L("bill.total")}
                 </td>
-                {isGst ? <td className={cell + " whitespace-nowrap text-right"}>{formatMoney(invoice.subtotal)}</td> : null}
-                {isGst && !inter ? <td className={cell + " whitespace-nowrap text-right"}>{formatMoney(sum(lineCgst))}</td> : null}
-                {isGst && !inter ? <td className={cell + " whitespace-nowrap text-right"}>{formatMoney(sum(lineSgst))}</td> : null}
-                {isGst && inter ? <td className={cell + " whitespace-nowrap text-right"}>{formatMoney(sum(lineIgst))}</td> : null}
-                <td className={cell + " whitespace-nowrap border-r-0 text-right"}>{formatMoney(sum((i) => i.lineTotal))}</td>
+                {isGst ? <td className={cell + " whitespace-nowrap text-end"}>{formatMoney(invoice.subtotal)}</td> : null}
+                {isGst && !inter ? <td className={cell + " whitespace-nowrap text-end"}>{formatMoney(sum(lineCgst))}</td> : null}
+                {isGst && !inter ? <td className={cell + " whitespace-nowrap text-end"}>{formatMoney(sum(lineSgst))}</td> : null}
+                {isGst && inter ? <td className={cell + " whitespace-nowrap text-end"}>{formatMoney(sum(lineIgst))}</td> : null}
+                <td className={cell + " whitespace-nowrap border-e-0 text-end"}>{formatMoney(sum((i) => i.lineTotal))}</td>
               </tr>
             </tbody>
           </table>
@@ -319,7 +319,7 @@ export function BillDocument({
 
         {/* Words + summary | totals */}
         <div className="grid grid-cols-1 border-t border-neutral-400 sm:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-3 border-b border-neutral-400 p-3 sm:border-b-0 sm:border-r">
+          <div className="space-y-3 border-b border-neutral-400 p-3 sm:border-b-0 sm:border-e">
             <div>
               <p className="text-[10.5px] font-bold uppercase tracking-wide text-neutral-600">{L("bill.amountInWords")}</p>
               <p className="font-semibold">{amountInWords(invoice.totalAmount)}</p>
@@ -328,18 +328,18 @@ export function BillDocument({
               <table className="w-full border-collapse text-[10.5px] [&_td]:tabular-nums">
                 <thead>
                   <tr>
-                    <th className={head + " text-left"}>HSN</th>
-                    <th className={head + " text-right"}>{L("bill.taxable")}</th>
-                    {inter ? <th className={head + " text-right"}>IGST</th> : <th className={head + " text-right"}>CGST</th>}
-                    {inter ? null : <th className={head + " text-right"}>SGST</th>}
-                    <th className={head + " text-right"}>{L("bill.totalTax")}</th>
+                    <th className={head + " text-start"}>HSN</th>
+                    <th className={head + " text-end"}>{L("bill.taxable")}</th>
+                    {inter ? <th className={head + " text-end"}>IGST</th> : <th className={head + " text-end"}>CGST</th>}
+                    {inter ? null : <th className={head + " text-end"}>SGST</th>}
+                    <th className={head + " text-end"}>{L("bill.totalTax")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {hsnRows.map((r) => (
                     <tr key={r.hsn + r.rate}>
                       <td className={cell}>{r.hsn}</td>
-                      <td className={cell + " text-right"}>{formatMoney(r.taxable)}</td>
+                      <td className={cell + " text-end"}>{formatMoney(r.taxable)}</td>
                       {inter ? (
                         <TaxCell rate={r.rate} amount={r.igst} className={cell} />
                       ) : (
@@ -348,7 +348,7 @@ export function BillDocument({
                           <TaxCell rate={r.rate / 2} amount={r.sgst} className={cell} />
                         </>
                       )}
-                      <td className={cell + " text-right font-semibold"}>{formatMoney(r.cgst + r.sgst + r.igst)}</td>
+                      <td className={cell + " text-end font-semibold"}>{formatMoney(r.cgst + r.sgst + r.igst)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -380,7 +380,7 @@ export function BillDocument({
 
         {/* Terms & declaration | signature */}
         <div className="grid grid-cols-1 border-t border-neutral-400 sm:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-2 border-b border-neutral-400 p-3 text-[10.5px] sm:border-b-0 sm:border-r">
+          <div className="space-y-2 border-b border-neutral-400 p-3 text-[10.5px] sm:border-b-0 sm:border-e">
             {seller.terms ? (
               <div>
                 <p className="font-bold uppercase tracking-wide text-neutral-600">{L("bill.terms")}</p>
@@ -396,9 +396,9 @@ export function BillDocument({
               <p>{L("bill.thankYou")}</p>
             )}
           </div>
-          <div className="flex flex-col justify-between p-3 text-right text-[11px]">
+          <div className="flex flex-col justify-between p-3 text-end text-[11px]">
             <p className="font-semibold">{L("bill.forSeller", { name: seller.name ?? "" })}</p>
-            {invoice.signature && !cancelled ? <div className="py-1"><img src={invoice.signature.image} alt={L("bill.authorisedSignatory")} className="ml-auto h-12 w-40 object-contain" /><p>{invoice.signature.name}</p></div> : <div className="h-12" />}
+            {invoice.signature && !cancelled ? <div className="py-1"><img src={invoice.signature.image} alt={L("bill.authorisedSignatory")} className="ms-auto h-12 w-40 object-contain" /><p>{invoice.signature.name}</p></div> : <div className="h-12" />}
             <p className="border-t border-neutral-500 pt-1">{L("bill.authorisedSignatory")}</p>
           </div>
         </div>
@@ -412,7 +412,7 @@ export function BillDocument({
 /** "9%" over "₹90.00" — rate and amount in one tax column. */
 function TaxCell({ rate, amount, className }: { rate: number; amount: number; className: string }) {
   return (
-    <td className={className + " whitespace-nowrap text-right"}>
+    <td className={className + " whitespace-nowrap text-end"}>
       <span className="block text-[10px] text-neutral-600">{`${Number(rate.toFixed(2))}%`}</span>
       {formatMoney(amount)}
     </td>

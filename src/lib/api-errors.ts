@@ -15,6 +15,7 @@ const CODE_KEYS: Record<string, string> = {
   FORBIDDEN: "forbidden",
   PLAN_EXPIRED: "planExpired",
   PRO_REQUIRED: "proRequired",
+  AUTOPAY_REQUIRED: "autopayRequired",
   AI_LIMIT: "aiLimit",
   AI_BUSY: "aiBusy",
   ACCOUNT_SUSPENDED: "accountSuspended",

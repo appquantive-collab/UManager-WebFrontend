@@ -100,7 +100,7 @@ export function NotificationsMenu({ variant }: { variant: "mobile" | "desktop" }
           "relative flex items-center justify-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
           variant === "mobile"
             ? "h-10 w-10 rounded-full hover:bg-surface-muted"
-            : "h-10 w-10 rounded-xl border border-border bg-surface hover:bg-surface-muted",
+            : "h-10 w-10 rounded-full border border-border bg-surface/85 shadow-sm hover:bg-surface",
           variant === "mobile" ? "text-text" : open ? "text-text" : "text-icon hover:text-text"
         )}
       >
@@ -108,7 +108,7 @@ export function NotificationsMenu({ variant }: { variant: "mobile" | "desktop" }
         {count > 0 ? (
           <span
             aria-hidden="true"
-            className="absolute -right-1 -top-1 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-danger px-1 text-[0.6875rem] font-bold leading-none tabular-nums text-white ring-2 ring-surface"
+            className="absolute -end-1 -top-1 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-danger px-1 text-[0.6875rem] font-bold leading-none tabular-nums text-white ring-2 ring-surface"
           >
             {count}
           </span>
@@ -118,7 +118,7 @@ export function NotificationsMenu({ variant }: { variant: "mobile" | "desktop" }
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-border bg-surface shadow-elevation-3"
+          className="absolute end-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-border bg-surface shadow-elevation-3"
         >
           <div className="border-b border-border px-4 py-3">
             <p className="text-sm font-bold text-text">{t("notifications.title")}</p>
@@ -140,7 +140,7 @@ export function NotificationsMenu({ variant }: { variant: "mobile" | "desktop" }
                       setOpen(false);
                       navigate(alert.to);
                     }}
-                    className="flex w-full items-start gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
+                    className="flex w-full items-start gap-3 px-4 py-3 text-start outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
                   >
                     <alert.icon size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-icon" aria-hidden="true" />
                     <span className="min-w-0 flex-1">

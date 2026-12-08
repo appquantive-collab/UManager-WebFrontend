@@ -37,7 +37,7 @@ export function FeatureTour({ userId, onClose }: { userId: string | undefined; o
   const card = (rows: ReactNode, icon: typeof Mic, title: string) => {
     const Icon = icon;
     return (
-      <div className="mt-2 rounded-xl border border-border bg-surface p-2.5 text-left">
+      <div className="mt-2 rounded-xl border border-border bg-surface p-2.5 text-start">
         <p className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-text-muted">
           <Icon size={12} className="text-primary" aria-hidden="true" />
           {title}
@@ -110,7 +110,7 @@ export function FeatureTour({ userId, onClose }: { userId: string | undefined; o
           type="button"
           onClick={() => finish(false)}
           aria-label={t("tour.skip")}
-          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface/80 text-icon outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute end-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface/80 text-icon outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <X size={18} aria-hidden="true" />
         </button>
@@ -121,19 +121,19 @@ export function FeatureTour({ userId, onClose }: { userId: string | undefined; o
             <div className="flex items-center gap-2 rounded-t-[1.3rem] bg-surface px-3 py-2">
               <BrandIcon className="h-7 w-7" />
               <span className="text-xs font-bold text-text">{t("brand.assistantName")}</span>
-              <span className="ml-auto h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+              <span className="ms-auto h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
             </div>
             <div key={slide.key} className="min-h-[13.5rem] space-y-2 p-3 motion-safe:animate-[sheet-up_300ms_ease-out]">
               {slide.user ? (
                 <div className="flex justify-end">
-                  <p className="flex max-w-[85%] items-start gap-1.5 rounded-2xl rounded-br-md bg-primary px-3 py-2 text-[0.8125rem] leading-snug text-white">
+                  <p className="flex max-w-[85%] items-start gap-1.5 rounded-2xl rounded-ee-md bg-primary px-3 py-2 text-[0.8125rem] leading-snug text-white">
                     <Mic size={13} className="mt-0.5 shrink-0 opacity-80" aria-hidden="true" />
                     {slide.user}
                   </p>
                 </div>
               ) : null}
               <div className="flex justify-start">
-                <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-border bg-surface px-3 py-2 text-[0.8125rem] leading-snug text-text">
+                <div className="max-w-[92%] rounded-2xl rounded-es-md border border-border bg-surface px-3 py-2 text-[0.8125rem] leading-snug text-text">
                   {slide.reply}
                   {slide.card}
                 </div>
@@ -177,7 +177,7 @@ export function FeatureTour({ userId, onClose }: { userId: string | undefined; o
             <button
               type="button"
               onClick={() => (last ? finish(true) : setIndex(index + 1))}
-              className="ml-auto flex h-12 items-center gap-1.5 rounded-xl bg-brand-gradient px-5 text-sm font-semibold text-white shadow-brand outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="ms-auto flex h-12 items-center gap-1.5 rounded-xl bg-brand-gradient px-5 text-sm font-semibold text-white shadow-brand outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               {last ? (
                 <>

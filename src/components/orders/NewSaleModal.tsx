@@ -452,7 +452,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
               type="button"
               onClick={() => setStep("customer")}
               aria-label={t("sales.newSaleModal.back")}
-              className="-ml-2 flex h-9 w-9 items-center justify-center rounded-full text-text-muted outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="-ms-2 flex h-9 w-9 items-center justify-center rounded-full text-text-muted outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
@@ -496,7 +496,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
                   setItems([]);
                   setStep("items");
                 }}
-                className="flex w-full items-center gap-3 rounded-2xl border border-border px-4 py-3.5 text-left outline-none transition-colors hover:border-primary/50 hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+                className="flex w-full items-center gap-3 rounded-2xl border border-border px-4 py-3.5 text-start outline-none transition-colors hover:border-primary/50 hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
               >
                 <Store size={22} className="shrink-0 text-icon" aria-hidden="true" />
                 <span className="min-w-0">
@@ -525,7 +525,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
                       setBuyerGstin(null);
                       setStep("items");
                     }}
-                    className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
+                    className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
                       <UserRound size={16} className="shrink-0 text-icon" aria-hidden="true" />
@@ -584,7 +584,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
                         key={p._id}
                         type="button"
                         onClick={() => addProduct(p)}
-                        className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
+                        className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-start outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
                           <Package size={16} className="shrink-0 text-icon" aria-hidden="true" />
@@ -602,7 +602,7 @@ export function NewSaleModal({ open, onClose, editInvoice = null }: { open: bool
                   <button
                     type="button"
                     onClick={addTypedItem}
-                    className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-sm font-semibold text-primary outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
+                    className="flex w-full items-center gap-2 px-3.5 py-2.5 text-start text-sm font-semibold text-primary outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
                   >
                     <Plus size={15} aria-hidden="true" /> {t("sale.addTyped", { name: productQuery.trim() })}
                   </button>

@@ -18,7 +18,7 @@ export function ChatAvatar({ name, online, size = 48 }: { name: string; online?:
       >
         {initials(name)}
       </span>
-      {online ? <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface bg-success" aria-hidden="true" /> : null}
+      {online ? <span className="absolute bottom-0 end-0 h-3.5 w-3.5 rounded-full border-2 border-surface bg-success" aria-hidden="true" /> : null}
     </span>
   );
 }
@@ -168,7 +168,7 @@ export function ConversationList({
                       </>
                     )}
                     {c.unread > 0 ? (
-                      <span className="ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[0.6875rem] font-bold text-on-primary" aria-label={t("chat.unreadCount", { count: c.unread })}>
+                      <span className="ms-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[0.6875rem] font-bold text-on-primary" aria-label={t("chat.unreadCount", { count: c.unread })}>
                         {c.unread > 99 ? "99+" : c.unread}
                       </span>
                     ) : null}

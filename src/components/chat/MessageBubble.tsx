@@ -78,11 +78,11 @@ function VoicePlayer({ url, duration, mine }: { url: string; duration?: number; 
           mine ? "bg-primary text-on-primary" : "bg-primary-container text-primary"
         )}
       >
-        {playing ? <Pause size={18} fill="currentColor" aria-hidden="true" /> : <Play size={18} fill="currentColor" className="ml-0.5" aria-hidden="true" />}
+        {playing ? <Pause size={18} fill="currentColor" aria-hidden="true" /> : <Play size={18} fill="currentColor" className="ms-0.5" aria-hidden="true" />}
       </button>
       <div className="min-w-0 flex-1">
         <div className="relative h-1.5 rounded-full bg-text/10" aria-hidden="true">
-          <div className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${progress}%` }} />
+          <div className="absolute inset-y-0 start-0 rounded-full bg-primary" style={{ width: `${progress}%` }} />
         </div>
         <p className="mt-1.5 text-xs tabular-nums text-text-muted">{failed ? t("chat.voice.failed") : clock(playing || pos ? pos : length)}</p>
       </div>
@@ -215,7 +215,7 @@ export function MessageBubble({
       <div id={`msg-${m._id}`} className="my-3 flex justify-center px-6">
         <span className="max-w-md rounded-xl bg-[#fff5d6] px-3 py-1.5 text-center text-xs leading-relaxed text-text-subtle shadow-sm">
           {mine ? t(`chat.system.youAdded.${as}`, { name: theirName }) : t(`chat.system.addedYou.${as}`, { name: theirName })}
-          <span className="ml-1.5 text-text-muted">{timeOf(m.createdAt)}</span>
+          <span className="ms-1.5 text-text-muted">{timeOf(m.createdAt)}</span>
         </span>
       </div>
     );
@@ -235,7 +235,7 @@ export function MessageBubble({
   };
 
   const meta = (
-    <span className={clsx("ml-2 inline-flex translate-y-1 items-center gap-1 whitespace-nowrap align-bottom text-[0.6875rem] text-text-muted", m.kind === "image" && !m.text && "absolute bottom-1.5 right-2 rounded-full bg-black/45 px-1.5 py-0.5 text-white")}>
+    <span className={clsx("ms-2 inline-flex translate-y-1 items-center gap-1 whitespace-nowrap align-bottom text-[0.6875rem] text-text-muted", m.kind === "image" && !m.text && "absolute bottom-1.5 end-2 rounded-full bg-black/45 px-1.5 py-0.5 text-white")}>
       {timeOf(m.createdAt)}
       {mine && !m.deleted ? (
         m.local === "sending" ? (
@@ -266,7 +266,7 @@ export function MessageBubble({
     body = (
       <div>
         <VoicePlayer url={m.localPreview ?? m.attachment.url} duration={m.attachment.durationSec} mine={mine} />
-        <div className="text-right">{meta}</div>
+        <div className="text-end">{meta}</div>
       </div>
     );
   } else if (m.kind === "file" && m.attachment) {
@@ -289,14 +289,14 @@ export function MessageBubble({
           <Download size={18} className="shrink-0 text-icon" aria-hidden="true" />
         </a>
         {m.text ? <p className="whitespace-pre-wrap pt-1.5 text-sm text-text [overflow-wrap:anywhere]">{m.text}</p> : null}
-        <div className="text-right">{meta}</div>
+        <div className="text-end">{meta}</div>
       </div>
     );
   } else if (m.kind === "card" && m.card) {
     body = (
       <div>
         <CardView m={m} mine={mine} onOpenBill={() => actions.onOpenBill(m)} />
-        <div className="text-right">{meta}</div>
+        <div className="text-end">{meta}</div>
       </div>
     );
   } else {
@@ -324,7 +324,7 @@ export function MessageBubble({
         className={clsx(
           "relative max-w-[85%] select-text rounded-2xl px-2.5 py-1.5 shadow-[0_1px_1px_rgba(0,0,0,0.06)] transition-colors sm:max-w-[70%]",
           mine ? "bg-[#ffe8d9]" : "bg-surface",
-          showTail && (mine ? "rounded-tr-md" : "rounded-tl-md"),
+          showTail && (mine ? "rounded-se-md" : "rounded-ss-md"),
           highlighted && "ring-2 ring-primary/50",
           m.local === "failed" && "cursor-pointer"
         )}
@@ -334,7 +334,7 @@ export function MessageBubble({
           <button
             type="button"
             onClick={() => actions.onJumpTo(m.replyTo!.messageId)}
-            className="mb-1 block w-full rounded-lg border-l-4 border-primary bg-text/5 px-2 py-1 text-left outline-none"
+            className="mb-1 block w-full rounded-lg border-s-4 border-primary bg-text/5 px-2 py-1 text-start outline-none"
           >
             <span className="block text-xs font-semibold text-primary">{m.replyTo.senderTenantId === m.senderTenantId ? (mine ? t("chat.you") : theirName) : mine ? theirName : t("chat.you")}</span>
             <span className="line-clamp-2 text-xs text-text-muted">{m.replyTo.text || t(`chat.kind.${m.replyTo.kind}`)}</span>
@@ -355,7 +355,7 @@ export function MessageBubble({
             }}
             aria-label={t("chat.menu.open")}
             className={clsx(
-              "absolute right-1 top-1 hidden h-6 w-6 items-center justify-center rounded-full bg-surface/90 text-icon opacity-0 shadow-sm outline-none transition-opacity focus-visible:opacity-100 group-hover:opacity-100 lg:flex",
+              "absolute end-1 top-1 hidden h-6 w-6 items-center justify-center rounded-full bg-surface/90 text-icon opacity-0 shadow-sm outline-none transition-opacity focus-visible:opacity-100 group-hover:opacity-100 lg:flex",
               m.kind === "image" && "bg-black/40 text-white"
             )}
           >

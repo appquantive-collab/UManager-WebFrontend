@@ -53,7 +53,7 @@ function TeamTab() {
     <div className="space-y-4">
       <div className="flex justify-end">
         <Button onClick={() => navigate("/app/staff/new")}>
-          <Plus size={16} className="mr-1.5" strokeWidth={2.5} />
+          <Plus size={16} className="me-1.5" strokeWidth={2.5} />
           {t("staff.staffPage.addStaff")}
         </Button>
       </div>
@@ -79,7 +79,7 @@ function TeamTab() {
               key={member._id}
               type="button"
               onClick={() => navigate(`/app/staff/${member._id}/edit`)}
-              className="flex w-full items-center justify-between rounded-2xl bg-surface p-5 text-left shadow-elevation-1 outline-none transition-shadow hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="flex w-full items-center justify-between rounded-2xl bg-surface p-5 text-start shadow-elevation-1 outline-none transition-shadow hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               <div className="flex items-center gap-4">
                 <Avatar name={member.name} />

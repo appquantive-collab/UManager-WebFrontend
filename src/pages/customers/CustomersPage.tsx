@@ -72,11 +72,11 @@ export function CustomersPage() {
     <div className="space-y-5">
       <PageIntro text={t("customers.hub.intro")}>
         <Button variant="secondary" onClick={() => openNewSale()}>
-          <ReceiptText size={16} className="mr-1.5" aria-hidden="true" />
+          <ReceiptText size={16} className="me-1.5" aria-hidden="true" />
           {t("sales.salesPage.newSale")}
         </Button>
         <Button onClick={() => setAddOpen(true)}>
-          <Plus size={16} className="mr-1.5" aria-hidden="true" />
+          <Plus size={16} className="me-1.5" aria-hidden="true" />
           {t("customers.customersPage.addCustomer")}
         </Button>
       </PageIntro>
@@ -195,7 +195,7 @@ export function CustomersPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedId(customer._id)}
-                  className="flex items-center gap-3 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                  className="flex items-center gap-3 rounded-xl text-start outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 >
                   <Avatar name={customer.name} />
                   <span className="min-w-0 flex-1">
@@ -276,7 +276,7 @@ export function CustomersPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedId(customer._id)}
-                    className="ml-auto inline-flex h-10 items-center rounded-xl px-3 text-sm font-semibold text-primary outline-none hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="ms-auto inline-flex h-10 items-center rounded-xl px-3 text-sm font-semibold text-primary outline-none hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
                     {t("customers.hub.openLedger")}
                   </button>

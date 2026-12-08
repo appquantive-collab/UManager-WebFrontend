@@ -210,7 +210,7 @@ export function ProductForm({ initialValues, defaultIsRawMaterial, onSubmit, onC
                     type="button"
                     onClick={() => setImageUrl(undefined)}
                     aria-label={t("inventory.productForm.removeImage")}
-                    className="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white outline-none"
+                    className="absolute end-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white outline-none"
                   >
                     <X size={11} />
                   </button>
@@ -307,7 +307,7 @@ export function ProductForm({ initialValues, defaultIsRawMaterial, onSubmit, onC
               type="button"
               onClick={() => setMoreOpen((v) => !v)}
               aria-expanded={moreOpen}
-              className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="flex w-full items-center justify-between gap-3 px-5 py-4 text-start outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               <span>
                 <span className="block text-sm font-semibold text-text">{t("productExtras.moreTitle")}</span>
@@ -530,7 +530,7 @@ export function ProductForm({ initialValues, defaultIsRawMaterial, onSubmit, onC
                     aria-checked={trackStock === value}
                     onClick={() => setTrackStock(value)}
                     className={clsx(
-                      "rounded-xl border px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+                      "rounded-xl border px-3 py-2.5 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
                       trackStock === value ? "border-primary bg-primary-container" : "border-border bg-surface hover:bg-surface-muted"
                     )}
                   >

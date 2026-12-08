@@ -86,7 +86,7 @@ export function StatCard({
       {detail ? <p className="mt-2 truncate text-xs text-text-muted">{detail}</p> : <p className="mt-2 text-xs">&nbsp;</p>}
     </>
   );
-  const shell = "min-w-0 rounded-2xl border border-border bg-surface p-4 text-left shadow-card";
+  const shell = "min-w-0 rounded-2xl border border-border bg-surface p-4 text-start shadow-card";
   return onClick ? (
     <button type="button" onClick={onClick} className={clsx(shell, "outline-none transition-colors hover:border-primary/30 focus-visible:ring-2 focus-visible:ring-primary/40")}>
       {body}
@@ -135,5 +135,5 @@ export function Pagination({ page, pageSize, total, onPage }: { page: number; pa
 }
 
 /** Table cell styles shared by admin tables. */
-export const th = "whitespace-nowrap px-4 py-3 text-left text-xs font-semibold text-text-subtle";
+export const th = "whitespace-nowrap px-4 py-3 text-start text-xs font-semibold text-text-subtle";
 export const td = "whitespace-nowrap px-4 py-3.5 text-sm text-text";

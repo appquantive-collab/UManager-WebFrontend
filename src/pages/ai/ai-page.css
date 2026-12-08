@@ -32,11 +32,11 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-starters header p { margin: 0; color: #59413a; font-size: 12px; line-height: 18px; }
 .vm-ai-more { min-height: 36px; padding: 4px 12px; border: 1px solid #e1bfb5; border-radius: 999px; background: #fff1ed; color: #261814; font-size: 11px; line-height: 14px; text-transform: uppercase; cursor: pointer; }
 .vm-ai-prompts { display: grid; gap: 8px; }
-.vm-ai-prompts > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 12px; border: 1px solid #e1bfb5; border-radius: 999px; background: white; color: #261814; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; }
+.vm-ai-prompts > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 12px; border: 1px solid #e1bfb5; border-radius: 999px; background: white; color: #261814; font-size: 14px; line-height: 20px; text-align: start; cursor: pointer; }
 .vm-ai-prompts > button > span:nth-child(2) { flex: 1; }
 .vm-ai-prompts > button:hover { border-color: #9b2f00; background: #fff8f6; }
 .vm-ai-prompt-icon { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #fff1ed; color: #9b2f00; }
-.vm-ai-user { display: flex; justify-content: flex-end; margin: 0 0 16px; padding-left: 36px; }
+.vm-ai-user { display: flex; justify-content: flex-end; margin: 0 0 16px; padding-inline-start: 36px; }
 .vm-ai-user-bubble { max-width: 88%; padding: 9px 12px 6px; border: 1px solid #a43808; border-radius: 18px 18px 5px 18px; background: #a43808; color: #fff; box-shadow: 0 1px 1px #71301008; }
 .vm-ai-user-bubble > p { margin: 0; font-size: 15px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .vm-ai-user-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; margin-top: 4px; color: #ffebe3; font: 400 10px/14px 'VM Auth Spline Sans Mono', monospace; }
@@ -52,13 +52,13 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-rich-text li::marker { color: #c2410c; }
 .vm-ai-rich-text > * + * { margin-top: 7px; }
 .vm-ai-rich-text li + li { margin-top: 3px; }
-.vm-ai-assistant-content > footer { display: flex; align-items: center; gap: 6px; min-height: 30px; padding-left: 3px; color: #8e6656; }
+.vm-ai-assistant-content > footer { display: flex; align-items: center; gap: 6px; min-height: 30px; padding-inline-start: 3px; color: #8e6656; }
 .vm-ai-answer time { flex-shrink: 0; color: #8e6656; font: 400 10px/16px 'VM Auth Spline Sans Mono', monospace; white-space: nowrap; }
 .vm-ai-answer footer > div { display: flex; align-items: center; gap: 2px; }
 .vm-ai-answer footer button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #8e6656; cursor: pointer; }
 .vm-ai-answer footer button svg { width: 14px; height: 14px; }
 .vm-ai-follow-ups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; padding: 0 0 4px; }
-.vm-ai-follow-ups button { display: flex; align-items: center; gap: 4px; min-height: 34px; padding: 5px 11px; border: 1px solid #edd0c5; border-radius: 999px; background: #fffdfa; color: #723a25; font-size: 12px; line-height: 18px; text-align: left; cursor: pointer; }
+.vm-ai-follow-ups button { display: flex; align-items: center; gap: 4px; min-height: 34px; padding: 5px 11px; border: 1px solid #edd0c5; border-radius: 999px; background: #fffdfa; color: #723a25; font-size: 12px; line-height: 18px; text-align: start; cursor: pointer; }
 .vm-ai-follow-ups button:hover { background: #fff1ed; }
 .vm-ai-thinking { display: flex; align-items: center; gap: 8px; margin: 12px 0; padding: 12px 16px; border: 1px solid #e1bfb5; border-radius: 24px; background: #fff1ed; font-size: 14px; }
 .vm-ai-history-error { padding: 12px; margin-bottom: 12px; border: 1px solid #e1bfb5; border-radius: 12px; background: #fff8f6; font-size: 12px; }
@@ -83,7 +83,14 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-hear-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 6px; color: #59413a; font-size: 12px; line-height: 18px; }
 @media (max-width: 359px) { .vm-ai-layout .vm-ai-main { padding-inline: 12px; } .vm-ai-welcome { padding: 14px; } .vm-ai-assistant small { font-size: 11px; } .vm-ai-shared-header .vm-ai-header-voice, .vm-ai-shared-header .vm-ai-header-account { width: 34px; height: 34px; } }
 @media (min-width: 768px) { .vm-ai-prompts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vm-ai-prompts > button { border-radius: 20px; min-height: 80px; } .vm-ai-welcome { padding: 24px; } .vm-ai-welcome h1 { font-size: 22px; line-height: 28px; text-wrap: auto; } .vm-ai-welcome > p { font-size: 14px; line-height: 20px; } .vm-ai-starters { margin-top: 24px; } .vm-ai-user-bubble { max-width: 72%; } .vm-ai-answer { max-width: 82%; } .vm-ai-answer-body { padding: 14px 16px; font-size: 15px; line-height: 23px; } .vm-ai-conversation { padding-top: 24px; } .vm-ai-composer-area { padding-block: 12px 16px; } }
-@media (min-width: 1024px) { .vm-ai-layout .vm-ai-main { padding-inline: 28px; } }
+@media (min-width: 1024px) {
+  /* Inside the desktop box the chat uses the box's full width. */
+  .vm-ai-layout .vm-ai-main { max-width: none; padding-inline: 28px; }
+  /* Desktop: the whole chat (header, messages, composer) sits in one glass box
+     on the warm canvas, beside the floating sidebar. */
+  .vm-ai-layout { background-color: #f4f1ed; background-image: var(--desk-glow); }
+  .vm-ai-layout .vm-app-column { margin: 12px; border: 1px solid #fff; border-radius: 24px; background: rgb(255 255 255 / 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 2px 0 rgba(59, 31, 18, 0.04), 0 10px 28px -12px rgba(59, 31, 18, 0.18); }
+}
 
 /* Task details sit on a quiet white inset, with real workflow status. */
 .vm-ai-answer footer button:hover, .vm-ai-answer footer button[aria-pressed="true"] { border-color: #bc7255; background: #ffe8dd; color: #9b2f00; }
@@ -100,7 +107,7 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-answer .vm-ai-step-result { margin-top: 5px; color: #187353; font: 400 11px/18px "VM Auth Spline Sans Mono", "VM Noto Sans Devanagari", monospace; }
 .vm-ai-answer .vm-ai-workflow-step button:not(.vm-ai-step-confirm) { border-color: #edd0c5; border-radius: 999px; background: #fff5f0; color: #923b19; font-size: 11px; font-weight: 500; }
 .vm-ai-answer .vm-ai-workflow-step button:not(.vm-ai-step-confirm):hover { border-color: #bf795d; background: #ffebe1; }
-.vm-ai-answer .vm-ai-workflow-done { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f2e4dd; color: #167352; font-size: 11px; font-weight: 500; text-align: right; }
+.vm-ai-answer .vm-ai-workflow-done { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f2e4dd; color: #167352; font-size: 11px; font-weight: 500; text-align: end; }
 .vm-ai-answer .vm-ai-active-step { padding: 11px; border: 1px solid #efcfc2; border-radius: 14px; background: #fff4ef; }
 .vm-ai-answer .vm-ai-workflow-heading--single { display: none; }
 .vm-ai-active-step[data-single="true"] .vm-ai-step-heading > span { display: none; }

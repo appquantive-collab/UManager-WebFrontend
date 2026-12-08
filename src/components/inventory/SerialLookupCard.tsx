@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Smartphone } from "lucide-react";
 import { lookupSerial } from "../../lib/stock-api";
+import { intlLocale } from "../../lib/i18n";
 
 /** When the search looks like an IMEI/serial, say where that exact piece is. */
 export function SerialLookupCard({ text }: { text: string }) {
@@ -18,7 +19,7 @@ export function SerialLookupCard({ text }: { text: string }) {
   });
   if (!looksLikeSerial || !query.data) return null;
   const d = query.data;
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
   return (
     <section className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card">
       <Smartphone size={20} className="mt-0.5 shrink-0 text-icon" aria-hidden="true" />

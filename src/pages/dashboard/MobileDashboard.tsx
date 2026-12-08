@@ -29,6 +29,7 @@ import { useNewSaleModalStore } from "../../lib/new-sale-store";
 import { formatCurrency } from "../../lib/format";
 import { indianMobile, whatsappLink } from "../../lib/phone";
 import { IconTile, type TileTone } from "../../components/ui/IconTile";
+import { intlLocale } from "../../lib/i18n";
 
 interface MobileDashboardProps {
   aiLayout?: AiDashboardLayout | null;
@@ -56,7 +57,7 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
   const openNewOrder = useNewOrderModalStore((state) => state.openModal);
   const openNewSale = useNewSaleModalStore((state) => state.openModal);
   const lang = i18n.resolvedLanguage ?? "en";
-  const today = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const today = new Date().toLocaleDateString(intlLocale(lang), { day: "numeric", month: "short", year: "numeric" });
 
   const quickActions: { key: string; tone: TileTone; icon: typeof ReceiptText; onClick: () => void; badge?: boolean }[] = [
     { key: "sale", tone: "sale", icon: ReceiptText, onClick: openNewSale },
@@ -77,19 +78,19 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
     <div className="space-y-6 pb-2">
       {/* ---------- Hero: greeting + talk to Munshi ---------- */}
       <section className="relative flex min-h-[13.5rem] items-center overflow-hidden rounded-3xl border border-primary/10 bg-[linear-gradient(120deg,#fff7f1_0%,#ffeadb_100%)]">
-        <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-white/60 blur-2xl" />
+        <span aria-hidden="true" className="pointer-events-none absolute -end-16 -top-20 h-56 w-56 rounded-full bg-white/60 blur-2xl" />
         <MunshiAvatar />
         {/* Soft voice bars beside Munshi. */}
-        <AudioLines size={30} strokeWidth={2.2} aria-hidden="true" className="pointer-events-none absolute right-[40%] top-[34%] hidden text-primary/45 min-[480px]:block" />
+        <AudioLines size={30} strokeWidth={2.2} aria-hidden="true" className="pointer-events-none absolute end-[40%] top-[34%] hidden text-primary/45 min-[480px]:block" />
 
-        <div className="relative w-[70%] py-6 pl-5 min-[480px]:w-[62%]">
+        <div className="relative w-[70%] py-6 ps-5 min-[480px]:w-[62%]">
           <h1 className="text-[1.375rem] font-bold leading-tight tracking-tight text-text min-[400px]:text-2xl">
             {firstName ? t("dashboard.home.greeting", { name: firstName }) : t("dashboard.home.greetingNoName")}
           </h1>
           <p className="mt-1 text-sm leading-snug text-text-subtle">{t("dashboard.home.subtitle")}</p>
           <Link
             to="/app/ai"
-            className="mt-5 inline-flex h-12 w-fit max-w-full items-center justify-start gap-2.5 rounded-full bg-brand-gradient pl-4 pr-4 text-[0.9375rem] font-semibold text-white shadow-brand outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+            className="mt-5 inline-flex h-12 w-fit max-w-full items-center justify-start gap-2.5 rounded-full bg-brand-gradient ps-4 pe-4 text-[0.9375rem] font-semibold text-white shadow-brand outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
           >
             <Mic size={21} strokeWidth={2.2} className="shrink-0" aria-hidden="true" />
             <span className="whitespace-nowrap">{t("dashboard.home.talk")}</span>
@@ -115,7 +116,7 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
               round
               badge={
                 action.badge ? (
-                  <span className="absolute -bottom-0.5 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-surface text-tile-pay">
+                  <span className="absolute -bottom-0.5 -end-1 flex h-4 w-4 items-center justify-center rounded-full bg-surface text-tile-pay">
                     <IndianRupee size={12} strokeWidth={2.6} />
                   </span>
                 ) : null
@@ -250,14 +251,14 @@ function MunshiAvatar() {
       src="/munshi-hero.png"
       alt=""
       onError={() => setCutout(false)}
-      className="pointer-events-none absolute bottom-0 right-0 h-[96%] w-auto max-w-[44%] object-contain object-bottom"
+      className="pointer-events-none absolute bottom-0 end-0 h-[96%] w-auto max-w-[44%] object-contain object-bottom"
     />
   ) : (
     <img
       src="/splash-munshi.webp"
       alt=""
       // One soft fade from the left only (two combined masks left a hard edge in some browsers).
-      className="pointer-events-none absolute inset-y-0 right-0 h-full w-[46%] object-cover object-[50%_18%] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_28%,black_58%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_28%,black_58%)]"
+      className="pointer-events-none absolute inset-y-0 end-0 h-full w-[46%] object-cover object-[50%_18%] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_28%,black_58%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_28%,black_58%)]"
     />
   );
 }
@@ -299,7 +300,7 @@ function StatCard({
       {extra ? <span className="mt-0.5 block">{extra}</span> : null}
     </>
   );
-  const shell = clsx("min-w-0 rounded-2xl border border-border bg-surface p-3 text-left shadow-card", className);
+  const shell = clsx("min-w-0 rounded-2xl border border-border bg-surface p-3 text-start shadow-card", className);
   return (
     <button
       type="button"
@@ -389,7 +390,7 @@ function AttentionCard({ summary, businessName }: { summary?: DashboardSummary; 
                     type="button"
                     onClick={() => setOpen(expanded ? null : row.key)}
                     aria-expanded={expanded}
-                    className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left outline-none active:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-start outline-none active:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
                     <IconTile icon={row.icon} tone={row.tone} round />
                     <span className="min-w-0 flex-1">

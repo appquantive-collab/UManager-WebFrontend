@@ -3,7 +3,7 @@ import { rememberSignedIn } from "./tutorial";
 import { clearBrandStorage, readBrandStorage } from "./brand-storage";
 
 export type UserRole = "SUPER_ADMIN" | "OWNER" | "MANAGER" | "SALESMAN" | "WAREHOUSE_STAFF";
-export type PreferredLanguage = "en" | "hi" | "hi-Latn";
+export type PreferredLanguage = "en" | "hi" | "hi-Latn" | "pa" | "gu" | "ar";
 
 export interface AuthUser {
   userId: string;

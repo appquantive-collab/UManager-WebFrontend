@@ -207,6 +207,7 @@
 .vm-landing .vm-bz-plan > header > h3 { flex: 1; min-width: 0; margin: 0; font: inherit; color: inherit; letter-spacing: 0; }
 .vm-landing .vm-bz-plan > header > em { padding: 2px 10px; border-radius: 99px; background: var(--bz-gold); color: #3b2300; font-size: 13px; font-style: normal; font-weight: 600; }
 .vm-landing .vm-bz-plan-popular { border: 2px solid var(--bz-rust); }
+.vm-landing .vm-bz-plan > header > em.vm-bz-tag { border: 1px solid rgb(240 166 58 / .7); background: transparent; color: var(--bz-gold); white-space: nowrap; }
 .vm-landing .vm-bz-plan-popular > header { background: var(--bz-rust); }
 .vm-landing .vm-bz-plan-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 26px 24px 28px; }
 .vm-landing .vm-bz-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-variant-numeric: tabular-nums; }

@@ -91,8 +91,8 @@ export function AdminBusinessesPage() {
                     <th className={th}>Business</th>
                     <th className={th}>Contact</th>
                     <th className={th}>Activity</th>
-                    <th className={clsx(th, "text-right")}>AI this month</th>
-                    <th className={clsx(th, "text-right")}>AI today</th>
+                    <th className={clsx(th, "text-end")}>AI this month</th>
+                    <th className={clsx(th, "text-end")}>AI today</th>
                     <th className={th}>Plan</th>
                   </tr>
                 </thead>
@@ -126,8 +126,8 @@ export function AdminBusinessesPage() {
                           <span className="block text-text-subtle">Joined {adminDate(b.createdAt)}</span>
                           <span className="block text-xs text-text-muted">Seen {lastSeen(b.lastSeenAt)}</span>
                         </td>
-                        <td className={clsx(td, "text-right tabular-nums")}>{inr(costs.data?.[b.tenantId] ?? 0)}</td>
-                        <td className={clsx(td, "text-right tabular-nums")}>
+                        <td className={clsx(td, "text-end tabular-nums")}>{inr(costs.data?.[b.tenantId] ?? 0)}</td>
+                        <td className={clsx(td, "text-end tabular-nums")}>
                           {b.aiTodayPct === null ? (
                             <span className="text-xs font-semibold text-success">Unlimited</span>
                           ) : (

@@ -47,7 +47,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         <ul
           role="listbox"
           aria-label={t("language.label")}
-          className="absolute right-0 top-full z-10 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-elevation-3"
+          className="absolute end-0 top-full z-10 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-elevation-3"
         >
           {supportedLanguages.map((lang) => {
             const selected = lang.code === current.code;
@@ -62,7 +62,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
                     setOpen(false);
                   }}
                   className={clsx(
-                    "flex w-full items-center justify-between px-3.5 py-2 text-left text-sm outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted",
+                    "flex w-full items-center justify-between px-3.5 py-2 text-start text-sm outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted",
                     selected ? "font-semibold text-primary" : "text-text"
                   )}
                 >

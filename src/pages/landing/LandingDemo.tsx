@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { LoaderCircle, Mic, RotateCcw, Send, Square, Volume2, VolumeX } from "lucide-react";
 import { DEMO_LIMIT, DEMO_STORAGE_KEY, DemoApiError, getDemoState, isRetryable, readSavedDemo, saveDemo, sendDemoMessage, transcribeDemoVoice, type DemoMessage, type SavedDemo } from "../../lib/landing-demo-api";
 import { useVoiceRecorder, useVoiceStore, voiceRecordingSupported } from "../../lib/speech";
-import type { SupportedLanguageCode } from "../../lib/i18n";
+import { isSupportedLanguage, scriptLanguage, type SupportedLanguageCode } from "../../lib/i18n";
 import "./landing-demo.css";
 
 const LANGUAGE_KEY = "vm-demo-language";
@@ -12,10 +12,13 @@ const LANGUAGES: { code: SupportedLanguageCode; label: string }[] = [
   { code: "hi-Latn", label: "Hinglish" },
   { code: "hi", label: "हिंदी" },
   { code: "en", label: "English" },
+  { code: "pa", label: "ਪੰਜਾਬੀ" },
+  { code: "gu", label: "ગુજરાતી" },
+  { code: "ar", label: "العربية" },
 ];
 
 /** What the demo says and suggests, in the visitor's chosen language (Hinglish first, like the app). */
-const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: string[]; placeholder: string; thinking: string; left: (n: number) => string; listening: string; hearing: string }> = {
+const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: string[]; placeholder: string; thinking: string; left: (n: number) => string; listening: string; hearing: string; tapToHear: string }> = {
   "hi-Latn": {
     greeting: "Namaste ji! Main aapki kaise madad kar sakta hoon?",
     suggestions: ["Aaj kitni bikri hui?", "Kaunsa stock khatam hone wala hai?", "Kiska udhaar baaki hai?"],
@@ -24,6 +27,7 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     left: (n) => `${n} free message baaki`,
     listening: "Sun raha hoon… ho jaaye to stop dabaiye",
     hearing: "Aapki baat likh raha hoon…",
+    tapToHear: "Munshi ko sunne ke liye tap kariye",
   },
   hi: {
     greeting: "नमस्ते जी! मैं आपकी कैसे मदद कर सकता हूँ?",
@@ -33,6 +37,7 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     left: (n) => `${n} मुफ़्त मैसेज बाकी`,
     listening: "सुन रहा हूँ… बोल चुकें तो स्टॉप दबाइए",
     hearing: "आपकी बात लिख रहा हूँ…",
+    tapToHear: "मुंशी को सुनने के लिए टैप करें",
   },
   en: {
     greeting: "Namaste ji! How can I help you?",
@@ -42,16 +47,46 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     left: (n) => `${n} free message${n === 1 ? "" : "s"} left`,
     listening: "Listening… tap stop when done",
     hearing: "Turning your voice into text…",
+    tapToHear: "Tap to hear Munshi",
+  },
+  pa: {
+    greeting: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਮੈਂ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?",
+    suggestions: ["ਅੱਜ ਕਿੰਨੀ ਵਿਕਰੀ ਹੋਈ?", "ਕਿਹੜਾ ਸਟਾਕ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਹੈ?", "ਕਿਸ ਦਾ ਉਧਾਰ ਬਾਕੀ ਹੈ?"],
+    placeholder: "ਕੁਝ ਵੀ ਪੁੱਛੋ…",
+    thinking: "ਮੁਨਸ਼ੀ ਸੋਚ ਰਹੇ ਹਨ…",
+    left: (n) => `${n} ਮੁਫ਼ਤ ਸੁਨੇਹੇ ਬਾਕੀ`,
+    listening: "ਸੁਣ ਰਿਹਾ ਹਾਂ… ਬੋਲ ਲਓ ਤਾਂ ਸਟਾਪ ਦਬਾਓ",
+    hearing: "ਤੁਹਾਡੀ ਗੱਲ ਲਿਖ ਰਿਹਾ ਹਾਂ…",
+    tapToHear: "ਮੁਨਸ਼ੀ ਨੂੰ ਸੁਣਨ ਲਈ ਟੈਪ ਕਰੋ",
+  },
+  gu: {
+    greeting: "નમસ્તે! હું તમારી શું મદદ કરી શકું?",
+    suggestions: ["આજે કેટલું વેચાણ થયું?", "કયો સ્ટોક ખૂટવાનો છે?", "કોનું ઉધાર બાકી છે?"],
+    placeholder: "કંઈ પણ પૂછો…",
+    thinking: "મુનશી વિચારી રહ્યા છે…",
+    left: (n) => `${n} મફત સંદેશ બાકી`,
+    listening: "સાંભળું છું… બોલી લો એટલે સ્ટોપ દબાવો",
+    hearing: "તમારી વાત લખી રહ્યો છું…",
+    tapToHear: "મુનશીને સાંભળવા ટૅપ કરો",
+  },
+  ar: {
+    greeting: "مرحبًا! كيف يمكنني مساعدتك؟",
+    suggestions: ["كم بعنا اليوم؟", "ما المخزون الذي يوشك على النفاد؟", "من عليه ديون غير مدفوعة؟"],
+    placeholder: "اسأل أي شيء…",
+    thinking: "منشي يفكّر…",
+    left: (n) => (n === 1 ? "رسالة مجانية واحدة متبقية" : `${n} رسائل مجانية متبقية`),
+    listening: "أستمع… اضغط إيقاف عند الانتهاء",
+    hearing: "أحوّل صوتك إلى نص…",
+    tapToHear: "اضغط لسماع منشي",
   },
 };
 
-const DEVANAGARI = /[ऀ-ॿ]/;
 const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
 function savedLanguage(): SupportedLanguageCode {
   try {
     const value = localStorage.getItem(LANGUAGE_KEY);
-    if (value === "hi" || value === "en" || value === "hi-Latn") return value;
+    if (isSupportedLanguage(value)) return value;
   } catch { /* Private browsing may disable storage. */ }
   return "hi-Latn";
 }
@@ -149,7 +184,7 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
   }, [state.messages, sending, error]);
 
   /** Munshi's voice, exactly as in the app: the same server voice for the same language. */
-  const speakLanguage = (text: string): SupportedLanguageCode => (DEVANAGARI.test(text) ? "hi" : language === "en" ? "en" : "hi-Latn");
+  const speakLanguage = (text: string): SupportedLanguageCode => scriptLanguage(text) ?? (language === "hi" || language === "hi-Latn" ? "hi-Latn" : "en");
   const speak = (id: string, text: string) => useVoiceStore.getState().speak(`demo:${id}`, text, speakLanguage(text), { interrupt: true, anonymous: true });
 
   useImperativeHandle(startRef, () => ({
@@ -182,7 +217,7 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
     if (useVoiceStore.getState().speakingId?.startsWith("demo:")) useVoiceStore.getState().stop();
     if (requestRef.current?.question !== question) requestRef.current = { question, requestId: crypto.randomUUID() };
     const requestId = requestRef.current.requestId;
-    const lang: SupportedLanguageCode = DEVANAGARI.test(question) ? "hi" : language;
+    const lang: SupportedLanguageCode = scriptLanguage(question) ?? language;
     try {
       let result: Awaited<ReturnType<typeof sendDemoMessage>> | null = null;
       // The same request ID makes retries safe: the server answers it once and never counts it twice.
@@ -279,7 +314,7 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
         </div>
         <div className="vm-demo-langs" role="radiogroup" aria-label="Language">
           {LANGUAGES.map((option) => (
-            <button key={option.code} type="button" role="radio" aria-checked={language === option.code} disabled={recorder.recording || transcribing} onClick={() => setLanguage(option.code)} lang={option.code === "hi" ? "hi" : undefined}>
+            <button key={option.code} type="button" role="radio" aria-checked={language === option.code} disabled={recorder.recording || transcribing} onClick={() => setLanguage(option.code)} lang={option.code === "en" || option.code === "hi-Latn" ? undefined : option.code}>
               {option.label}
             </button>
           ))}
@@ -290,12 +325,12 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
       <div className="vm-demo-messages" ref={messages} role="log" aria-label="Demo conversation" aria-live="polite" aria-relevant="additions text" aria-busy={sending}>
         <div className="vm-demo-message vm-demo-assistant">
           <div className="vm-demo-message-label"><span>Munshi</span>{speakerButton({ requestId: `greeting-${language}`, content: copy.greeting })}</div>
-          <p lang={language === "hi" ? "hi" : "en"}>{copy.greeting}</p>
+          <p lang={language === "hi-Latn" ? "en" : language} dir="auto">{copy.greeting}</p>
         </div>
         {state.messages.map((message) => (
           <div key={`${message.requestId}-${message.role}`} className={`vm-demo-message vm-demo-${message.role}`}>
             {message.role === "assistant" ? <div className="vm-demo-message-label"><span>Munshi</span>{speakerButton(message)}</div> : null}
-            <p lang={DEVANAGARI.test(message.content) ? "hi" : "en"}>{message.content}</p>
+            <p lang={scriptLanguage(message.content) ?? "en"} dir="auto">{message.content}</p>
           </div>
         ))}
         {sending && (
@@ -308,7 +343,7 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
 
       {state.used === 0 && !sending && <div className="vm-demo-summary" aria-label="Sample shop overview"><div><span>Sample sales today</span><strong>₹24,850</strong></div><div><span>Sample GST bills</span><strong>18 bills</strong></div></div>}
       {!atLimit && state.used === 0 && !sending && <div className="vm-demo-suggestions" aria-label="Try a question">{copy.suggestions.map((question) => <button key={question} type="button" disabled={busy || recorder.recording} onClick={() => { void send(question); }}>{question}</button>)}</div>}
-      {speakingId && waitingForTap ? <button type="button" className="vm-demo-tap" onClick={() => undefined}><Volume2 size={15} aria-hidden="true" />{language === "en" ? "Tap to hear Munshi" : language === "hi" ? "मुंशी को सुनने के लिए टैप करें" : "Munshi ko sunne ke liye tap kariye"}</button> : null}
+      {speakingId && waitingForTap ? <button type="button" className="vm-demo-tap" onClick={() => undefined}><Volume2 size={15} aria-hidden="true" />{copy.tapToHear}</button> : null}
       {voiceError && !speakingId ? <p className="vm-demo-voice-note" role="status">{voiceError === "limit" ? "Munshi's voice is resting for now; the reply is above." : "Munshi's voice couldn't play just now. Tap the speaker to try again."}</p> : null}
       {error && (
         <div className="vm-demo-error" role="alert">

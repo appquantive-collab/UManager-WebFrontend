@@ -19,12 +19,30 @@ const copy = {
     verifyTitle: "OTP ", verifyAccent: "वेरीफ़ाई करें?", otpBefore: "हमने ", otpAfter: " पर 6 अंकों का कोड भेजा है।",
     verifyButton: "वेरीफ़ाई करें और आगे बढ़ें", security: "आपकी जानकारी हमारे साथ सुरक्षित है।", signupPrompt: "वॉइसमुंशी पर नए हैं?", resendIn: "दोबारा भेजें ({{seconds}}s)",
   },
+  pa: {
+    tagline: "ਬੋਲ ਕੇ ਖਾਤਾ ਲਿਖੋ", welcome: "ਫਿਰ ਤੋਂ ", welcomeAccent: "ਜੀ ਆਇਆਂ ਨੂੰ!",
+    phoneDescription: "ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਆਪਣਾ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ", remember: "ਨੰਬਰ ਯਾਦ ਰੱਖੋ", emailLink: "ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ?",
+    verifyTitle: "OTP ", verifyAccent: "ਪੁਸ਼ਟੀ ਕਰੋ", otpBefore: "ਅਸੀਂ ", otpAfter: " ਉੱਤੇ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਿਆ ਹੈ।",
+    verifyButton: "ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਅੱਗੇ ਵਧੋ", security: "ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਸਾਡੇ ਕੋਲ ਸੁਰੱਖਿਅਤ ਹੈ।", signupPrompt: "ਵੌਇਸਮੁਨਸ਼ੀ ਉੱਤੇ ਨਵੇਂ ਹੋ?", resendIn: "ਦੁਬਾਰਾ ਭੇਜੋ ({{seconds}}s)",
+  },
+  gu: {
+    tagline: "બોલીને ખાતું લખો", welcome: "ફરી ", welcomeAccent: "સ્વાગત છે!",
+    phoneDescription: "સાઇન ઇન કરવા માટે તમારો મોબાઇલ નંબર નાખો", remember: "નંબર યાદ રાખો", emailLink: "ઇમેઇલથી સાઇન ઇન?",
+    verifyTitle: "OTP ", verifyAccent: "ચકાસો", otpBefore: "અમે ", otpAfter: " પર 6 અંકનો કોડ મોકલ્યો છે.",
+    verifyButton: "ચકાસો અને આગળ વધો", security: "તમારી માહિતી અમારી પાસે સુરક્ષિત છે.", signupPrompt: "વૉઇસમુનશી પર નવા છો?", resendIn: "ફરી મોકલો ({{seconds}}s)",
+  },
+  ar: {
+    tagline: "أدِر تجارتك بصوتك، ببساطة.", welcome: "مرحبًا ", welcomeAccent: "بعودتك!",
+    phoneDescription: "أدخل رقم هاتفك المحمول لتسجيل الدخول إلى نشاطك التجاري.", remember: "تذكّر رقمي", emailLink: "تسجيل الدخول بالبريد الإلكتروني؟",
+    verifyTitle: "تحقق من ", verifyAccent: "رمز OTP", otpBefore: "أرسلنا رمزًا من 6 أرقام إلى ", otpAfter: ".",
+    verifyButton: "تحقق وتابع", security: "معلوماتك دائمًا في أمان معنا.", signupPrompt: "جديد على VoiceMunshi؟", resendIn: "إعادة الإرسال ({{seconds}}ث)",
+  },
 } as const;
 
 export function useAuthCopy() {
   const { i18n } = useTranslation();
   const language = i18n.resolvedLanguage;
-  return copy[language === "hi" || language === "hi-Latn" ? language : "en"];
+  return copy[language && language in copy ? (language as keyof typeof copy) : "en"];
 }
 
 const PHONE_PREFERENCE_KEY = "voicemunshi.login-phone";

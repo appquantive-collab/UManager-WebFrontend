@@ -4,9 +4,10 @@
 /* VoiceMunshi design system: one set of tokens for every screen.
    Orange is the brand; green means success, red urgency, blue information.
    Inter for the UI; Inter has no Devanagari, so Hindi falls to Noto Sans
-   Devanagari (webfont) or Windows' Nirmala UI. */
+   Devanagari (webfont) or Windows' Nirmala UI; Punjabi, Gujarati and Arabic
+   use their own Noto webfonts, downloaded only when that script is on screen. */
 @theme {
-  --font-sans: "Inter", "Noto Sans Devanagari", "Nirmala UI", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "Noto Sans Gujarati", "Noto Sans Arabic", "Nirmala UI", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-headline: var(--font-sans);
   --font-label: var(--font-sans);
 
@@ -36,6 +37,8 @@
   --color-surface-muted: #f8f9fb;
   --color-surface-variant: #f2f4f7;
   --color-surface-container-high: #eaecef;
+  /* Desktop app backdrop: warm paper the glass cards float on. */
+  --color-canvas: #f4f1ed;
   --color-border: #eaecef;
   --color-border-strong: #d0d5dd;
   --color-outline: #a3a3a3;
@@ -153,6 +156,33 @@ textarea::placeholder {
 /* Warm brand background for sign-in / sign-up pages (same family as the home hero). */
 @utility bg-auth-gradient {
   background-image: linear-gradient(160deg, #fff7f1 0%, #ffeadb 55%, #fff3ea 100%);
+}
+
+/* Desktop "bento glass": warm canvas with soft terracotta light behind
+   frosted white cards (sidebar, header, dashboard tiles). */
+:root {
+  --desk-glow:
+    radial-gradient(60rem 40rem at 12% -10%, rgb(194 65 12 / 0.13), transparent 60%),
+    radial-gradient(48rem 36rem at 100% 0%, rgb(251 191 36 / 0.12), transparent 60%),
+    radial-gradient(56rem 40rem at 70% 110%, rgb(124 45 18 / 0.10), transparent 60%);
+}
+@utility bg-desk-backdrop {
+  background-color: var(--color-canvas);
+  background-image: var(--desk-glow);
+  background-attachment: fixed;
+}
+@utility glass-card {
+  border-radius: 24px;
+  border: 1px solid #ffffff;
+  background-color: rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 2px 0 rgba(59, 31, 18, 0.04), 0 10px 28px -12px rgba(59, 31, 18, 0.18);
+}
+/* A tile inside a glass card (list rows, insight pills). */
+@utility glass-tile {
+  border: 1px solid rgb(255 255 255 / 0.9);
+  background-color: rgb(255 255 255 / 0.75);
 }
 
 /* The brand gradient for the Munshi voice button and other premium accents. */
@@ -309,4 +339,9 @@ svg.lucide {
   :root.app-root[data-text-size="small"] { font-size: 15.12px; --icon-scale: 0.95; }
   :root.app-root[data-text-size="large"] { font-size: 19.44px; --icon-scale: 1.19; }
   :root.app-root[data-text-size="xlarge"] { font-size: 21.6px; --icon-scale: 1.3; }
+}
+
+/* Arabic reads right to left: arrows that mean "back", "next" or "send" point the other way. */
+[dir="rtl"] :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-chevrons-left, .lucide-chevrons-right, .lucide-arrow-left, .lucide-arrow-right, .lucide-send, .lucide-send-horizontal, .lucide-log-out, .lucide-log-in, .lucide-undo-2) {
+  scale: -1 1;
 }

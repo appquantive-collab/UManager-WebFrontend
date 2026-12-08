@@ -50,7 +50,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
             <ShieldCheck size={18} className="text-primary" aria-hidden="true" />
             Saral bhasha mein
           </h2>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+          <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
             {doc.summary.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -78,7 +78,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
               </p>
             ))}
             {s.bullets ? (
-              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+              <ul className="mt-3 list-disc space-y-2 ps-5 leading-relaxed">
                 {s.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}

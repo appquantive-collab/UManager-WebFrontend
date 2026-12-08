@@ -20,7 +20,7 @@ function Hero({ page }: { page: SeoPageContent }) {
           <div className="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-vm-light-surface border border-vm-light-outline-variant">
             <span className="font-vm-label text-vm-label-sm text-vm-light-on-surface-variant">{page.eyebrow}</span>
           </div>
-          <div className="flex flex-col gap-3 bahi-margin pl-5">
+          <div className="flex flex-col gap-3 bahi-margin ps-5">
             <h1 className="font-vm-display text-vm-display-lg-mobile lg:text-vm-display-lg text-vm-light-on-surface text-balance">{page.h1}</h1>
             <p lang="hi" className="font-vm-headline text-vm-hindi-headline font-vm-devanagari text-vm-light-primary">{page.hindiLine}</p>
           </div>

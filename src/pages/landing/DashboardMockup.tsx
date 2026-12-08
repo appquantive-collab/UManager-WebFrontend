@@ -49,7 +49,7 @@ export function DashboardMockup() {
       >
         <div className="flex">
           {/* Sidebar */}
-          <aside className="hidden w-56 shrink-0 border-r border-border bg-surface-muted/60 p-4 sm:block">
+          <aside className="hidden w-56 shrink-0 border-e border-border bg-surface-muted/60 p-4 sm:block">
             <div className="mb-6 flex items-center gap-2 px-2">
               <img src="/logo.svg" alt="" className="h-7 w-7" />
               <span className="font-headline text-sm font-bold text-text">{t("brand.name")}</span>
@@ -82,7 +82,7 @@ export function DashboardMockup() {
               <div className="flex shrink-0 items-center gap-2">
                 <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-surface-variant/60 text-text-muted">
                   <Bell size={15} />
-                  <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-danger" />
+                  <span className="absolute end-2 top-2 h-1.5 w-1.5 rounded-full bg-danger" />
                 </span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-xs font-bold text-primary">
                   RS

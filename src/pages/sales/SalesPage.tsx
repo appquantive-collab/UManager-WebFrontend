@@ -34,6 +34,7 @@ import { useNewSaleModalStore } from "../../lib/new-sale-store";
 import { initialParam } from "../../lib/url-params";
 import { ListControls } from "../../components/page/ListControls";
 import { compareTransactions, type TransactionSort } from "../../lib/list-controls";
+import { intlLocale } from "../../lib/i18n";
 
 type Tab = "orders" | "bills" | "payments";
 type DateRange = "all" | "today" | "week" | "month" | "custom";
@@ -92,7 +93,7 @@ export function SalesPage() {
   const { data: profile } = useQuery({ queryKey: ["profile"], queryFn: getProfile });
   const businessName = profile?.tenant?.businessName ?? "VoiceMunshi";
 
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 
   const orders = useMemo(() => ordersQuery.data ?? [], [ordersQuery.data]);
@@ -207,11 +208,11 @@ export function SalesPage() {
           <p className="max-w-xl text-sm text-text-muted">{t("sales.hub.intro")}</p>
           <div className="flex gap-2.5">
             <Button variant="secondary" onClick={openNewOrder} title={t("sales.hub.newOrderHint")}>
-              <Sparkles size={16} className="mr-1.5" strokeWidth={2} aria-hidden="true" />
+              <Sparkles size={16} className="me-1.5" strokeWidth={2} aria-hidden="true" />
               {t("sales.salesPage.newOrder")}
             </Button>
             <Button onClick={openNewSale} title={t("sales.hub.newSaleHint", { context: vocab })}>
-              <Plus size={16} className="mr-1.5" strokeWidth={2} aria-hidden="true" />
+              <Plus size={16} className="me-1.5" strokeWidth={2} aria-hidden="true" />
               {t("sales.salesPage.newSale")}
             </Button>
           </div>
@@ -291,7 +292,7 @@ export function SalesPage() {
             className="w-72"
           />
           <ListControls range={range} onRange={setRange} custom={custom} onCustom={setCustom} sort={sort} onSort={value => setSort(value as TransactionSort)} />
-          <div className="ml-auto">
+          <div className="ms-auto">
             {tab === "orders" ? (
               <FilterChips
                 label={t("sales.hub.statusLabel")}
@@ -386,8 +387,8 @@ export function SalesPage() {
                         <StatusPill tone={status.tone}>{status.label}</StatusPill>
                       </td>
                       <td className="px-4 py-3 text-text-muted">{formatDate(order.createdAt)}</td>
-                      <td className="px-4 py-3 text-right font-bold tabular-nums text-text">{formatCurrency(order.totalAmount)}</td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3 text-end font-bold tabular-nums text-text">{formatCurrency(order.totalAmount)}</td>
+                      <td className="px-4 py-3 text-end">
                         {open ? (
                           <button
                             type="button"
@@ -465,8 +466,8 @@ export function SalesPage() {
                       <td className="px-4 py-3">
                         <StatusPill tone={status.tone}>{status.label}</StatusPill>
                       </td>
-                      <td className="px-4 py-3 text-right font-bold tabular-nums text-text">{formatCurrency(invoice.totalAmount)}</td>
-                      <td className={clsx("px-4 py-3 text-right font-bold tabular-nums", balance > 0 ? "text-danger" : "text-text-muted")}>
+                      <td className="px-4 py-3 text-end font-bold tabular-nums text-text">{formatCurrency(invoice.totalAmount)}</td>
+                      <td className={clsx("px-4 py-3 text-end font-bold tabular-nums", balance > 0 ? "text-danger" : "text-text-muted")}>
                         {balance > 0 ? formatCurrency(balance) : "—"}
                       </td>
                       <td className="px-4 py-3">
@@ -551,7 +552,7 @@ export function SalesPage() {
                   <td className="px-4 py-3">
                     <StatusPill tone="neutral">{methodLabel(payment.method)}</StatusPill>
                   </td>
-                  <td className="px-4 py-3 text-right font-bold tabular-nums text-success">{formatCurrency(payment.amount)}</td>
+                  <td className="px-4 py-3 text-end font-bold tabular-nums text-success">{formatCurrency(payment.amount)}</td>
                 </tr>
               ))}
             </tbody>

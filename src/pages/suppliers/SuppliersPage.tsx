@@ -16,6 +16,7 @@ import { formatCurrency } from "../../lib/format";
 import { indianMobile, whatsappLink } from "../../lib/phone";
 import { initialParam } from "../../lib/url-params";
 import { ListControls } from "../../components/page/ListControls";
+import { intlLocale } from "../../lib/i18n";
 
 type Filter = "all" | "toPay" | "noPurchases";
 
@@ -29,7 +30,7 @@ export function SuppliersPage() {
 
   const suppliersQuery = useQuery({ queryKey: ["suppliers"], queryFn: () => listSuppliers() });
   const suppliers = useMemo(() => suppliersQuery.data ?? [], [suppliersQuery.data]);
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
 
   const summary = useMemo(() => {
     const owed = suppliers.filter((s) => (s.outstanding ?? 0) > 0);
@@ -57,11 +58,11 @@ export function SuppliersPage() {
     <div className="space-y-5">
       <PageIntro text={t("suppliers.hub.intro")}>
         <Button variant="secondary" onClick={() => setPurchaseFor("")}>
-          <PackagePlus size={16} className="mr-1.5" aria-hidden="true" />
+          <PackagePlus size={16} className="me-1.5" aria-hidden="true" />
           {t("purchases.page.newPurchase")}
         </Button>
         <Button onClick={() => setAddOpen(true)}>
-          <Plus size={16} className="mr-1.5" aria-hidden="true" />
+          <Plus size={16} className="me-1.5" aria-hidden="true" />
           {t("suppliers.suppliersPage.addSupplier")}
         </Button>
       </PageIntro>
@@ -202,7 +203,7 @@ export function SuppliersPage() {
                     </>
                   ) : null}
                   <Button variant="secondary" onClick={() => setPurchaseFor(supplier._id)}>
-                    <PackagePlus size={16} className="mr-1.5" aria-hidden="true" />
+                    <PackagePlus size={16} className="me-1.5" aria-hidden="true" />
                     {t("suppliers.hub.recordPurchase")}
                   </Button>
                 </div>

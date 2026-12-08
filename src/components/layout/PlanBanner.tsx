@@ -11,7 +11,9 @@ const DISMISS_KEY = "sethsathi.planBannerDismissed";
 /**
  * Top-of-page plan notice:
  * - plan/trial ended → solid red, can't be closed (the app is read-only);
- * - 5 days or fewer left → quiet reminder, can be closed for the day.
+ * - 5 days or fewer left → quiet reminder, can be closed for the day;
+ * - free month past day 14 without autopay → solid red, like an ended plan;
+ * - autopay due within 7 days, or an autopay payment failed → reminder.
  */
 export function PlanBanner() {
   const { t } = useTranslation();
@@ -30,17 +32,35 @@ export function PlanBanner() {
 
   if (!plan.loaded) return null;
   const onPlanPage = location.pathname === "/app/settings" && location.search.includes("tab=plan");
-  const expired = plan.status === "expired";
-  const endingSoon = !expired && plan.daysLeft <= 5;
-  if ((!expired && !endingSoon) || (endingSoon && dismissed) || onPlanPage) return null;
+  const autopayOn = plan.autopay?.status === "active";
+  const autopayFailed = plan.autopay?.status === "failed";
+  const blocked = plan.status === "trial" && Boolean(plan.autopayRequired);
+  const expired = plan.status === "expired" || blocked;
+  const dueInDays = plan.status === "trial" && plan.autopayDueAt && !autopayOn && !blocked
+    ? Math.max(0, Math.ceil((new Date(plan.autopayDueAt).getTime() - Date.now()) / 86_400_000))
+    : null;
+  const autopayDue = dueInDays != null && dueInDays <= 7;
+  const endingSoon = !expired && !autopayOn && plan.daysLeft <= 5;
+  const reminder = autopayDue || autopayFailed || endingSoon;
+  if ((!expired && !reminder) || (reminder && !expired && dismissed) || onPlanPage) return null;
 
-  const text = expired
+  const trialEnd = plan.endsAt ? new Date(plan.endsAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "";
+  const text = blocked
     ? canChoose
-      ? t("planBanner.expired")
-      : t("planBanner.expiredStaff")
-    : plan.status === "trial"
-      ? t("planBanner.trialEnding", { count: plan.daysLeft })
-      : t("planBanner.planEnding", { count: plan.daysLeft });
+      ? t("planBanner.autopayRequired", { date: trialEnd })
+      : t("planBanner.autopayRequiredStaff")
+    : expired
+      ? canChoose
+        ? t("planBanner.expired")
+        : t("planBanner.expiredStaff")
+      : autopayFailed
+        ? t("planBanner.autopayFailed")
+        : autopayDue
+          ? t("planBanner.autopayDue", { count: Math.max(1, dueInDays ?? 0), date: trialEnd })
+          : plan.status === "trial"
+            ? t("planBanner.trialEnding", { count: plan.daysLeft })
+            : t("planBanner.planEnding", { count: plan.daysLeft });
+  const action = blocked || autopayDue || autopayFailed ? t("planBanner.setupAutopay") : t("planBanner.choose");
 
   return (
     <div
@@ -59,7 +79,7 @@ export function PlanBanner() {
             expired ? "bg-white text-danger focus-visible:ring-white/60" : "bg-primary text-on-primary focus-visible:ring-primary/40"
           )}
         >
-          {t("planBanner.choose")}
+          {action}
         </Link>
       ) : null}
       {!expired ? (

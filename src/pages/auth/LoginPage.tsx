@@ -16,7 +16,7 @@ import { afterSignInPath } from "../../lib/session";
 import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
 import { showError, showSuccess } from "../../lib/toast";
-import i18n from "../../lib/i18n";
+import i18n, { googleLocale } from "../../lib/i18n";
 import { normalizeLoginPhone, readPhonePreference, savePhonePreference, useAuthCopy } from "./auth-copy";
 
 const phoneSchema = z.object({
@@ -290,7 +290,7 @@ export function LoginPage() {
             {phoneForm.formState.isSubmitting ? <LoaderCircle size={18} className="vm-auth-spinner" aria-hidden="true" /> : <>{t("auth.otp.sendCode")}<ArrowRight size={16} aria-hidden="true" /></>}
           </button>
         </form>
-        {googleClientId && <><div className="vm-auth-divider">{t("auth.login.or")}</div><div className="vm-auth-social"><GoogleSignInButton onCredential={credential => void onGoogleCredential(credential)} onUnavailable={() => showError(t("auth.login.googleUnavailable"))} locale={i18n.resolvedLanguage === "en" ? "en" : "hi"} width={400}><GoogleIcon />{t("auth.login.continueWithGoogle")}</GoogleSignInButton></div></>}
+        {googleClientId && <><div className="vm-auth-divider">{t("auth.login.or")}</div><div className="vm-auth-social"><GoogleSignInButton onCredential={credential => void onGoogleCredential(credential)} onUnavailable={() => showError(t("auth.login.googleUnavailable"))} locale={googleLocale(i18n.resolvedLanguage)} width={400}><GoogleIcon />{t("auth.login.continueWithGoogle")}</GoogleSignInButton></div></>}
       </AuthLayout>
     );
   }

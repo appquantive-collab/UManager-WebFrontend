@@ -42,7 +42,7 @@ export function MobileTopBar({ businessName, onMenuClick, onSearchClick, userIni
         <button type="button" onClick={onChatClick} aria-label={chatUnread ? t("chat.unreadCount", { count: chatUnread }) : t("nav.chats")} className={`${iconButton} relative`}>
           <MessagesSquare size={22} strokeWidth={1.8} aria-hidden="true" />
           {chatUnread ? (
-            <span className="absolute right-0.5 top-0.5 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] font-bold text-on-primary">
+            <span className="absolute end-0.5 top-0.5 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] font-bold text-on-primary">
               {chatUnread > 99 ? "99+" : chatUnread}
             </span>
           ) : null}
@@ -51,8 +51,8 @@ export function MobileTopBar({ businessName, onMenuClick, onSearchClick, userIni
       <NotificationsMenu variant="mobile" />
       <UserMenu
         onLogout={onLogout}
-        className="ml-1"
-        menuClassName="right-0 top-full mt-2"
+        className="ms-1"
+        menuClassName="end-0 top-full mt-2"
         trigger={({ open, toggle }) => (
           <button
             type="button"

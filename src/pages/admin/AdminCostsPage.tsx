@@ -96,27 +96,27 @@ export function AdminCostsPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[34rem] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-text-muted">
-                    <th className="py-2 pr-3 font-semibold">{t("admin.costs.model")}</th>
-                    <th className="py-2 pr-3 text-right font-semibold">{t("admin.costs.callsCol")}</th>
-                    <th className="py-2 pr-3 text-right font-semibold">{t("admin.costs.inputTokens")}</th>
-                    <th className="py-2 pr-3 text-right font-semibold">{t("admin.costs.outputTokens")}</th>
-                    <th className="py-2 pr-3 text-right font-semibold">{t("admin.costs.audio")}</th>
-                    <th className="py-2 text-right font-semibold">₹</th>
+                  <tr className="border-b border-border text-start text-xs text-text-muted">
+                    <th className="py-2 pe-3 font-semibold">{t("admin.costs.model")}</th>
+                    <th className="py-2 pe-3 text-end font-semibold">{t("admin.costs.callsCol")}</th>
+                    <th className="py-2 pe-3 text-end font-semibold">{t("admin.costs.inputTokens")}</th>
+                    <th className="py-2 pe-3 text-end font-semibold">{t("admin.costs.outputTokens")}</th>
+                    <th className="py-2 pe-3 text-end font-semibold">{t("admin.costs.audio")}</th>
+                    <th className="py-2 text-end font-semibold">₹</th>
                   </tr>
                 </thead>
                 <tbody>
                   {c.byModel.map((m) => (
                     <tr key={m.provider + m.model} className="border-b border-border last:border-0">
-                      <td className="py-2 pr-3 text-text">
+                      <td className="py-2 pe-3 text-text">
                         {m.model}
-                        <span className="ml-1.5 text-xs text-text-muted">{m.provider}</span>
+                        <span className="ms-1.5 text-xs text-text-muted">{m.provider}</span>
                       </td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-text">{m.calls}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-text">{m.inputTokens || m.cachedTokens ? tokens(m.inputTokens + m.cachedTokens) : "—"}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-text">{m.outputTokens ? tokens(m.outputTokens) : "—"}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-text">{m.audioMinutes ? t("admin.costs.minutes", { count: m.audioMinutes }) : "—"}</td>
-                      <td className="py-2 text-right font-semibold tabular-nums text-text">{inr(m.inr)}</td>
+                      <td className="py-2 pe-3 text-end tabular-nums text-text">{m.calls}</td>
+                      <td className="py-2 pe-3 text-end tabular-nums text-text">{m.inputTokens || m.cachedTokens ? tokens(m.inputTokens + m.cachedTokens) : "—"}</td>
+                      <td className="py-2 pe-3 text-end tabular-nums text-text">{m.outputTokens ? tokens(m.outputTokens) : "—"}</td>
+                      <td className="py-2 pe-3 text-end tabular-nums text-text">{m.audioMinutes ? t("admin.costs.minutes", { count: m.audioMinutes }) : "—"}</td>
+                      <td className="py-2 text-end font-semibold tabular-nums text-text">{inr(m.inr)}</td>
                     </tr>
                   ))}
                 </tbody>

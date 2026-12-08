@@ -29,7 +29,7 @@ export function ProductQrModal({
           type="button"
           onClick={onClose}
           aria-label={t("inventory.qrModal.close")}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute end-4 top-4 rounded-full p-1.5 text-text-muted outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <X size={18} />
         </button>
@@ -48,7 +48,7 @@ export function ProductQrModal({
             <p className="mt-2 text-xs text-text-muted">{t("inventory.qrModal.skuLabel", { sku: query.data.sku })}</p>
             <a href={query.data.qrDataUrl} download={`${query.data.sku}-qr.png`} className="mt-4 block">
               <Button className="w-full">
-                <Download size={16} className="mr-1.5" strokeWidth={2} />
+                <Download size={16} className="me-1.5" strokeWidth={2} />
                 {t("inventory.qrModal.download")}
               </Button>
             </a>

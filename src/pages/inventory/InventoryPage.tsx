@@ -142,11 +142,11 @@ export function InventoryPage() {
       <PageIntro text={t("inventory.hub.intro")}>
         <InventoryExtraActions />
         <Button variant="secondary" onClick={() => setPurchaseOpen(true)}>
-          <ShoppingCart size={16} className="mr-1.5" aria-hidden="true" />
+          <ShoppingCart size={16} className="me-1.5" aria-hidden="true" />
           {t("inventory.hub.recordPurchase")}
         </Button>
         <Button onClick={() => navigate(addPath)}>
-          <Plus size={16} className="mr-1.5" strokeWidth={2} aria-hidden="true" />
+          <Plus size={16} className="me-1.5" strokeWidth={2} aria-hidden="true" />
           {addLabel}
         </Button>
       </PageIntro>
@@ -188,7 +188,7 @@ export function InventoryPage() {
           />
         </div>
         <ListControls sort={sort} onSort={setSort} options={["name", "quantityLow", "quantityHigh"]} />
-        <div className="ml-auto">
+        <div className="ms-auto">
           <FilterChips
             label={t("inventory.hub.stockLabel")}
             value={stockFilter}
@@ -278,7 +278,7 @@ export function InventoryPage() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3 text-end">
                     <p className="font-bold tabular-nums text-text">
                       {state === "untracked" ? "—" : qty} {state === "untracked" ? null : <span className="text-xs font-semibold text-text-muted">{product.unit}</span>}
                     </p>
@@ -294,20 +294,20 @@ export function InventoryPage() {
                       </StatusPill>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums text-text">{currency.format(product.purchasePrice)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-text">{currency.format(product.wholesalePrice)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-text">{currency.format(product.retailPrice)}</td>
-                  <td className={`px-4 py-3 text-right font-semibold tabular-nums ${margin === null ? "text-text-muted" : margin < 0 ? "text-danger" : "text-success"}`}>
+                  <td className="px-4 py-3 text-end tabular-nums text-text">{currency.format(product.purchasePrice)}</td>
+                  <td className="px-4 py-3 text-end tabular-nums text-text">{currency.format(product.wholesalePrice)}</td>
+                  <td className="px-4 py-3 text-end tabular-nums text-text">{currency.format(product.retailPrice)}</td>
+                  <td className={`px-4 py-3 text-end font-semibold tabular-nums ${margin === null ? "text-text-muted" : margin < 0 ? "text-danger" : "text-success"}`}>
                     {margin === null ? "—" : `${margin.toFixed(0)}%`}
                   </td>
-                  <td className="px-4 py-3 text-right font-semibold tabular-nums text-text">{currency.format(Math.max(0, qty) * product.purchasePrice)}</td>
+                  <td className="px-4 py-3 text-end font-semibold tabular-nums text-text">{currency.format(Math.max(0, qty) * product.purchasePrice)}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1">
                       <button
                         type="button"
                         onClick={() => setStockProduct(product)}
                         aria-label={t("inventory.inventoryPage.addOrAdjustStockFor", { name: product.name })}
-                        className="mr-1 inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-sm font-semibold text-text outline-none hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40"
+                        className="me-1 inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-sm font-semibold text-text outline-none hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40"
                       >
                         <Boxes size={15} aria-hidden="true" />
                         {t("inventory.hub.stockInOut")}

@@ -87,7 +87,7 @@ function AdminFrame() {
     >
       {({ isActive }) => (
         <>
-          {isActive ? <span aria-hidden="true" className="absolute -left-3 top-2 bottom-2 w-1 rounded-r-full bg-primary" /> : null}
+          {isActive ? <span aria-hidden="true" className="absolute -start-3 top-2 bottom-2 w-1 rounded-e-full bg-primary" /> : null}
           <item.icon size={18} strokeWidth={isActive ? 2.1 : 1.8} aria-hidden="true" />
           {t(`admin.nav.${item.key}`)}
         </>
@@ -98,7 +98,7 @@ function AdminFrame() {
   return (
     <div className="flex min-h-dvh bg-surface-muted">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e border-border bg-surface lg:flex">
         <div className="flex h-16 items-center gap-2.5 px-5">
           <BrandIcon className="h-8 w-8" />
           <div className="min-w-0">
@@ -152,7 +152,7 @@ function AdminFrame() {
               className="w-full"
             />
           </form>
-          <div className="flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-surface py-1 pl-1 pr-3.5">
+          <div className="flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-surface py-1 ps-1 pe-3.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white">{initials(name)}</span>
             <span className="text-sm font-medium text-text">Welcome, {name.split(" ")[0] || "Admin"}!</span>
           </div>

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import clsx from "clsx";
 import { ArrowUp, Mic, PartyPopper, Square, Volume2, VolumeX, X } from "lucide-react";
-import i18n, { currentLanguage, supportedLanguages, type SupportedLanguageCode } from "../../lib/i18n";
+import i18n, { currentLanguage, googleLocale, supportedLanguages, type SupportedLanguageCode } from "../../lib/i18n";
 import {
   completeSocialSignup,
   googleSignIn,
@@ -166,6 +166,9 @@ const LANGUAGE_KEYWORDS: Record<SupportedLanguageCode, string[]> = {
   en: ["english", "angrezi", "इंग्लिश", "अंग्रेजी", "अंग्रेज़ी"],
   "hi-Latn": ["hinglish", "हिंग्लिश"],
   hi: ["hindi", "हिंदी", "हिन्दी"],
+  pa: ["punjabi", "panjabi", "ਪੰਜਾਬੀ", "पंजाबी"],
+  gu: ["gujarati", "gujrati", "ગુજરાતી", "गुजराती"],
+  ar: ["arabic", "arbi", "العربية", "عربي", "अरबी"],
 };
 
 const EDIT_KEYWORDS: Record<Field | "language", string[]> = {
@@ -174,7 +177,7 @@ const EDIT_KEYWORDS: Record<Field | "language", string[]> = {
   phone: ["mobile", "phone", "number", "मोबाइल", "फ़ोन", "फोन", "नंबर"],
   email: ["email", "e-mail", "mail", "ईमेल"],
   password: ["password", "पासवर्ड"],
-  language: ["language", "bhasha", "भाषा"],
+  language: ["language", "bhasha", "भाषा", "ਭਾਸ਼ਾ", "ભાષા", "لغة", "اللغة"],
 };
 
 function normalizeSpeech(text: string): string {
@@ -789,7 +792,7 @@ export function MunshiWelcomeChat({ onClose, initialSocialSignup }: { onClose?: 
         {messages.map((message) =>
           message.role === "user" ? (
             <div key={message.id} className="flex justify-end">
-              <p className="max-w-[80%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-sm text-on-primary shadow-elevation-1">
+              <p className="max-w-[80%] whitespace-pre-wrap break-words rounded-2xl rounded-ee-md bg-primary px-3.5 py-2.5 text-sm text-on-primary shadow-elevation-1">
                 {message.text}
               </p>
             </div>
@@ -805,7 +808,7 @@ export function MunshiWelcomeChat({ onClose, initialSocialSignup }: { onClose?: 
               ) : (
                 <p
                   className={clsx(
-                    "max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-bl-md border px-3.5 py-2.5 text-sm shadow-elevation-1",
+                    "max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-es-md border px-3.5 py-2.5 text-sm shadow-elevation-1",
                     message.tone === "success"
                       ? "border-success/30 bg-success-container text-text"
                       : "border-border bg-surface text-text"
@@ -840,7 +843,7 @@ export function MunshiWelcomeChat({ onClose, initialSocialSignup }: { onClose?: 
           <div className="flex items-end gap-2">
             <img src="/splash-munshi.webp" alt="" className="h-7 w-7 shrink-0 rounded-full object-cover object-[center_12%]" />
             <span
-              className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-surface px-3.5 py-3 shadow-elevation-1"
+              className="flex items-center gap-1 rounded-2xl rounded-es-md border border-border bg-surface px-3.5 py-3 shadow-elevation-1"
               role="status"
             >
               <span className="sr-only">{t("welcomeChat.typing")}</span>
@@ -863,7 +866,7 @@ export function MunshiWelcomeChat({ onClose, initialSocialSignup }: { onClose?: 
           <GoogleSignInButton
             onCredential={(credential) => void continueWithGoogle(credential)}
             onUnavailable={() => void providerNotReady("google")}
-            locale={currentLanguage() === "en" ? "en" : "hi"}
+            locale={googleLocale()}
             width={320}
           >
               <svg viewBox="0 0 48 48" aria-hidden="true" className="h-4.5 w-4.5">
@@ -1057,7 +1060,7 @@ function AccountPreview({ draft }: { draft: Draft }) {
   ].filter((row) => row.label !== t("welcomeChat.fields.password") || draft.password);
 
   return (
-    <div className="w-full max-w-[85%] overflow-hidden rounded-2xl rounded-bl-md border border-primary/25 bg-surface shadow-elevation-2">
+    <div className="w-full max-w-[85%] overflow-hidden rounded-2xl rounded-es-md border border-primary/25 bg-surface shadow-elevation-2">
       <div className="flex items-center gap-2 border-b border-border bg-primary-container px-4 py-2.5">
         <img src="/logo.svg" alt="" className="h-5 w-5" />
         <p className="text-sm font-bold text-on-primary-container">{t("welcomeChat.previewTitle")}</p>
@@ -1066,7 +1069,7 @@ function AccountPreview({ draft }: { draft: Draft }) {
         {rows.map((row) => (
           <div key={row.label} className="flex items-baseline justify-between gap-3 py-2">
             <dt className="shrink-0 text-xs text-text-muted">{row.label}</dt>
-            <dd className="min-w-0 truncate text-right text-sm font-semibold text-text">{row.value}</dd>
+            <dd className="min-w-0 truncate text-end text-sm font-semibold text-text">{row.value}</dd>
           </div>
         ))}
       </dl>

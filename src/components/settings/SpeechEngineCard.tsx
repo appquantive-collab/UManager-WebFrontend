@@ -51,7 +51,7 @@ export function SpeechEngineCard() {
               disabled={!settings.data || save.isPending}
               onClick={() => engine !== current && save.mutate(engine)}
               className={clsx(
-                "flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60",
+                "flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-60",
                 selected ? "border-primary bg-primary-container" : "border-border hover:bg-surface-muted"
               )}
             >

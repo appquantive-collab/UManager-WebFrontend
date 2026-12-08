@@ -409,7 +409,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
 
   const choice = (selected: boolean) =>
     clsx(
-      "flex w-full items-start gap-3 rounded-2xl border px-4 py-3.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+      "flex w-full items-start gap-3 rounded-2xl border px-4 py-3.5 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
       selected ? "border-primary bg-primary-container" : "border-border hover:bg-surface-muted"
     );
   const chip = (selected: boolean) =>
@@ -465,7 +465,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                   autoFocus
                   placeholder={t("setup.work.placeholder")}
                   aria-label={t("setup.work.title")}
-                  className="w-full resize-none rounded-2xl border border-border bg-surface px-4 py-3 pr-14 text-base text-text outline-none placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full resize-none rounded-2xl border border-border bg-surface px-4 py-3 pe-14 text-base text-text outline-none placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
                 {voiceRecordingSupported ? (
                   <button
@@ -474,7 +474,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                     disabled={transcribing}
                     aria-label={recorder.recording ? t("setup.work.stopMic") : t("setup.work.mic")}
                     className={clsx(
-                      "absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                      "absolute bottom-3 end-3 flex h-10 w-10 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                       recorder.recording ? "bg-danger text-white" : "bg-primary text-on-primary"
                     )}
                   >
@@ -523,7 +523,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                 type="button"
                 onClick={() => setShowList((v) => !v)}
                 aria-expanded={showList}
-                className="mt-5 flex min-h-12 w-full items-center justify-between rounded-2xl border border-border px-4 text-left text-sm font-semibold text-text outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+                className="mt-5 flex min-h-12 w-full items-center justify-between rounded-2xl border border-border px-4 text-start text-sm font-semibold text-text outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
               >
                 <span>{category ? t("setup.work.picked", { category: categoryLabel(category) }) : t("setup.work.orPick")}</span>
                 <ChevronDown size={17} className={clsx("shrink-0 text-icon transition-transform", showList && "rotate-180")} aria-hidden="true" />
@@ -541,7 +541,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                             aria-pressed={category === item.value}
                             onClick={() => setCategory(category === item.value ? null : item.value)}
                             className={clsx(
-                              "flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+                              "flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-start text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
                               category === item.value ? "border-primary bg-primary-container text-text" : "border-border text-text hover:bg-surface-muted"
                             )}
                           >
@@ -635,7 +635,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                       aria-pressed={selected}
                       onClick={() => applyPattern(p)}
                       className={clsx(
-                        "flex min-h-12 items-center gap-2 rounded-xl border px-3.5 py-2 text-left text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+                        "flex min-h-12 items-center gap-2 rounded-xl border px-3.5 py-2 text-start text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
                         selected ? "border-primary bg-primary-container text-text" : "border-border text-text hover:bg-surface-muted"
                       )}
                     >
@@ -664,7 +664,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                       return (
                         <button key={u} type="button" aria-pressed={selected} className={clsx(chip(selected), "min-h-10 px-3.5")} onClick={() => toggleUnit(list, set, u)}>
                           {unitName(u)}
-                          {selected && list[0] === u && list.length > 1 ? <span className="ml-1 text-xs font-medium text-text-muted">· {t("setup.trade.main")}</span> : null}
+                          {selected && list[0] === u && list.length > 1 ? <span className="ms-1 text-xs font-medium text-text-muted">· {t("setup.trade.main")}</span> : null}
                         </button>
                       );
                     })}
@@ -865,7 +865,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                           {selected ? <Check size={12} strokeWidth={3} /> : null}
                         </span>
                       </span>
-                      <ul className="ml-9 space-y-1">
+                      <ul className="ms-9 space-y-1">
                         {option.points.map((p) => (
                           <li key={p} className="flex items-start gap-2 text-sm text-text">
                             <Check size={14} className="mt-0.5 shrink-0 text-success" aria-hidden="true" />
@@ -910,7 +910,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                       onClose();
                       s.go();
                     }}
-                    className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border px-4 text-left outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border px-4 text-start outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-xs font-bold text-text">{i + 1}</span>
                     <span className="min-w-0 flex-1">

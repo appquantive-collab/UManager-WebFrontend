@@ -22,7 +22,7 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(
             error ? "border-danger" : "border-transparent"
           )}
         >
-          <span className="flex shrink-0 items-center gap-1.5 border-r border-border/60 px-3 text-sm font-medium text-text-muted">
+          <span className="flex shrink-0 items-center gap-1.5 border-e border-border/60 px-3 text-sm font-medium text-text-muted">
             <span aria-hidden="true">🇮🇳</span>
             +91
           </span>

@@ -25,18 +25,23 @@ export interface PlanInfo {
   /** Tokens a day on the plan (same scale as the usage). */
   aiTokensPerDay: number | null;
   proFeatures: boolean;
+  /** Shown as "Most popular". */
+  popular?: boolean;
   prices: PlanPrice[];
 }
 
 export interface PriceList {
   trialDays: number;
+  /** Day of the free month from which autopay is needed. */
+  autopayRequiredAfterDays?: number;
   proFeatures: ProFeature[];
   plans: PlanInfo[];
 }
 
 /** Same numbers as backend modules/billing/plans.ts — shown until the server's list arrives. */
 export const FALLBACK_PRICES: PriceList = {
-  trialDays: 14,
+  trialDays: 30,
+  autopayRequiredAfterDays: 14,
   proFeatures: ["batch", "serial", "variants", "orderReading", "aiInsights", "import", "gstExport"],
   plans: [
     {
@@ -46,10 +51,11 @@ export const FALLBACK_PRICES: PriceList = {
       aiQuestionsPerDay: 95,
       aiTokensPerDay: 523000,
       proFeatures: false,
+      popular: true,
       prices: [
         { period: "monthly", months: 1, discountPercent: 0, price: 999, fullPrice: 999 },
         { period: "quarterly", months: 3, discountPercent: 20, price: 2398, fullPrice: 2997 },
-        { period: "annual", months: 12, discountPercent: 40, price: 7193, fullPrice: 11988 },
+        { period: "annual", months: 12, discountPercent: 33, price: 7999, fullPrice: 11988 },
       ],
     },
     {
@@ -74,7 +80,7 @@ export interface BillingPayment {
   period: BillingPeriod | null;
   days: number | null;
   amount: number;
-  method: "razorpay" | "manual";
+  method: "razorpay" | "payu" | "manual";
   note: string | null;
   paidAt: string | null;
   periodStart: string | null;
@@ -106,6 +112,8 @@ export interface BillingOverview extends PriceList {
   payments: BillingPayment[];
   /** Razorpay keys are set on the server. */
   onlinePayments: boolean;
+  /** PayU autopay keys are set: plans are bought by setting up autopay. */
+  autopayAvailable?: boolean;
 }
 
 export function getPriceList(): Promise<PriceList> {
@@ -144,6 +152,15 @@ export interface CheckoutOrder {
 
 export function startCheckout(input: { plan: PlanKey; period: BillingPeriod }): Promise<CheckoutOrder> {
   return apiFetch<CheckoutOrder>("/billing/checkout", { method: "POST", body: JSON.stringify(input) });
+}
+
+/** Opens PayU's checkout (via the returned link) to set up autopay for a plan. */
+export function startAutopay(input: { plan: PlanKey; period: BillingPeriod; client: "web" | "app" }): Promise<{ url: string }> {
+  return apiFetch<{ url: string }>("/billing/autopay", { method: "POST", body: JSON.stringify(input) });
+}
+
+export function cancelAutopay(): Promise<{ state: PlanState }> {
+  return apiFetch<{ state: PlanState }>("/billing/autopay/cancel", { method: "POST" });
 }
 
 export function verifyPayment(input: { orderId: string; paymentId: string; signature: string }): Promise<{ state: PlanState }> {

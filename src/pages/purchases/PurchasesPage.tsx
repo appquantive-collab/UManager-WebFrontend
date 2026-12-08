@@ -29,6 +29,7 @@ import { indianMobile } from "../../lib/phone";
 import { initialParam } from "../../lib/url-params";
 import { ListControls } from "../../components/page/ListControls";
 import { compareTransactions, type TransactionSort } from "../../lib/list-controls";
+import { intlLocale } from "../../lib/i18n";
 
 type Tab = "purchases" | "payments";
 type DateRange = "all" | "today" | "week" | "month" | "custom";
@@ -62,7 +63,7 @@ export function PurchasesPage() {
   const suppliersQuery = useQuery({ queryKey: ["suppliers"], queryFn: () => listSuppliers() });
   const purchases = useMemo(() => purchasesQuery.data ?? [], [purchasesQuery.data]);
 
-  const locale = i18n.resolvedLanguage === "hi" ? "hi-IN" : "en-IN";
+  const locale = intlLocale(i18n.resolvedLanguage);
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 
   const summary = useMemo(() => {
@@ -121,7 +122,7 @@ export function PurchasesPage() {
     <div className="space-y-5">
       <PageIntro text={t("purchases.page.intro")}>
         <Button onClick={() => setNewOpen(true)}>
-          <Plus size={16} className="mr-1.5" aria-hidden="true" />
+          <Plus size={16} className="me-1.5" aria-hidden="true" />
           {t("purchases.page.newPurchase")}
         </Button>
       </PageIntro>
@@ -222,7 +223,7 @@ export function PurchasesPage() {
       <SearchToolbar>
         <SearchInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("purchases.page.search")} className="w-full sm:w-72" />
         <ListControls range={range} onRange={setRange} custom={custom} onCustom={setCustom} sort={sort} onSort={value => setSort(value as TransactionSort)} />
-        <div className="lg:ml-auto">
+        <div className="lg:ms-auto">
           {tab === "purchases" ? (
             <FilterChips
               label={t("sales.hub.statusLabel")}
@@ -311,8 +312,8 @@ export function PurchasesPage() {
                     <td className="px-4 py-3">
                       <StatusPill tone={purchaseStatusTone[purchase.paymentStatus]}>{t(`purchases.status.${purchase.paymentStatus}`)}</StatusPill>
                     </td>
-                    <td className="px-4 py-3 text-right font-bold tabular-nums text-text">{formatCurrency(purchase.totalAmount)}</td>
-                    <td className={clsx("px-4 py-3 text-right font-bold tabular-nums", balance > 0 ? "text-danger" : "text-text-muted")}>
+                    <td className="px-4 py-3 text-end font-bold tabular-nums text-text">{formatCurrency(purchase.totalAmount)}</td>
+                    <td className={clsx("px-4 py-3 text-end font-bold tabular-nums", balance > 0 ? "text-danger" : "text-text-muted")}>
                       {balance > 0 ? formatCurrency(balance) : "—"}
                     </td>
                     <td className="px-4 py-3">
@@ -384,7 +385,7 @@ export function PurchasesPage() {
                 <td className="px-4 py-3">
                   <StatusPill tone="neutral">{t(`sales.hub.method.${payment.method}`)}</StatusPill>
                 </td>
-                <td className="px-4 py-3 text-right font-bold tabular-nums text-text">{formatCurrency(payment.amount)}</td>
+                <td className="px-4 py-3 text-end font-bold tabular-nums text-text">{formatCurrency(payment.amount)}</td>
               </tr>
             ))}
           </tbody>

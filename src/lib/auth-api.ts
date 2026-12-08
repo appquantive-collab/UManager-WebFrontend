@@ -197,6 +197,19 @@ export interface PlanState {
   aiBudgetKey: "basic" | "pro" | "trial" | null;
   /** No AI limit (set by the VoiceMunshi team). */
   aiUnlimited: boolean;
+  /** PayU autopay (null: never set up). Older servers leave these out. */
+  autopay?: {
+    status: "pending" | "active" | "failed" | "cancelled";
+    plan: PlanKey;
+    period: BillingPeriod;
+    amount: number;
+    nextChargeAt: string | null;
+    instrument: string | null;
+  } | null;
+  /** From this moment the free month needs autopay. */
+  autopayDueAt?: string | null;
+  /** Past that moment without autopay: nothing new can be saved. */
+  autopayRequired?: boolean;
 }
 
 export interface Profile {

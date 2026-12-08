@@ -39,7 +39,7 @@ html.vm-auth-page, html.vm-auth-page[data-text-size], html.vm-auth-page[data-den
 .vm-auth-field:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
 .vm-auth-field[aria-invalid="true"] { border-color: var(--color-danger); }
 .vm-auth-field > svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--color-icon); }
-.vm-auth-country { flex-shrink: 0; padding-right: 10px; border-right: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 12px; line-height: 18px; }
+.vm-auth-country { flex-shrink: 0; padding-inline-end: 10px; border-inline-end: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 12px; line-height: 18px; }
 .vm-auth-field input { min-width: 0; width: 100%; flex: 1; padding: 0; border: 0; outline: none !important; background: transparent; box-shadow: none; color: var(--color-text); font: 500 15px/22px "VM Auth Spline Sans Mono", monospace; letter-spacing: .2px; }
 .vm-auth-field input::placeholder { color: #8d7168; font-family: var(--font-sans); font-weight: 400; }
 .vm-auth-field input:disabled { opacity: .6; }

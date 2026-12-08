@@ -310,7 +310,7 @@ export function SearchPage() {
         }}
         className="flex min-h-12 items-center gap-3 rounded-xl border border-border bg-surface px-3.5 py-1 shadow-[0_1px_2px_rgba(16,24,40,0.025)] focus-within:border-primary/35 focus-within:ring-2 focus-within:ring-primary/5"
       >
-        {mode === "ai" ? <Sparkles size={20} className="ml-2 shrink-0 text-icon" aria-hidden="true" /> : <Search size={20} className="ml-2 shrink-0 text-icon" aria-hidden="true" />}
+        {mode === "ai" ? <Sparkles size={20} className="ms-2 shrink-0 text-icon" aria-hidden="true" /> : <Search size={20} className="ms-2 shrink-0 text-icon" aria-hidden="true" />}
         <input
           ref={inputRef}
           type="search"
@@ -459,7 +459,7 @@ export function SearchPage() {
                           <button
                             type="button"
                             onClick={() => open(result)}
-                            className="flex w-full items-center gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
+                            className="flex w-full items-center gap-3 px-4 py-3 text-start outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted"
                           >
                             <Icon size={18} strokeWidth={1.75} className="shrink-0 text-icon" aria-hidden="true" />
                             <span className="min-w-0 flex-1">
@@ -506,7 +506,7 @@ export function SearchPage() {
                     key={suggestion}
                     type="button"
                     onClick={() => askQuestion(suggestion)}
-                    className="rounded-full border border-border bg-background px-3 py-1.5 text-left text-sm text-text outline-none hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="rounded-full border border-border bg-background px-3 py-1.5 text-start text-sm text-text outline-none hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
                     {suggestion}
                   </button>
@@ -574,7 +574,7 @@ function ResultGroup({
         <button
           type="button"
           onClick={more}
-          className="w-full border-t border-border px-4 py-2.5 text-left text-sm font-semibold text-primary outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
+          className="w-full border-t border-border px-4 py-2.5 text-start text-sm font-semibold text-primary outline-none hover:bg-surface-muted focus-visible:bg-surface-muted"
         >
           {moreLabel}
         </button>
