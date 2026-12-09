@@ -8,7 +8,7 @@
  */
 
 export const LEGAL_UPDATED = "9 December 2026";
-export const LEGAL_CONTACT = "namaste@voicemunshi.in";
+export const LEGAL_CONTACT = "namastey@voicemunshi.com";
 
 export interface LegalSection {
   id: string;

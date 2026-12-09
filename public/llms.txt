@@ -19,7 +19,7 @@ Also known as: Voice Munshi, Munshi AI, AI Munshi, वॉइस मुंशी.
 - Devices: runs in the browser on Android phones, iPhones, tablets and computers; can be added to the home screen.
 - Try it: the home page demo answers ten free questions about a sample shop without sign-in. New accounts get a free business trial.
 - Plans: Dukaan Basic and Vyapar Pro, with monthly, quarterly and yearly billing. Check the current prices, trial and included features at https://voicemunshi.com/#pricing rather than relying on a cached price.
-- Contact: namaste@voicemunshi.in
+- Contact: namastey@voicemunshi.com
 
 ## Pages
 

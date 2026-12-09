@@ -13,7 +13,7 @@ export function LandingContact() {
     if (!/^[6-9]\d{9}$/.test(phone)) { setError("Enter a valid 10-digit Indian mobile number."); setEmailLink(""); return; }
     setError("");
     const body = `Namaste VoiceMunshi,\n\nI would like a demo for my business.\n\nBusiness: ${String(form.get("business")).trim()}\nMobile: +91 ${phone}\nPreferred language: ${form.get("language")}\n\nPlease contact me to arrange a walkthrough.`;
-    setEmailLink(`mailto:namaste@voicemunshi.in?subject=${encodeURIComponent("VoiceMunshi demo request")}&body=${encodeURIComponent(body)}`);
+    setEmailLink(`mailto:namastey@voicemunshi.com?subject=${encodeURIComponent("VoiceMunshi demo request")}&body=${encodeURIComponent(body)}`);
   };
   return (
     <section id="contact" className="vm-bz-section vm-bz-beige">
@@ -22,8 +22,8 @@ export function LandingContact() {
           <SignPlate><span lang="hi">नमस्ते</span> · Merchant desk</SignPlate>
           <h2 className="vm-bz-title">Baat kijiye, hum set up karenge.</h2>
           <dl>
-            <div><dt>Helpline &amp; WhatsApp</dt><dd><a href="tel:+919820041230">+91 98200 41230</a></dd></div>
-            <div><dt>Merchant desk</dt><dd><a href="mailto:namaste@voicemunshi.in">namaste@voicemunshi.in</a></dd></div>
+            <div><dt>Helpline &amp; WhatsApp</dt><dd><a href="tel:+918192999411">+91 81929 99411</a></dd></div>
+            <div><dt>Merchant desk</dt><dd><a href="mailto:namastey@voicemunshi.com">namastey@voicemunshi.com</a></dd></div>
           </dl>
         </div>
         <div className="vm-bz-form">

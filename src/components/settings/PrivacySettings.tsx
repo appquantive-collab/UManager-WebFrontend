@@ -105,7 +105,7 @@ export function PrivacySettings() {
                 {t("auth.register.terms")}
               </Link>
               {" · "}
-              <a href="mailto:namaste@voicemunshi.in" className="font-semibold text-primary hover:underline">
+              <a href="mailto:namastey@voicemunshi.com" className="font-semibold text-primary hover:underline">
                 {t("privacy.grievance")}
               </a>
             </p>
