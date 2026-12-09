@@ -7,7 +7,7 @@
  * the delete-account button, which services get data).
  */
 
-export const LEGAL_UPDATED = "6 December 2026";
+export const LEGAL_UPDATED = "9 December 2026";
 export const LEGAL_CONTACT = "namaste@voicemunshi.in";
 
 export interface LegalSection {
@@ -53,7 +53,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         "Account details: owner's name, business name, email, mobile number, business type, address, GSTIN and state, and the logins of staff you add.",
         "Business records you enter: products, stock, bills, orders, purchases, payments, khata, expenses, cash book, staff attendance and pay, catalogues, and chats with other shops on VoiceMunshi.",
         "What you say to Munshi AI: your typed or spoken requests and Munshi's replies. What you speak to Munshi is turned into text to answer you and is not kept as audio. (Voice notes, photos and files you send to other shops in chat are stored as files, so they can see them.)",
-        "Payment details for your VoiceMunshi plan are handled by our payment partners (PayU, and Razorpay for one-time payments). For autopay we keep only the mandate reference, the payment status and a masked label such as \"UPI\" or the last four card digits, never your full card number, UPI PIN or bank login.",
+        "Payment details for your VoiceMunshi plan are handled by our payment partner, Razorpay. For autopay we keep only the Razorpay subscription reference, the payment status and a masked label such as \"UPI\" or the last four card digits, never your full card number, UPI PIN or bank login.",
         "Basic technical data needed to keep the service safe and working: device and browser type, app version, sign-in times, and notification tokens for the alerts you allow.",
       ],
     },
@@ -88,7 +88,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         "Voice services (Groq, Sarvam AI, Microsoft): turn speech into text and Munshi's replies into speech.",
         "File storage (Cloudinary): product photos, logos, and the photos, documents and voice notes you send in chats.",
         "Notifications (Google Firebase) and email and SMS providers: deliver login codes and the alerts you turn on.",
-        "Payments (PayU, Razorpay): collect payments for your VoiceMunshi plan and run the card or UPI autopay you set up.",
+        "Payments (Razorpay): collect payments for your VoiceMunshi plan and run the card or UPI autopay you set up.",
         "Sign-in with Google or Apple, if you choose it: confirms your identity; we receive only your name and email.",
       ],
     },
@@ -215,9 +215,9 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       title: "7. Plans and payments",
       bullets: [
         "Some features need a paid plan. Prices, limits (such as Munshi AI usage) and what each plan includes are shown in the app before you pay.",
-        "New businesses get a free first month. To keep using it after day 14, the owner sets up card or UPI autopay through PayU; nothing is charged until the free month ends (registering autopay may take a token amount of ₹1). Until autopay is added, records stay available to view but new work can't be saved.",
-        "With autopay on, the chosen plan's price is charged at the start of each billing period. You get a reminder before every charge and can turn autopay off at any time in Settings → Plan; the plan then runs until the end of the period already paid for.",
-        "Payments are collected by PayU (and Razorpay for one-time payments). Taxes are added as the law requires.",
+        "New businesses get a free first month. To keep using it after day 14, the owner sets up card or UPI autopay through Razorpay; nothing is charged until the free month ends (Razorpay may take ₹5 to check the card or UPI and refunds it). Until autopay is added, records stay available to view but new work can't be saved.",
+        "With autopay on, the chosen plan's price is charged at the start of each billing period. Your bank or UPI app notifies you before each charge, and you can turn autopay off at any time in Settings → Plan; the plan then runs until the end of the period already paid for.",
+        "Payments are collected by Razorpay, as autopay or as one-time payments. Taxes are added as the law requires.",
         "If you stop paying, paid features stop; your records stay available to view and download, and you can delete them at any time.",
       ],
     },

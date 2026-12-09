@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, Lock, ShieldCheck, Trash2 } from "lucide-react";
+import { AlertTriangle, FileText, Lock, Scale, ShieldCheck, Trash2 } from "lucide-react";
+import { InfoCard, InfoPoints, SettingsColumns } from "./SettingsLayout";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { deleteAccount, getProfile } from "../../lib/auth-api";
@@ -10,7 +11,7 @@ import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
 import { showError, showSuccess } from "../../lib/toast";
 
-const card = "max-w-2xl space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card";
+const card = "max-w-2xl xl:max-w-none space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card";
 
 /** What we promise about the shop's data, the policies, and (owner only) deleting the account for good. */
 export function PrivacySettings() {
@@ -46,7 +47,10 @@ export function PrivacySettings() {
   };
 
   return (
-    <div className="space-y-4">
+    <>
+    <SettingsColumns
+      main={
+    <>
       <div className={card}>
         <div className="flex items-start gap-3">
           <ShieldCheck size={22} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
@@ -62,19 +66,6 @@ export function PrivacySettings() {
           <li>{t("privacy.points.marketing")}</li>
           <li>{t("privacy.points.delete")}</li>
         </ul>
-        <p className="text-sm">
-          <Link to="/privacy" target="_blank" className="font-semibold text-primary hover:underline">
-            {t("auth.register.privacyPolicy")}
-          </Link>
-          {" · "}
-          <Link to="/terms" target="_blank" className="font-semibold text-primary hover:underline">
-            {t("auth.register.terms")}
-          </Link>
-          {" · "}
-          <a href="mailto:namaste@voicemunshi.in" className="font-semibold text-primary hover:underline">
-            {t("privacy.grievance")}
-          </a>
-        </p>
       </div>
 
       {isOwner ? (
@@ -92,12 +83,36 @@ export function PrivacySettings() {
           </Button>
         </div>
       ) : (
-        <p className="flex max-w-2xl items-center gap-2 text-sm text-text-muted">
+        <p className="flex items-center gap-2 text-sm text-text-muted">
           <Lock size={15} aria-hidden="true" />
           {t("privacy.ownerOnly")}
         </p>
       )}
-
+    </>
+      }
+      side={
+        <>
+          <InfoCard icon={Scale} title={t("settingsSide.privacy.rightsTitle")}>
+            <InfoPoints items={[1, 2, 3, 4].map((n) => t(`settingsSide.privacy.right${n}`))} />
+          </InfoCard>
+          <InfoCard icon={FileText} title={t("settingsSide.privacy.linksTitle")}>
+            <p className="text-sm leading-loose">
+              <Link to="/privacy" target="_blank" className="font-semibold text-primary hover:underline">
+                {t("auth.register.privacyPolicy")}
+              </Link>
+              {" · "}
+              <Link to="/terms" target="_blank" className="font-semibold text-primary hover:underline">
+                {t("auth.register.terms")}
+              </Link>
+              {" · "}
+              <a href="mailto:namaste@voicemunshi.in" className="font-semibold text-primary hover:underline">
+                {t("privacy.grievance")}
+              </a>
+            </p>
+          </InfoCard>
+        </>
+      }
+    />
       <Dialog open={open} onClose={close} title={t("privacy.confirmTitle")}>
         <div className="space-y-4 text-sm text-text">
           <div className="flex gap-2.5 rounded-xl border border-danger/30 bg-danger/5 p-3">
@@ -133,6 +148,6 @@ export function PrivacySettings() {
           </div>
         </div>
       </Dialog>
-    </div>
+    </>
   );
 }

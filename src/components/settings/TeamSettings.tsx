@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { KeyRound, UserPlus } from "lucide-react";
+import { Info, KeyRound, ShieldCheck, UserPlus, Users } from "lucide-react";
+import { FactRows, InfoCard, InfoPoints, SettingsColumns } from "./SettingsLayout";
 import clsx from "clsx";
 import { Button } from "../ui/Button";
 import { Field, ModalShell, StatusPill, inputClass } from "../page/kit";
@@ -30,8 +31,15 @@ export function TeamSettings() {
     onError: (err) => showError(errorMessage(err, t)),
   });
 
+  const members = team.data ?? [];
+  const active = members.filter((m) => m.isActive);
+  const byRole = (["OWNER", "MANAGER", "SALESMAN", "WAREHOUSE_STAFF"] as const)
+    .map((r) => ({ role: r, count: active.filter((m) => m.role === r || (r === "OWNER" && m.role === "SUPER_ADMIN")).length }))
+    .filter((r) => r.count > 0);
   return (
-    <div className="max-w-3xl space-y-4">
+    <>
+    <SettingsColumns
+      main={
       <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -45,7 +53,7 @@ export function TeamSettings() {
 
         <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
           {team.isLoading ? <li className="px-4 py-3 text-sm text-text-muted">{t("common.loading")}</li> : null}
-          {(team.data ?? []).map((m) => {
+          {members.map((m) => {
             const isOwner = m.role === "OWNER" || m.role === "SUPER_ADMIN";
             const isMe = m._id === me?.userId;
             const locked = isOwner || isMe || (me?.role === "MANAGER" && m.role === "MANAGER");
@@ -104,21 +112,40 @@ export function TeamSettings() {
         </ul>
       </div>
 
-      <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card">
-        <h3 className="text-base font-bold text-text">{t("team.whoTitle")}</h3>
-        <dl className="mt-3 space-y-3 text-sm">
-          {(["MANAGER", "SALESMAN", "WAREHOUSE_STAFF"] as const).map((r) => (
-            <div key={r}>
-              <dt className="font-semibold text-text">{t(`team.role.${r}`)}</dt>
-              <dd className="text-text-muted">{t(`team.can.${r}`)}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      }
+      side={
+        <>
+          {members.length ? (
+            <InfoCard icon={Users} title={t("settingsSide.team.summaryTitle")}>
+              <FactRows
+                rows={[
+                  { label: t("settingsSide.team.active"), value: active.length, tone: "success" },
+                  ...(members.length > active.length ? [{ label: t("settingsSide.team.off"), value: members.length - active.length, tone: "muted" as const }] : []),
+                  ...byRole.map((r) => ({ label: t(`team.role.${r.role}`), value: r.count })),
+                ]}
+              />
+            </InfoCard>
+          ) : null}
+          <InfoCard icon={ShieldCheck} title={t("team.whoTitle")}>
+            <dl className="space-y-3 text-sm">
+              {(["MANAGER", "SALESMAN", "WAREHOUSE_STAFF"] as const).map((r) => (
+                <div key={r}>
+                  <dt className="font-semibold text-text">{t(`team.role.${r}`)}</dt>
+                  <dd className="text-text-muted">{t(`team.can.${r}`)}</dd>
+                </div>
+              ))}
+            </dl>
+          </InfoCard>
+          <InfoCard icon={Info} title={t("settingsSide.team.tipsTitle")}>
+            <InfoPoints items={[1, 2, 3].map((n) => t(`settingsSide.team.tip${n}`))} />
+          </InfoCard>
+        </>
+      }
+    />
 
       <AddMemberModal open={addOpen} onClose={() => setAddOpen(false)} canAddManager={me?.role !== "MANAGER"} />
       <ResetPasswordModal member={resetFor} onClose={() => setResetFor(null)} onSave={(password) => resetFor && update.mutate({ id: resetFor._id, password })} />
-    </div>
+    </>
   );
 }
 

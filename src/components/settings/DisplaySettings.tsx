@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { SettingsColumns } from "./SettingsLayout";
 import { Check, Glasses, IndianRupee, LayoutGrid, MonitorSmartphone, RotateCcw, Rows2, Rows4, Sparkles, type LucideIcon } from "lucide-react";
 import clsx from "clsx";
 import { matchingPreset, useDisplayStore, type Density, type DisplayPreset, type TextSize } from "../../lib/display-settings";
@@ -49,7 +50,9 @@ export function DisplaySettings() {
   const activePreset = matchingPreset({ textSize, density });
 
   return (
-    <div className="max-w-3xl space-y-5">
+    <SettingsColumns
+      main={
+    <div className="space-y-5">
       <section className="space-y-3 rounded-2xl border border-border bg-surface p-5 shadow-elevation-1">
         <div>
           <h3 className="text-base font-bold text-text">{t("display.presetsTitle")}</h3>
@@ -105,10 +108,27 @@ export function DisplaySettings() {
         </div>
       </section>
 
-      {/* Live preview built from the same styles as the app, so it shows exactly how screens will look. */}
+
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        {activePreset !== "standard" ? (
+          <button
+            type="button"
+            onClick={() => applyPreset("standard")}
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-primary outline-none hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-primary/40"
+          >
+            <RotateCcw size={15} aria-hidden="true" />
+            {t("display.reset")}
+          </button>
+        ) : null}
+      </div>
+    </div>
+      }
+      side={
+        <>
+          {/* Live preview built from the same styles as the app, so it shows exactly how screens will look. */}
       <section className="space-y-3 rounded-2xl border border-dashed border-primary/40 bg-background p-5" aria-label={t("display.previewTitle")}>
         <p className="text-xs font-bold uppercase tracking-wide text-text-muted">{t("display.previewTitle")}</p>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <div className="rounded-2xl border border-border bg-surface p-4 shadow-elevation-1">
             <div className="flex items-start justify-between gap-2">
               <span className="text-sm font-semibold text-text-muted">{t("dashboard.desk.todaysSales")}</span>
@@ -134,23 +154,12 @@ export function DisplaySettings() {
           </div>
         </div>
       </section>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-center gap-1.5 text-sm text-text-muted">
+          <p className="flex items-start gap-1.5 px-1 text-sm text-text-muted">
           <MonitorSmartphone size={16} className="text-icon" aria-hidden="true" />
           {t("display.deviceNote")}
         </p>
-        {activePreset !== "standard" ? (
-          <button
-            type="button"
-            onClick={() => applyPreset("standard")}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-primary outline-none hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-primary/40"
-          >
-            <RotateCcw size={15} aria-hidden="true" />
-            {t("display.reset")}
-          </button>
-        ) : null}
-      </div>
-    </div>
+        </>
+      }
+    />
   );
 }

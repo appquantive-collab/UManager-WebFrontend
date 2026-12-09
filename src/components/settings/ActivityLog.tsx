@@ -2,7 +2,8 @@ import { useState } from "react";
 import { LoadMoreSentinel } from "../ui/Paged";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Banknote, FileText, History, Package, Settings, Undo2, Users, Wallet, type LucideIcon } from "lucide-react";
+import { Banknote, BarChart3, ClipboardList, FileText, History, Package, Settings, Undo2, Users, Wallet, type LucideIcon } from "lucide-react";
+import { FactRows, InfoCard, InfoPoints, SettingsColumns } from "./SettingsLayout";
 import { FilterChips } from "../page/kit";
 import { listAudit, type AuditEntry } from "../../lib/team-api";
 import { intlLocale } from "../../lib/i18n";
@@ -38,8 +39,20 @@ export function ActivityLog() {
 
   const dayOf = (iso: string) => new Date(iso).toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
+  const dayStart = new Date();
+  dayStart.setHours(0, 0, 0, 0);
+  const weekStart = dayStart.getTime() - 6 * 86_400_000;
+  const today = entries.filter((e) => new Date(e.createdAt) >= dayStart).length;
+  const week = entries.filter((e) => new Date(e.createdAt).getTime() >= weekStart).length;
+  const people = Object.entries(
+    entries.filter((e) => new Date(e.createdAt).getTime() >= weekStart).reduce<Record<string, number>>((acc, e) => ({ ...acc, [e.userName]: (acc[e.userName] ?? 0) + 1 }), {})
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4);
   return (
-    <div className="max-w-3xl space-y-4">
+    <SettingsColumns
+      main={
+    <div className="space-y-4">
       <div>
         <h3 className="text-base font-bold text-text">{t("activity.title")}</h3>
         <p className="mt-0.5 text-sm text-text-muted">{t("activity.body")}</p>
@@ -90,5 +103,24 @@ export function ActivityLog() {
         />
       ) : null}
     </div>
+      }
+      side={
+        <>
+          <InfoCard icon={BarChart3} title={t("settingsSide.activity.summaryTitle")}>
+            <FactRows
+              rows={[
+                { label: t("settingsSide.activity.today"), value: today },
+                { label: t("settingsSide.activity.week"), value: week },
+                ...people.map(([name, count]) => ({ label: name, value: t("settingsSide.activity.entries", { count }) })),
+              ]}
+            />
+            <p className="mt-3 text-xs text-text-muted">{group === "all" ? t("settingsSide.activity.basis") : t("settingsSide.activity.basisFiltered", { group: t(`activity.group.${group}`) })}</p>
+          </InfoCard>
+          <InfoCard icon={ClipboardList} title={t("settingsSide.activity.whatTitle")}>
+            <InfoPoints items={[1, 2, 3, 4].map((n) => t(`settingsSide.activity.what${n}`))} />
+          </InfoCard>
+        </>
+      }
+    />
   );
 }

@@ -8,7 +8,7 @@ import { updateProfile } from "../../lib/auth-api";
 import { ApiError } from "../../lib/api";
 import { showError, showSuccess } from "../../lib/toast";
 import { useAuthStore, type PreferredLanguage } from "../../lib/auth-store";
-import { supportedLanguages } from "../../lib/i18n";
+import { supportedLanguages, pickerLanguages } from "../../lib/i18n";
 import { usePlan } from "../../lib/use-plan";
 
 // The account menu (Profile, Settings, Change language, Logout), shared by the
@@ -80,7 +80,7 @@ export function UserMenuPanel({ onClose, onLogout, className }: { onClose: () =>
         </button>
         {languagesOpen ? (
           <div className="pb-1">
-            {supportedLanguages.map((lang) => (
+            {pickerLanguages.map((lang) => (
               <button
                 key={lang.code}
                 type="button"

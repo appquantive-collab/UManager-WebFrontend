@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import clsx from "clsx";
 import { ArrowUp, Mic, PartyPopper, Square, Volume2, VolumeX, X } from "lucide-react";
-import i18n, { currentLanguage, googleLocale, supportedLanguages, type SupportedLanguageCode } from "../../lib/i18n";
+import i18n, { currentLanguage, googleLocale, supportedLanguages, pickerLanguages, type SupportedLanguageCode } from "../../lib/i18n";
 import {
   completeSocialSignup,
   googleSignIn,
@@ -626,7 +626,7 @@ export function MunshiWelcomeChat({ onClose, initialSocialSignup }: { onClose?: 
           },
         ]
       : step === "language"
-        ? supportedLanguages.map((lang) => ({
+        ? pickerLanguages.map((lang) => ({
             label: lang.label,
             primary: lang.code === currentLanguage(),
             keywords: LANGUAGE_KEYWORDS[lang.code],

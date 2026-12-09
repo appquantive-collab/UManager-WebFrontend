@@ -7,8 +7,11 @@ import { getProfile, updateProfile, type ProfilePatch } from "../../lib/auth-api
 import { useAuthStore } from "../../lib/auth-store";
 import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
+import { supportedLanguages } from "../../lib/i18n";
+import { KeyRound, ShieldCheck, UserRound } from "lucide-react";
+import { FactRows, InfoCard, InfoPoints, SettingsColumns } from "./SettingsLayout";
 
-const card = "max-w-2xl space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card";
+const card = "max-w-2xl xl:max-w-none space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** The signed-in person's own details: name, mobile, email. */
@@ -163,10 +166,36 @@ function PasswordCard() {
 }
 
 export function ProfileSettings() {
+  return <SettingsColumns main={<><MyDetailsCard /><PasswordCard /></>} side={<AccountSide />} />;
+}
+
+/** Right column: the account at a glance, what this role can do, and staying safe. */
+function AccountSide() {
+  const { t } = useTranslation();
+  const { data: profile } = useQuery({ queryKey: ["profile"], queryFn: getProfile });
+  if (!profile) return null;
+  const owner = profile.role === "OWNER" || profile.role === "SUPER_ADMIN";
+  const language = supportedLanguages.find((l) => l.code === profile.preferredLanguage)?.label ?? profile.preferredLanguage;
   return (
-    <div className="space-y-6">
-      <MyDetailsCard />
-      <PasswordCard />
-    </div>
+    <>
+      <InfoCard icon={UserRound} title={t("settingsSide.profile.title")}>
+        <FactRows
+          rows={[
+            { label: t("settingsSide.profile.role"), value: t(`team.role.${profile.role}`, { defaultValue: profile.role }) },
+            { label: t("settingsSide.profile.business"), value: profile.tenant?.businessName || "—" },
+            { label: t("settingsSide.profile.mobile"), value: profile.phone || t("settingsSide.notAdded"), tone: profile.phone ? undefined : "muted" },
+            { label: t("settingsSide.profile.email"), value: profile.email || t("settingsSide.notAdded"), tone: profile.email ? undefined : "muted" },
+            { label: t("settingsSide.profile.password"), value: profile.hasPassword === false ? t("settingsSide.profile.passwordNotSet") : t("settingsSide.profile.passwordSet"), tone: profile.hasPassword === false ? "muted" : "success" },
+            { label: t("settingsSide.profile.language"), value: language },
+          ]}
+        />
+      </InfoCard>
+      <InfoCard icon={KeyRound} title={t("settingsSide.profile.canTitle")}>
+        <p className="text-sm leading-relaxed text-text">{owner ? t("settingsSide.profile.ownerCan") : t(`team.can.${profile.role}`, { defaultValue: "" })}</p>
+      </InfoCard>
+      <InfoCard icon={ShieldCheck} title={t("settingsSide.profile.safeTitle")}>
+        <InfoPoints items={[1, 2, 3, 4].map((n) => t(`settingsSide.profile.safe${n}`))} />
+      </InfoCard>
+    </>
   );
 }

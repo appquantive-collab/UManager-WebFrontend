@@ -197,7 +197,7 @@ export interface PlanState {
   aiBudgetKey: "basic" | "pro" | "trial" | null;
   /** No AI limit (set by the VoiceMunshi team). */
   aiUnlimited: boolean;
-  /** PayU autopay (null: never set up). Older servers leave these out. */
+  /** Razorpay autopay (null: never set up). Older servers leave these out. */
   autopay?: {
     status: "pending" | "active" | "failed" | "cancelled";
     plan: PlanKey;

@@ -3532,6 +3532,9 @@
     "aiScale": "1 question ≈ {{perQuestion}} tokens · 1 minute of speaking ≈ {{perMinute}} tokens. Refills every night at 12.",
     "aiMonthTokens": "This month: {{used}} / {{total}} tokens.",
     "advanced": "For advanced business",
+    "payOpened": "Finish paying on Razorpay's page, then come back here.",
+    "payPending": "Payment received. Razorpay is still confirming it — your plan will update in a few minutes.",
+    "payCancelled": "Payment not completed. No money was taken.",
     "autopay": {
       "title": "Autopay",
       "setupTitle": "Add autopay to keep your free month",
@@ -3544,7 +3547,7 @@
       "switchButton": "Switch autopay to {{plan}}",
       "onTitle": "Autopay is on",
       "onBody": "{{plan}} · {{amount}} every {{cycle}}. Next payment on {{date}}.",
-      "pending": "Waiting for PayU to confirm your autopay…",
+      "pending": "Waiting for Razorpay to confirm your autopay…",
       "failed": "Your autopay payment didn't go through. Set it up again with another card or UPI.",
       "cancelled": "Autopay is off. Your plan won't renew on its own.",
       "turnOff": "Turn off autopay",
@@ -3552,15 +3555,46 @@
       "turnedOff": "Autopay turned off.",
       "done": "Autopay is on. Thank you!",
       "notDone": "Autopay wasn't set up. No money was taken — please try again.",
-      "opened": "Finish on PayU's page, then come back here.",
-      "note": "Secure autopay by PayU with card or UPI. You get a reminder before every payment, and can turn it off anytime.",
+      "opened": "Finish on Razorpay's page, then come back here.",
+      "note": "Secure autopay by Razorpay with card or UPI. You get a reminder before every payment, and can turn it off anytime.",
       "ownerOnly": "Only the owner can set up autopay.",
       "using": "Paying with {{instrument}}",
       "cycle": {
         "monthly": "month",
         "quarterly": "3 months",
         "annual": "year"
-      }
+      },
+      "confirming": "Razorpay is still confirming your autopay. It will show here in a few minutes."
+    },
+    "summary": {
+      "title": "Billing summary",
+      "plan": "Plan",
+      "trialEnds": "Free month ends",
+      "validTill": "Paid till",
+      "endedOn": "Ended on",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left",
+      "autopayOn": "On",
+      "autopayOnWith": "On · {{instrument}}",
+      "autopayOff": "Off",
+      "autopayFailed": "Failed",
+      "nextCharge": "Next charge",
+      "autopayBy": "Add autopay by",
+      "amountOn": "{{amount}} on {{date}}",
+      "lastPayment": "Last payment",
+      "noPayments": "None yet",
+      "paidSoFar": "Paid so far"
+    },
+    "how": {
+      "title": "How billing works",
+      "autopayCharge": "With autopay on, the plan's price is charged at the start of each period — nothing during the free month.",
+      "autopayNotice": "Your bank or UPI app tells you before every charge.",
+      "autopayOff": "Turn autopay off anytime; your plan runs till the end of the time already paid for.",
+      "prepaid": "You pay in advance for the period you choose; nothing renews on its own.",
+      "reminder": "We remind you before your plan ends, so you can renew in time.",
+      "switch": "Changing plans? Your unused paid time carries over to the new plan at its value — nothing is lost.",
+      "methods": "Payments are handled securely by Razorpay: UPI, cards and netbanking. We never see your card number or UPI PIN.",
+      "help": "Questions about a payment?"
     }
   },
   "planBanner": {
@@ -4645,5 +4679,101 @@
     "deleteForever": "Delete for ever",
     "deleted": "Your account and all its data have been deleted.",
     "deleteFailed": "Couldn't delete the account. Please try again."
+  },
+  "settingsSide": {
+    "notAdded": "Not added",
+    "profile": {
+      "title": "Your account",
+      "role": "Role",
+      "business": "Business",
+      "mobile": "Mobile",
+      "email": "Email",
+      "password": "Password",
+      "passwordSet": "Set",
+      "passwordNotSet": "Not set (OTP only)",
+      "language": "Language",
+      "canTitle": "What you can do",
+      "ownerCan": "Everything: bills, stock, khata, reports, the cash book, the team and the plan. Only you can delete the business.",
+      "safeTitle": "Keep your account safe",
+      "safe1": "Keep a password of at least 8 characters, and don't use it anywhere else.",
+      "safe2": "Never share the OTP. VoiceMunshi never asks for it on a call.",
+      "safe3": "Give each staff member their own login from Team, instead of sharing yours.",
+      "safe4": "Sign out on shared or shop computers when you finish."
+    },
+    "business": {
+      "previewTitle": "How customers see your business",
+      "whereTitle": "Where these details are used",
+      "where1": "At the top of every bill, estimate and PDF you share.",
+      "where2": "The state decides whether GST is split as CGST + SGST or charged as IGST.",
+      "where3": "In WhatsApp and SMS payment reminders sent to customers."
+    },
+    "gst": {
+      "decodedTitle": "Your GSTIN, decoded",
+      "state": "State",
+      "pan": "PAN",
+      "entity": "Registration no. under this PAN",
+      "check": "Check code",
+      "noGstin": "Enter your 15-character GSTIN to see what it says: the state, the PAN and the registration number.",
+      "exampleTitle": "Example: ₹1,000 sale at 18% GST",
+      "yourState": "your state",
+      "total": "Bill total",
+      "item": "Item",
+      "sameState": "Customer in {{state}}",
+      "otherState": "Customer in another state"
+    },
+    "bill": {
+      "tipsTitle": "Tips for better bills",
+      "tip1": "With a UPI ID, unpaid bills print a QR code, so customers can pay by scanning it.",
+      "tip2": "Bank details help customers who pay by NEFT or IMPS; check the IFSC once.",
+      "tip3": "Keep terms short: two or three lines about returns, due date or warranty."
+    },
+    "team": {
+      "summaryTitle": "Your team",
+      "active": "Can sign in",
+      "off": "Turned off",
+      "tipsTitle": "Good to know",
+      "tip1": "When someone leaves, turn off their login. Their bills and entries stay.",
+      "tip2": "Use the key button to set a new password for someone who forgot theirs.",
+      "tip3": "Every change made by the team shows up under Activity."
+    },
+    "activity": {
+      "summaryTitle": "At a glance",
+      "today": "Today",
+      "week": "Last 7 days",
+      "entries_one": "{{count}} entry",
+      "entries_other": "{{count}} entries",
+      "basis": "Counted from the entries loaded on the left.",
+      "basisFiltered": "Counted from the loaded {{group}} entries.",
+      "whatTitle": "What gets recorded",
+      "what1": "New, paid and cancelled bills, purchases and returns.",
+      "what2": "Price changes, stock adjustments and deleted items.",
+      "what3": "Cash counts, expenses, and team and settings changes.",
+      "what4": "Entries can't be edited or deleted. Only the owner and managers can see them."
+    },
+    "documents": {
+      "stepsTitle": "How it works",
+      "step1": "Draw your signature in the box.",
+      "step2": "Choose a PDF or photo of the document.",
+      "step3": "Tap where the signature should go, on one or more pages.",
+      "step4": "Create the signed PDF, then download or share it.",
+      "privateTitle": "Your file stays private"
+    },
+    "privacy": {
+      "rightsTitle": "Your rights (DPDP Act)",
+      "right1": "See the personal data we hold about you; most of it you can download in the app.",
+      "right2": "Correct your details any time here in Settings.",
+      "right3": "Delete any record, or the whole account with all its data.",
+      "right4": "Name a nominee, or complain to our Grievance Officer.",
+      "linksTitle": "Policies and contact"
+    },
+    "language": {
+      "changesTitle": "What changes",
+      "change1": "All app text, buttons and messages.",
+      "change2": "Munshi's replies and spoken answers.",
+      "change3": "It's saved to your account, so the phone app uses it too.",
+      "speakTitle": "Talking to Munshi",
+      "speak1": "Speak in Hindi, English or a mix of both; Munshi understands all of them.",
+      "speak2": "Each team member picks their own language."
+    }
   }
 }

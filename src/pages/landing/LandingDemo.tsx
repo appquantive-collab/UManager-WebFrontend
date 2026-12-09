@@ -3,19 +3,19 @@ import { Link } from "react-router-dom";
 import { LoaderCircle, Mic, RotateCcw, Send, Square, Volume2, VolumeX } from "lucide-react";
 import { DEMO_LIMIT, DEMO_STORAGE_KEY, DemoApiError, getDemoState, isRetryable, readSavedDemo, saveDemo, sendDemoMessage, transcribeDemoVoice, type DemoMessage, type SavedDemo } from "../../lib/landing-demo-api";
 import { useVoiceRecorder, useVoiceStore, voiceRecordingSupported } from "../../lib/speech";
-import { isSupportedLanguage, scriptLanguage, type SupportedLanguageCode } from "../../lib/i18n";
+import { isSupportedLanguage, pickerLanguages, scriptLanguage, type SupportedLanguageCode } from "../../lib/i18n";
 import "./landing-demo.css";
 
 const LANGUAGE_KEY = "vm-demo-language";
 const VOICE_KEY = "vm-demo-voice";
-const LANGUAGES: { code: SupportedLanguageCode; label: string }[] = [
+const LANGUAGES = ([
   { code: "hi-Latn", label: "Hinglish" },
   { code: "hi", label: "हिंदी" },
   { code: "en", label: "English" },
   { code: "pa", label: "ਪੰਜਾਬੀ" },
   { code: "gu", label: "ગુજરાતી" },
   { code: "ar", label: "العربية" },
-];
+] satisfies { code: SupportedLanguageCode; label: string }[]).filter((option) => pickerLanguages.some((ready) => ready.code === option.code));
 
 /** What the demo says and suggests, in the visitor's chosen language (Hinglish first, like the app). */
 const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: string[]; placeholder: string; thinking: string; left: (n: number) => string; listening: string; hearing: string; tapToHear: string }> = {
@@ -217,7 +217,7 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
     if (useVoiceStore.getState().speakingId?.startsWith("demo:")) useVoiceStore.getState().stop();
     if (requestRef.current?.question !== question) requestRef.current = { question, requestId: crypto.randomUUID() };
     const requestId = requestRef.current.requestId;
-    const lang: SupportedLanguageCode = scriptLanguage(question) ?? language;
+    const lang: SupportedLanguageCode = language;
     try {
       let result: Awaited<ReturnType<typeof sendDemoMessage>> | null = null;
       // The same request ID makes retries safe: the server answers it once and never counts it twice.

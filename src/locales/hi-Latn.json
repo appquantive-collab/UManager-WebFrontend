@@ -1646,28 +1646,28 @@
     },
     "aiChatPanel": {
       "promptSuggestions": {
-        "todaysSales": "Aaj kitni sale hui?",
-        "pendingPayment": "Kiska payment pending hai?",
-        "lowStock": "Kitne products low stock mein hain?"
+        "todaysSales": "Aaj kitni bikri hui?",
+        "pendingPayment": "Kiska paisa aana baaki hai?",
+        "lowStock": "Kitne samaan ka stock kam hai?"
       },
       "markAttendance": "{{staffName}} ko {{date}} par {{status}} mark karein",
       "staffFallback": "staff",
-      "newOrderFor": "{{customerName}} ke liye new order: {{itemsText}}",
+      "newOrderFor": "{{customerName}} ke liye naya order: {{itemsText}}",
       "customerFallback": "customer",
       "couldNotConfirmAction": "Yeh action confirm nahi ho paaya.",
-      "couldNotDismissAction": "Yeh action dismiss nahi ho paaya.",
-      "dismiss": "Dismiss karein",
+      "couldNotDismissAction": "Yeh kaam hataya nahi ja saka.",
+      "dismiss": "Hatayein",
       "confirm": "Confirm karein",
-      "confirmed": "Confirmed",
-      "dismissed": "Dismissed",
-      "loadingConversation": "Conversation load ho rahi hai…",
+      "confirmed": "Pakka ho gaya",
+      "dismissed": "Hata diya",
+      "loadingConversation": "Baatcheet load ho rahi hai…",
       "askAboutBusiness": "Apne business ke baare mein mujhse poochein",
-      "askAboutBusinessDescription": "Sales, dues, stock levels — ya mujhse attendance mark karne ya order banane ke liye kahein.",
+      "askAboutBusinessDescription": "Bikri, udhaar, stock — ya mujhse haaziri darj karne ya order banane ke liye kahein.",
       "thinking": "Soch raha hoon…",
-      "inputPlaceholder": "Apne business ke baare mein poochein, jaise Aaj kitni sale hui?",
-      "send": "Send karein",
-      "disclaimer": "AI ke draft kiye gaye actions ko aapke business data par asar dalne se pehle hamesha aapki review aur confirmation chahiye hoti hai.",
-      "couldNotReachAssistant": "AI assistant tak nahi pahunch paaye. Dobara try karein."
+      "inputPlaceholder": "Apne business ke baare mein poochein, jaise aaj kitni bikri hui?",
+      "send": "Bhejein",
+      "disclaimer": "Munshi ke sujhaye kaam se business ke aankde badalne se pehle aap unhe dekhkar pakka karte hain.",
+      "couldNotReachAssistant": "Munshi se sampark nahi ho paaya. Dobara koshish karein."
     },
     "chat": {
       "online": "Online · aapka business jaanta hai",
@@ -1701,8 +1701,8 @@
       "usageUnlimited": "Unlimited",
       "usageExhausted": "Khatam · raat 12 baje phir milenge",
       "usageAria": "Munshi AI aaj: {{total}} mein se {{left}} tokens bache. Plan kholein.",
-      "returnGreeting": "Namaste {{name}} ji 🙏 Main aapki kis kaam mein help karun? Batayein.",
-      "returnGreetingNoName": "Namaste ji 🙏 Main aapki kis kaam mein help karun? Batayein."
+      "returnGreeting": "Namaste {{name}} ji 🙏 Main aapki kis kaam mein madad karun? Batayein.",
+      "returnGreetingNoName": "Namaste ji 🙏 Main aapki kis kaam mein madad karun? Batayein."
     },
     "workflow": {
       "heading": "Kaam ki list",
@@ -3532,6 +3532,9 @@
     "aiScale": "1 sawaal ≈ {{perQuestion}} tokens · 1 minute bolna ≈ {{perMinute}} tokens. Roz raat 12 baje phir se poore.",
     "aiMonthTokens": "Is mahine: {{used}} / {{total}} tokens.",
     "advanced": "Advanced business ke liye",
+    "payOpened": "Razorpay ke page par payment poora karein, phir yahan laut aayein.",
+    "payPending": "Payment mil gaya. Razorpay abhi confirm kar raha hai — kuch minute mein plan update ho jayega.",
+    "payCancelled": "Payment poora nahi hua. Koi paisa nahi kata.",
     "autopay": {
       "title": "Autopay",
       "setupTitle": "Free mahina chalu rakhne ke liye autopay jodiye",
@@ -3544,7 +3547,7 @@
       "switchButton": "Autopay ko {{plan}} par badliye",
       "onTitle": "Autopay chalu hai",
       "onBody": "{{plan}} · har {{cycle}} {{amount}}. Agla payment {{date}} ko.",
-      "pending": "PayU se autopay ki pushti ka intezaar…",
+      "pending": "Razorpay se autopay ki pushti ka intezaar…",
       "failed": "Autopay payment nahi hua. Doosre card ya UPI se phir jodiye.",
       "cancelled": "Autopay band hai. Plan apne aap renew nahi hoga.",
       "turnOff": "Autopay band karein",
@@ -3552,15 +3555,46 @@
       "turnedOff": "Autopay band ho gaya.",
       "done": "Autopay chalu ho gaya. Shukriya!",
       "notDone": "Autopay nahi juda. Koi paisa nahi kata — phir koshish kijiye.",
-      "opened": "PayU ke page par poora kijiye, phir yahan lautiye.",
-      "note": "PayU dwara surakshit card ya UPI autopay. Har payment se pehle reminder milega, aur kabhi bhi band kar sakte hain.",
+      "opened": "Razorpay ke page par poora kijiye, phir yahan lautiye.",
+      "note": "Razorpay dwara surakshit card ya UPI autopay. Har payment se pehle reminder milega, aur kabhi bhi band kar sakte hain.",
       "ownerOnly": "Autopay sirf owner jod sakte hain.",
       "using": "{{instrument}} se payment",
       "cycle": {
         "monthly": "mahine",
         "quarterly": "3 mahine",
         "annual": "saal"
-      }
+      },
+      "confirming": "Razorpay abhi aapka autopay confirm kar raha hai. Kuch minute mein yahan dikhega."
+    },
+    "summary": {
+      "title": "Billing ka hisaab",
+      "plan": "Plan",
+      "trialEnds": "Free mahina khatam",
+      "validTill": "Kab tak bhara",
+      "endedOn": "Khatam hua",
+      "daysLeft_one": "{{count}} din baaki",
+      "daysLeft_other": "{{count}} din baaki",
+      "autopayOn": "Chalu",
+      "autopayOnWith": "Chalu · {{instrument}}",
+      "autopayOff": "Band",
+      "autopayFailed": "Fail hua",
+      "nextCharge": "Agla payment",
+      "autopayBy": "Autopay kab tak lagayein",
+      "amountOn": "{{amount}} · {{date}}",
+      "lastPayment": "Pichhla payment",
+      "noPayments": "Abhi koi nahi",
+      "paidSoFar": "Ab tak bhara"
+    },
+    "how": {
+      "title": "Billing kaise chalti hai",
+      "autopayCharge": "Autopay chalu ho to har period ki shuruaat mein plan ka paisa katta hai — free mahine mein kuch nahi.",
+      "autopayNotice": "Har payment se pehle aapka bank ya UPI app aapko batata hai.",
+      "autopayOff": "Autopay kabhi bhi band karein; plan bhare hue samay tak chalta rahega.",
+      "prepaid": "Jo period chunein uska paisa pehle bharein; plan apne aap renew nahi hota.",
+      "reminder": "Plan khatam hone se pehle hum yaad dilate hain, taaki samay par renew kar sakein.",
+      "switch": "Plan badal rahe hain? Bacha hua bhara samay uski keemat ke hisaab se naye plan mein jud jaata hai — kuch bekaar nahi.",
+      "methods": "Payment Razorpay se surakshit hota hai: UPI, card aur netbanking. Hum aapka card number ya UPI PIN kabhi nahi dekhte.",
+      "help": "Payment ke baare mein sawaal?"
     }
   },
   "planBanner": {
@@ -4519,5 +4553,101 @@
     "deleteForever": "Hamesha ke liye delete karein",
     "deleted": "Aapka account aur saara data delete ho gaya.",
     "deleteFailed": "Account delete nahi ho paaya. Phir koshish kijiye."
+  },
+  "settingsSide": {
+    "notAdded": "Nahin joda",
+    "profile": {
+      "title": "Aapka khata",
+      "role": "Role",
+      "business": "Vyapar",
+      "mobile": "Mobile",
+      "email": "Email",
+      "password": "Password",
+      "passwordSet": "Bana hua hai",
+      "passwordNotSet": "Nahin bana (sirf OTP)",
+      "language": "Bhasha",
+      "canTitle": "Aap kya kar sakte hain",
+      "ownerCan": "Sab kuch: bill, stock, khata, report, rokad bahi, team aur plan. Vyapar sirf aap mita sakte hain.",
+      "safeTitle": "Khata surakshit rakhein",
+      "safe1": "Kam se kam 8 akshar ka password rakhein, aur use kahin aur istemal na karein.",
+      "safe2": "OTP kisi ko na batayein. VoiceMunshi call par kabhi OTP nahin maangta.",
+      "safe3": "Apna login baantne ki jagah, Team mein har karmchari ka alag login banayein.",
+      "safe4": "Dukaan ya saajha computer par kaam khatam hone par sign out karein."
+    },
+    "business": {
+      "previewTitle": "Grahakon ko aapka vyapar aisa dikhta hai",
+      "whereTitle": "Ye jaankari kahan istemal hoti hai",
+      "where1": "Har bill, estimate aur bheji gayi PDF ke upar.",
+      "where2": "Rajya se tay hota hai ki GST, CGST + SGST mein bantega ya IGST lagega.",
+      "where3": "Grahakon ko bheje jaane wale WhatsApp aur SMS payment reminder mein."
+    },
+    "gst": {
+      "decodedTitle": "Aapka GSTIN kya batata hai",
+      "state": "Rajya",
+      "pan": "PAN",
+      "entity": "Is PAN par registration number",
+      "check": "Check code",
+      "noGstin": "Apna 15 akshar ka GSTIN daalein, to yahan rajya, PAN aur registration number dikhega.",
+      "exampleTitle": "Udaharan: ₹1,000 ki bikri, 18% GST",
+      "yourState": "aapka rajya",
+      "total": "Bill ka kul",
+      "item": "Saamaan",
+      "sameState": "Grahak {{state}} mein",
+      "otherState": "Grahak doosre rajya mein"
+    },
+    "bill": {
+      "tipsTitle": "Achhe bill ke liye sujhav",
+      "tip1": "UPI ID daalne par baaki bill par QR code chhapta hai, grahak scan karke paise de sakte hain.",
+      "tip2": "Bank jaankari NEFT ya IMPS se paise dene walon ke kaam aati hai; IFSC ek baar jaanch lein.",
+      "tip3": "Sharten chhoti rakhein: wapsi, aakhri tareekh ya warranty par do-teen line."
+    },
+    "team": {
+      "summaryTitle": "Aapki team",
+      "active": "Sign in kar sakte hain",
+      "off": "Band kiye gaye",
+      "tipsTitle": "Dhyan rakhein",
+      "tip1": "Koi kaam chhode to uska login band karein. Uske bill aur entry bani rehti hain.",
+      "tip2": "Koi password bhool jaaye to chaabi wale button se naya password banayein.",
+      "tip3": "Team ka har badlav Gatividhi mein dikhta hai."
+    },
+    "activity": {
+      "summaryTitle": "Ek nazar mein",
+      "today": "Aaj",
+      "week": "Pichhle 7 din",
+      "entries_one": "{{count}} entry",
+      "entries_other": "{{count}} entry",
+      "basis": "Baayin taraf load hui entry se gina gaya.",
+      "basisFiltered": "Load hui {{group}} entry se gina gaya.",
+      "whatTitle": "Kya-kya darj hota hai",
+      "what1": "Naye, bhare aur radd bill, khareed aur wapsi.",
+      "what2": "Daam badalna, stock badalna aur saamaan mitana.",
+      "what3": "Cash ginti, kharch, aur team va setting ke badlav.",
+      "what4": "Entry na badli ja sakti hai, na mitayi ja sakti hai. Inhein sirf maalik aur manager dekh sakte hain."
+    },
+    "documents": {
+      "stepsTitle": "Kaise karein",
+      "step1": "Box mein apna signature banayein.",
+      "step2": "Document ki PDF ya photo chunein.",
+      "step3": "Jahan signature chahiye wahan tap karein, ek ya zyada page par.",
+      "step4": "Sign ki hui PDF banayein, phir download ya share karein.",
+      "privateTitle": "Aapki file niji rehti hai"
+    },
+    "privacy": {
+      "rightsTitle": "Aapke adhikaar (DPDP kanoon)",
+      "right1": "Hamare paas aapki kaun si niji jaankari hai, yeh dekhein; zyadatar app mein download ho jaati hai.",
+      "right2": "Apni jaankari kabhi bhi yahin Settings mein sudharein.",
+      "right3": "Koi bhi record, ya poora khata saare data ke saath mitayein.",
+      "right4": "Nominee banayein, ya hamare shikayat adhikari se shikayat karein.",
+      "linksTitle": "Neetiyan aur sampark"
+    },
+    "language": {
+      "changesTitle": "Kya badlega",
+      "change1": "App ke saare shabd, button aur sandesh.",
+      "change2": "Munshi ke jawab aur bole gaye jawab.",
+      "change3": "Yeh aapke khate mein save hota hai, isliye phone app bhi yahi bhasha lega.",
+      "speakTitle": "Munshi se baat karna",
+      "speak1": "Hindi, English ya dono milakar bolein; Munshi sab samajhta hai.",
+      "speak2": "Team ka har sadasya apni bhasha khud chunta hai."
+    }
   }
 }

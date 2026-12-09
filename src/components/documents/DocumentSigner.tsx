@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/Button";
+import { ListOrdered, Lock } from "lucide-react";
+import { InfoCard, InfoPoints, SettingsColumns } from "../settings/SettingsLayout";
 import { SignaturePad } from "./SignaturePad";
 import { apiUpload } from "../../lib/api";
 import { withVoiceMunshiLink } from "../../lib/marketing";
@@ -89,7 +91,7 @@ export function DocumentSigner() {
       setSigned({ url: URL.createObjectURL(result), file: result });
     } catch { setError(t("signing.failed")); } finally { setBusy(false); }
   };
-  return <section className="max-w-3xl space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+  return <SettingsColumns main={<section className="space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
     <div><h3 className="text-lg font-bold">{t("signing.documents")}</h3><p className="mt-1 text-sm text-text-muted">{t("signing.formats")}</p></div>
     <label className="block text-sm font-semibold">{t("signing.choose")}<input type="file" accept="application/pdf,image/png,image/jpeg" disabled={busy} className="mt-2 block w-full rounded-xl border border-border p-3 text-sm" onChange={event => void choose(event.target.files?.[0])} /></label>
     <SignaturePad onChange={value => { setSignature(value); setSigned(null); }} />
@@ -119,6 +121,17 @@ export function DocumentSigner() {
     <div className="flex flex-wrap gap-3"><Button disabled={!file || !signature || !placements.length || !previewReady || busy} isLoading={busy} onClick={() => void exportPdf()}>{t("signing.createPdf")}</Button>
       {signed ? <><a href={signed.url} download={signed.file.name} className="inline-flex min-h-11 items-center rounded-xl border border-primary px-4 text-sm font-bold text-primary">{t("signing.download")}</a>{navigator.canShare?.({ files: [signed.file] }) ? <Button variant="secondary" onClick={() => void navigator.share({ files: [signed.file], title: signed.file.name, text: withVoiceMunshiLink(signed.file.name) }).catch(error => { if (error.name !== "AbortError") showError(t("signing.failed")); })}>{t("signing.share")}</Button> : null}</> : null}
     </div>
-    <p className="text-xs text-text-muted">{t("signing.privacy")}</p>
-  </section>;
+  </section>} side={<>
+    <InfoCard icon={ListOrdered} title={t("settingsSide.documents.stepsTitle")}>
+      <ol className="space-y-2.5">
+        {[1, 2, 3, 4].map(n => <li key={n} className="flex items-start gap-2.5 text-sm leading-relaxed text-text">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-container text-xs font-bold text-primary">{n}</span>
+          <span className="min-w-0">{t(`settingsSide.documents.step${n}`)}</span>
+        </li>)}
+      </ol>
+    </InfoCard>
+    <InfoCard icon={Lock} title={t("settingsSide.documents.privateTitle")}>
+      <InfoPoints items={[t("signing.privacy"), t("signing.fileLimit")]} />
+    </InfoCard>
+  </>} />;
 }

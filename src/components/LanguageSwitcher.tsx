@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import { Check, ChevronDown, Languages } from "lucide-react";
-import { supportedLanguages } from "../lib/i18n";
+import { supportedLanguages, pickerLanguages } from "../lib/i18n";
 
 // Pre-login language picker: changes the UI language on this device only.
 // Signed-in users change (and persist) their language from Settings instead.
@@ -49,7 +49,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           aria-label={t("language.label")}
           className="absolute end-0 top-full z-10 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-elevation-3"
         >
-          {supportedLanguages.map((lang) => {
+          {pickerLanguages.map((lang) => {
             const selected = lang.code === current.code;
             return (
               <li key={lang.code}>

@@ -80,7 +80,8 @@ export interface BillingPayment {
   period: BillingPeriod | null;
   days: number | null;
   amount: number;
-  method: "razorpay" | "payu" | "manual";
+  /** autopay: a charge of the Razorpay subscription. */
+  method: "razorpay" | "autopay" | "manual";
   note: string | null;
   paidAt: string | null;
   periodStart: string | null;
@@ -112,7 +113,7 @@ export interface BillingOverview extends PriceList {
   payments: BillingPayment[];
   /** Razorpay keys are set on the server. */
   onlinePayments: boolean;
-  /** PayU autopay keys are set: plans are bought by setting up autopay. */
+  /** Razorpay subscriptions are on: plans are bought by setting up autopay. */
   autopayAvailable?: boolean;
 }
 
@@ -154,13 +155,21 @@ export function startCheckout(input: { plan: PlanKey; period: BillingPeriod }): 
   return apiFetch<CheckoutOrder>("/billing/checkout", { method: "POST", body: JSON.stringify(input) });
 }
 
-/** Opens PayU's checkout (via the returned link) to set up autopay for a plan. */
+/** Link to Razorpay Checkout (our page) that sets up autopay for a plan; it sends the owner back when done. */
 export function startAutopay(input: { plan: PlanKey; period: BillingPeriod; client: "web" | "app" }): Promise<{ url: string }> {
   return apiFetch<{ url: string }>("/billing/autopay", { method: "POST", body: JSON.stringify(input) });
 }
 
 export function cancelAutopay(): Promise<{ state: PlanState }> {
   return apiFetch<{ state: PlanState }>("/billing/autopay/cancel", { method: "POST" });
+}
+
+/**
+ * For the phone app: a short-lived link that opens Razorpay Checkout for a plan
+ * in the browser, which sends the owner back to the app when it's done.
+ */
+export function startCheckoutLink(input: { plan: PlanKey; period: BillingPeriod }): Promise<{ url: string }> {
+  return apiFetch<{ url: string }>("/billing/checkout/link", { method: "POST", body: JSON.stringify(input) });
 }
 
 export function verifyPayment(input: { orderId: string; paymentId: string; signature: string }): Promise<{ state: PlanState }> {

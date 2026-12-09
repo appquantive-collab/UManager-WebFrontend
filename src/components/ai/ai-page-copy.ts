@@ -9,9 +9,9 @@ const copy = {
   },
   "hi-Latn": {
     knows: "Aapka business jaanta hai", greeting: "Namaste", welcome: "Business ke baare mein kuch bhi poochhein", description: "Bikri, stock, udhaar, munafa ya GST — likhein ya mic dabakar bolein.", loading: "Jud rahe hain…", unavailable: "Abhi uplabdh nahi", online: "Online",
-    suggestions: "Poochh Kar Dekhein", suggestionsDescription: "Aapke business ke liye sujhav", more: "More", less: "Kam", answer: "Munshi AI jawab", subtitle: "Aapka business assistant", placeholder: "Kuch poochhein…", retry: "Phir koshish karein", historyError: "Purani baatein load nahi hui. Dobara koshish karein.",
+    suggestions: "Poochh kar dekhein", suggestionsDescription: "Aapke business ke liye sujhav", more: "Aur dekhein", less: "Kam", answer: "Munshi AI ka jawab", subtitle: "Aapke business ka sahayak", placeholder: "Kuch poochhein…", retry: "Phir koshish karein", historyError: "Purani baatein load nahi hui. Dobara koshish karein.",
     prompts: ["Aaj kitni bikri hui?", "Sabse zyada udhaar kis par hai?", "Kaun sa maal mangwana chahiye?", "Is mahine kitna munafa hua?", "Baaki udhaar dikhao", "Aaj ke kharche dikhao"],
-    followUps: ["Pichhle mahine se compare", "Kam stock dikhao", "Naya supplier jodo"],
+    followUps: ["Pichhle mahine se tulna karo", "Kam stock dikhao", "Naya supplier jodo"],
   },
   hi: {
     knows: "आपका कारोबार जानता है", greeting: "नमस्ते", welcome: "कारोबार के बारे में कुछ भी पूछें", description: "बिक्री, स्टॉक, उधार, मुनाफ़ा या GST — लिखें या माइक दबाकर बोलें।", loading: "जुड़ रहे हैं…", unavailable: "अभी उपलब्ध नहीं", online: "ऑनलाइन",

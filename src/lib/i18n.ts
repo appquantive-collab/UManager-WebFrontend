@@ -20,6 +20,18 @@ export const supportedLanguages = [
 
 export type SupportedLanguageCode = (typeof supportedLanguages)[number]["code"];
 
+/**
+ * Languages people can pick. Punjabi, Gujarati and Arabic are wired in but stay
+ * hidden until their translations are in; add them here to switch them on.
+ */
+const READY: ReadonlySet<string> = new Set(["en", "hi-Latn", "hi"]);
+export const pickerLanguages = supportedLanguages.filter((l) => READY.has(l.code));
+
+/** A language the site may run in: a hidden (untranslated) one, or anything unknown, is English. */
+export function usableLanguage(code: unknown): SupportedLanguageCode {
+  return typeof code === "string" && READY.has(code) && isSupportedLanguage(code) ? code : "en";
+}
+
 const LANGUAGE_CODES = supportedLanguages.map((lang) => lang.code) as SupportedLanguageCode[];
 
 export function isSupportedLanguage(value: unknown): value is SupportedLanguageCode {
@@ -29,7 +41,7 @@ export function isSupportedLanguage(value: unknown): value is SupportedLanguageC
 let savedLanguage: string | undefined;
 try {
   const value = readBrandStorage(localStorage, "voicemunshi.language");
-  if (isSupportedLanguage(value)) savedLanguage = value;
+  if (isSupportedLanguage(value) && READY.has(value)) savedLanguage = value;
 } catch { /* Browser storage may be unavailable. */ }
 
 export function currentLanguage(): SupportedLanguageCode {
@@ -88,6 +100,12 @@ export function scriptLanguage(text: string): "hi" | "pa" | "gu" | "ar" | null {
 // Keeps <html lang dir> in step so the browser picks the right script shaping,
 // voices and reading direction (Arabic is laid out right to left).
 i18n.on("languageChanged", (lng) => {
+  // Saved choice, browser language or account profile asking for a hidden
+  // language (e.g. Arabic before its translation is in): run in English.
+  if (usableLanguage(lng) !== lng) {
+    void i18n.changeLanguage(usableLanguage(lng));
+    return;
+  }
   if (typeof document === "undefined") return;
   document.documentElement.lang = lng;
   document.documentElement.dir = isRtl(lng) ? "rtl" : "ltr";
@@ -107,7 +125,8 @@ void i18n
     },
     lng: savedLanguage,
     fallbackLng: "en",
-    supportedLngs: LANGUAGE_CODES,
+    // Only languages people can pick: the browser's language list never picks a hidden one.
+    supportedLngs: pickerLanguages.map((l) => l.code),
     nonExplicitSupportedLngs: false,
     interpolation: { escapeValue: false },
     detection: {

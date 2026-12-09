@@ -1,5 +1,6 @@
 import { apiFetch } from "./api";
 import { currentLanguage, type SupportedLanguageCode } from "./i18n";
+export { replyMatchesLanguage } from "./ai-chat-language";
 
 export type ActionStatus = "pending" | "confirmed" | "dismissed";
 export type ActionType = "mark_attendance" | "create_order";
@@ -118,12 +119,12 @@ export interface AiChatMessage {
   quickReplies?: string[];
   /** Questions to ask next about this answer (suggestion chips). */
   followUps?: string[];
+  /**
+   * On a confirmed / skipped step only: Munshi's follow-up message, e.g. the
+   * purchase that waited for its new item to be added.
+   */
+  next?: AiChatMessage;
   createdAt: string;
-}
-
-/** Older suggestions may be Hinglish; English must never inherit them after a language switch. */
-export function replyMatchesLanguage(message: AiChatMessage | undefined, language: string): boolean {
-  return Boolean(message && (message.language ? message.language === language : language !== "en"));
 }
 
 /** Do a step; `payload` carries the user's edits, `force` goes ahead after a stock/credit warning. */

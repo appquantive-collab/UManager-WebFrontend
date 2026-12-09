@@ -1,7 +1,8 @@
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check } from "lucide-react";
+import { Check, Languages, MessageCircle } from "lucide-react";
+import { InfoCard, InfoPoints, SettingsColumns } from "../../components/settings/SettingsLayout";
 import clsx from "clsx";
 import { Tabs } from "../../components/ui/Tabs";
 import { updateProfile } from "../../lib/auth-api";
@@ -9,7 +10,7 @@ import { ApiError } from "../../lib/api";
 import { showError, showSuccess } from "../../lib/toast";
 import { useAuthStore } from "../../lib/auth-store";
 import type { PreferredLanguage } from "../../lib/auth-store";
-import { supportedLanguages } from "../../lib/i18n";
+import { pickerLanguages } from "../../lib/i18n";
 import { DisplaySettings } from "../../components/settings/DisplaySettings";
 import { BillSettings, BusinessDetailsSettings, GstSettings } from "../../components/settings/BusinessDetailsSettings";
 import { TeamSettings } from "../../components/settings/TeamSettings";
@@ -39,13 +40,15 @@ function LanguageSettings() {
   });
 
   return (
-    <div className="max-w-2xl space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card">
+    <SettingsColumns
+      main={
+    <div className="space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card">
       <div>
         <h3 className="text-sm font-semibold text-text">{t("language.label")}</h3>
         <p className="mt-1 text-xs text-text-muted">{t("settingsPage.languageDescription")}</p>
       </div>
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        {supportedLanguages.map((lang) => (
+        {pickerLanguages.map((lang) => (
           <button
             key={lang.code}
             type="button"
@@ -65,6 +68,18 @@ function LanguageSettings() {
         ))}
       </div>
     </div>
+      }
+      side={
+        <>
+          <InfoCard icon={Languages} title={t("settingsSide.language.changesTitle")}>
+            <InfoPoints items={[1, 2, 3].map((n) => t(`settingsSide.language.change${n}`))} />
+          </InfoCard>
+          <InfoCard icon={MessageCircle} title={t("settingsSide.language.speakTitle")}>
+            <InfoPoints items={[1, 2].map((n) => t(`settingsSide.language.speak${n}`))} />
+          </InfoCard>
+        </>
+      }
+    />
   );
 }
 
@@ -104,10 +119,7 @@ export function SettingsPage() {
       <Tabs tabs={tabs} active={tab} onChange={setTab} />
 
       {tab === "business" && (
-        <div className="space-y-6">
-          <BusinessDetailsSettings />
-          <AppSetupCard />
-        </div>
+        <BusinessDetailsSettings extra={<AppSetupCard />} />
       )}
       {tab === "profile" && <ProfileSettings />}
       {tab === "language" && <LanguageSettings />}
