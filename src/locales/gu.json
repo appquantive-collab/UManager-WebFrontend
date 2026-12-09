@@ -1794,7 +1794,8 @@
         "reason": "Reason",
         "direction": "In / out",
         "supplies": "Buy from them",
-        "message": "Message"
+        "message": "Message",
+        "instant": "સીધું બિલ (સ્ટોકમાં નહીં ઉમેરાય)"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -4600,7 +4601,8 @@
       "chat": "Chat messages",
       "payments": "Payments and overdue invoices",
       "inventory": "Low stock and inventory",
-      "payroll": "Salary payments"
+      "payroll": "Salary payments",
+      "munshi": "મુનશીની સવારે 10 અને રાત્રે 10 વાગ્યાની યાદ"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",

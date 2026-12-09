@@ -1794,7 +1794,8 @@
         "reason": "Kyun",
         "direction": "Jodna / nikaalna",
         "supplies": "Kya maal lete hain",
-        "message": "Message"
+        "message": "Message",
+        "instant": "Seedha bill (stock mein nahi judega)"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Itna stock nahi hai. Phir bhi bill banayein?",
@@ -4476,7 +4477,8 @@
       "chat": "Chat messages",
       "payments": "Payments aur overdue bills",
       "inventory": "Kam stock aur inventory",
-      "payroll": "Salary payments"
+      "payroll": "Salary payments",
+      "munshi": "Munshi ki subah 10 aur raat 10 baje ki yaad"
     },
     "sendReminder": "Email / app par hisaab yaad dilayein",
     "reminderPreview": "Reminder check karein",

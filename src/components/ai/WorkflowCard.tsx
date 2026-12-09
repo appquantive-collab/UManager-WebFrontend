@@ -124,7 +124,7 @@ function StepPreview({ payload }: { payload: Record<string, unknown> }) {
   return <div className="vm-ai-step-preview">
     {Object.entries(payload).filter(([key, value]) => !/Id$/.test(key) && key !== "wholeBill" && value !== "" && value !== null && (typeof value === "string" || typeof value === "number" || typeof value === "boolean")).map(([key, value]) => <div key={key}>
       <span>{t(`ai.workflow.fields.${FIELD_LABELS[key] ?? key}`, { defaultValue: key.replace(/([A-Z])/g, " $1") })}</span>
-      <strong>{String(value)}</strong>
+      <strong>{typeof value === "boolean" ? t(value ? "common.yes" : "common.no") : String(value)}</strong>
     </div>)}
     {(payload.items as StepLine[] | undefined)?.map((item, index) => <div className="vm-ai-preview-line" key={index}><strong>{item.productName}</strong><span>{item.quantity} {item.unit}{item.price != null ? ` × ${formatCurrency(item.price)}` : ""}</span></div>)}
   </div>;

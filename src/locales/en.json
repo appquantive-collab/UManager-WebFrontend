@@ -1794,7 +1794,8 @@
         "reason": "Reason",
         "direction": "In / out",
         "supplies": "Buy from them",
-        "message": "Message"
+        "message": "Message",
+        "instant": "Instant bill (not added to stock)"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -4600,7 +4601,8 @@
       "chat": "Chat messages",
       "payments": "Payments and overdue invoices",
       "inventory": "Low stock and inventory",
-      "payroll": "Salary payments"
+      "payroll": "Salary payments",
+      "munshi": "Munshi's 10 am and 10 pm reminders"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",
