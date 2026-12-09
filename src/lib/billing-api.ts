@@ -7,6 +7,9 @@ export type ProFeature = "batch" | "serial" | "variants" | "orderReading" | "aiI
 export interface PlanPrice {
   basePrice?: number;
   referralDiscountPercent?: number;
+  subtotal?: number;
+  gstRate?: number;
+  gstAmount?: number;
   period: BillingPeriod;
   months: number;
   discountPercent: number;
@@ -32,6 +35,7 @@ export interface PlanInfo {
 
 export interface PriceList {
   trialDays: number;
+  gstRate?: number;
   /** Day of the free month from which autopay is needed. */
   autopayRequiredAfterDays?: number;
   proFeatures: ProFeature[];
@@ -40,35 +44,35 @@ export interface PriceList {
 
 /** Same numbers as backend modules/billing/plans.ts — shown until the server's list arrives. */
 export const FALLBACK_PRICES: PriceList = {
-  trialDays: 30,
+  trialDays: 14,
   autopayRequiredAfterDays: 14,
   proFeatures: ["batch", "serial", "variants", "orderReading", "aiInsights", "import", "gstExport"],
   plans: [
     {
       key: "basic",
       monthlyPrice: 999,
-      aiTokensPerMonth: 2000,
-      aiQuestionsPerDay: 95,
-      aiTokensPerDay: 523000,
+      aiTokensPerMonth: 0,
+      aiQuestionsPerDay: null,
+      aiTokensPerDay: null,
       proFeatures: false,
       popular: true,
       prices: [
         { period: "monthly", months: 1, discountPercent: 0, price: 999, fullPrice: 999 },
-        { period: "quarterly", months: 3, discountPercent: 20, price: 2398, fullPrice: 2997 },
-        { period: "annual", months: 12, discountPercent: 33, price: 7999, fullPrice: 11988 },
+        { period: "semiannual", months: 6, discountPercent: 15, price: 5095, fullPrice: 5994 },
+        { period: "annual", months: 12, discountPercent: 25, price: 8991, fullPrice: 11988 },
       ],
     },
     {
       key: "pro",
       monthlyPrice: 2999,
-      aiTokensPerMonth: 20000,
-      aiQuestionsPerDay: 490,
-      aiTokensPerDay: 2588000,
+      aiTokensPerMonth: 0,
+      aiQuestionsPerDay: null,
+      aiTokensPerDay: null,
       proFeatures: true,
       prices: [
         { period: "monthly", months: 1, discountPercent: 0, price: 2999, fullPrice: 2999 },
-        { period: "quarterly", months: 3, discountPercent: 20, price: 7198, fullPrice: 8997 },
-        { period: "annual", months: 12, discountPercent: 40, price: 21593, fullPrice: 35988 },
+        { period: "semiannual", months: 6, discountPercent: 15, price: 15295, fullPrice: 17994 },
+        { period: "annual", months: 12, discountPercent: 25, price: 26991, fullPrice: 35988 },
       ],
     },
   ],
@@ -97,6 +101,8 @@ export interface BillingOverview extends PriceList {
     monthPct: number;
     unlimited: boolean;
     exhausted: boolean;
+    budgetScope?: "trial" | "month";
+    budgetEndsAt?: string;
     resetsAt: string;
     /** One token scale for all AI (chat, speaking, voice): 1 token = one input token of Munshi's main model. */
     todayTokens: number;

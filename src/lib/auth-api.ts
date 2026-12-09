@@ -182,7 +182,7 @@ export interface AiDashboardLayout {
 }
 
 export type PlanKey = "basic" | "pro";
-export type BillingPeriod = "monthly" | "quarterly" | "annual";
+export type BillingPeriod = "monthly" | "quarterly" | "semiannual" | "annual";
 
 /** The business's plan right now (see backend modules/billing). */
 export interface PlanState {

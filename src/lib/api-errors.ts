@@ -17,6 +17,8 @@ const CODE_KEYS: Record<string, string> = {
   PRO_REQUIRED: "proRequired",
   AUTOPAY_REQUIRED: "autopayRequired",
   AI_LIMIT: "aiLimit",
+  AI_PERIOD_LIMIT: "aiPeriodLimit",
+  AUTOPAY_ACTIVE: "autopayActive",
   AI_BUSY: "aiBusy",
   ACCOUNT_SUSPENDED: "accountSuspended",
   ACCOUNT_DISABLED: "accountDisabled",

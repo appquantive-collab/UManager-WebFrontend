@@ -41,8 +41,8 @@ export function AiBudgetsCard() {
   const view = query.data;
   if (!view || !draft) return null;
   const unit = view.unitCostInr;
-  const perDay = (monthly: number) => {
-    const day = monthly / 30;
+  const perDay = (monthly: number,key:keyof AiBudgets) => {
+    const day = monthly / (key==="trial"?(view.trialDays??14):30);
     return {
       day,
       chat: Math.floor(day / unit.chatMessage),
@@ -59,14 +59,14 @@ export function AiBudgetsCard() {
         <div>
           <h3 className="text-base font-bold text-text">Plan AI budgets</h3>
           <p className="text-sm text-text-muted">
-            Rupees of AI per business per month. Given out per day (÷ 30), refilled at midnight; unused doesn&apos;t carry over. Businesses only see percentages.
+            Paid plans have a monthly AI cost ceiling. The trial amount covers the whole trial. Daily pacing and the total limit both apply; manual billing stays available when AI is used up.
           </p>
         </div>
       </div>
 
       <div className="mt-4 space-y-3">
         {PLANS.map((p) => {
-          const est = perDay(draft[p.key]);
+          const est = perDay(draft[p.key],p.key);
           return (
             <div key={p.key} className="rounded-xl border border-border p-3">
               <div className="flex flex-wrap items-center gap-3">
@@ -85,7 +85,7 @@ export function AiBudgetsCard() {
                     onChange={(e) => setDraft({ ...draft, [p.key]: e.target.value === "" ? 0 : Number(e.target.value) })}
                     className={`${inputClass} h-10 w-28 tabular-nums`}
                   />
-                  <span className="text-xs text-text-muted">/ month</span>
+                  <span className="text-xs text-text-muted">{p.key==="trial"?"/ trial":"/ month"}</span>
                 </div>
               </div>
               <p className="mt-2 text-xs text-text-muted">
@@ -107,7 +107,7 @@ export function AiBudgetsCard() {
           Save budgets
         </Button>
         <Button variant="secondary" onClick={() => setDraft(view.defaults)}>
-          Reset to ₹200 / ₹990 / ₹84.15
+          Reset to ₹250 / ₹1,100 / ₹75
         </Button>
       </div>
     </section>

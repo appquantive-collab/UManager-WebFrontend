@@ -2779,7 +2779,9 @@
     "accountDisabled": "Your login has been stopped. Please contact your business owner or VoiceMunshi.",
     "wrongPassword": "Current password is wrong.",
     "needEmailOrPhone": "Keep a mobile number or an email, so you can log in.",
-    "autopayRequired": "Add autopay in Settings → Plan to keep using your free month. Nothing is charged until the trial ends."
+    "autopayRequired": "ਸੈਟਿੰਗਾਂ → ਪਲਾਨ ਵਿੱਚ ਮਹੀਨਾਵਾਰ ਆਟੋਪੇ ਜਾਂ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਚੁਣੋ।",
+    "aiPeriodLimit": "ਇਸ ਮਿਆਦ ਦਾ ਏਆਈ ਕੋਟਾ ਮੁੱਕ ਗਿਆ ਹੈ। ਤੁਸੀਂ ਆਪ ਬਿੱਲ ਬਣਾਉਣਾ ਜਾਰੀ ਰੱਖ ਸਕਦੇ ਹੋ।",
+    "autopayActive": "ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਵਾਲਾ ਪਲਾਨ ਖਰੀਦਣ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਆਟੋਪੇ ਬੰਦ ਕਰੋ।"
   },
   "businessSettings": {
     "saved": "Saved. New bills will show these details.",
@@ -3464,7 +3466,8 @@
     "period": {
       "monthly": "Monthly",
       "quarterly": "Quarterly",
-      "annual": "Annual"
+      "annual": "Annual",
+      "semiannual": "6 ਮਹੀਨੇ"
     },
     "perMonth": "per month",
     "perMonthEquiv": "{{amount}}/month for {{months}} months · you save {{save}}",
@@ -3530,16 +3533,16 @@
       "other": "Other"
     },
     "aiScale": "1 question ≈ {{perQuestion}} tokens · 1 minute of speaking ≈ {{perMinute}} tokens. Refills every night at 12.",
-    "aiMonthTokens": "This month: {{used}} / {{total}} tokens.",
+    "aiMonthTokens": "ਪਲਾਨ ਕੋਟਾ: {{used}} / {{total}} ਟੋਕਨ।",
     "advanced": "For advanced business",
     "payOpened": "Finish paying on Razorpay's page, then come back here.",
     "payPending": "Payment received. Razorpay is still confirming it — your plan will update in a few minutes.",
     "payCancelled": "Payment not completed. No money was taken.",
     "autopay": {
       "title": "Autopay",
-      "setupTitle": "Add autopay to keep your free month",
-      "setupBody": "Your first month is free. Add card or UPI autopay by {{due}}. Nothing is charged until {{start}}; then {{amount}} every {{cycle}}. Turn it off anytime before that.",
-      "requiredTitle": "Add autopay to continue",
+      "setupTitle": "ਮੁਫ਼ਤ ਮਿਆਦ ਤੋਂ ਬਾਅਦ ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ ਚੁਣੋ",
+      "setupBody": "{{start}} ਤੱਕ ਮੁਫ਼ਤ ਵਰਤੋਂ ਕਰੋ। ਫਿਰ ਹਰ {{cycle}} ਲਈ {{amount}} ਆਟੋਪੇ ਹੋਵੇਗਾ, ਜਾਂ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਚੁਣੋ।",
+      "requiredTitle": "ਮੁਫ਼ਤ ਮਿਆਦ ਤੋਂ ਬਾਅਦ ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ ਚੁਣੋ",
       "renewTitle": "Never miss a renewal",
       "renewBody": "Turn on autopay and {{amount}} is paid every {{cycle}} from {{start}}, so your plan never stops.",
       "expiredBody": "Pay {{amount}} now and autopay renews it every {{cycle}}.",
@@ -3562,14 +3565,15 @@
       "cycle": {
         "monthly": "month",
         "quarterly": "3 months",
-        "annual": "year"
+        "annual": "year",
+        "semiannual": "6 ਮਹੀਨੇ"
       },
       "confirming": "Razorpay is still confirming your autopay. It will show here in a few minutes."
     },
     "summary": {
       "title": "Billing summary",
       "plan": "Plan",
-      "trialEnds": "Free month ends",
+      "trialEnds": "ਮੁਫ਼ਤ ਮਿਆਦ ਮੁੱਕਦੀ ਹੈ",
       "validTill": "Paid till",
       "endedOn": "Ended on",
       "daysLeft_one": "{{count}} day left",
@@ -3579,7 +3583,7 @@
       "autopayOff": "Off",
       "autopayFailed": "Failed",
       "nextCharge": "Next charge",
-      "autopayBy": "Add autopay by",
+      "autopayBy": "ਮੁਫ਼ਤ ਮਿਆਦ ਮੁੱਕਦੀ ਹੈ",
       "amountOn": "{{amount}} on {{date}}",
       "lastPayment": "Last payment",
       "noPayments": "None yet",
@@ -3587,7 +3591,7 @@
     },
     "how": {
       "title": "How billing works",
-      "autopayCharge": "With autopay on, the plan's price is charged at the start of each period — nothing during the free month.",
+      "autopayCharge": "ਮਹੀਨਾਵਾਰ ਆਟੋਪੇ ਮੁਫ਼ਤ ਜਾਂ ਮੌਜੂਦਾ ਭੁਗਤਾਨ ਮਿਆਦ ਤੋਂ ਬਾਅਦ ਸ਼ੁਰੂ ਹੋਵੇਗਾ। ਪ੍ਰੀਪੇਡ ਪਲਾਨ ਆਪਣੇ ਆਪ ਨਵਿਆਏ ਨਹੀਂ ਜਾਣਗੇ।",
       "autopayNotice": "Your bank or UPI app tells you before every charge.",
       "autopayOff": "Turn autopay off anytime; your plan runs till the end of the time already paid for.",
       "prepaid": "You pay in advance for the period you choose; nothing renews on its own.",
@@ -3595,7 +3599,18 @@
       "switch": "Changing plans? Your unused paid time carries over to the new plan at its value — nothing is lost.",
       "methods": "Payments are handled securely by Razorpay: UPI, cards and netbanking. We never see your card number or UPI PIN.",
       "help": "Questions about a payment?"
-    }
+    },
+    "paymentChoice": {
+      "title": "ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ",
+      "once": "ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ",
+      "autopay": "ਆਟੋਪੇ",
+      "autoNote": "ਹਰ ਮਹੀਨੇ ਆਪਣੇ ਆਪ ਭੁਗਤਾਨ ਹੋਵੇਗਾ। ਪਹਿਲੀ ਕਟੌਤੀ ਮੁਫ਼ਤ ਜਾਂ ਮੌਜੂਦਾ ਭੁਗਤਾਨ ਮਿਆਦ ਤੋਂ ਬਾਅਦ ਹੋਵੇਗੀ।",
+      "onceNote": "ਇੱਕ ਮਹੀਨੇ ਲਈ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਕਰੋ। ਮਿਆਦ ਮੁੱਕਣ ਉੱਤੇ ਨਵਿਆਓ।",
+      "prepaidNote": "6 ਮਹੀਨੇ ਅਤੇ ਸਾਲਾਨਾ ਪਲਾਨ ਦਾ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਹੁੰਦਾ ਹੈ। ਆਪਣੇ ਆਪ ਨਵਿਆਏ ਨਹੀਂ ਜਾਣਗੇ।",
+      "stopExisting": "ਦੋ ਵਾਰ ਪੈਸੇ ਕੱਟਣ ਤੋਂ ਬਚਣ ਲਈ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਆਟੋਪੇ ਬੰਦ ਕਰੋ।",
+      "taxIncluded": "{{rate}}% ਜੀਐੱਸਟੀ ਸ਼ਾਮਲ ਹੈ।"
+    },
+    "aiPeriodUsedUp": "ਇਸ ਮਿਆਦ ਦਾ ਏਆਈ ਕੋਟਾ ਮੁੱਕ ਗਿਆ ਹੈ। ਤੁਸੀਂ ਆਪ ਬਿੱਲ ਬਣਾਉਣਾ ਜਾਰੀ ਰੱਖ ਸਕਦੇ ਹੋ।"
   },
   "planBanner": {
     "expired": "Your plan has ended. You can still see your records, but new bills and changes can't be saved.",
@@ -3605,10 +3620,10 @@
     "planEnding_one": "Your plan ends in {{count}} day. Renew to keep going.",
     "planEnding_other": "Your plan ends in {{count}} days. Renew to keep going.",
     "choose": "Choose plan",
-    "autopayDue_one": "Add autopay within {{count}} day to keep your free month. Nothing is charged until {{date}}.",
-    "autopayDue_other": "Add autopay within {{count}} days to keep your free month. Nothing is charged until {{date}}.",
-    "autopayRequired": "Add autopay to keep using your free month. Until then new bills and changes can't be saved — nothing is charged until {{date}}.",
-    "autopayRequiredStaff": "The owner needs to add autopay to keep the free month going. Until then nothing new can be saved.",
+    "autopayDue_one": "{{count}} ਦਿਨਾਂ ਵਿੱਚ ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ ਚੁਣੋ। ਮੁਫ਼ਤ ਮਿਆਦ {{date}} ਨੂੰ ਮੁੱਕੇਗੀ।",
+    "autopayDue_other": "{{count}} ਦਿਨਾਂ ਵਿੱਚ ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ ਚੁਣੋ। ਮੁਫ਼ਤ ਮਿਆਦ {{date}} ਨੂੰ ਮੁੱਕੇਗੀ।",
+    "autopayRequired": "{{date}} ਨੂੰ ਮੁਫ਼ਤ ਮਿਆਦ ਮੁੱਕਣ ਤੋਂ ਬਾਅਦ ਜਾਰੀ ਰੱਖਣ ਲਈ ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ ਚੁਣੋ।",
+    "autopayRequiredStaff": "ਜਾਰੀ ਰੱਖਣ ਲਈ ਮਾਲਕ ਨੂੰ ਭੁਗਤਾਨ ਦਾ ਤਰੀਕਾ ਚੁਣਨ ਲਈ ਕਹੋ।",
     "autopayFailed": "Your autopay payment didn't go through. Update your card or UPI to keep your plan.",
     "setupAutopay": "Set up autopay"
   },
@@ -3914,7 +3929,13 @@
       "save": "Save prices",
       "defaults": "Reset to list prices",
       "saved": "Prices saved",
-      "note": "New AI calls use these prices; calls already recorded keep the price they had."
+      "note": "New AI calls use these prices; calls already recorded keep the price they had.",
+      "syncRates": "ਦਰਾਂ ਸਿੰਕ ਕਰੋ",
+      "syncDone": "ਏਆਈ ਦੀਆਂ ਜਨਤਕ ਦਰਾਂ ਸਿੰਕ ਹੋ ਗਈਆਂ",
+      "syncFailed": "ਦਰਾਂ ਸਿੰਕ ਨਹੀਂ ਹੋਈਆਂ। ਪਿਛਲੀਆਂ ਦਰਾਂ ਵਰਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।",
+      "weeklySync": "ਅਧਿਕਾਰਤ ਜਨਤਕ ਦਰਾਂ ਹਰ ਹਫ਼ਤੇ ਆਪਣੇ ਆਪ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ। ਪੁਰਾਣੇ ਖ਼ਰਚੇ ਨਹੀਂ ਬਦਲਦੇ।",
+      "lastSync": "ਪਿਛਲਾ ਸਫਲ ਸਿੰਕ: {{date}}",
+      "nextSync": "ਅਗਲੀ ਤੈਅ ਜਾਂਚ: {{date}}"
     }
   },
   "profileSettings": {
@@ -4332,10 +4353,10 @@
   },
   "referrals": {
     "title": "Refer & earn",
-    "description": "Invite a business friend. When they sign up with your code and buy a paid plan, earn 5% off your next plan purchase.",
+    "description": "ਕਾਰੋਬਾਰੀ ਦੋਸਤ ਨੂੰ ਸੱਦੋ। ਉਸ ਦੇ ਪਲਾਨ ਖਰੀਦਣ ਉੱਤੇ ਮਹੀਨਾਵਾਰ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਵਿੱਚ 5% ਛੋਟ ਲਵੋ।",
     "discount": "{{percent}}% off your next purchase",
     "progress": "{{paid}} paid businesses · {{joined}} joined · {{pending}} awaiting a paid plan",
-    "terms": "Each friend counts once. Up to 10 rewards (50%) per purchase; unused rewards carry forward. Rewards are used only after payment succeeds. Applied after billing-period savings. Free trials and fully refunded purchases do not qualify.",
+    "terms": "ਹਰ ਭੁਗਤਾਨ ਕਰਨ ਵਾਲੇ ਦੋਸਤ ਉੱਤੇ ਮਹੀਨਾਵਾਰ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਵਿੱਚ 5% ਛੋਟ, ਵੱਧ ਤੋਂ ਵੱਧ 20%। 6 ਮਹੀਨੇ ਅਤੇ ਸਾਲਾਨਾ ਛੋਟ ਨਾਲ ਰੈਫ਼ਰਲ ਨਹੀਂ ਜੁੜਦਾ। ਬਚੇ ਇਨਾਮ ਅੱਗੇ ਵਰਤ ਸਕਦੇ ਹੋ। ਮੁਫ਼ਤ ਅਤੇ ਪੂਰੇ ਰਿਫੰਡ ਵਾਲੇ ਖਰੀਦ ਨਹੀਂ ਗਿਣੇ ਜਾਂਦੇ।",
     "codeOptional": "Referral code (optional)",
     "copy": "Copy invite link",
     "copied": "Invite link copied",
@@ -4347,7 +4368,7 @@
     "applied": "Referral code: {{code}}",
     "codeInvalid": "Enter a valid referral code or leave it blank.",
     "encourageTitle": "Invite a business friend. Get {{percent}}% off your next purchase!",
-    "encourageDescription": "Share your invite link. When your friend signs up and buys a paid plan, you earn {{percent}}% off your next plan purchase.",
+    "encourageDescription": "ਕਾਰੋਬਾਰੀ ਦੋਸਤ ਨੂੰ ਸੱਦੋ। ਉਸ ਦੇ ਪਲਾਨ ਖਰੀਦਣ ਉੱਤੇ ਮਹੀਨਾਵਾਰ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਵਿੱਚ {{percent}}% ਛੋਟ ਲਵੋ।",
     "encourageReward": "{{percent}}% per paid referral · Up to {{max}}% off",
     "howItWorks": "How rewards work"
   },

@@ -2779,7 +2779,9 @@
     "accountDisabled": "Aapka login rok diya gaya hai. Apne business ke maalik ya VoiceMunshi se sampark karein.",
     "wrongPassword": "Abhi wala password galat hai.",
     "needEmailOrPhone": "Mobile number ya email mein se ek rakhein, taaki login kar sakein.",
-    "autopayRequired": "Free mahina chalu rakhne ke liye Settings → Plan mein autopay jodiye. Trial khatam hone tak koi paisa nahi katega."
+    "autopayRequired": "Settings → Plan mein monthly AutoPay ya ek baar payment chunein.",
+    "aiPeriodLimit": "Is period ka AI quota poora ho gaya. Aap khud bill banana jaari rakh sakte hain.",
+    "autopayActive": "Ek baar payment wala plan kharidne se pehle abhi ka AutoPay band karein."
   },
   "businessSettings": {
     "saved": "Save ho gaya. Naye bill par yeh vivaran dikhega.",
@@ -3464,7 +3466,8 @@
     "period": {
       "monthly": "Mahina",
       "quarterly": "3 mahine",
-      "annual": "Saal"
+      "annual": "Saal",
+      "semiannual": "6 mahine"
     },
     "perMonth": "har mahine",
     "perMonthEquiv": "{{amount}}/mahina, {{months}} mahine ke liye · {{save}} ki bachat",
@@ -3530,16 +3533,16 @@
       "other": "Baaki"
     },
     "aiScale": "1 sawaal ≈ {{perQuestion}} tokens · 1 minute bolna ≈ {{perMinute}} tokens. Roz raat 12 baje phir se poore.",
-    "aiMonthTokens": "Is mahine: {{used}} / {{total}} tokens.",
+    "aiMonthTokens": "Plan ka quota: {{used}} / {{total}} tokens.",
     "advanced": "Advanced business ke liye",
     "payOpened": "Razorpay ke page par payment poora karein, phir yahan laut aayein.",
     "payPending": "Payment mil gaya. Razorpay abhi confirm kar raha hai — kuch minute mein plan update ho jayega.",
     "payCancelled": "Payment poora nahi hua. Koi paisa nahi kata.",
     "autopay": {
       "title": "Autopay",
-      "setupTitle": "Free mahina chalu rakhne ke liye autopay jodiye",
-      "setupBody": "Pehla mahina free hai. {{due}} tak card ya UPI autopay jodiye. {{start}} tak koi paisa nahi katega; uske baad har {{cycle}} {{amount}}. Usse pehle kabhi bhi band kar sakte hain.",
-      "requiredTitle": "Aage chalane ke liye autopay jodiye",
+      "setupTitle": "Free trial ke baad payment ka tareeka chunein",
+      "setupBody": "{{start}} tak free trial hai. Uske baad har {{cycle}} mein {{amount}} ka AutoPay hoga, ya ek baar payment chunein.",
+      "requiredTitle": "Free trial ke baad payment ka tareeka chunein",
       "renewTitle": "Renewal kabhi na chhootey",
       "renewBody": "Autopay chalu kijiye — {{start}} se har {{cycle}} {{amount}} apne aap jama hoga, plan kabhi nahi rukega.",
       "expiredBody": "Abhi {{amount}} dijiye, phir autopay har {{cycle}} ise renew karega.",
@@ -3562,14 +3565,15 @@
       "cycle": {
         "monthly": "mahine",
         "quarterly": "3 mahine",
-        "annual": "saal"
+        "annual": "saal",
+        "semiannual": "6 mahine"
       },
       "confirming": "Razorpay abhi aapka autopay confirm kar raha hai. Kuch minute mein yahan dikhega."
     },
     "summary": {
       "title": "Billing ka hisaab",
       "plan": "Plan",
-      "trialEnds": "Free mahina khatam",
+      "trialEnds": "Free trial khatam",
       "validTill": "Kab tak bhara",
       "endedOn": "Khatam hua",
       "daysLeft_one": "{{count}} din baaki",
@@ -3579,7 +3583,7 @@
       "autopayOff": "Band",
       "autopayFailed": "Fail hua",
       "nextCharge": "Agla payment",
-      "autopayBy": "Autopay kab tak lagayein",
+      "autopayBy": "Free trial khatam",
       "amountOn": "{{amount}} · {{date}}",
       "lastPayment": "Pichhla payment",
       "noPayments": "Abhi koi nahi",
@@ -3587,7 +3591,7 @@
     },
     "how": {
       "title": "Billing kaise chalti hai",
-      "autopayCharge": "Autopay chalu ho to har period ki shuruaat mein plan ka paisa katta hai — free mahine mein kuch nahi.",
+      "autopayCharge": "Monthly AutoPay free trial ya abhi ke paid period ke baad shuru hoga. Prepaid plan apne aap renew nahi honge.",
       "autopayNotice": "Har payment se pehle aapka bank ya UPI app aapko batata hai.",
       "autopayOff": "Autopay kabhi bhi band karein; plan bhare hue samay tak chalta rahega.",
       "prepaid": "Jo period chunein uska paisa pehle bharein; plan apne aap renew nahi hota.",
@@ -3595,7 +3599,18 @@
       "switch": "Plan badal rahe hain? Bacha hua bhara samay uski keemat ke hisaab se naye plan mein jud jaata hai — kuch bekaar nahi.",
       "methods": "Payment Razorpay se surakshit hota hai: UPI, card aur netbanking. Hum aapka card number ya UPI PIN kabhi nahi dekhte.",
       "help": "Payment ke baare mein sawaal?"
-    }
+    },
+    "paymentChoice": {
+      "title": "Payment ka tareeka",
+      "once": "Ek baar payment",
+      "autopay": "AutoPay",
+      "autoNote": "Har mahine apne aap payment hoga. Pehli katauti free trial ya abhi ke paid period ke baad hogi.",
+      "onceNote": "Ek mahine ke liye ek baar payment karein. Khatam hone par phir renew karein.",
+      "prepaidNote": "6 mahine aur saalana plan ka ek baar payment hota hai. Apne aap renew nahi honge.",
+      "stopExisting": "Do baar paise katne se bachne ke liye pehle abhi ka AutoPay band karein.",
+      "taxIncluded": "{{rate}}% GST shamil hai."
+    },
+    "aiPeriodUsedUp": "Is period ka AI quota poora ho gaya. Aap khud bill banana jaari rakh sakte hain."
   },
   "planBanner": {
     "expired": "Aapka plan khatam ho gaya. Purana hisaab dekh sakte hain, par naya bill ya badlav save nahi hoga.",
@@ -3605,10 +3620,10 @@
     "planEnding_one": "Plan {{count}} din mein khatam. Renew karein.",
     "planEnding_other": "Plan {{count}} din mein khatam. Renew karein.",
     "choose": "Plan chunein",
-    "autopayDue_one": "Free mahina chalu rakhne ke liye {{count}} din mein autopay jodiye. {{date}} tak koi paisa nahi katega.",
-    "autopayDue_other": "Free mahina chalu rakhne ke liye {{count}} din mein autopay jodiye. {{date}} tak koi paisa nahi katega.",
-    "autopayRequired": "Free mahina chalu rakhne ke liye autopay jodiye. Tab tak naye bill aur badlav save nahi honge — {{date}} tak koi paisa nahi katega.",
-    "autopayRequiredStaff": "Free mahina chalu rakhne ke liye owner ko autopay jodna hoga. Tab tak kuch naya save nahi hoga.",
+    "autopayDue_one": "{{count}} din mein payment ka tareeka chunein. Trial {{date}} ko khatam hoga.",
+    "autopayDue_other": "{{count}} din mein payment ka tareeka chunein. Trial {{date}} ko khatam hoga.",
+    "autopayRequired": "{{date}} ko trial khatam hone ke baad jaari rakhne ke liye payment ka tareeka chunein.",
+    "autopayRequiredStaff": "Jaari rakhne ke liye maalik se payment ka tareeka chunne ko kahein.",
     "autopayFailed": "Aapka autopay payment nahi hua. Plan chalu rakhne ke liye card ya UPI badaliye.",
     "setupAutopay": "Autopay jodiye"
   },
@@ -3789,6 +3804,14 @@
     "settings": {
       "title": "Settings",
       "subtitle": "Yeh settings har business par lagti hain."
+    },
+    "pricing": {
+      "syncRates": "Rates sync karein",
+      "syncDone": "AI ke public rates sync ho gaye",
+      "syncFailed": "Rates sync nahi hue. Pichhle saved rates istemaal ho rahe hain.",
+      "weeklySync": "Official public rates har hafte apne aap sync honge. Purane kharche ki rates nahi badalti.",
+      "lastSync": "Pichhla safal sync: {{date}}",
+      "nextSync": "Agli tay jaanch: {{date}}"
     }
   },
   "profileSettings": {
@@ -4206,10 +4229,10 @@
   },
   "referrals": {
     "title": "Refer karein aur reward paayein",
-    "description": "Apne business dost ko bulaayein. Aapke code se signup karke paid plan lene par agli plan purchase mein 5% chhoot milegi.",
+    "description": "Business ke dost ko bulayein. Unke paid plan lene par monthly ek baar payment mein 5% chhoot paayein.",
     "discount": "Agli purchase par {{percent}}% chhoot",
     "progress": "{{paid}} ne plan liya · {{joined}} jude · {{pending}} ki purchase baaki",
-    "terms": "Har dost ek baar gina jayega. Ek purchase par max 10 rewards (50%); baaki aage carry honge. Payment successful hone par hi rewards use honge. Billing-period ki chhoot ke baad lagegi. Free trial aur poori refund hui purchase count nahi hogi.",
+    "terms": "Har paid dost par monthly ek baar payment mein 5% chhoot, zyada se zyada 20%. 6 mahine aur saalana chhoot ke saath referral nahi judta. Bache rewards aage istemaal honge. Free trial aur poore refund wale payments nahi gine jaate.",
     "codeOptional": "Referral code (optional)",
     "copy": "Invite link copy karein",
     "copied": "Invite link copy ho gaya",
@@ -4221,7 +4244,7 @@
     "applied": "Referral code: {{code}}",
     "codeInvalid": "Sahi referral code daalein ya khaali chhodein.",
     "encourageTitle": "Business dost ko invite karein. Agli purchase par {{percent}}% off paayein!",
-    "encourageDescription": "Apna invite link share karein. Jab dost signup karke paid plan lega, aapki agli plan purchase par {{percent}}% chhoot milegi.",
+    "encourageDescription": "Business ke dost ko bulayein. Unke paid plan lene par monthly ek baar payment mein {{percent}}% chhoot paayein.",
     "encourageReward": "Har paid referral par {{percent}}% · Max {{max}}% off",
     "howItWorks": "Rewards kaise milte hain"
   },

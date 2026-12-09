@@ -130,7 +130,7 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
             className="w-full"
             segments={[
               { key: "monthly", label: t("plan.period.monthly") },
-              { key: "quarterly", label: t("plan.period.quarterly") },
+              { key: "semiannual", label: t("plan.period.semiannual") },
               { key: "annual", label: t("plan.period.annual") },
               { key: "days", label: t("planAdmin.customDays") },
             ]}

@@ -180,7 +180,8 @@ export interface PricingView {
   /** Last live USD → INR rate (null if it couldn't be fetched yet). */
   fx: FxRate | null;
   groqPricesChecked: string;
-  sources: { groq: string };
+  sources: { groq: string; groqCaching?: string; sarvam?: string };
+  sync?: {status?:"running"|"success"|"failed";lastAttemptAt?:string;lastSuccessAt?:string;nextRunAt?:string;error?:string|null;weekly:boolean};
 }
 
 export function getPricing(): Promise<PricingView> {
@@ -193,6 +194,10 @@ export function savePricing(pricing: Pricing): Promise<PricingView> {
 
 export function refreshExchangeRate(): Promise<PricingView> {
   return apiFetch("/admin/pricing/refresh-rate", { method: "POST" });
+}
+
+export function syncPricingRates():Promise<PricingView>{
+  return apiFetch("/admin/pricing/sync",{method:"POST"});
 }
 
 // ---------- Permanent delete (cannot be undone; the name must be typed) ----------
@@ -215,6 +220,7 @@ export interface AiBudgets {
 }
 
 export interface AiBudgetsView {
+  trialDays?:number;
   budgets: AiBudgets;
   defaults: AiBudgets;
   unitCostInr: { chatMessage: number; sarvamSpeechMinute: number; whisperSpeechMinute: number; voiceReply: number };

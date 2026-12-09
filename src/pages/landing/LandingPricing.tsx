@@ -6,7 +6,7 @@ import { FALLBACK_PRICES, getPriceList } from "../../lib/billing-api";
 import type { BillingPeriod, PlanKey } from "../../lib/auth-api";
 import { SignPlate, TarazuIcon } from "./bazaar";
 
-const periods: { key: BillingPeriod; label: string }[] = [{ key: "monthly", label: "Monthly" }, { key: "quarterly", label: "Quarterly" }, { key: "annual", label: "Yearly" }];
+const periods: { key: BillingPeriod; label: string }[] = [{ key: "monthly", label: "Monthly" }, { key: "semiannual", label: "6 months" }, { key: "annual", label: "Annual" }];
 const features: Record<PlanKey, string[]> = {
   basic: ["Billing, inventory & customer khata", "Sales, purchases & business reports", "Voice assistance with Munshi AI", "Customer and supplier management"],
   pro: ["Everything in Basic", "Higher daily Munshi AI allowance", "Batch, serial & variant stock tracking", "AI order reading & business insights", "Import, export & GST reports"],
@@ -35,7 +35,7 @@ export function LandingPricing() {
             Simple Indian Pricing · <span lang="hi">कोई छिपा शुल्क नहीं</span>
           </SignPlate>
           <h2 className="vm-bz-title">Plans built for every dukaan and mandi.</h2>
-          <p className="vm-bz-lead">{prices.trialDays === 30 ? "Your first month is free." : `Start free for ${prices.trialDays} days.`} Add card or UPI autopay by day {prices.autopayRequiredAfterDays ?? 14} — nothing is charged until your free month ends.</p>
+          <p className="vm-bz-lead">Start free for {prices.trialDays} days. Choose monthly AutoPay or a one-time payment. Six-month and annual plans are prepaid and do not renew automatically.</p>
         </div>
         <div className="vm-bz-periods" role="group" aria-label="Billing period">
           {periods.map(item => {
@@ -54,8 +54,9 @@ export function LandingPricing() {
               <article className={`vm-bz-card vm-bz-plan${popular ? " vm-bz-plan-popular" : ""}`} key={plan.key}>
                 <header><i aria-hidden="true" /><h3><span lang="hi">{hindi}</span> · {english}</h3>{popular ? <em>Most Popular</em> : pro ? <em className="vm-bz-tag">For advanced business</em> : <i aria-hidden="true" />}</header>
                 <div className="vm-bz-plan-body">
-                  <div className="vm-bz-price"><strong>{rupees(price.price)}</strong><span>/ {period === "monthly" ? "month" : period === "quarterly" ? "3 months" : "year"}</span></div>
-                  {price.months > 1 && <p className="vm-bz-note">{rupees(Math.round(price.price / price.months))} per month, billed {period === "annual" ? "yearly" : "quarterly"}. Save {rupees(price.fullPrice - price.price)}.</p>}
+                  <div className="vm-bz-price"><strong>{rupees(price.price)}</strong><span>/ {period === "monthly" ? "month" : period === "semiannual" ? "6 months" : "year"}</span></div>
+                  {(price.gstRate??0)>0 && <p className="vm-bz-note">Includes {price.gstRate}% GST.</p>}
+                  {price.months > 1 && <p className="vm-bz-note">{rupees(Math.round(price.price / price.months))} per month equivalent, paid once. Save {rupees(price.fullPrice - price.price)}.</p>}
                   <p>{pro ? "More AI power and advanced tools for a growing business." : "Your everyday billing, stock, and bahi-khata in one place."}</p>
                   <Features items={features[plan.key]} />
                   <Link to="/register" className={`vm-button${popular ? "" : " vm-button-secondary"}`}>Start {trial} Free Trial</Link>

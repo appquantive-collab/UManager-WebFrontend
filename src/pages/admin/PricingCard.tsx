@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { IndianRupee, RefreshCw } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { inputClass } from "../../components/page/kit";
-import { getPricing, refreshExchangeRate, savePricing, type Pricing, type PricingView } from "../../lib/admin-api";
+import { getPricing, refreshExchangeRate, savePricing, syncPricingRates, type Pricing, type PricingView } from "../../lib/admin-api";
 import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
 import { adminDate, lastSeen } from "./admin-format";
@@ -52,6 +52,18 @@ export function PricingCard() {
     onError: (err) => showError(errorMessage(err, t)),
   });
 
+  const sync = useMutation({
+    mutationFn: syncPricingRates,
+    onSuccess: (result) => {
+      applied(result);
+      showSuccess(t("admin.pricing.syncDone"));
+    },
+    onError: () => {
+      void queryClient.invalidateQueries({ queryKey: ["admin-pricing"] });
+      showError(t("admin.pricing.syncFailed"));
+    },
+  });
+
   const view = query.data;
   if (!draft || !view) return null;
   const fx = view.fx;
@@ -96,7 +108,7 @@ export function PricingCard() {
                 : "Live rate not fetched yet"}
             </p>
           </div>
-          <Button variant="secondary" isLoading={refresh.isPending} onClick={() => refresh.mutate()}>
+          <Button variant="secondary" isLoading={refresh.isPending} disabled={save.isPending || sync.isPending} onClick={() => refresh.mutate()}>
             <RefreshCw size={15} className="text-icon" aria-hidden="true" />
             Refresh rate
           </Button>
@@ -159,13 +171,20 @@ export function PricingCard() {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button isLoading={save.isPending} onClick={() => save.mutate()}>
+        <Button variant="secondary" isLoading={sync.isPending} disabled={save.isPending || refresh.isPending} onClick={()=>sync.mutate()}>
+          <RefreshCw size={15} aria-hidden="true" />{t("admin.pricing.syncRates")}
+        </Button>
+        <Button isLoading={save.isPending} disabled={sync.isPending || refresh.isPending} onClick={() => save.mutate()}>
           {t("admin.pricing.save")}
         </Button>
-        <Button variant="secondary" onClick={() => setDraft(view.defaults)}>
+        <Button variant="secondary" disabled={sync.isPending || save.isPending || refresh.isPending} onClick={() => setDraft(view.defaults)}>
           {t("admin.pricing.defaults")}
         </Button>
       </div>
+      <p className="mt-3 text-xs text-text-muted">{t("admin.pricing.weeklySync")}</p>
+      {view.sync?.lastSuccessAt && <p className="mt-1 text-xs text-text-muted">{t("admin.pricing.lastSync",{date:adminDate(view.sync.lastSuccessAt)})}</p>}
+      {view.sync?.nextRunAt && <p className="mt-1 text-xs text-text-muted">{t("admin.pricing.nextSync",{date:adminDate(view.sync.nextRunAt)})}</p>}
+      {view.sync?.status==="failed" && <p className="mt-1 text-xs text-danger" role="status">{t("admin.pricing.syncFailed")}</p>}
       <p className="mt-2 text-xs text-text-muted">{t("admin.pricing.note")}</p>
     </section>
   );
