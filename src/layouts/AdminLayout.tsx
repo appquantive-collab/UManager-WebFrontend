@@ -4,7 +4,7 @@ import { NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { I18nextProvider, useTranslation } from "react-i18next";
 import { adminI18n } from "../pages/admin/admin-format";
-import { IndianRupee, LayoutDashboard, Loader2, LogOut, Settings2, Store, TrendingUp, Users } from "lucide-react";
+import { IndianRupee, LayoutDashboard, Loader2, LogOut, Megaphone, Settings2, Store, TrendingUp, Users } from "lucide-react";
 import { BrandIcon } from "../components/layout/BrandIcon";
 import clsx from "clsx";
 import { getAdminMe, useAdminSession } from "../lib/admin-session";
@@ -15,6 +15,7 @@ const NAV_MAIN = [
   { to: "/admin/costs", end: false, key: "costs", icon: IndianRupee },
   { to: "/admin/businesses", end: false, key: "businesses", icon: Store },
   { to: "/admin/users", end: false, key: "users", icon: Users },
+  { to: "/admin/broadcasts", end: false, key: "broadcasts", icon: Megaphone },
 ] as const;
 const NAV_OTHER = [{ to: "/admin/settings", end: false, key: "settings", icon: Settings2 }] as const;
 const NAV = [...NAV_MAIN, ...NAV_OTHER];

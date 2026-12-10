@@ -35,6 +35,7 @@ import { AdminUsersPage } from "../pages/admin/AdminUsersPage";
 import { AdminSettingsPage } from "../pages/admin/AdminSettingsPage";
 import { AdminGrowthPage } from "../pages/admin/AdminGrowthPage";
 import { AdminCostsPage } from "../pages/admin/AdminCostsPage";
+import { AdminBroadcastsPage } from "../pages/admin/AdminBroadcastsPage";
 import { CataloguesPage } from "../pages/catalogue/CataloguesPage";
 import { ChatsPage } from "../pages/chats/ChatsPage";
 import { PublicCataloguePage } from "../pages/catalogue/PublicCataloguePage";
@@ -69,6 +70,7 @@ export const router = createBrowserRouter([
       { path: "costs", element: <AdminCostsPage /> },
       { path: "businesses", element: <AdminBusinessesPage /> },
       { path: "users", element: <AdminUsersPage /> },
+      { path: "broadcasts", element: <AdminBroadcastsPage /> },
       { path: "settings", element: <AdminSettingsPage /> },
     ],
   },

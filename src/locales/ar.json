@@ -3710,7 +3710,8 @@
       "users": "Users",
       "settings": "Settings",
       "growth": "Growth",
-      "costs": "AI costs"
+      "costs": "AI costs",
+      "broadcasts": "Notifications"
     },
     "status": {
       "trial": "Free trial",
@@ -4602,7 +4603,8 @@
       "payments": "Payments and overdue invoices",
       "inventory": "Low stock and inventory",
       "payroll": "Salary payments",
-      "munshi": "تذكيرات منشي في 10 صباحًا و10 مساءً"
+      "munshi": "تذكيرات منشي في 10 صباحًا و10 مساءً",
+      "updates": "عروض وأخبار VoiceMunshi"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",

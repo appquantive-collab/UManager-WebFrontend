@@ -236,3 +236,51 @@ export function getAiBudgets(): Promise<AiBudgetsView> {
 export function saveAiBudgets(budgets: AiBudgets): Promise<{ budgets: AiBudgets }> {
   return apiFetch("/admin/ai-budgets", { method: "PUT", body: JSON.stringify(budgets) });
 }
+
+// ---------- Broadcasts (marketing / news notifications) ----------
+
+export interface BroadcastAudience {
+  plan: "all" | "trial" | "paid" | "expired";
+  roles: "owners" | "everyone";
+  language: "all" | "en" | "hi" | "hi-Latn" | "pa" | "gu" | "ar";
+  devicesOnly: boolean;
+}
+
+export interface BroadcastContent {
+  title: string;
+  body: string;
+  url: string;
+}
+
+export interface BroadcastRow extends BroadcastContent {
+  id: string;
+  audience: BroadcastAudience;
+  status: "sending" | "sent" | "failed";
+  counts: { people: number; devices: number; delivered: number; failed: number; opened: number };
+  createdAt: string;
+  finishedAt: string | null;
+}
+
+export interface BroadcastPreview {
+  people: number;
+  businesses: number;
+  apps: number;
+  browsers: number;
+  pushConfigured: boolean;
+}
+
+export function listBroadcasts(): Promise<{ items: BroadcastRow[]; links: string[] }> {
+  return apiFetch("/admin/broadcasts");
+}
+
+export function previewBroadcast(audience: BroadcastAudience): Promise<BroadcastPreview> {
+  return apiFetch("/admin/broadcasts/preview", { method: "POST", body: JSON.stringify(audience) });
+}
+
+export function testBroadcast(content: BroadcastContent, to: string): Promise<{ name?: string; devices: number; delivered: number }> {
+  return apiFetch("/admin/broadcasts/test", { method: "POST", body: JSON.stringify({ ...content, to }) });
+}
+
+export function sendBroadcast(content: BroadcastContent, audience: BroadcastAudience): Promise<{ id: string; people: number }> {
+  return apiFetch("/admin/broadcasts", { method: "POST", body: JSON.stringify({ ...content, audience }) });
+}

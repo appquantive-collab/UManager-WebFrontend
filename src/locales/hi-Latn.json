@@ -4478,7 +4478,8 @@
       "payments": "Payments aur overdue bills",
       "inventory": "Kam stock aur inventory",
       "payroll": "Salary payments",
-      "munshi": "Munshi ki subah 10 aur raat 10 baje ki yaad"
+      "munshi": "Munshi ki subah 10 aur raat 10 baje ki yaad",
+      "updates": "VoiceMunshi ke offers aur khabrein"
     },
     "sendReminder": "Email / app par hisaab yaad dilayein",
     "reminderPreview": "Reminder check karein",

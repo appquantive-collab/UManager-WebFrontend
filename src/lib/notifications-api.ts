@@ -1,5 +1,5 @@
 import { apiFetch } from "./api";
-export type NotificationCategory = "chat" | "payments" | "inventory" | "payroll" | "munshi";
+export type NotificationCategory = "chat" | "payments" | "inventory" | "payroll" | "munshi" | "updates";
 export interface BusinessNotification {
   _id: string; category: NotificationCategory; title: string; body: string; url: string; readAt: string | null; createdAt: string;
 }

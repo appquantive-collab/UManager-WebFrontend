@@ -3710,7 +3710,8 @@
       "users": "Users",
       "settings": "Settings",
       "growth": "Growth",
-      "costs": "AI costs"
+      "costs": "AI costs",
+      "broadcasts": "Notifications"
     },
     "status": {
       "trial": "Free trial",
@@ -4602,7 +4603,8 @@
       "payments": "Payments and overdue invoices",
       "inventory": "Low stock and inventory",
       "payroll": "Salary payments",
-      "munshi": "ਮੁਨਸ਼ੀ ਦੀ ਸਵੇਰੇ 10 ਅਤੇ ਰਾਤ 10 ਵਜੇ ਦੀ ਯਾਦ"
+      "munshi": "ਮੁਨਸ਼ੀ ਦੀ ਸਵੇਰੇ 10 ਅਤੇ ਰਾਤ 10 ਵਜੇ ਦੀ ਯਾਦ",
+      "updates": "VoiceMunshi ਦੇ ਆਫ਼ਰ ਅਤੇ ਖ਼ਬਰਾਂ"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",

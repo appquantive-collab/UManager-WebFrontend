@@ -15,7 +15,7 @@ import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendM
 import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
 import { WorkflowCard } from "./WorkflowCard";
-import { AiPageView } from "./AiPageView";
+import { AiPageView, asksQuestion } from "./AiPageView";
 
 // Munshi AI chat: WhatsApp-style composer (grows as you type; mic when empty,
 // send when there's text), voice notes transcribed into the box for review,
@@ -432,7 +432,8 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
   const enterSends = typeof window !== "undefined" && !window.matchMedia("(pointer: coarse)").matches;
   const hasText = input.trim().length > 0;
   const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
-  const lastFollowUps = replyMatchesLanguage(lastAssistant, i18n.resolvedLanguage ?? "en") ? lastAssistant?.followUps ?? [] : [];
+  // Only the AI's follow-ups for its last answer; none after a question Munshi asked.
+  const lastFollowUps = lastAssistant && replyMatchesLanguage(lastAssistant, i18n.resolvedLanguage ?? "en") && !asksQuestion(lastAssistant.content) ? lastAssistant.followUps ?? [] : [];
   // Munshi asked a question with tap-answers: those show instead of suggestions.
   const lastAsked = Boolean(messages[messages.length - 1]?.role === "assistant" && replyMatchesLanguage(messages[messages.length - 1], i18n.resolvedLanguage ?? "en") && messages[messages.length - 1]?.quickReplies?.length);
   const busy = sendMutation.isPending;
@@ -654,10 +655,10 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
           </div>
         ) : null}
 
-        {messages.length > 0 && !hasText && !recorder.recording && !lastAsked ? (
+        {messages.length > 0 && !hasText && !recorder.recording && !lastAsked && lastFollowUps.length > 0 ? (
           <div className="scrollbar-hide -mx-3 mb-2 flex gap-2 overflow-x-auto px-3">
-            {/* Follow-ups to the last answer when Munshi gave some; otherwise the usual starters. */}
-            {(lastFollowUps.length ? lastFollowUps : Array.isArray(suggestions) ? suggestions : []).map((s) => (
+            {/* Munshi's own follow-ups to its last answer (never a fixed list after an answer). */}
+            {lastFollowUps.map((s) => (
               <button
                 key={s}
                 type="button"

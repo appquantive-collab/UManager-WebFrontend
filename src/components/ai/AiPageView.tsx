@@ -37,6 +37,11 @@ interface AiPageViewProps {
   waitingForTap: boolean;
 }
 
+/** Munshi's reply ends with a question (emoji after the "?" allowed). */
+export function asksQuestion(text: string): boolean {
+  return /[?？؟]$/u.test(text.trim().replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]+$/u, ""));
+}
+
 export function AiPageView(props: AiPageViewProps) {
   const { t, i18n } = useTranslation();
   const copy = useAiPageCopy();
@@ -52,7 +57,10 @@ export function AiPageView(props: AiPageViewProps) {
   const last = messages[messages.length - 1];
   const matchingLanguage = replyMatchesLanguage(last, i18n.resolvedLanguage ?? "en");
   const replies = last?.role === "assistant" && matchingLanguage ? last.quickReplies ?? [] : [];
-  const followUps = last?.role === "assistant" ? matchingLanguage && last.followUps?.length ? last.followUps : copy.followUps : [];
+  // Only the AI's own follow-ups for this answer: never a fixed list, and none when Munshi
+  // has just asked something (the person should answer it, not tap something else).
+  const followUps = last?.role === "assistant" && matchingLanguage && !asksQuestion(last.content) ? last.followUps ?? [] : [];
+  const chips = replies.length ? replies : followUps;
   const promptIcons = isNew ? [ReceiptText, Package, UserPlus] : [TrendingUp, ReceiptText, Package];
 
   return <div className="vm-ai-chat">
@@ -90,12 +98,13 @@ export function AiPageView(props: AiPageViewProps) {
         {props.greeting && <p className="vm-ai-return-greeting">{props.greeting}</p>}
         {pendingText && <div className="vm-ai-user vm-ai-user--pending"><div className="vm-ai-user-bubble"><p>{pendingText}</p><div className="vm-ai-user-meta"><LoaderCircle size={12} className="animate-spin" aria-hidden="true" /></div></div></div>}
         {busy && <div className="vm-ai-thinking" role="status"><LoaderCircle size={17} className="animate-spin" aria-hidden="true" />{t("ai.aiChatPanel.thinking")}</div>}
-        {!busy && !pendingText && (replies.length > 0 || followUps.length > 0) && <div className="vm-ai-follow-ups" aria-label={t(replies.length ? "ai.workflow.quickReplies" : "ai.chat.suggestionsLabel", { defaultValue: copy.suggestions })}>
-          {(replies.length ? replies : followUps).map(text => <button key={text} type="button" onClick={() => props.onSend(text)}>{!replies.length && <Sparkles size={13} aria-hidden="true" />}{text}</button>)}
-        </div>}
       </>}
     </div>
     <div className="vm-ai-composer-area">
+      {/* Quick replies / follow-ups: one swipeable row right above the box you type in. */}
+      {!empty && !busy && !pendingText && chips.length > 0 && <div className="vm-ai-follow-ups" aria-label={t(replies.length ? "ai.workflow.quickReplies" : "ai.chat.suggestionsLabel", { defaultValue: copy.suggestions })}>
+        {chips.map(text => <button key={text} type="button" onClick={() => props.onSend(text)}>{!replies.length && <Sparkles size={13} aria-hidden="true" />}{text}</button>)}
+      </div>}
       {props.waitingForTap && <p className="vm-ai-hear-hint"><Volume2 size={14} aria-hidden="true" />{t("ai.chat.tapToHear")}</p>}
       <div className="vm-ai-composer-row">
       <Link to="/app" className="vm-ai-home" aria-label={t("nav.bottom.home")} title={t("nav.bottom.home")}><House size={20} aria-hidden="true" /></Link>
