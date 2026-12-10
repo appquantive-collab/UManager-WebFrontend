@@ -1,9 +1,11 @@
 import { useState, type ReactNode, type RefObject } from "react";
-import { ArrowRight, Check, Copy, House, LoaderCircle, Mic, Package, ReceiptText, SendHorizontal, Sparkles, Square, TrendingUp, Volume2, X } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowRight, Check, Copy, House, LoaderCircle, Mic, Package, ReceiptText, SendHorizontal, Sparkles, Square, TrendingUp, UserPlus, Volume2, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { BrandIcon } from "../layout/BrandIcon";
 import { useAuthStore } from "../../lib/auth-store";
+import { getProfile } from "../../lib/auth-api";
 import { replyMatchesLanguage, type AiChatMessage } from "../../lib/ai-chat-api";
 import { voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
 import { useAiPageCopy } from "./ai-page-copy";
@@ -39,6 +41,11 @@ export function AiPageView(props: AiPageViewProps) {
   const { t, i18n } = useTranslation();
   const copy = useAiPageCopy();
   const name = useAuthStore((state) => state.user?.name)?.trim().split(/\s+/)[0];
+  // A new account (its first two sign-ins) has no sales or khata yet: welcome it and suggest
+  // first steps instead of questions about data it doesn't have.
+  const { data: profile } = useQuery({ queryKey: ["profile"], queryFn: getProfile, staleTime: 60_000 });
+  const isNew = Boolean(profile?.showFeatureTour);
+  const prompts = isNew ? copy.newPrompts : copy.prompts;
   const [expanded, setExpanded] = useState(false);
   const { messages, busy, pendingText, input, recording, transcribing } = props;
   const empty = messages.length === 0 && !pendingText;
@@ -46,7 +53,7 @@ export function AiPageView(props: AiPageViewProps) {
   const matchingLanguage = replyMatchesLanguage(last, i18n.resolvedLanguage ?? "en");
   const replies = last?.role === "assistant" && matchingLanguage ? last.quickReplies ?? [] : [];
   const followUps = last?.role === "assistant" ? matchingLanguage && last.followUps?.length ? last.followUps : copy.followUps : [];
-  const promptIcons = [TrendingUp, ReceiptText, Package];
+  const promptIcons = isNew ? [ReceiptText, Package, UserPlus] : [TrendingUp, ReceiptText, Package];
 
   return <div className="vm-ai-chat">
     <div ref={props.scrollRef} className="vm-ai-conversation" role="log" aria-label={t("nav.ai")} aria-live="polite" aria-busy={busy || props.loading}>
@@ -56,11 +63,11 @@ export function AiPageView(props: AiPageViewProps) {
           <header><div className="vm-ai-assistant"><BrandIcon className="vm-ai-avatar" /><div><strong>Munshi AI</strong><small>{copy.knows}</small></div></div>
             <span className="vm-ai-online">{!props.error && !props.loading && <i aria-hidden="true" />}{props.loading ? copy.loading : props.error ? copy.unavailable : copy.online}</span>
           </header>
-          <h1>{copy.greeting}{name ? ` ${name}` : ""}! {copy.welcome}</h1><p>{copy.description}</p>
+          <h1>{copy.greeting}{name ? ` ${name}${copy.honorific}` : ""}! {isNew ? `🙏 ${copy.newWelcome}` : copy.welcome}</h1><p>{isNew ? copy.newDescription : copy.description}</p>
         </article>
         <section className="vm-ai-starters" aria-labelledby="vm-ai-starters-heading">
           <header><div><h2 id="vm-ai-starters-heading">{copy.suggestions}</h2><p>{copy.suggestionsDescription}</p></div><button className="vm-ai-more" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? copy.less : copy.more}</button></header>
-          <div className="vm-ai-prompts">{copy.prompts.slice(0, expanded ? 6 : 3).map((prompt, index) => {
+          <div className="vm-ai-prompts">{prompts.slice(0, expanded ? 6 : 3).map((prompt, index) => {
             const Icon = promptIcons[index % promptIcons.length];
             return <button key={prompt} type="button" disabled={busy} onClick={() => props.onSend(prompt)}><span className="vm-ai-prompt-icon"><Icon size={18} aria-hidden="true" /></span><span>{prompt}</span><ArrowRight size={17} aria-hidden="true" /></button>;
           })}</div>

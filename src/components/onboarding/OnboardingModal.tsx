@@ -412,6 +412,25 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
       "flex w-full items-start gap-3 rounded-2xl border px-4 py-3.5 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
       selected ? "border-primary bg-primary-container" : "border-border hover:bg-surface-muted"
     );
+  // Phones: the keyboard covers the bottom of the screen without shrinking it (iPhone), so the
+  // sheet would stay full height and its question and text box slide out of view. Fit the
+  // overlay to the part of the screen above the keyboard and keep the page behind still.
+  const [viewport, setViewport] = useState<{ top: number; height: number } | null>(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const update = () => setViewport(vv ? { top: vv.offsetTop, height: vv.height } : null);
+    update();
+    vv?.addEventListener("resize", update);
+    vv?.addEventListener("scroll", update);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      vv?.removeEventListener("resize", update);
+      vv?.removeEventListener("scroll", update);
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
   const chip = (selected: boolean) =>
     clsx(
       "min-h-11 rounded-full border px-4 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
@@ -419,8 +438,14 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
     );
 
   return (
-    <div className="fixed inset-0 z-100 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t("setup.title")}>
-      <div className="relative flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-surface shadow-elevation-3 sm:rounded-3xl">
+    <div
+      className="fixed inset-x-0 top-0 z-100 flex h-dvh items-end justify-center bg-black/40 sm:items-center sm:p-4"
+      style={viewport ? { top: viewport.top, height: viewport.height } : undefined}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("setup.title")}
+    >
+      <div className="relative flex max-h-[94%] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-surface shadow-elevation-3 sm:rounded-3xl">
         {stepIndex >= 0 ? (
           <div className="flex items-center gap-2 px-4 pb-2 pt-3.5">
             <button
