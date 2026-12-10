@@ -4,10 +4,10 @@ export const SITE_URL = "https://voicemunshi.com";
 export const HOME_UPDATED = "2026-12-07";
 export const HOME_TITLE = "VoiceMunshi – AI Munshi App for Voice Billing & Hisaab";
 export const HOME_DESCRIPTION = "VoiceMunshi is India's voice-first AI Munshi app. Awaz se hisaab: create GST bills, manage stock, khata and payments by voice in Hindi, Hinglish or English.";
-export const SHARE_TITLE = "Voice Munshi - India ka Pehla AI Voice Munshi";
+export const SHARE_TITLE = "VoiceMunshi - India ka Pehla AI Voice Munshi";
 export const SHARE_DESCRIPTION = "Aap boliye, Munshi sambhale. Bill banaiye, stock aur khata sambhaliye, payments likhiye — Hindi, Hinglish ya English mein.";
 export const SHARE_IMAGE = `${SITE_URL}/social/voicemunshi-hero-20261207-v3.jpg`;
-export const SHARE_IMAGE_ALT = "Voice Munshi ke latest homepage ka snapshot: AI Munshi, voice billing, khata aur live demo.";
+export const SHARE_IMAGE_ALT = "VoiceMunshi ke latest homepage ka snapshot: AI Munshi, voice billing, khata aur live demo.";
 
 export const BRAND_ALTERNATE_NAMES = ["Voice Munshi", "Munshi AI", "AI Munshi", "वॉइस मुंशी", "मुंशी AI"];
 
@@ -68,6 +68,16 @@ export function seoPageStructuredData(page: SeoPageContent) {
 export function getPageMeta(pathname: string, accountTitle = "VoiceMunshi Business Workspace"): PageMeta {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return { title: HOME_TITLE, description: HOME_DESCRIPTION, indexable: true, url: `${SITE_URL}/`, lang: "en", structuredData: HOME_STRUCTURED_DATA };
+  if (path === "/privacy" || path === "/terms") {
+    const privacy = path === "/privacy";
+    return {
+      title: privacy ? "Privacy Policy · VoiceMunshi" : "Terms of Service · VoiceMunshi",
+      description: privacy
+        ? "How VoiceMunshi collects, uses and protects your data, including Google sign-in data, under India's DPDP Act."
+        : "The terms for using VoiceMunshi, the voice-first billing, stock and khata app for Indian businesses.",
+      indexable: true, url: `${SITE_URL}${path}`, lang: "en",
+    };
+  }
   const page = findSeoPage(path);
   if (page) return { title: page.title, description: page.description, indexable: true, url: `${SITE_URL}${page.path}`, lang: page.lang, structuredData: seoPageStructuredData(page) };
   return { title: accountTitle, description: "Your VoiceMunshi account for billing, inventory, digital khata and Munshi AI.", indexable: false, lang: "en" };

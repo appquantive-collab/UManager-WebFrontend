@@ -10,7 +10,7 @@ await build({
   root, configFile: false, plugins: [react()], logLevel: "warn",
   build: { ssr: path.join(root, "src/entry-landing.tsx"), outDir: temporary, emptyOutDir: true, rollupOptions: { output: { entryFileNames: "landing.mjs" } } },
 });
-const { renderLandingPage, renderSeoHead, renderSeoPage, SEO_PAGES, renderSeoSitemap, renderLlmsPageIndex } = await import(pathToFileURL(path.join(temporary, "landing.mjs")).href);
+const { renderLandingPage, renderLegalPage, renderSeoHead, renderSeoPage, SEO_PAGES, renderSeoSitemap, renderLlmsPageIndex } = await import(pathToFileURL(path.join(temporary, "landing.mjs")).href);
 const index = path.join(root, "dist/index.html");
 const html = await readFile(index, "utf8");
 if (!html.includes('<div id="root"></div>') || !html.includes("<!-- vm:seo-start -->")) throw new Error("Expected Vite HTML shell and SEO metadata");
@@ -30,6 +30,15 @@ for (const page of SEO_PAGES) {
     .replace('<div id="root"></div>', `<div id="root">${pageMarkup}</div>`);
   // Served by the amplify.jsonc route for the clean URL (e.g. /munshi-ai).
   await writeFile(path.join(root, `dist${page.path}.html`), pageHtml);
+}
+// Privacy Policy and Terms: full text in the HTML (Google's OAuth review reads it without JavaScript).
+for (const kind of ["privacy", "terms"]) {
+  const legal = renderLegalPage(kind);
+  if (!legal.includes("<h1") || legal.length < 5000) throw new Error(`Legal page /${kind} did not render`);
+  if (kind === "privacy" && !legal.includes("Limited Use")) throw new Error("Privacy Policy must state the Google API Limited Use commitment");
+  await writeFile(path.join(root, `dist/${kind}.html`), html
+    .replace(/<!-- vm:seo-start -->[\s\S]*?<!-- vm:seo-end -->/, renderSeoHead(`/${kind}`))
+    .replace('<div id="root"></div>', `<div id="root">${legal}</div>`));
 }
 console.log(`Pre-rendered ${SEO_PAGES.length} keyword pages: ${SEO_PAGES.map(page => page.path).join(", ")}`);
 await writeFile(index, html.replace('<html lang="en">', '<html lang="en" class="vm-website">').replace('<div id="root"></div>', `<div id="root">${markup}</div>`));

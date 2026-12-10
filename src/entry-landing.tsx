@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { LandingPage } from "./pages/landing/LandingPage";
 import { SeoPage } from "./pages/seo/SeoPage";
+import { LegalPage } from "./pages/legal/LegalPage";
 import { SEO_PAGES } from "./lib/seo-pages";
 
 export { renderSeoHead } from "./lib/site-seo";
@@ -25,4 +26,9 @@ export function renderSeoPage(path: string) {
   const markup = renderToStaticMarkup(<QueryClientProvider client={client}><MemoryRouter initialEntries={[path]}><SeoPage page={page} /></MemoryRouter></QueryClientProvider>);
   client.clear();
   return markup;
+}
+
+/** Build-time HTML for /privacy and /terms, so reviewers and crawlers read the full text without JavaScript. */
+export function renderLegalPage(kind: "privacy" | "terms") {
+  return renderToStaticMarkup(<MemoryRouter initialEntries={[`/${kind}`]}><LegalPage kind={kind} /></MemoryRouter>);
 }

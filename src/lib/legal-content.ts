@@ -7,7 +7,7 @@
  * the delete-account button, which services get data).
  */
 
-export const LEGAL_UPDATED = "9 December 2026";
+export const LEGAL_UPDATED = "10 December 2026";
 export const LEGAL_CONTACT = "namastey@voicemunshi.com";
 
 export interface LegalSection {
@@ -93,8 +93,18 @@ export const PRIVACY_POLICY: LegalDocument = {
       ],
     },
     {
+      id: "google",
+      title: "6. Information from your Google account",
+      paragraphs: [
+        "If you choose \"Sign in with Google\", Google shares only your name, email address and profile picture with VoiceMunshi, after you agree on Google's consent screen. We do not ask for access to your Gmail, contacts, Drive, calendar or any other Google data.",
+        "We use this information only to create your VoiceMunshi account, sign you in and show your name in the app. We do not sell it, do not use it for advertising, do not use it to train AI models, and do not share it with anyone except the service providers listed above that run VoiceMunshi for us.",
+        "VoiceMunshi's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.",
+        "You can remove VoiceMunshi's access at any time from your Google Account (Security → Third-party apps and services), and you can delete your VoiceMunshi account and its data as described in section 9.",
+      ],
+    },
+    {
       id: "security",
-      title: "6. How we protect it",
+      title: "7. How we protect it",
       bullets: [
         "Encryption in transit: all data between your phone or browser and our servers travels over HTTPS (TLS).",
         "Encryption at rest: your data is stored encrypted in our cloud database and backups.",
@@ -105,19 +115,19 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       id: "rights",
-      title: "7. Your rights under the DPDP Act",
+      title: "8. Your rights under the DPDP Act",
       bullets: [
         "Access: ask for a summary of the personal data we hold about you and how it is used. Most of it you can also see and download in the app (bills, khata, reports).",
         "Correction and updating: change your details any time in Settings, or ask us to.",
-        "Erasure: delete any record in the app, or delete your whole account and all its data (see section 8).",
+        "Erasure: delete any record in the app, or delete your whole account and all its data (see section 9).",
         "Withdraw consent: you can withdraw consent at any time by deleting your account or writing to us. Withdrawing does not affect what was done before it.",
         "Nominate: you can name a person who may use these rights for you if you die or cannot act yourself; write to us to do this.",
-        "Grievance redressal: contact our Grievance Officer (section 11). If you are not satisfied with our answer, you can complain to the Data Protection Board of India.",
+        "Grievance redressal: contact our Grievance Officer (section 12). If you are not satisfied with our answer, you can complain to the Data Protection Board of India.",
       ],
     },
     {
       id: "delete",
-      title: "8. Deleting your account (one click, permanent)",
+      title: "9. Deleting your account (one click, permanent)",
       paragraphs: [
         "The business owner can delete the account at any time from Settings → Delete account. This permanently deletes the business and all its data: bills, khata, stock, customers, suppliers, staff, attendance, chats, Munshi AI history, pictures, and every login of the business.",
         "Deletion cannot be undone and the data cannot be recovered, by you or by us. Download any bills or reports you need (for example, GST records you must keep under tax law) before deleting.",
@@ -126,21 +136,21 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       id: "retention",
-      title: "9. How long we keep data",
+      title: "10. How long we keep data",
       paragraphs: [
         "We keep your data while your account is active, because you need your records to run your business. If you delete records or your account, we delete them as described above. We may close and delete accounts that stay unused for a long time, after warning you by email or SMS first.",
       ],
     },
     {
       id: "children",
-      title: "10. Children",
+      title: "11. Children",
       paragraphs: [
         "VoiceMunshi is for businesses and is meant for people aged 18 and above. We do not knowingly collect children's personal data, and we do not track or target advertising at children.",
       ],
     },
     {
       id: "contact",
-      title: "11. Grievance Officer and contact",
+      title: "12. Grievance Officer and contact",
       paragraphs: [
         `For any question, request or complaint about your personal data, write to our Grievance Officer at ${LEGAL_CONTACT}. We will reply as soon as possible and within the time the DPDP Rules require.`,
         "We may update this policy as the law or our service changes. We will tell you in the app or by email before an important change takes effect.",
