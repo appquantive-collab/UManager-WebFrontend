@@ -48,6 +48,38 @@ export function verifyLoginOtp(phone: string, code: string): Promise<AuthSession
   });
 }
 
+// ---------- Mobile number first: one screen for sign-in and sign-up ----------
+
+/** Sends a code to any number; `exists` says whether it already has an account. */
+export function startPhoneSignIn(
+  phone: string
+): Promise<{ exists: boolean; resendAfterSeconds: number; expiresInSeconds: number; code?: string }> {
+  return apiFetch("/auth/phone/start", { method: "POST", body: JSON.stringify({ phone }) });
+}
+
+export type PhoneSignInResult =
+  | ({ status: "signed_in" } & AuthSession)
+  | { status: "needs_signup"; signupToken: string; phone: string };
+
+/** After the code: signed in, or (new number) a token for the sign-up form. */
+export function verifyPhoneSignIn(phone: string, code: string): Promise<PhoneSignInResult> {
+  return apiFetch<PhoneSignInResult>("/auth/phone/verify", { method: "POST", body: JSON.stringify({ phone, code }) });
+}
+
+export function completePhoneSignup(input: {
+  signupToken: string;
+  ownerName: string;
+  businessName: string;
+  email?: string;
+  referralCode?: string;
+  preferredLanguage?: AuthUser["preferredLanguage"];
+}): Promise<AuthSession> {
+  return apiFetch<AuthSession>("/auth/phone/signup", {
+    method: "POST",
+    body: JSON.stringify({ ...input, referralCode: (input.referralCode ?? pendingReferralCode())?.trim().toUpperCase() || undefined }),
+  }).then(session => { clearReferralCode(); return session; });
+}
+
 export function register(input: RegisterInput): Promise<AuthSession> {
   return apiFetch<AuthSession>("/auth/register", {
     method: "POST",
@@ -221,6 +253,8 @@ export interface Profile {
   hasPassword?: boolean;
   /** The feature tour: a new account's first two sign-ins only (never older accounts). */
   showFeatureTour?: boolean;
+  /** Google is connected (Google sign-in and an email for updates). */
+  googleLinked?: boolean;
   role: AuthUser["role"];
   preferredLanguage: AuthUser["preferredLanguage"];
   /** VoiceMunshi team member: can give plans to any business. */
@@ -287,7 +321,9 @@ export function updateProfile(patch: ProfilePatch): Promise<{
 
 export type SocialSignInResult =
   | ({ status: "signed_in" } & AuthSession)
-  | { status: "needs_details"; signupToken: string; profile: { name: string; email: string } };
+  | { status: "needs_details"; signupToken: string; profile: { name: string; email: string } }
+  /** Has an account but no mobile number yet: add one, confirmed with an SMS code. */
+  | { status: "needs_phone"; phoneToken: string; profile: { name: string; email: string } };
 
 export function googleSignIn(credential: string): Promise<SocialSignInResult> {
   return apiFetch<SocialSignInResult>("/auth/google", { method: "POST", body: JSON.stringify({ credential }) });
@@ -302,8 +338,20 @@ export function completeSocialSignup(input: {
   signupToken: string;
   businessName: string;
   phone: string;
+  /** SMS code sent to `phone` with startPhoneSignIn. */
+  code?: string;
   preferredLanguage?: AuthUser["preferredLanguage"];
 }): Promise<AuthSession> {
   return apiFetch<AuthSession>("/auth/social/complete", { method: "POST", body: JSON.stringify({ ...input, referralCode: (input.referralCode ?? pendingReferralCode())?.trim().toUpperCase() || undefined }) })
     .then(session => { clearReferralCode(); return session; });
+}
+
+/** Google account with no mobile number: save the number (confirmed by its SMS code) and sign in. */
+export function completeSocialPhone(input: { phoneToken: string; phone: string; code: string }): Promise<AuthSession> {
+  return apiFetch<AuthSession>("/auth/social/phone", { method: "POST", body: JSON.stringify(input) });
+}
+
+/** Signed in already: connect Google to this account (adds its email if there was none). */
+export function linkGoogle(credential: string): Promise<{ email: string; googleLinked: true }> {
+  return apiFetch("/auth/google/link", { method: "POST", body: JSON.stringify({ credential }) });
 }

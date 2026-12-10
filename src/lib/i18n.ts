@@ -44,6 +44,9 @@ try {
   if (isSupportedLanguage(value) && READY.has(value)) savedLanguage = value;
 } catch { /* Browser storage may be unavailable. */ }
 
+/** A language was picked on an earlier visit (else the first-visit splash starts in Hinglish). */
+export const languageWasChosen = savedLanguage !== undefined;
+
 export function currentLanguage(): SupportedLanguageCode {
   const resolved = i18n.resolvedLanguage;
   return supportedLanguages.find((lang) => lang.code === resolved)?.code ?? "en";

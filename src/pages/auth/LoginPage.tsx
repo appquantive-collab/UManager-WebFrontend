@@ -9,9 +9,10 @@ import { AuthLayout } from "../../layouts/AuthLayout";
 import { Button } from "../../components/ui/Button";
 import { TextField } from "../../components/ui/TextField";
 import { GoogleSignInButton } from "../../components/auth/GoogleSignInButton";
-import { googleSignIn, login, requestLoginOtp, verifyLoginOtp } from "../../lib/auth-api";
+import { completeSocialPhone, googleSignIn, login, startPhoneSignIn, verifyPhoneSignIn } from "../../lib/auth-api";
 import { useGoogleClientId } from "../../lib/social-auth";
-import { beginSocialSignup } from "../../lib/social-signup";
+import { beginSignup } from "../../lib/pending-signup";
+import { useSignupCopy } from "./signup-copy";
 import { afterSignInPath } from "../../lib/session";
 import { ApiError } from "../../lib/api";
 import { useAuthStore } from "../../lib/auth-store";
@@ -57,6 +58,9 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const copy = useAuthCopy();
+  const signupCopy = useSignupCopy();
+  // Google account with no mobile number: this number (after its code) is added to it.
+  const [googlePhone, setGooglePhone] = useState<{ phoneToken: string; email: string } | null>(null);
   const [phonePreference] = useState(readPhonePreference);
   const [rememberNumber, setRememberNumber] = useState(phonePreference.remember);
 
@@ -151,9 +155,14 @@ export function LoginPage() {
         redirectAfterLogin();
         return;
       }
-      // Keep the verified identity: the welcome chat only needs business and phone.
-      beginSocialSignup(result);
-      navigate("/welcome");
+      if (result.status === "needs_phone") {
+        // Every account needs a mobile number: ask for it here, confirmed with a code.
+        setGooglePhone({ phoneToken: result.phoneToken, email: result.profile.email });
+        return;
+      }
+      // New Google account: the sign-up form asks for the business and mobile number.
+      beginSignup({ kind: "google", signupToken: result.signupToken, name: result.profile.name, email: result.profile.email });
+      navigate("/register");
     } catch (err) {
       showError(err instanceof ApiError ? err.message : t("auth.login.genericError"));
     }
@@ -168,7 +177,7 @@ export function LoginPage() {
   const onPhoneSubmit = async (values: PhoneFormValues) => {
     savePhonePreference(rememberNumber, values.phone);
     try {
-      const result = await requestLoginOtp(values.phone);
+      const result = await startPhoneSignIn(values.phone);
       codeForm.reset({ code: "" });
       setOtpPhone(values.phone);
       startCooldown(result.resendAfterSeconds);
@@ -189,8 +198,19 @@ export function LoginPage() {
     if (!otpPhone || verifyingRef.current) return;
     verifyingRef.current = true;
     try {
-      const session = await verifyLoginOtp(otpPhone, values.code);
-      setSession(session);
+      if (googlePhone) {
+        setSession(await completeSocialPhone({ phoneToken: googlePhone.phoneToken, phone: otpPhone, code: values.code }));
+        redirectAfterLogin();
+        return;
+      }
+      const result = await verifyPhoneSignIn(otpPhone, values.code);
+      if (result.status === "needs_signup") {
+        // A new number, now verified: the short sign-up form, with this number filled in.
+        beginSignup({ kind: "phone", signupToken: result.signupToken, phone: result.phone });
+        navigate("/register");
+        return;
+      }
+      setSession(result);
       redirectAfterLogin();
     } catch (err) {
       showError(otpErrorMessage(err));
@@ -204,7 +224,7 @@ export function LoginPage() {
     if (!otpPhone) return;
     setIsResending(true);
     try {
-      const result = await requestLoginOtp(otpPhone);
+      const result = await startPhoneSignIn(otpPhone);
       codeForm.reset({ code: "" });
       startCooldown(result.resendAfterSeconds);
       if (result.code) setShownCode(result.code);
@@ -269,9 +289,9 @@ export function LoginPage() {
     return (
       <AuthLayout
         variant="login"
-        title={<>{copy.welcome}<span>{copy.welcomeAccent}</span></>}
-        subtitle={copy.phoneDescription}
-        footer={<>{copy.signupPrompt}<Link to="/register">{t("auth.login.signUp")}</Link></>}
+        title={<>{signupCopy.title}<span>{signupCopy.titleAccent}</span></>}
+        subtitle={googlePhone ? signupCopy.googleAddPhone : signupCopy.phoneDescription}
+        footer={googlePhone ? <>{googlePhone.email}</> : <>{signupCopy.newHint}</>}
       >
         <form className="vm-auth-form" onSubmit={phoneForm.handleSubmit(onPhoneSubmit)} noValidate>
           <div>
@@ -284,19 +304,19 @@ export function LoginPage() {
           </div>
           <div className="vm-auth-options">
             <label className="vm-auth-remember"><input type="checkbox" checked={rememberNumber} onChange={event => { setRememberNumber(event.target.checked); savePhonePreference(event.target.checked, phoneForm.getValues("phone")); }} />{copy.remember}</label>
-            <button type="button" className="vm-auth-text-button" onClick={() => setUseEmail(true)}>{copy.emailLink}</button>
+            {!googlePhone && <button type="button" className="vm-auth-text-button" onClick={() => setUseEmail(true)}>{copy.emailLink}</button>}
           </div>
           <button type="submit" className="vm-auth-primary" disabled={phoneForm.formState.isSubmitting} aria-busy={phoneForm.formState.isSubmitting} aria-label={t("auth.otp.sendCode")}>
             {phoneForm.formState.isSubmitting ? <LoaderCircle size={18} className="vm-auth-spinner" aria-hidden="true" /> : <>{t("auth.otp.sendCode")}<ArrowRight size={16} aria-hidden="true" /></>}
           </button>
         </form>
-        {googleClientId && <><div className="vm-auth-divider">{t("auth.login.or")}</div><div className="vm-auth-social"><GoogleSignInButton onCredential={credential => void onGoogleCredential(credential)} onUnavailable={() => showError(t("auth.login.googleUnavailable"))} locale={googleLocale(i18n.resolvedLanguage)} width={400}><GoogleIcon />{t("auth.login.continueWithGoogle")}</GoogleSignInButton></div></>}
+        {googleClientId && !googlePhone && <><div className="vm-auth-divider">{t("auth.login.or")}</div><div className="vm-auth-social"><GoogleSignInButton onCredential={credential => void onGoogleCredential(credential)} onUnavailable={() => showError(t("auth.login.googleUnavailable"))} locale={googleLocale(i18n.resolvedLanguage)} width={400}><GoogleIcon />{t("auth.login.continueWithGoogle")}</GoogleSignInButton></div></>}
       </AuthLayout>
     );
   }
 
   return (
-    <AuthLayout variant="login" title={<>{copy.welcome}<span>{copy.welcomeAccent}</span></>} subtitle={t("auth.login.emailSubtitle")} footer={<>{copy.signupPrompt}<Link to="/register">{t("auth.login.signUp")}</Link></>}>
+    <AuthLayout variant="login" title={<>{copy.welcome}<span>{copy.welcomeAccent}</span></>} subtitle={t("auth.login.emailSubtitle")}>
       <form className="vm-auth-form" onSubmit={credentialsForm.handleSubmit(onCredentialsSubmit)} noValidate>
         <TextField
           label={t("auth.login.emailOrPhone")}

@@ -10,6 +10,7 @@ import { showError, showSuccess } from "../../lib/toast";
 import { supportedLanguages } from "../../lib/i18n";
 import { KeyRound, ShieldCheck, UserRound } from "lucide-react";
 import { FactRows, InfoCard, InfoPoints, SettingsColumns } from "./SettingsLayout";
+import { ConnectGoogleCard } from "./ConnectGoogleCard";
 
 const card = "max-w-2xl xl:max-w-none space-y-4 rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -166,7 +167,7 @@ function PasswordCard() {
 }
 
 export function ProfileSettings() {
-  return <SettingsColumns main={<><MyDetailsCard /><PasswordCard /></>} side={<AccountSide />} />;
+  return <SettingsColumns main={<><ConnectGoogleCard /><MyDetailsCard /><PasswordCard /></>} side={<AccountSide />} />;
 }
 
 /** Right column: the account at a glance, what this role can do, and staying safe. */

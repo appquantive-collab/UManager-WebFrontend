@@ -27,6 +27,10 @@ html.vm-intro-page, html.vm-intro-page[data-text-size], html.vm-intro-page[data-
 .vm-intro-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border: 1px solid rgb(225 191 181 / 30%); border-radius: 999px; background: rgb(60 45 40 / 75%); color: #ffede8; font-size: 11px; font-weight: 500; line-height: 14px; letter-spacing: .3px; font-variant-numeric: tabular-nums; }
 .vm-intro-badge svg { color: #ffb59d; }
 .vm-intro-content { display: flex; flex-direction: column; gap: 16px; padding-bottom: 4px; flex-shrink: 0; }
+.vm-intro-langs { display: flex; flex-wrap: wrap; gap: 8px; }
+.vm-intro-langs button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(225,191,181,.5); background: rgba(60,45,40,.6); color: #ffede8; font: 500 13px/18px "VM Auth Wix Madefor Display", "VM Noto Sans Devanagari", sans-serif; cursor: pointer; }
+.vm-intro-langs button.is-active { background: #ffede8; border-color: #ffede8; color: #9b2f00; font-weight: 600; }
+.vm-intro-langs button:focus-visible { outline: 2px solid #ffb59d; outline-offset: 2px; }
 .vm-intro-content h1 { margin: 0 0 4px; color: #fff; font: 600 22px/28px "VM Auth Wix Madefor Display", "VM Noto Sans Devanagari", sans-serif; letter-spacing: -.2px; }
 .vm-intro-content section > p { max-width: 320px; margin: 0; font-size: 12px; line-height: 18px; letter-spacing: .1px; color: rgb(255 255 255 / 90%); text-wrap: pretty; }
 .vm-intro-navigation { display: flex; flex-direction: column; gap: 8px; }

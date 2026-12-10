@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, Mic, Pause, Play, RotateCcw, Video } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { tutorialSlides } from "../lib/tutorial";
+import { pickerLanguages } from "../lib/i18n";
 import { useTutorialCopy } from "./tutorial-copy";
 import "./tutorial.css";
 
@@ -11,8 +12,10 @@ interface TutorialScreenProps {
   onSignIn?: () => void;
 }
 
+const LANGUAGE_ORDER = ["hi-Latn", "hi", "en", "pa", "gu", "ar"] as const;
+
 export function TutorialScreen({ onComplete, onSkip = onComplete, onSignIn = onSkip }: TutorialScreenProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const copy = useTutorialCopy();
   const [index, setIndex] = useState(0);
   const [attempt, setAttempt] = useState(0);
@@ -130,6 +133,13 @@ export function TutorialScreen({ onComplete, onSkip = onComplete, onSignIn = onS
           <span className="vm-intro-badge"><Video size={13} aria-hidden="true" />Demo {index + 1}/{tutorialSlides.length}{durationLabel}</span>
         </div>
         <main className="vm-intro-content">
+          {/* Language first: Hinglish is the default; the choice carries into sign-up and the app. */}
+          <div className="vm-intro-langs" role="radiogroup" aria-label={t("language.label")}>
+            {LANGUAGE_ORDER.map(code => pickerLanguages.find(l => l.code === code)).filter(l => l !== undefined).map(l => {
+              const active = i18n.resolvedLanguage === l.code;
+              return <button key={l.code} type="button" role="radio" aria-checked={active} className={active ? "is-active" : undefined} onClick={() => { void i18n.changeLanguage(l.code); }}>{l.label}</button>;
+            })}
+          </div>
           <section id="tutorial-panel" aria-live="polite" aria-atomic="true">
             <h1 id="tutorial-heading">{content.title}<span>{content.accent}</span></h1>
             <p>{content.description}</p>
