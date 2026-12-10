@@ -219,6 +219,8 @@ export interface Profile {
   phone: string | null;
   /** False for Google / Apple / OTP-only sign-ups: they can set a password without an old one. */
   hasPassword?: boolean;
+  /** The feature tour: a new account's first two sign-ins only (never older accounts). */
+  showFeatureTour?: boolean;
   role: AuthUser["role"];
   preferredLanguage: AuthUser["preferredLanguage"];
   /** VoiceMunshi team member: can give plans to any business. */

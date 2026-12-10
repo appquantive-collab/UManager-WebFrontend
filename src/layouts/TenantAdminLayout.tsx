@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
@@ -135,9 +135,13 @@ export function TenantAdminLayout() {
   const showOnboarding =
     Boolean(profile) && profile?.role === "OWNER" && !profile?.tenant?.onboarding.completed && (tenantId === null || dismissedFor !== tenantId);
 
-  // New login on this device: a short tour of what Munshi does (after the setup wizard, never on top of it).
+  // A new account's first two sign-ins: a short tour of what Munshi does (after the setup
+  // wizard, never on top of it). Older accounts and the third sign-in on never see it; once
+  // finished or skipped on this device it stays closed.
   const [tourClosed, setTourClosed] = useState(false);
-  const showTour = Boolean(profile) && !showOnboarding && !tourClosed && !tourSeen(profile?.userId);
+  const showTour = Boolean(profile?.showFeatureTour) && !showOnboarding && !tourClosed && !tourSeen(profile?.userId);
+  const tourOpen = useRef(showTour);
+  tourOpen.current = showTour;
 
   // Back after a while (30 min+): open Munshi with a greeting, like opening a chat.
   // Only when the app opens on its home screen, so a shared link still goes where it points.
@@ -161,7 +165,7 @@ export function TenantAdminLayout() {
     const maybeGreet = () => {
       const last = read();
       const path = window.location.pathname.replace(/\/+$/, "");
-      if (last && Date.now() - last > GAP_MS && tourSeen(useAuthStore.getState().user?.userId) && (path === "/app" || path === "/app/ai")) {
+      if (last && Date.now() - last > GAP_MS && !tourOpen.current && (path === "/app" || path === "/app/ai")) {
         navigate("/app/ai", { state: { greet: Date.now() } });
       }
       write();
