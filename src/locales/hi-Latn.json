@@ -4,7 +4,7 @@
     "assistantName": "Munshi AI"
   },
   "splash": {
-    "greeting": "Namaste! Aapka digital AI munshi",
+    "greeting": "Hello! Aapka digital AI munshi",
     "tagline": "Dukaan aur vyapaar ka aasaan, bharosemand hisaab",
     "featureAi": "Munshi AI se poochein",
     "featureBilling": "GST bill",
@@ -134,7 +134,7 @@
     "products": "Products",
     "home": "Home",
     "stock": "Stock",
-    "cashbook": "Rokad bahi",
+    "cashbook": "Rokad Bahi",
     "group": {
       "sell": "Bikri",
       "stock": "Stock aur khareed",
@@ -1535,8 +1535,8 @@
       "fallbackSummaryNoOverdue": "Koi payment overdue nahi hai."
     },
     "desk": {
-      "greeting": "Namaste, {{name}}",
-      "greetingNoName": "Namaste",
+      "greeting": "Hello, {{name}}",
+      "greetingNoName": "Hello",
       "newSale": "Nayi bikri",
       "newOrder": "Naya order",
       "addProduct": "Product jodein",
@@ -1596,8 +1596,8 @@
       "view": "Dekhein"
     },
     "home": {
-      "greeting": "Namaste, {{name}} Ji 👋",
-      "greetingNoName": "Namaste Ji 👋",
+      "greeting": "Hello, {{name}} Ji 👋",
+      "greetingNoName": "Hello Ji 👋",
       "subtitle": "Aaj ke business ka saar yahan hai",
       "talk": "Munshi se baat karein",
       "hint1": "Bill banayein",
@@ -1672,7 +1672,7 @@
     "chat": {
       "online": "Online · aapka business jaanta hai",
       "typing": "likh raha hai…",
-      "welcomeTitle": "Namaste! Business ke baare mein kuch bhi poochhein",
+      "welcomeTitle": "Hello! Business ke baare mein kuch bhi poochhein",
       "welcomeBody": "Bikri, stock, udhaar, munafa, GST, staff — ya VoiceMunshi mein koi kaam kaise karein. Likhein ya mic dabakar bolein.",
       "suggestions": [
         "Aaj kitni bikri hui?",
@@ -1701,8 +1701,8 @@
       "usageUnlimited": "Unlimited",
       "usageExhausted": "Khatam · raat 12 baje phir milenge",
       "usageAria": "Munshi AI aaj: {{total}} mein se {{left}} tokens bache. Plan kholein.",
-      "returnGreeting": "Namaste {{name}} ji 🙏 Main aapki kis kaam mein madad karun? Batayein.",
-      "returnGreetingNoName": "Namaste ji 🙏 Main aapki kis kaam mein madad karun? Batayein."
+      "returnGreeting": "Hello {{name}} ji 👋 Main aapki kis kaam mein madad karun? Batayein.",
+      "returnGreetingNoName": "Hello ji 👋 Main aapki kis kaam mein madad karun? Batayein."
     },
     "workflow": {
       "heading": "Kaam ki list",
@@ -1847,6 +1847,12 @@
       "message": {
         "prepare": "Message taiyaar karein",
         "askPhone": "{{name}} ka mobile number save nahi hai. Number daaliye taaki message seedha unhe jaaye, ya bina number ke aage badhiye."
+      },
+      "chips": {
+        "yes": "Haan",
+        "all": "Haan, sab kar do",
+        "skip": "Chhodo",
+        "pending": "Upar wala kaam abhi baaki hai. Dekh kar \"haan\" boliye, ya \"sab kar do\" 👆"
       }
     },
     "chatUi": {
@@ -2389,7 +2395,7 @@
     "typing": "Munshi AI likh raha hai",
     "send": "Bhejein",
     "chooseAbove": "Option chunein ya kuch bhi poochein…",
-    "greeting": "Namaste! Main Munshi AI hoon, VoiceMunshi par aapka digital munshi. Sabse pehle, aap kis bhasha mein baat karna chahenge?",
+    "greeting": "Hello! Main Munshi AI hoon, VoiceMunshi par aapka digital munshi. Sabse pehle, aap kis bhasha mein baat karna chahenge?",
     "choiceRegister": "Naya account banayein",
     "choiceLogin": "Mera account hai — login karein",
     "goingToLogin": "Theek hai! Aapko login page par le chalte hain…",
@@ -2469,7 +2475,7 @@
     "socialFailed": "Maaf kijiye, sign-in nahi ho paya. Phir se try karein, ya apni details khud bharein.",
     "socialCancelled": "Koi baat nahi! Jab taiyaar hon, neeche koi bhi option chunein.",
     "socialWelcomeBack": "Wapas swagat hai, {{name}}! Aapka dashboard khol raha hoon…",
-    "socialNeedsDetails": "Namaste {{name}}, aapka swagat hai! Business set up karne ke liye bas do chhoti details chahiye.",
+    "socialNeedsDetails": "Hello {{name}}, aapka swagat hai! Business set up karne ke liye bas do chhoti details chahiye.",
     "socialExpired": "Sign-in ka samay khatam ho gaya. Kripya phir se chunein ki aap kaise aage badhna chahte hain.",
     "socialNotReady": "Google aur Apple se sign-in jaldi shuru hoga. Abhi ke liye “Khud bharein” par tap karein, main har step mein madad karunga.",
     "howToStart": "Badhiya! Ab bataiye, aap kaise shuru karna chahenge?",
@@ -2673,7 +2679,18 @@
     "saveEdit": "Badlav save karein · {{amount}}",
     "editNumberHint": "Sirf tab badlein jab is bill ka number alag hona chahiye.",
     "editedToast": "Bill {{number}} badal gaya. Stock aur udhaar theek kar diye.",
-    "editedOn": "{{date}} ko badla gaya"
+    "editedOn": "{{date}} ko badla gaya",
+    "share": {
+      "title": "WhatsApp par kaise bhejein?",
+      "printed": "Printed bill (PDF)",
+      "printedHint": "Poora GST bill, A4 PDF file",
+      "parchi": "Parchi wala bill",
+      "parchiHint": "Chhoti receipt jaisi PDF file",
+      "text": "Sada text message",
+      "textHint": "Bina file, seedha message mein bill",
+      "webPdfHint": "Print window mein \"Save as PDF\" chuniye, phir WhatsApp par bhejiye",
+      "button": "WhatsApp par bhejein"
+    }
   },
   "sale": {
     "walkInName": "Counter bikri",
@@ -3337,6 +3354,19 @@
       "suggested": "Munshi ka sujhaav",
       "multiHint": "Har taraf ek se zyada unit chun sakte hain. Pehla chuna hua mukhya rahega.",
       "main": "mukhya"
+    },
+    "prefs": {
+      "title": "Aakhri step: app aapke hisaab se",
+      "subtitle": "Akshar ka size chuniye aur Munshi ki yaad dilane wali notifications chalu kijiye. Ye baad mein Settings mein badal sakte hain.",
+      "textTitle": "Akshar ka size",
+      "sample": "Ramesh ko 10 kilo chini ka bill banao",
+      "notifyTitle": "Notifications",
+      "notifyBody": "Subah 10 baje din shuru karne ki aur raat 10 baje hisab ki yaad, payment aane aur stock kam hone ki khabar.",
+      "notifyEnable": "Notifications chalu karein",
+      "notifyOn": "Notifications chalu hain ✓",
+      "notifyBlocked": "VoiceMunshi ke notifications aapke phone ya browser ki settings mein band hain. Wahan se chalu kar sakte hain.",
+      "start": "Shuru karein",
+      "step": "Aage badhein"
     }
   },
   "setupTemplates": {
@@ -3920,7 +3950,7 @@
     "welcome": {
       "title": "Miliye Munshi se, aapki dukaan ke sahayak",
       "body": "Jaise counter par baat karte hain, waise hi bolein ya likhein. Munshi bill banata hai, kharid darj karta hai aur hisaab rakhta hai.",
-      "reply": "Namaste! Main hoon Munshi. Bataiye kya karna hai, Hindi, Hinglish ya English mein."
+      "reply": "Hello! Main hoon Munshi. Bataiye kya karna hai, Hindi, Hinglish ya English mein."
     },
     "bill": {
       "title": "Bolkar bill banwayein",

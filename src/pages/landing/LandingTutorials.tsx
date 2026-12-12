@@ -44,6 +44,7 @@ export function LandingTutorials() {
           {tutorials.map(tutorial => (
             <article className="vm-bz-card vm-bz-video" key={tutorial.id}>
               <button className="vm-bz-video-cover vm-bz-shutter" type="button" onClick={() => setActive(tutorial)} aria-label={`Play ${tutorial.topic} tutorial, ${tutorial.duration}`}>
+                <img src={`/tutorial/${tutorial.id}.jpg`} alt="" loading="lazy" decoding="async" width="360" height="640" />
                 <span className="vm-bz-play"><Play size={26} fill="currentColor" aria-hidden="true" /></span>
                 <span className="vm-bz-duration" aria-hidden="true">{tutorial.duration}</span>
               </button>

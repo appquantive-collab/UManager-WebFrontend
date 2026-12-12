@@ -4,7 +4,7 @@
     "assistantName": "Munshi AI"
   },
   "splash": {
-    "greeting": "Namaste! Meet your digital AI munshi",
+    "greeting": "Hello! Meet your digital AI munshi",
     "tagline": "Simple, reliable accounts for your shop and business",
     "featureAi": "Ask Munshi AI",
     "featureBilling": "GST billing",
@@ -1535,8 +1535,8 @@
       "fallbackSummaryNoOverdue": "No overdue payments."
     },
     "desk": {
-      "greeting": "Namaste, {{name}}",
-      "greetingNoName": "Namaste",
+      "greeting": "Hello, {{name}}",
+      "greetingNoName": "Hello",
       "newSale": "New sale",
       "newOrder": "New order",
       "addProduct": "Add product",
@@ -1596,8 +1596,8 @@
       "view": "View"
     },
     "home": {
-      "greeting": "Namaste, {{name}} 👋",
-      "greetingNoName": "Namaste 👋",
+      "greeting": "Hello, {{name}} 👋",
+      "greetingNoName": "Hello 👋",
       "subtitle": "Here's your business today",
       "talk": "Talk to Munshi",
       "hint1": "Make bills",
@@ -1672,7 +1672,7 @@
     "chat": {
       "online": "Online · knows your business",
       "typing": "typing…",
-      "welcomeTitle": "Namaste! Ask me anything about your business",
+      "welcomeTitle": "Hello! Ask me anything about your business",
       "welcomeBody": "Sales, stock, dues, profit, GST, staff — or how to do something in VoiceMunshi. Type or tap the mic to speak.",
       "suggestions": [
         "How much did I sell today?",
@@ -1701,8 +1701,8 @@
       "usageUnlimited": "Unlimited",
       "usageExhausted": "Used up · refills at midnight",
       "usageAria": "Munshi AI today: {{left}} of {{total}} tokens left. Open plan.",
-      "returnGreeting": "Namaste {{name}} ji 🙏 How can I help you today? Just tell me.",
-      "returnGreetingNoName": "Namaste ji 🙏 How can I help you today? Just tell me."
+      "returnGreeting": "Hello {{name}} ji 👋 How can I help you today? Just tell me.",
+      "returnGreetingNoName": "Hello ji 👋 How can I help you today? Just tell me."
     },
     "workflow": {
       "heading": "To do",
@@ -1847,6 +1847,12 @@
       "message": {
         "prepare": "Get message ready",
         "askPhone": "{{name}}'s mobile number isn't saved. Add it so the message goes straight to them, or go on without it."
+      },
+      "chips": {
+        "yes": "ਹਾਂ",
+        "all": "ਹਾਂ, ਸਾਰੇ ਕਰ ਦਿਓ",
+        "skip": "ਛੱਡੋ",
+        "pending": "ਉੱਪਰ ਵਾਲਾ ਕੰਮ ਅਜੇ ਬਾਕੀ ਹੈ। ਦੇਖ ਕੇ \"ਹਾਂ\" ਬੋਲੋ, ਜਾਂ \"ਸਾਰੇ ਕਰ ਦਿਓ\" 👆"
       }
     },
     "chatUi": {
@@ -2389,7 +2395,7 @@
     "typing": "Munshi AI is typing",
     "send": "Send",
     "chooseAbove": "Pick an option or ask me anything…",
-    "greeting": "Namaste! I'm Munshi AI, your digital munshi at VoiceMunshi. First, which language would you like to talk in?",
+    "greeting": "Hello! I'm Munshi AI, your digital munshi at VoiceMunshi. First, which language would you like to talk in?",
     "choiceRegister": "Create a new account",
     "choiceLogin": "I have an account — log in",
     "goingToLogin": "Sure! Taking you to the login page…",
@@ -2673,7 +2679,18 @@
     "saveEdit": "Save changes · {{amount}}",
     "editNumberHint": "Change only if this bill should have a different number.",
     "editedToast": "Bill {{number}} updated. Stock and udhaar are adjusted.",
-    "editedOn": "Edited on {{date}}"
+    "editedOn": "Edited on {{date}}",
+    "share": {
+      "title": "WhatsApp ਤੇ ਕਿਵੇਂ ਭੇਜੀਏ?",
+      "printed": "ਪ੍ਰਿੰਟਡ ਬਿੱਲ (PDF)",
+      "printedHint": "ਪੂਰਾ GST ਬਿੱਲ, A4 PDF ਫ਼ਾਈਲ",
+      "parchi": "ਪਰਚੀ ਵਾਲਾ ਬਿੱਲ",
+      "parchiHint": "ਛੋਟੀ ਰਸੀਦ ਵਰਗੀ PDF ਫ਼ਾਈਲ",
+      "text": "ਸਾਦਾ ਟੈਕਸਟ",
+      "textHint": "ਬਿਨਾਂ ਫ਼ਾਈਲ, ਸਿੱਧਾ ਮੈਸੇਜ ਵਿੱਚ ਬਿੱਲ",
+      "webPdfHint": "ਪ੍ਰਿੰਟ ਵਿੰਡੋ ਵਿੱਚ \"Save as PDF\" ਚੁਣੋ, ਫਿਰ WhatsApp ਤੇ ਭੇਜੋ",
+      "button": "WhatsApp ਤੇ ਭੇਜੋ"
+    }
   },
   "sale": {
     "walkInName": "Counter sale",
@@ -3337,6 +3354,19 @@
       "suggested": "Munshi's pick",
       "multiHint": "You can pick more than one unit on each side. The first one you pick is the main one.",
       "main": "main"
+    },
+    "prefs": {
+      "title": "ਆਖ਼ਰੀ ਕਦਮ: ਐਪ ਤੁਹਾਡੇ ਹਿਸਾਬ ਨਾਲ",
+      "subtitle": "ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਚੁਣੋ ਅਤੇ ਮੁਨਸ਼ੀ ਦੀਆਂ ਯਾਦ ਦਿਵਾਉਣ ਵਾਲੀਆਂ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨਾਂ ਚਾਲੂ ਕਰੋ। ਇਹ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।",
+      "textTitle": "ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ",
+      "sample": "ਰਮੇਸ਼ ਲਈ 10 ਕਿੱਲੋ ਖੰਡ ਦਾ ਬਿੱਲ ਬਣਾਓ",
+      "notifyTitle": "ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ",
+      "notifyBody": "ਸਵੇਰੇ 10 ਵਜੇ ਦਿਨ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਅਤੇ ਰਾਤ 10 ਵਜੇ ਹਿਸਾਬ ਦੀ ਯਾਦ, ਪੇਮੈਂਟ ਆਉਣ ਅਤੇ ਸਟਾਕ ਘੱਟ ਹੋਣ ਦੀ ਖ਼ਬਰ।",
+      "notifyEnable": "ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਚਾਲੂ ਕਰੋ",
+      "notifyOn": "ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਚਾਲੂ ਹਨ ✓",
+      "notifyBlocked": "VoiceMunshi ਦੀਆਂ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਹਨ। ਉੱਥੋਂ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹੋ।",
+      "start": "ਸ਼ੁਰੂ ਕਰੋ",
+      "step": "ਅੱਗੇ ਵਧੋ"
     }
   },
   "setupTemplates": {
@@ -4045,7 +4075,7 @@
     "welcome": {
       "title": "Meet Munshi, your shop's assistant",
       "body": "Speak or type like you talk at the counter. Munshi makes bills, records purchases and keeps your accounts.",
-      "reply": "Namaste! I'm Munshi. Tell me what to do, in Hindi, Hinglish or English."
+      "reply": "Hello! I'm Munshi. Tell me what to do, in Hindi, Hinglish or English."
     },
     "bill": {
       "title": "Make a bill by speaking",

@@ -14,7 +14,7 @@ const copy = {
     verifyButton: "Verify & Aage Badhein", security: "Aapki jaankari humare saath bilkul surakshit hai.", signupPrompt: "Abhi business nahi hai?", resendIn: "Resend ({{seconds}}s)",
   },
   hi: {
-    tagline: "बोलकर खाता लिखें", welcome: "फिर से ", welcomeAccent: "नमस्ते!",
+    tagline: "बोलकर खाता लिखें", welcome: "फिर से ", welcomeAccent: "हैलो!",
     phoneDescription: "साइन इन करने के लिए अपना मोबाइल नंबर डालें", remember: "नंबर याद रखें", emailLink: "ईमेल से साइन इन?",
     verifyTitle: "OTP ", verifyAccent: "वेरीफ़ाई करें?", otpBefore: "हमने ", otpAfter: " पर 6 अंकों का कोड भेजा है।",
     verifyButton: "वेरीफ़ाई करें और आगे बढ़ें", security: "आपकी जानकारी हमारे साथ सुरक्षित है।", signupPrompt: "वॉइसमुंशी पर नए हैं?", resendIn: "दोबारा भेजें ({{seconds}}s)",

@@ -39,6 +39,10 @@
 .vm-landing .vm-demo-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
 .vm-landing .vm-demo-suggestions button { min-height: 36px; padding: 7px 12px; border: 1px solid var(--vm-border); border-radius: 99px; background: var(--vm-paper); color: var(--vm-primary); font-size: 12px; line-height: 18px; text-align: start; }
 .vm-landing .vm-demo-suggestions button:hover { border-color: var(--vm-primary); }
+/* After the first question: one line above the type box, swiped sideways. */
+.vm-landing .vm-demo-suggestions.vm-demo-suggestions-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.vm-landing .vm-demo-suggestions.vm-demo-suggestions-row::-webkit-scrollbar { display: none; }
+.vm-landing .vm-demo-suggestions.vm-demo-suggestions-row button { flex: 0 0 auto; white-space: nowrap; }
 .vm-landing .vm-demo-composer { display: flex; align-items: center; gap: 8px; }
 .vm-landing .vm-demo-composer textarea { display: block; flex: 1; min-width: 0; width: 100%; min-height: 46px; max-height: 110px; resize: vertical; padding: 12px 14px; border: 1px solid var(--vm-border); border-radius: 20px; background: var(--vm-paper); color: var(--vm-ink); font: inherit; font-size: 14px; line-height: 22px; }
 .vm-landing .vm-demo-composer textarea::placeholder { color: var(--vm-muted); }

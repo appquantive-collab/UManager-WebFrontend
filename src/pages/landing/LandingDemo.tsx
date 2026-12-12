@@ -20,8 +20,8 @@ const LANGUAGES = ([
 /** What the demo says and suggests, in the visitor's chosen language (Hinglish first, like the app). */
 const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: string[]; placeholder: string; thinking: string; left: (n: number) => string; listening: string; hearing: string; tapToHear: string }> = {
   "hi-Latn": {
-    greeting: "Namaste ji! Main aapki kaise madad kar sakta hoon?",
-    suggestions: ["Aaj kitni bikri hui?", "Kaunsa stock khatam hone wala hai?", "Kiska udhaar baaki hai?"],
+    greeting: "Hello ji! Main aapki kaise madad kar sakta hoon?",
+    suggestions: ["Aaj kitni bikri hui?", "Plan kitne ka hai?", "App kaise download karein?", "Bill kaise banta hai?", "Kiska udhaar baaki hai?", "Kya ye mere kaam ka hai?", "Kaunsa stock khatam hone wala hai?", "Free trial mein kya milta hai?", "Mera data safe hai?"],
     placeholder: "Kuch bhi poochhiye…",
     thinking: "Munshi soch rahe hain…",
     left: (n) => `${n} free message baaki`,
@@ -30,8 +30,8 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     tapToHear: "Munshi ko sunne ke liye tap kariye",
   },
   hi: {
-    greeting: "नमस्ते जी! मैं आपकी कैसे मदद कर सकता हूँ?",
-    suggestions: ["आज कितनी बिक्री हुई?", "कौन सा स्टॉक खत्म होने वाला है?", "किसका उधार बाकी है?"],
+    greeting: "हैलो जी! मैं आपकी कैसे मदद कर सकता हूँ?",
+    suggestions: ["आज कितनी बिक्री हुई?", "प्लान कितने का है?", "ऐप कैसे डाउनलोड करें?", "बिल कैसे बनता है?", "किसका उधार बाकी है?", "क्या ये मेरे काम का है?", "कौन सा स्टॉक खत्म होने वाला है?", "फ्री ट्रायल में क्या मिलता है?", "मेरा डेटा सुरक्षित है?"],
     placeholder: "कुछ भी पूछिए…",
     thinking: "मुंशी सोच रहे हैं…",
     left: (n) => `${n} मुफ़्त मैसेज बाकी`,
@@ -40,8 +40,8 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     tapToHear: "मुंशी को सुनने के लिए टैप करें",
   },
   en: {
-    greeting: "Namaste ji! How can I help you?",
-    suggestions: ["How much did we sell today?", "Which stock is running low?", "Who has unpaid dues?"],
+    greeting: "Hello ji! How can I help you?",
+    suggestions: ["How much did we sell today?", "How much does it cost?", "How do I download the app?", "How do I make a bill?", "Who has unpaid dues?", "Is it right for my shop?", "Which stock is running low?", "What do I get in the free trial?", "Is my data safe?"],
     placeholder: "Ask anything…",
     thinking: "Munshi is thinking…",
     left: (n) => `${n} free message${n === 1 ? "" : "s"} left`,
@@ -51,7 +51,7 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
   },
   pa: {
     greeting: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਮੈਂ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?",
-    suggestions: ["ਅੱਜ ਕਿੰਨੀ ਵਿਕਰੀ ਹੋਈ?", "ਕਿਹੜਾ ਸਟਾਕ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਹੈ?", "ਕਿਸ ਦਾ ਉਧਾਰ ਬਾਕੀ ਹੈ?"],
+    suggestions: ["ਅੱਜ ਕਿੰਨੀ ਵਿਕਰੀ ਹੋਈ?", "ਪਲਾਨ ਕਿੰਨੇ ਦਾ ਹੈ?", "ਐਪ ਕਿਵੇਂ ਡਾਊਨਲੋਡ ਕਰੀਏ?", "ਬਿੱਲ ਕਿਵੇਂ ਬਣਦਾ ਹੈ?", "ਕਿਸ ਦਾ ਉਧਾਰ ਬਾਕੀ ਹੈ?", "ਕੀ ਇਹ ਮੇਰੇ ਕੰਮ ਦਾ ਹੈ?", "ਕਿਹੜਾ ਸਟਾਕ ਖ਼ਤਮ ਹੋਣ ਵਾਲਾ ਹੈ?", "ਫ੍ਰੀ ਟ੍ਰਾਇਲ ਵਿੱਚ ਕੀ ਮਿਲਦਾ ਹੈ?", "ਕੀ ਮੇਰਾ ਡਾਟਾ ਸੁਰੱਖਿਅਤ ਹੈ?"],
     placeholder: "ਕੁਝ ਵੀ ਪੁੱਛੋ…",
     thinking: "ਮੁਨਸ਼ੀ ਸੋਚ ਰਹੇ ਹਨ…",
     left: (n) => `${n} ਮੁਫ਼ਤ ਸੁਨੇਹੇ ਬਾਕੀ`,
@@ -60,8 +60,8 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
     tapToHear: "ਮੁਨਸ਼ੀ ਨੂੰ ਸੁਣਨ ਲਈ ਟੈਪ ਕਰੋ",
   },
   gu: {
-    greeting: "નમસ્તે! હું તમારી શું મદદ કરી શકું?",
-    suggestions: ["આજે કેટલું વેચાણ થયું?", "કયો સ્ટોક ખૂટવાનો છે?", "કોનું ઉધાર બાકી છે?"],
+    greeting: "હેલો! હું તમારી શું મદદ કરી શકું?",
+    suggestions: ["આજે કેટલું વેચાણ થયું?", "પ્લાન કેટલાનો છે?", "એપ કેવી રીતે ડાઉનલોડ કરું?", "બિલ કેવી રીતે બને?", "કોનું ઉધાર બાકી છે?", "શું આ મારા કામનું છે?", "કયો સ્ટોક ખૂટવાનો છે?", "ફ્રી ટ્રાયલમાં શું મળે?", "મારો ડેટા સુરક્ષિત છે?"],
     placeholder: "કંઈ પણ પૂછો…",
     thinking: "મુનશી વિચારી રહ્યા છે…",
     left: (n) => `${n} મફત સંદેશ બાકી`,
@@ -71,7 +71,7 @@ const COPY: Record<SupportedLanguageCode, { greeting: string; suggestions: strin
   },
   ar: {
     greeting: "مرحبًا! كيف يمكنني مساعدتك؟",
-    suggestions: ["كم بعنا اليوم؟", "ما المخزون الذي يوشك على النفاد؟", "من عليه ديون غير مدفوعة؟"],
+    suggestions: ["كم بعنا اليوم؟", "كم سعر الاشتراك؟", "كيف أحمّل التطبيق؟", "كيف أصدر فاتورة؟", "من عليه ديون غير مدفوعة؟", "هل يناسب متجري؟", "ما المخزون الذي يوشك على النفاد؟", "ماذا أحصل في التجربة المجانية؟", "هل بياناتي آمنة؟"],
     placeholder: "اسأل أي شيء…",
     thinking: "منشي يفكّر…",
     left: (n) => (n === 1 ? "رسالة مجانية واحدة متبقية" : `${n} رسائل مجانية متبقية`),
@@ -300,6 +300,9 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
       </button>
     );
   };
+  // Questions not asked yet: all of them before the first message, then a short swipeable row.
+  const asked = new Set(state.messages.filter((m) => m.role === "user").map((m) => m.content.trim()));
+  const suggestions = copy.suggestions.filter((q) => !asked.has(q)).slice(0, state.used === 0 ? 4 : 9);
   const status = restoring ? "…" : recorder.recording ? copy.listening : transcribing ? copy.hearing : copy.left(state.remaining);
 
   return (
@@ -342,7 +345,7 @@ export function LandingDemo({ startRef }: { startRef?: Ref<LandingDemoHandle> } 
       </div>
 
       {state.used === 0 && !sending && <div className="vm-demo-summary" aria-label="Sample shop overview"><div><span>Sample sales today</span><strong>₹24,850</strong></div><div><span>Sample GST bills</span><strong>18 bills</strong></div></div>}
-      {!atLimit && state.used === 0 && !sending && <div className="vm-demo-suggestions" aria-label="Try a question">{copy.suggestions.map((question) => <button key={question} type="button" disabled={busy || recorder.recording} onClick={() => { void send(question); }}>{question}</button>)}</div>}
+      {!atLimit && !sending && suggestions.length > 0 && <div className={`vm-demo-suggestions${state.used > 0 ? " vm-demo-suggestions-row" : ""}`} aria-label="Try a question">{suggestions.map((question) => <button key={question} type="button" disabled={busy || recorder.recording} onClick={() => { void send(question); }}>{question}</button>)}</div>}
       {speakingId && waitingForTap ? <button type="button" className="vm-demo-tap" onClick={() => undefined}><Volume2 size={15} aria-hidden="true" />{copy.tapToHear}</button> : null}
       {voiceError && !speakingId ? <p className="vm-demo-voice-note" role="status">{voiceError === "limit" ? "Munshi's voice is resting for now; the reply is above." : "Munshi's voice couldn't play just now. Tap the speaker to try again."}</p> : null}
       {error && (

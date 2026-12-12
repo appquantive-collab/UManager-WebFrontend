@@ -45,9 +45,11 @@ import { errorMessage } from "../../lib/api-errors";
 import { ApiError } from "../../lib/api";
 import { showError } from "../../lib/toast";
 import type { SupportedLanguageCode } from "../../lib/i18n";
+import { useDisplayStore, type TextSize } from "../../lib/display-settings";
+import { enablePush, pushState, type PushState } from "../../lib/push";
 
-type Step = "work" | "role" | "trade" | "online" | "gst" | "size" | "plans" | "saving" | "done";
-const QUESTION_STEPS: Step[] = ["work", "role", "trade", "online", "gst", "size", "plans"];
+type Step = "work" | "role" | "trade" | "online" | "gst" | "size" | "plans" | "prefs" | "saving" | "done";
+const QUESTION_STEPS: Step[] = ["work", "role", "trade", "online", "gst", "size", "plans", "prefs"];
 
 /** Units shown first on the buy/sell step; the rest open with "more". */
 const COMMON_UNITS: TradeUnit[] = ["pcs", "kg", "meter", "than", "roll", "litre", "box", "dozen", "bag", "packet"];
@@ -315,7 +317,7 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
     },
     onError: (err) => {
       showError(errorMessage(err, t));
-      setStep("plans");
+      setStep("prefs");
     },
   });
 
@@ -368,6 +370,10 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
       return;
     }
     if (step === "plans") {
+      if (chosen) setStep("prefs");
+      return;
+    }
+    if (step === "prefs") {
       if (chosen) save.mutate(chosen);
       return;
     }
@@ -906,6 +912,8 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
             </>
           )}
 
+          {step === "prefs" && <PrefsStep />}
+
           {step === "saving" && (
             <div className="flex flex-col items-center py-12 text-center">
               <Loader2 size={30} className="animate-spin text-icon" aria-hidden="true" />
@@ -959,8 +967,8 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
                   ? t("setup.trade.looking")
                 : plan.isPending
                   ? t("setup.plans.making")
-                  : step === "plans"
-                    ? t("setup.plans.start")
+                  : step === "prefs"
+                    ? t("setup.prefs.start")
                     : t("onboarding.continue")}
             </Button>
           </div>
@@ -973,5 +981,65 @@ function SetupFlow({ onClose }: { onClose: () => void }) {
         ) : null}
       </div>
     </div>
+  );
+}
+
+const SIZES: TextSize[] = ["small", "medium", "large", "xlarge"];
+
+/** Last step: text size (applies live) and Munshi's reminders. */
+function PrefsStep() {
+  const { t } = useTranslation();
+  const textSize = useDisplayStore((state) => state.textSize);
+  const setTextSize = useDisplayStore((state) => state.setTextSize);
+  const [push, setPush] = useState<PushState>(() => pushState());
+  const [asking, setAsking] = useState(false);
+  const turnOn = async () => {
+    setAsking(true);
+    try {
+      setPush(await enablePush());
+    } finally {
+      setAsking(false);
+    }
+  };
+  return (
+    <>
+      <h2 className="text-xl font-bold text-text">{t("setup.prefs.title")}</h2>
+      <p className="mt-1 text-sm text-text-muted">{t("setup.prefs.subtitle")}</p>
+      <h3 className="mt-5 text-sm font-semibold text-text">{t("setup.prefs.textTitle")}</h3>
+      <div className="mt-2 grid grid-cols-4 gap-2" role="radiogroup" aria-label={t("setup.prefs.textTitle")}>
+        {SIZES.map((size, index) => (
+          <button
+            key={size}
+            type="button"
+            role="radio"
+            aria-checked={textSize === size}
+            onClick={() => setTextSize(size)}
+            className={clsx(
+              "flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+              textSize === size ? "border-primary bg-primary/10" : "border-border bg-surface hover:bg-surface-muted",
+            )}
+          >
+            <span className="font-bold leading-none text-text" style={{ fontSize: 16 + index * 3 }}>Aa</span>
+            <span className="text-xs font-semibold text-text">{t(`display.size.${size}`)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 rounded-xl border border-border bg-surface-muted px-3 py-2.5 text-text">{t("setup.prefs.sample")}</p>
+      {push !== "unsupported" ? (
+        <>
+          <h3 className="mt-5 text-sm font-semibold text-text">{t("setup.prefs.notifyTitle")}</h3>
+          <p className="mt-1 text-sm text-text-muted">{t("setup.prefs.notifyBody")}</p>
+          {push === "granted" ? (
+            <p className="mt-2 text-sm font-semibold text-success">{t("setup.prefs.notifyOn")}</p>
+          ) : push === "denied" ? (
+            <p className="mt-2 text-sm text-text-muted">{t("setup.prefs.notifyBlocked")}</p>
+          ) : (
+            <Button variant="secondary" className="mt-2 w-full" isLoading={asking} onClick={() => void turnOn()}>
+              {t("setup.prefs.notifyEnable")}
+            </Button>
+          )}
+        </>
+      ) : null}
+    </>
   );
 }

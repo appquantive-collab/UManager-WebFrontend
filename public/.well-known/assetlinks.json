@@ -4,7 +4,11 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.voicemunshi.app",
-      "sha256_cert_fingerprints": ["C6:AB:84:3C:AA:FC:88:2B:C8:7E:D6:1F:1E:6A:3B:39:9D:06:BB:0F:A1:33:1E:91:97:41:C7:F5:12:FB:B2:53"]
+      "sha256_cert_fingerprints": [
+        "83:8C:DB:0E:05:26:87:FF:15:83:88:F3:AE:89:57:DF:C8:EF:3F:57:3A:CA:30:DF:36:BE:B2:65:13:0F:EF:BA",
+        "71:79:47:0C:CE:E8:DE:05:3E:D5:20:F2:97:05:37:26:C2:5D:93:A4:DE:63:D9:6D:1C:EC:89:93:2E:B3:4F:AA",
+        "C6:AB:84:3C:AA:FC:88:2B:C8:7E:D6:1F:1E:6A:3B:39:9D:06:BB:0F:A1:33:1E:91:97:41:C7:F5:12:FB:B2:53"
+      ]
     }
   }
 ]

@@ -6,8 +6,9 @@ import { useTranslation } from "react-i18next";
 import { BrandIcon } from "../layout/BrandIcon";
 import { useAuthStore } from "../../lib/auth-store";
 import { getProfile } from "../../lib/auth-api";
-import { replyMatchesLanguage, type AiChatMessage } from "../../lib/ai-chat-api";
+import { replyMatchesLanguage, waitingSteps, type AiChatMessage } from "../../lib/ai-chat-api";
 import { voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
+import { greetingName } from "../../lib/format";
 import { useAiPageCopy } from "./ai-page-copy";
 
 interface AiPageViewProps {
@@ -45,7 +46,7 @@ export function asksQuestion(text: string): boolean {
 export function AiPageView(props: AiPageViewProps) {
   const { t, i18n } = useTranslation();
   const copy = useAiPageCopy();
-  const name = useAuthStore((state) => state.user?.name)?.trim().split(/\s+/)[0];
+  const name = greetingName(useAuthStore((state) => state.user?.name)) || undefined;
   // A new account (its first two sign-ins) has no sales or khata yet: welcome it and suggest
   // first steps instead of questions about data it doesn't have.
   const { data: profile } = useQuery({ queryKey: ["profile"], queryFn: getProfile, staleTime: 60_000 });
@@ -60,7 +61,10 @@ export function AiPageView(props: AiPageViewProps) {
   // Only the AI's own follow-ups for this answer: never a fixed list, and none when Munshi
   // has just asked something (the person should answer it, not tap something else).
   const followUps = last?.role === "assistant" && matchingLanguage && !asksQuestion(last.content) ? last.followUps ?? [] : [];
-  const chips = replies.length ? replies : followUps;
+  // A list still waiting: one tap says "haan", "sab kar do" or "chhodo" (same as saying it).
+  const waiting = matchingLanguage ? waitingSteps(last) : 0;
+  const stepChips = waiting ? [t("ai.workflow.chips.yes"), ...(waiting > 1 ? [t("ai.workflow.chips.all")] : []), t("ai.workflow.chips.skip")] : [];
+  const chips = replies.length ? replies : stepChips.length ? stepChips : followUps;
   const promptIcons = isNew ? [ReceiptText, Package, UserPlus] : [TrendingUp, ReceiptText, Package];
 
   return <div className="vm-ai-chat">
@@ -82,8 +86,8 @@ export function AiPageView(props: AiPageViewProps) {
         </section>
       </> : <>
         <header className="sr-only"><h1>Munshi AI</h1><p>{copy.subtitle}</p></header>
-        {messages.map(message => message.role === "user" ? <div key={message._id} className="vm-ai-user"><div className="vm-ai-user-bubble"><p>{message.content}</p><div className="vm-ai-user-meta"><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time><Check size={12} aria-hidden="true" /></div></div></div> :
-          <article key={message._id} className="vm-ai-answer">
+        {messages.map(message => message.role === "user" ? <div key={message._id} data-ai-msg={message._id} className="vm-ai-user"><div className="vm-ai-user-bubble"><p>{message.content}</p><div className="vm-ai-user-meta"><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time><Check size={12} aria-hidden="true" /></div></div></div> :
+          <article key={message._id} data-ai-msg={message._id} data-ai-role="assistant" className="vm-ai-answer">
             <BrandIcon className="vm-ai-answer-avatar" />
             <div className="vm-ai-assistant-content">
             <header className="sr-only">{copy.answer}</header>
@@ -102,7 +106,7 @@ export function AiPageView(props: AiPageViewProps) {
     </div>
     <div className="vm-ai-composer-area">
       {/* Quick replies / follow-ups: one swipeable row right above the box you type in. */}
-      {!empty && !busy && !pendingText && chips.length > 0 && <div className="vm-ai-follow-ups" aria-label={t(replies.length ? "ai.workflow.quickReplies" : "ai.chat.suggestionsLabel", { defaultValue: copy.suggestions })}>
+      {!empty && !busy && !pendingText && chips.length > 0 && <div className="vm-ai-follow-ups" aria-label={t(replies.length || stepChips.length ? "ai.workflow.quickReplies" : "ai.chat.suggestionsLabel", { defaultValue: copy.suggestions })}>
         {chips.map(text => <button key={text} type="button" onClick={() => props.onSend(text)}>{!replies.length && <Sparkles size={13} aria-hidden="true" />}{text}</button>)}
       </div>}
       {props.waitingForTap && <p className="vm-ai-hear-hint"><Volume2 size={14} aria-hidden="true" />{t("ai.chat.tapToHear")}</p>}

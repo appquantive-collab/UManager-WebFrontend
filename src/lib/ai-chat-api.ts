@@ -170,3 +170,8 @@ export function dismissAction(messageId: string): Promise<AiChatMessage> {
 export function askBusinessQuestion(question: string): Promise<{ answer: string }> {
   return apiFetch("/ai-chat/ask", { method: "POST", body: JSON.stringify({ question, language: currentLanguage() }) });
 }
+
+/** Steps on this message still waiting for the owner (cards replaced by a later list don't count). */
+export function waitingSteps(message: AiChatMessage | null | undefined): number {
+  return message?.role === "assistant" ? (message.steps ?? []).filter((s) => s.status === "pending" && !s.replaced).length : 0;
+}

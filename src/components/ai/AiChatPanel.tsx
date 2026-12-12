@@ -11,9 +11,10 @@ import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
 import { currentLanguage } from "../../lib/i18n";
 import { transcribeVoice, useVoiceRecorder, useVoiceStore, voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
-import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendMessage, type AiChatMessage } from "../../lib/ai-chat-api";
+import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendMessage, waitingSteps, type AiChatMessage } from "../../lib/ai-chat-api";
 import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
+import { greetingName } from "../../lib/format";
 import { WorkflowCard } from "./WorkflowCard";
 import { AiPageView, asksQuestion } from "./AiPageView";
 
@@ -215,7 +216,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
   const ownerName = useAuthStore((state) => state.user?.name) ?? "";
   const tenantId = useAuthStore((state) => state.user?.tenantId);
   const [greeting, setGreeting] = useState<string | null>(() =>
-    (location.state as { greet?: number } | null)?.greet ? (ownerName.trim() ? t("ai.chat.returnGreeting", { name: ownerName.trim().split(/\s+/)[0] }) : t("ai.chat.returnGreetingNoName")) : null
+    (location.state as { greet?: number } | null)?.greet ? (greetingName(ownerName) ? t("ai.chat.returnGreeting", { name: greetingName(ownerName) }) : t("ai.chat.returnGreetingNoName")) : null
   );
   useEffect(() => {
     if (!(location.state as { greet?: number } | null)?.greet) return;
@@ -282,6 +283,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
   // glide to it for new messages. Cards and images can grow after the first
   // paint, so the opening jump is repeated once the layout has settled.
   const openedRef = useRef(false);
+  const anchoredRef = useRef<string | null>(null);
   useEffect(() => {
     const el = scrollRef.current;
     if (!el || messages.length === 0) return;
@@ -293,6 +295,22 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
       }, 250);
       return () => window.clearTimeout(settle);
     }
+    // A long Munshi reply stays pinned at its first line, so the owner reads it
+    // from the top instead of landing at the very end and losing the start.
+    const nodes = el.querySelectorAll<HTMLElement>("[data-ai-msg]");
+    const newest = nodes[nodes.length - 1];
+    const idle = !pendingText && !sendMutation.isPending;
+    if (idle && newest?.dataset.aiRole === "assistant") {
+      const id = newest.dataset.aiMsg ?? "";
+      if (anchoredRef.current === id) return;
+      if (newest.offsetHeight > el.clientHeight - 48) {
+        anchoredRef.current = id;
+        const top = newest.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 8;
+        el.scrollTo({ top, behavior: "smooth" });
+        return;
+      }
+    }
+    anchoredRef.current = null;
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [messages.length, pendingText, sendMutation.isPending, greeting, waitingForTap]);
 
@@ -437,10 +455,12 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
   // Munshi asked a question with tap-answers: those show instead of suggestions.
   const lastAsked = Boolean(messages[messages.length - 1]?.role === "assistant" && replyMatchesLanguage(messages[messages.length - 1], i18n.resolvedLanguage ?? "en") && messages[messages.length - 1]?.quickReplies?.length);
   const busy = sendMutation.isPending;
+  // Back after a while with a list still waiting: the hello reminds about it.
+  const shownGreeting = greeting && waitingSteps(messages[messages.length - 1]) ? `${greeting} ${t("ai.workflow.chips.pending")}` : greeting;
 
   if (variant === "page") return <AiPageView
     messages={messages} loading={messagesQuery.isLoading} error={messagesQuery.isError} onRetry={() => { void messagesQuery.refetch(); }}
-    busy={busy} pendingText={pendingText} greeting={greeting} input={input} onInput={setInput} onSend={handleSend}
+    busy={busy} pendingText={pendingText} greeting={shownGreeting} input={input} onInput={setInput} onSend={handleSend}
     scrollRef={scrollRef} textareaRef={textareaRef} enterSends={enterSends}
     renderAnswer={message => <><RichText text={message.content} highlightAmounts />{message.proposedAction && <ActionCard message={message} />}{Boolean(message.steps?.length) && <WorkflowCard message={message} />}</>}
     onCopy={text => { void copy(text); }} onSpeak={message => speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })}
@@ -529,14 +549,14 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
           <>
             {messages.map((message) =>
               message.role === "user" ? (
-                <div key={message._id} className="flex min-w-0 justify-end">
+                <div key={message._id} data-ai-msg={message._id} className="flex min-w-0 justify-end">
                   <div className="min-w-0 max-w-[85%] rounded-2xl rounded-ee-md bg-primary px-3.5 py-2 text-[0.9375rem] text-on-primary shadow-elevation-1 sm:max-w-md">
                     <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.content}</p>
                     <p className="mt-0.5 text-end text-[0.6875rem] text-on-primary/75">{timeOf(message.createdAt)}</p>
                   </div>
                 </div>
               ) : (
-                <div key={message._id} className="flex min-w-0 justify-start">
+                <div key={message._id} data-ai-msg={message._id} data-ai-role="assistant" className="flex min-w-0 justify-start">
                   <div className="min-w-0 max-w-[88%] sm:max-w-lg">
                     <div className="min-w-0 rounded-2xl rounded-es-md border border-border bg-surface px-3.5 py-2 text-[0.9375rem] leading-relaxed text-text shadow-elevation-1 [overflow-wrap:anywhere]">
                       <RichText text={message.content} />
@@ -578,9 +598,17 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
             )}
             {(() => {
               const last = messages[messages.length - 1];
-              return last?.role === "assistant" && replyMatchesLanguage(last, i18n.resolvedLanguage ?? "en") && last.quickReplies?.length && !pendingText && !busy ? (
+              const matches = last?.role === "assistant" && replyMatchesLanguage(last, i18n.resolvedLanguage ?? "en");
+              const waiting = matches ? waitingSteps(last) : 0;
+              // Tap-answers Munshi gave, else "haan / sab kar do / chhodo" while a list waits.
+              const replies = matches && last.quickReplies?.length
+                ? last.quickReplies
+                : waiting
+                  ? [t("ai.workflow.chips.yes"), ...(waiting > 1 ? [t("ai.workflow.chips.all")] : []), t("ai.workflow.chips.skip")]
+                  : [];
+              return replies.length && !pendingText && !busy ? (
                 <div className="flex flex-wrap gap-2 ps-1" aria-label={t("ai.workflow.quickReplies")}>
-                  {last.quickReplies.map((reply) => (
+                  {replies.map((reply) => (
                     <button
                       key={reply}
                       type="button"
@@ -596,7 +624,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
             {greeting ? (
               <div className="flex min-w-0 justify-start">
                 <div className="min-w-0 max-w-[88%] rounded-2xl rounded-es-md border border-primary/20 bg-primary-container px-3.5 py-2 text-[0.9375rem] leading-relaxed text-text shadow-elevation-1 sm:max-w-lg">
-                  {greeting}
+                  {shownGreeting}
                 </div>
               </div>
             ) : null}

@@ -4,7 +4,7 @@
     "assistantName": "Munshi AI"
   },
   "splash": {
-    "greeting": "Namaste! Meet your digital AI munshi",
+    "greeting": "Hello! Meet your digital AI munshi",
     "tagline": "Simple, reliable accounts for your shop and business",
     "featureAi": "Ask Munshi AI",
     "featureBilling": "GST billing",
@@ -1535,8 +1535,8 @@
       "fallbackSummaryNoOverdue": "No overdue payments."
     },
     "desk": {
-      "greeting": "Namaste, {{name}}",
-      "greetingNoName": "Namaste",
+      "greeting": "Hello, {{name}}",
+      "greetingNoName": "Hello",
       "newSale": "New sale",
       "newOrder": "New order",
       "addProduct": "Add product",
@@ -1596,8 +1596,8 @@
       "view": "View"
     },
     "home": {
-      "greeting": "Namaste, {{name}} 👋",
-      "greetingNoName": "Namaste 👋",
+      "greeting": "Hello, {{name}} 👋",
+      "greetingNoName": "Hello 👋",
       "subtitle": "Here's your business today",
       "talk": "Talk to Munshi",
       "hint1": "Make bills",
@@ -1847,6 +1847,12 @@
       "message": {
         "prepare": "Get message ready",
         "askPhone": "{{name}}'s mobile number isn't saved. Add it so the message goes straight to them, or go on without it."
+      },
+      "chips": {
+        "yes": "Yes",
+        "all": "Yes, do all",
+        "skip": "Skip",
+        "pending": "The steps above are still waiting. Check them and say \"yes\", or \"do all\" 👆"
       }
     },
     "chatUi": {
@@ -2389,7 +2395,7 @@
     "typing": "Munshi AI is typing",
     "send": "Send",
     "chooseAbove": "Pick an option or ask me anything…",
-    "greeting": "Namaste! I'm Munshi AI, your digital munshi at VoiceMunshi. First, which language would you like to talk in?",
+    "greeting": "Hello! I'm Munshi AI, your digital munshi at VoiceMunshi. First, which language would you like to talk in?",
     "choiceRegister": "Create a new account",
     "choiceLogin": "I have an account — log in",
     "goingToLogin": "Sure! Taking you to the login page…",
@@ -2673,7 +2679,18 @@
     "saveEdit": "Save changes · {{amount}}",
     "editNumberHint": "Change only if this bill should have a different number.",
     "editedToast": "Bill {{number}} updated. Stock and udhaar are adjusted.",
-    "editedOn": "Edited on {{date}}"
+    "editedOn": "Edited on {{date}}",
+    "share": {
+      "title": "How to send on WhatsApp?",
+      "printed": "Printed bill (PDF)",
+      "printedHint": "Full GST bill as an A4 PDF",
+      "parchi": "Receipt (parchi)",
+      "parchiHint": "Small receipt-style PDF",
+      "text": "Plain text",
+      "textHint": "The bill as a message, no file",
+      "webPdfHint": "In the print window choose \"Save as PDF\", then send it on WhatsApp",
+      "button": "Send on WhatsApp"
+    }
   },
   "sale": {
     "walkInName": "Counter sale",
@@ -3337,6 +3354,19 @@
       "suggested": "Munshi's pick",
       "multiHint": "You can pick more than one unit on each side. The first one you pick is the main one.",
       "main": "main"
+    },
+    "prefs": {
+      "title": "Last step: make the app yours",
+      "subtitle": "Pick a text size and turn on Munshi’s reminders. You can change these later in Settings.",
+      "textTitle": "Text size",
+      "sample": "Make a bill for Ramesh, 10 kg sugar",
+      "notifyTitle": "Notifications",
+      "notifyBody": "A 10 am reminder to start the day and a 10 pm one to close the accounts, plus payments received and low stock.",
+      "notifyEnable": "Turn on notifications",
+      "notifyOn": "Notifications are on ✓",
+      "notifyBlocked": "Notifications for VoiceMunshi are off in your phone or browser settings. You can turn them on there.",
+      "start": "Let’s start",
+      "step": "Continue"
     }
   },
   "setupTemplates": {
@@ -4045,7 +4075,7 @@
     "welcome": {
       "title": "Meet Munshi, your shop's assistant",
       "body": "Speak or type like you talk at the counter. Munshi makes bills, records purchases and keeps your accounts.",
-      "reply": "Namaste! I'm Munshi. Tell me what to do, in Hindi, Hinglish or English."
+      "reply": "Hello! I'm Munshi. Tell me what to do, in Hindi, Hinglish or English."
     },
     "bill": {
       "title": "Make a bill by speaking",

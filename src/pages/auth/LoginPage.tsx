@@ -298,7 +298,7 @@ export function LoginPage() {
             <label className="sr-only" htmlFor="login-phone">{t("auth.login.mobileNumber")}</label>
             <div className="vm-auth-field" aria-invalid={Boolean(phoneForm.formState.errors.phone)}>
               <Phone size={18} aria-hidden="true" /><span className="vm-auth-country">IN +91</span>
-              <input id="login-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="81929 99411" maxLength={18} aria-invalid={Boolean(phoneForm.formState.errors.phone)} aria-describedby={phoneForm.formState.errors.phone ? "login-phone-error" : undefined} {...phoneForm.register("phone", { onChange: event => { const digits = normalizeLoginPhone(String(event.target.value)); if (digits !== event.target.value) phoneForm.setValue("phone", digits, { shouldValidate: true }); } })} />
+              <input id="login-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="98765 43210" maxLength={18} aria-invalid={Boolean(phoneForm.formState.errors.phone)} aria-describedby={phoneForm.formState.errors.phone ? "login-phone-error" : undefined} {...phoneForm.register("phone", { onChange: event => { const digits = normalizeLoginPhone(String(event.target.value)); if (digits !== event.target.value) phoneForm.setValue("phone", digits, { shouldValidate: true }); } })} />
             </div>
             {phoneForm.formState.errors.phone && <p className="vm-auth-field-error" id="login-phone-error" role="alert">{phoneForm.formState.errors.phone.message}</p>}
           </div>

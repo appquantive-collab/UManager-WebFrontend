@@ -10,7 +10,7 @@ const copy = {
     followUps: ["Compare with last month", "Show low stock", "Add a new supplier"],
   },
   "hi-Latn": {
-    knows: "Aapka business jaanta hai", greeting: "Namaste", welcome: "Business ke baare mein kuch bhi poochhein", description: "Bikri, stock, udhaar, munafa ya GST — likhein ya mic dabakar bolein.", loading: "Jud rahe hain…", unavailable: "Abhi uplabdh nahi", online: "Online",
+    knows: "Aapka business jaanta hai", greeting: "Hello", welcome: "Business ke baare mein kuch bhi poochhein", description: "Bikri, stock, udhaar, munafa ya GST — likhein ya mic dabakar bolein.", loading: "Jud rahe hain…", unavailable: "Abhi uplabdh nahi", online: "Online",
     suggestions: "Poochh kar dekhein", suggestionsDescription: "Aapke business ke liye sujhav", more: "Aur dekhein", less: "Kam", answer: "Munshi AI ka jawab", subtitle: "Aapke business ka sahayak", placeholder: "Kuch poochhein…", retry: "Phir koshish karein", historyError: "Purani baatein load nahi hui. Dobara koshish karein.",
     prompts: ["Aaj kitni bikri hui?", "Sabse zyada udhaar kis par hai?", "Kaun sa maal mangwana chahiye?", "Is mahine kitna munafa hua?", "Baaki udhaar dikhao", "Aaj ke kharche dikhao"],
     honorific: " ji", newWelcome: "Main aapka Munshi hoon. Aaiye, shuru karte hain", newDescription: "Bas boliye ya likhiye: bill banana, maal jodna, grahak jodna. Neeche se koi ek kaam chuniye.",
@@ -18,7 +18,7 @@ const copy = {
     followUps: ["Pichhle mahine se tulna karo", "Kam stock dikhao", "Naya supplier jodo"],
   },
   hi: {
-    knows: "आपका कारोबार जानता है", greeting: "नमस्ते", welcome: "कारोबार के बारे में कुछ भी पूछें", description: "बिक्री, स्टॉक, उधार, मुनाफ़ा या GST — लिखें या माइक दबाकर बोलें।", loading: "जुड़ रहे हैं…", unavailable: "अभी उपलब्ध नहीं", online: "ऑनलाइन",
+    knows: "आपका कारोबार जानता है", greeting: "हैलो", welcome: "कारोबार के बारे में कुछ भी पूछें", description: "बिक्री, स्टॉक, उधार, मुनाफ़ा या GST — लिखें या माइक दबाकर बोलें।", loading: "जुड़ रहे हैं…", unavailable: "अभी उपलब्ध नहीं", online: "ऑनलाइन",
     suggestions: "पूछकर देखें", suggestionsDescription: "आपके कारोबार के लिए सुझाव", more: "और", less: "कम", answer: "मुंशी AI का जवाब", subtitle: "आपका कारोबार सहायक", placeholder: "मुंशी AI को संदेश लिखें…", retry: "फिर कोशिश करें", historyError: "पुरानी बातचीत लोड नहीं हुई। फिर कोशिश करें।",
     prompts: ["आज कितनी बिक्री हुई?", "सबसे ज़्यादा उधार किस पर है?", "कौन सा माल मँगवाना चाहिए?", "इस महीने कितना मुनाफ़ा हुआ?", "बाकी उधार दिखाओ", "आज के खर्च दिखाओ"],
     honorific: " जी", newWelcome: "मैं आपका मुंशी हूँ। आइए, शुरू करते हैं", newDescription: "बस बोलिए या लिखिए: बिल बनाना, माल जोड़ना, ग्राहक जोड़ना। नीचे से कोई एक काम चुनिए।",
@@ -34,7 +34,7 @@ const copy = {
     followUps: ["ਪਿਛਲੇ ਮਹੀਨੇ ਨਾਲ ਤੁਲਨਾ", "ਘੱਟ ਸਟਾਕ ਦਿਖਾਓ", "ਨਵਾਂ ਸਪਲਾਇਰ ਜੋੜੋ"],
   },
   gu: {
-    knows: "તમારો ધંધો જાણે છે", greeting: "નમસ્તે", welcome: "ધંધા વિશે કંઈ પણ પૂછો", description: "વેચાણ, સ્ટોક, ઉધાર, નફો કે GST — લખો અથવા માઇક દબાવીને બોલો.", loading: "જોડાઈ રહ્યા છીએ…", unavailable: "હમણાં ઉપલબ્ધ નથી", online: "ઓનલાઇન",
+    knows: "તમારો ધંધો જાણે છે", greeting: "હેલો", welcome: "ધંધા વિશે કંઈ પણ પૂછો", description: "વેચાણ, સ્ટોક, ઉધાર, નફો કે GST — લખો અથવા માઇક દબાવીને બોલો.", loading: "જોડાઈ રહ્યા છીએ…", unavailable: "હમણાં ઉપલબ્ધ નથી", online: "ઓનલાઇન",
     suggestions: "પૂછીને જુઓ", suggestionsDescription: "તમારા ધંધા માટે સૂચનો", more: "વધુ", less: "ઓછું", answer: "મુનશી AIનો જવાબ", subtitle: "તમારો ધંધાનો સહાયક", placeholder: "મુનશી AIને સંદેશ લખો…", retry: "ફરી પ્રયાસ કરો", historyError: "જૂની વાતચીત લોડ ન થઈ. ફરી પ્રયાસ કરો.",
     prompts: ["આજે કેટલું વેચાણ થયું?", "સૌથી વધુ ઉધાર કોના પર છે?", "કયો માલ મંગાવવો જોઈએ?", "આ મહિને કેટલો નફો થયો?", "બાકી ઉધાર બતાવો", "આજના ખર્ચ બતાવો"],
     honorific: "", newWelcome: "હું તમારો મુનશી છું. ચાલો, શરૂ કરીએ", newDescription: "બસ બોલો કે લખો: બિલ બનાવવું, માલ ઉમેરવો, ગ્રાહક ઉમેરવો. નીચેથી કોઈ એક કામ પસંદ કરો.",
