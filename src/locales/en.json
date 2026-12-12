@@ -417,15 +417,24 @@
     },
     "forgotPassword": {
       "title": "Reset your password",
-      "subtitle": "Enter your registered mobile number or email and we'll send you an OTP to reset your password.",
-      "identifierInvalid": "Enter your mobile number or email",
-      "sentTitle": "Reset instructions requested",
-      "sentMessage": "If an account matches, you'll receive a code shortly. Reset delivery is being finalized for this workspace — contact support if it doesn't arrive.",
+      "subtitle": "Enter your registered mobile number or email. We'll send a code by SMS to your registered mobile number.",
+      "identifierInvalid": "Enter a valid 10-digit mobile number or email",
       "backToLogin": "Back to Log In",
       "identifierLabel": "Mobile number or email",
       "identifierPlaceholder": "e.g. +91 98765 43210 or name@domain.co",
       "sendResetCode": "Send Reset Code",
-      "backToLoginArrow": "← Back to Log In"
+      "backToLoginArrow": "← Back to Log In",
+      "codeSent": "We sent a 6-digit code by SMS to {{phone}}. Enter it below and choose a new password.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "setPassword": "Set new password",
+      "mismatch": "Both passwords must match",
+      "done": "Password changed. You're signed in.",
+      "changeIdentifier": "Use another number or email",
+      "errors": {
+        "NO_ACCOUNT": "No account found for this mobile number or email",
+        "NO_PHONE": "This account has no mobile number, so we can't send a code. Sign in with Google, or contact VoiceMunshi support."
+      }
     },
     "layout": {
       "backToHome": "Back to home",

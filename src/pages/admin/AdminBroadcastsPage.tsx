@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BellRing, History, Megaphone, Send, Smartphone, Users } from "lucide-react";
+import { AlertTriangle, BellRing, CheckCircle2, History, Languages, Megaphone, RefreshCw, Send, Smartphone, Users } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { inputClass } from "../../components/page/kit";
@@ -9,8 +9,11 @@ import {
   previewBroadcast,
   sendBroadcast,
   testBroadcast,
+  translateBroadcast,
   type BroadcastAudience,
+  type BroadcastLanguage,
   type BroadcastRow,
+  type BroadcastTranslations,
 } from "../../lib/admin-api";
 import { ApiError } from "../../lib/api";
 import { showError, showSuccess } from "../../lib/toast";
@@ -40,6 +43,20 @@ const LANGUAGES: { value: BroadcastAudience["language"]; label: string }[] = [
   { value: "gu", label: "Gujarati" },
   { value: "ar", label: "Arabic" },
 ];
+/** Every app language, in the order the team reviews them. */
+const COPY_LANGUAGES = LANGUAGES.filter((l) => l.value !== "all") as { value: BroadcastLanguage; label: string }[];
+const ISSUE_TEXT: Record<string, string> = {
+  empty: "empty",
+  "too long": "too long",
+  "{name}/{business} changed": "{name} / {business} missing or changed",
+  "numbers changed": "a number or % changed",
+  "wrong script": "not in this language's script",
+  "not fully English": "Hindi words left in",
+  '"ji" in Arabic': '"ji" in Arabic',
+  missing: "not translated",
+};
+const COPY_TITLE_MAX = 80;
+const COPY_BODY_MAX = 300;
 const TITLE_MAX = 65;
 const BODY_MAX = 240;
 const SAMPLE = { name: "Ramesh", business: "Sharma Kapda" };
@@ -75,6 +92,12 @@ export function AdminBroadcastsPage() {
   const [audience, setAudience] = useState<BroadcastAudience>({ plan: "all", roles: "owners", language: "all", devicesOnly: false });
   const [testTo, setTestTo] = useState("");
   const [confirming, setConfirming] = useState(false);
+  // Translations are made for one exact title + message; editing either makes them stale.
+  const [translations, setTranslations] = useState<BroadcastTranslations | null>(null);
+  const [issues, setIssues] = useState<Partial<Record<BroadcastLanguage, string[]>>>({});
+  const [source, setSource] = useState<BroadcastLanguage | null>(null);
+  const [translatedFor, setTranslatedFor] = useState("");
+  const [previewLanguage, setPreviewLanguage] = useState<BroadcastLanguage>("hi-Latn");
 
   const reach = useQuery({
     queryKey: ["admin-broadcast-reach", audience],
@@ -87,15 +110,47 @@ export function AdminBroadcastsPage() {
     refetchInterval: (q) => (q.state.data?.items.some((b) => b.status === "sending") ? 4000 : false),
   });
 
-  const content = { title: title.trim(), body: body.trim(), url };
+  const original = `${title.trim()}\n${body.trim()}`;
+  const fresh = Boolean(translations) && translatedFor === original;
+  // Only the languages this audience can get (one, or all six).
+  const neededLanguages = useMemo(
+    () => (audience.language === "all" ? COPY_LANGUAGES.map((l) => l.value) : [audience.language as BroadcastLanguage]),
+    [audience.language],
+  );
+  const incomplete = neededLanguages.filter((l) => !translations?.[l]?.title.trim() || !translations?.[l]?.body.trim());
+  const flagged = neededLanguages.filter((l) => (issues[l]?.length ?? 0) > 0);
+  const content = { title: title.trim(), body: body.trim(), url, ...(fresh && translations ? { translations } : {}) };
   const ready = content.title.length >= 2 && content.body.length >= 2;
+  const reviewed = fresh && incomplete.length === 0;
+
+  const translate = useMutation({
+    mutationFn: () => translateBroadcast({ title: title.trim(), body: body.trim() }),
+    onSuccess: (r) => {
+      setTranslations(r.translations);
+      setIssues(r.issues);
+      setSource(r.source);
+      setTranslatedFor(original);
+      const firstFlag = COPY_LANGUAGES.find((l) => r.issues[l.value]?.length);
+      if (firstFlag) setPreviewLanguage(firstFlag.value);
+    },
+    onError: (err) => showError(errorText(err, "Couldn't translate right now. Try again in a moment.")),
+  });
+  const editCopy = (language: BroadcastLanguage, field: "title" | "body", value: string) => {
+    setTranslations((t) => ({ ...t, [language]: { title: t?.[language]?.title ?? "", body: t?.[language]?.body ?? "", [field]: value } }));
+    // A hand-fixed copy is the team's own words: the automatic warning no longer applies.
+    setIssues((i) => ({ ...i, [language]: [] }));
+  };
+  const previewCopy = (fresh && translations?.[previewLanguage]) || { title, body };
   const sending = history.data?.items.some((b) => b.status === "sending") ?? false;
 
   const test = useMutation({
     mutationFn: () => testBroadcast(content, testTo.trim()),
     onSuccess: (r) =>
       r.delivered
-        ? showSuccess(`Test sent to ${r.name ?? "that login"}`, `${r.delivered} of ${r.devices} device${r.devices === 1 ? "" : "s"} accepted it.`)
+        ? showSuccess(
+            `Test sent to ${r.name ?? "that login"}`,
+            `${r.delivered} of ${r.devices} device${r.devices === 1 ? "" : "s"} accepted it${r.language ? `, in ${COPY_LANGUAGES.find((l) => l.value === r.language)?.label ?? r.language}` : ""}.`,
+          )
         : showError(
             r.devices ? "No device accepted the test" : "That login has no device with notifications on",
             "Open the app on that phone and allow notifications, then try again.",
@@ -108,6 +163,9 @@ export function AdminBroadcastsPage() {
       setConfirming(false);
       setTitle("");
       setBody("");
+      setTranslations(null);
+      setIssues({});
+      setTranslatedFor("");
       showSuccess(`Sending to ${num(r.people)} people`, "Progress shows in the history below.");
       void queryClient.invalidateQueries({ queryKey: ["admin-broadcasts"] });
     },
@@ -136,7 +194,7 @@ export function AdminBroadcastsPage() {
                 className={inputClass}
                 value={title}
                 maxLength={TITLE_MAX}
-                placeholder="Namaste {name} ji 🙏 Diwali offer aa gaya!"
+                placeholder="Hello {name} ji 👋 Diwali offer aa gaya!"
                 onChange={(e) => setTitle(e.target.value)}
               />
             </Field>
@@ -152,8 +210,21 @@ export function AdminBroadcastsPage() {
             </Field>
             <p className="-mt-2 text-xs text-text-muted">
               Write <code className="rounded bg-surface-muted px-1">{"{name}"}</code> for the person's first name and{" "}
-              <code className="rounded bg-surface-muted px-1">{"{business}"}</code> for their business name. Write it in the language of the audience you pick below.
+              <code className="rounded bg-surface-muted px-1">{"{business}"}</code> for their business name. Write in any language: it's translated so each person gets it in their app's language.
             </p>
+            <TranslationsPanel
+              ready={ready}
+              fresh={fresh}
+              stale={Boolean(translations) && !fresh}
+              loading={translate.isPending}
+              onTranslate={() => translate.mutate()}
+              translations={translations}
+              issues={issues}
+              source={source}
+              languages={neededLanguages}
+              onEdit={editCopy}
+            />
+
             <Field label="Opens when tapped" htmlFor="bc-url">
               <select id="bc-url" className={inputClass} value={url} onChange={(e) => setUrl(e.target.value)}>
                 {LINKS.map((l) => (
@@ -225,8 +296,22 @@ export function AdminBroadcastsPage() {
                 <BellRing size={16} aria-hidden="true" /> Send test
               </Button>
             </div>
-            <Button disabled={!ready || !r?.people || sending} onClick={() => setConfirming(true)}>
-              <Send size={16} aria-hidden="true" /> {sending ? "Another send is in progress…" : `Send to ${r ? num(r.people) : "…"} people`}
+            {reviewed && flagged.length ? (
+              <p className="flex items-start gap-2 rounded-xl bg-warning/10 p-3 text-sm text-text">
+                <AlertTriangle size={16} className="mt-0.5 shrink-0 text-warning" aria-hidden="true" />
+                Check {flagged.map((l) => COPY_LANGUAGES.find((c) => c.value === l)?.label).join(", ")} above before sending: the automatic check found a problem.
+              </p>
+            ) : null}
+            <Button
+              disabled={!ready || !r?.people || sending || translate.isPending}
+              onClick={() => (reviewed ? setConfirming(true) : translate.mutate())}
+            >
+              {reviewed ? <Send size={16} aria-hidden="true" /> : <Languages size={16} aria-hidden="true" />}
+              {sending
+                ? "Another send is in progress…"
+                : !reviewed
+                  ? "Translate and review before sending"
+                  : `Send to ${r ? num(r.people) : "…"} people`}
             </Button>
           </div>
         </AdminCard>
@@ -237,9 +322,26 @@ export function AdminBroadcastsPage() {
               <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#C2410C] text-[0.5rem] font-bold">V</span>
               VoiceMunshi · now
             </div>
-            <p className="mt-1.5 text-sm font-semibold">{fill(title) || "Title"}</p>
-            <p className="mt-0.5 whitespace-pre-line text-[0.8125rem] text-white/85">{fill(body) || "Your message"}</p>
+            <p className="mt-1.5 text-sm font-semibold" dir="auto">{fill(previewCopy.title) || "Title"}</p>
+            <p className="mt-0.5 whitespace-pre-line text-[0.8125rem] text-white/85" dir="auto">{fill(previewCopy.body) || "Your message"}</p>
           </div>
+          {fresh ? (
+            <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Preview language">
+              {COPY_LANGUAGES.map((l) => (
+                <button
+                  key={l.value}
+                  type="button"
+                  aria-pressed={previewLanguage === l.value}
+                  onClick={() => setPreviewLanguage(l.value)}
+                  className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
+                    previewLanguage === l.value ? "border-primary bg-primary-container text-primary" : "border-border text-text-muted hover:bg-surface-muted"
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <p className="mt-3 text-xs text-text-muted">
             Shown as it would look for {SAMPLE.name} of {SAMPLE.business}. Tapping it opens {linkLabel(url)}.
           </p>
@@ -265,11 +367,18 @@ export function AdminBroadcastsPage() {
           </div>
         }
       >
-        <p className="text-sm text-text">
-          <strong>{content.title}</strong>
-          <br />
-          {content.body}
-        </p>
+        <ul className="max-h-72 space-y-2 overflow-y-auto text-sm text-text">
+          {neededLanguages.map((l) => {
+            const c = translations?.[l] ?? { title: content.title, body: content.body };
+            return (
+              <li key={l} className="rounded-lg border border-border p-2">
+                <span className="text-xs font-semibold text-text-muted">{COPY_LANGUAGES.find((x) => x.value === l)?.label}</span>
+                <strong className="block" dir="auto">{c.title}</strong>
+                <span dir="auto">{c.body}</span>
+              </li>
+            );
+          })}
+        </ul>
         <p className="mt-3 text-sm text-text-muted">
           Goes to {r ? num(r.people) : "…"} people ({audienceLabel(audience)}). A notification can't be taken back once it reaches a phone.
         </p>
@@ -325,6 +434,7 @@ function BroadcastHistory({ rows, loading }: { rows?: BroadcastRow[]; loading: b
                 <p className="text-text-muted">{b.body}</p>
                 <p className="mt-1 text-xs text-text-muted">
                   {audienceLabel(b.audience)} · opens {linkLabel(b.url)}
+                  {b.translations && Object.keys(b.translations).length ? ` · in ${Object.keys(b.translations).length} languages` : ""}
                 </p>
               </td>
               <td className="px-2 py-2.5 text-right tabular-nums">{num(b.counts.people)}</td>
@@ -341,5 +451,88 @@ function BroadcastHistory({ rows, loading }: { rows?: BroadcastRow[]; loading: b
         </tbody>
       </table>
     </div>
+  );
+}
+
+/**
+ * The message in every app language, for the team to read and correct. Each copy
+ * is checked automatically (numbers, {name}, script); problems are marked in red.
+ */
+function TranslationsPanel(props: {
+  ready: boolean;
+  fresh: boolean;
+  stale: boolean;
+  loading: boolean;
+  onTranslate: () => void;
+  translations: BroadcastTranslations | null;
+  issues: Partial<Record<BroadcastLanguage, string[]>>;
+  source: BroadcastLanguage | null;
+  languages: BroadcastLanguage[];
+  onEdit: (language: BroadcastLanguage, field: "title" | "body", value: string) => void;
+}) {
+  const { translations, issues } = props;
+  return (
+    <section className="rounded-xl border border-border p-3" aria-labelledby="bc-translations">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 id="bc-translations" className="flex items-center gap-2 text-sm font-semibold text-text">
+            <Languages size={15} className="text-icon" aria-hidden="true" /> Languages
+          </h3>
+          <p className="text-xs text-text-muted">
+            {props.fresh
+              ? "Read each one and correct anything that sounds wrong. Each person gets the copy in their app's language."
+              : props.stale
+                ? "You changed the title or message. Translate again so every language matches."
+                : "Translate once you're happy with the title and message."}
+          </p>
+        </div>
+        <Button variant="secondary" disabled={!props.ready} isLoading={props.loading} onClick={props.onTranslate}>
+          {props.fresh || props.stale ? <RefreshCw size={14} aria-hidden="true" /> : <Languages size={14} aria-hidden="true" />}
+          {props.fresh || props.stale ? "Translate again" : "Translate into all languages"}
+        </Button>
+      </div>
+
+      {props.fresh && translations ? (
+        <div className="mt-3 space-y-3">
+          {COPY_LANGUAGES.filter((l) => props.languages.includes(l.value)).map((l) => {
+            const copy = translations[l.value] ?? { title: "", body: "" };
+            const problems = issues[l.value] ?? [];
+            return (
+              <div key={l.value} className={`rounded-lg border p-2.5 ${problems.length ? "border-danger/50 bg-danger/5" : "border-border"}`}>
+                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold text-text">{l.label}</span>
+                  {props.source === l.value ? <span className="rounded-full bg-surface-muted px-2 py-0.5 text-text-muted">your original</span> : null}
+                  {problems.length ? (
+                    <span className="flex items-center gap-1 font-medium text-danger">
+                      <AlertTriangle size={12} aria-hidden="true" /> {problems.map((p) => ISSUE_TEXT[p] ?? p).join(", ")}
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-1 text-success">
+                      <CheckCircle2 size={12} aria-hidden="true" /> checked
+                    </span>
+                  )}
+                </div>
+                <input
+                  className={inputClass}
+                  dir="auto"
+                  aria-label={`${l.label} title`}
+                  value={copy.title}
+                  maxLength={COPY_TITLE_MAX}
+                  onChange={(e) => props.onEdit(l.value, "title", e.target.value)}
+                />
+                <textarea
+                  className={`${inputClass} mt-1.5 min-h-16 py-2`}
+                  dir="auto"
+                  aria-label={`${l.label} message`}
+                  value={copy.body}
+                  maxLength={COPY_BODY_MAX}
+                  onChange={(e) => props.onEdit(l.value, "body", e.target.value)}
+                />
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+    </section>
   );
 }

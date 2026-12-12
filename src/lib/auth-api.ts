@@ -48,6 +48,21 @@ export function verifyLoginOtp(phone: string, code: string): Promise<AuthSession
   });
 }
 
+/** Forgot password: sends a code by SMS to the account's mobile number (found from number or email). */
+export function startPasswordReset(
+  identifier: string
+): Promise<{ resendAfterSeconds: number; expiresInSeconds: number; sentTo: string; code?: string }> {
+  return apiFetch("/auth/password/forgot", { method: "POST", body: JSON.stringify({ identifier }) });
+}
+
+/** Sets the new password with that code and signs in. */
+export function resetPassword(identifier: string, code: string, newPassword: string): Promise<AuthSession> {
+  return apiFetch<AuthSession>("/auth/password/reset", {
+    method: "POST",
+    body: JSON.stringify({ identifier, code, newPassword }),
+  });
+}
+
 // ---------- Mobile number first: one screen for sign-in and sign-up ----------
 
 /** Sends a code to any number; `exists` says whether it already has an account. */

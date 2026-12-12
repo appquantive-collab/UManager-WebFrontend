@@ -417,15 +417,24 @@
     },
     "forgotPassword": {
       "title": "Apna password reset karein",
-      "subtitle": "Apna registered mobile number ya email daalein, hum aapko password reset karne ke liye ek OTP bhejenge.",
-      "identifierInvalid": "Apna mobile number ya email daalein",
-      "sentTitle": "Reset instructions request ho gaya",
-      "sentMessage": "Agar account match karta hai, to aapko jald hi ek code milega. Is workspace ke liye reset delivery abhi finalize ho rahi hai — agar code na mile to support se contact karein.",
+      "subtitle": "Apna registered mobile number ya email daalein. Hum aapke registered mobile number par SMS se code bhejenge.",
+      "identifierInvalid": "Sahi 10 ankon ka mobile number ya email daalein",
       "backToLogin": "Log In par wapas jayein",
       "identifierLabel": "Mobile number ya email",
       "identifierPlaceholder": "e.g. +91 98765 43210 ya name@domain.co",
       "sendResetCode": "Reset Code Bhejein",
-      "backToLoginArrow": "← Log In par wapas jayein"
+      "backToLoginArrow": "← Log In par wapas jayein",
+      "codeSent": "Humne {{phone}} par SMS se 6 ankon ka code bheja hai. Neeche code daaliye aur naya password chuniye.",
+      "newPassword": "Naya password",
+      "confirmPassword": "Naya password dobara",
+      "setPassword": "Naya password set karein",
+      "mismatch": "Dono password ek jaise hone chahiye",
+      "done": "Password badal gaya. Aap login ho gaye.",
+      "changeIdentifier": "Doosra number ya email",
+      "errors": {
+        "NO_ACCOUNT": "Is mobile number ya email se koi account nahi mila",
+        "NO_PHONE": "Is account mein mobile number nahi hai, isliye code nahi bhej sakte. Google se login karein, ya VoiceMunshi support se sampark karein."
+      }
     },
     "layout": {
       "backToHome": "Home par wapas",

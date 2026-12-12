@@ -417,15 +417,24 @@
     },
     "forgotPassword": {
       "title": "Reset your password",
-      "subtitle": "Enter your registered mobile number or email and we'll send you an OTP to reset your password.",
-      "identifierInvalid": "Enter your mobile number or email",
-      "sentTitle": "Reset instructions requested",
-      "sentMessage": "If an account matches, you'll receive a code shortly. Reset delivery is being finalized for this workspace — contact support if it doesn't arrive.",
+      "subtitle": "ਆਪਣਾ ਰਜਿਸਟਰਡ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਪਾਓ। ਅਸੀਂ ਤੁਹਾਡੇ ਰਜਿਸਟਰਡ ਮੋਬਾਈਲ ਨੰਬਰ 'ਤੇ SMS ਨਾਲ ਕੋਡ ਭੇਜਾਂਗੇ।",
+      "identifierInvalid": "ਸਹੀ 10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਪਾਓ",
       "backToLogin": "Back to Log In",
       "identifierLabel": "Mobile number or email",
       "identifierPlaceholder": "e.g. +91 98765 43210 or name@domain.co",
       "sendResetCode": "Send Reset Code",
-      "backToLoginArrow": "← Back to Log In"
+      "backToLoginArrow": "← Back to Log In",
+      "codeSent": "ਅਸੀਂ {{phone}} 'ਤੇ SMS ਨਾਲ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਿਆ ਹੈ। ਹੇਠਾਂ ਕੋਡ ਪਾਓ ਅਤੇ ਨਵਾਂ ਪਾਸਵਰਡ ਚੁਣੋ।",
+      "newPassword": "ਨਵਾਂ ਪਾਸਵਰਡ",
+      "confirmPassword": "ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ",
+      "setPassword": "ਨਵਾਂ ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ",
+      "mismatch": "ਦੋਵੇਂ ਪਾਸਵਰਡ ਇੱਕੋ ਜਿਹੇ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ",
+      "done": "ਪਾਸਵਰਡ ਬਦਲ ਗਿਆ। ਤੁਸੀਂ ਲੌਗਇਨ ਹੋ ਗਏ।",
+      "changeIdentifier": "ਹੋਰ ਨੰਬਰ ਜਾਂ ਈਮੇਲ",
+      "errors": {
+        "NO_ACCOUNT": "ਇਸ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਨਾਲ ਕੋਈ ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ",
+        "NO_PHONE": "ਇਸ ਖਾਤੇ ਵਿੱਚ ਮੋਬਾਈਲ ਨੰਬਰ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਕੋਡ ਨਹੀਂ ਭੇਜ ਸਕਦੇ। Google ਨਾਲ ਲੌਗਇਨ ਕਰੋ, ਜਾਂ VoiceMunshi ਸਹਾਇਤਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"
+      }
     },
     "layout": {
       "backToHome": "Back to home",

@@ -246,10 +246,15 @@ export interface BroadcastAudience {
   devicesOnly: boolean;
 }
 
+export type BroadcastLanguage = Exclude<BroadcastAudience["language"], "all">;
+export type BroadcastTranslations = Partial<Record<BroadcastLanguage, { title: string; body: string }>>;
+
 export interface BroadcastContent {
   title: string;
   body: string;
   url: string;
+  /** Reviewed copy per app language; each person gets their language's copy. */
+  translations?: BroadcastTranslations;
 }
 
 export interface BroadcastRow extends BroadcastContent {
@@ -277,7 +282,15 @@ export function previewBroadcast(audience: BroadcastAudience): Promise<Broadcast
   return apiFetch("/admin/broadcasts/preview", { method: "POST", body: JSON.stringify(audience) });
 }
 
-export function testBroadcast(content: BroadcastContent, to: string): Promise<{ name?: string; devices: number; delivered: number }> {
+export function translateBroadcast(text: { title: string; body: string }): Promise<{
+  source: BroadcastLanguage | null;
+  translations: BroadcastTranslations;
+  issues: Partial<Record<BroadcastLanguage, string[]>>;
+}> {
+  return apiFetch("/admin/broadcasts/translate", { method: "POST", body: JSON.stringify(text) });
+}
+
+export function testBroadcast(content: BroadcastContent, to: string): Promise<{ name?: string; language?: BroadcastLanguage; devices: number; delivered: number }> {
   return apiFetch("/admin/broadcasts/test", { method: "POST", body: JSON.stringify({ ...content, to }) });
 }
 

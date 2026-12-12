@@ -417,15 +417,24 @@
     },
     "forgotPassword": {
       "title": "Reset your password",
-      "subtitle": "Enter your registered mobile number or email and we'll send you an OTP to reset your password.",
-      "identifierInvalid": "Enter your mobile number or email",
-      "sentTitle": "Reset instructions requested",
-      "sentMessage": "If an account matches, you'll receive a code shortly. Reset delivery is being finalized for this workspace — contact support if it doesn't arrive.",
+      "subtitle": "أدخل رقم الجوال أو البريد الإلكتروني المسجل. سنرسل رمزًا برسالة نصية إلى رقم الجوال المسجل.",
+      "identifierInvalid": "أدخل رقم جوال صحيحًا من 10 أرقام أو بريدًا إلكترونيًا",
       "backToLogin": "Back to Log In",
       "identifierLabel": "Mobile number or email",
       "identifierPlaceholder": "e.g. +91 98765 43210 or name@domain.co",
       "sendResetCode": "Send Reset Code",
-      "backToLoginArrow": "← Back to Log In"
+      "backToLoginArrow": "← Back to Log In",
+      "codeSent": "أرسلنا رمزًا من 6 أرقام برسالة نصية إلى {{phone}}. أدخله أدناه واختر كلمة مرور جديدة.",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور الجديدة",
+      "setPassword": "تعيين كلمة المرور الجديدة",
+      "mismatch": "يجب أن تتطابق كلمتا المرور",
+      "done": "تم تغيير كلمة المرور وتسجيل دخولك.",
+      "changeIdentifier": "استخدم رقمًا أو بريدًا آخر",
+      "errors": {
+        "NO_ACCOUNT": "لا يوجد حساب بهذا الرقم أو البريد الإلكتروني",
+        "NO_PHONE": "لا يوجد رقم جوال في هذا الحساب، لذا لا يمكننا إرسال رمز. سجّل الدخول عبر Google أو تواصل مع دعم VoiceMunshi."
+      }
     },
     "layout": {
       "backToHome": "Back to home",
