@@ -433,8 +433,11 @@
       "changeIdentifier": "Doosra number ya email",
       "errors": {
         "NO_ACCOUNT": "Is mobile number ya email se koi account nahi mila",
-        "NO_PHONE": "Is account mein mobile number nahi hai, isliye code nahi bhej sakte. Google se login karein, ya VoiceMunshi support se sampark karein."
-      }
+        "NO_PHONE": "Is account mein mobile number nahi hai, isliye code nahi bhej sakte. Google se login karein, ya VoiceMunshi support se sampark karein.",
+        "RESET_EXPIRED": "Ye reset expire ho gaya. Naya code maangiye."
+      },
+      "newPasswordTitle": "Naya password banaiye",
+      "newPasswordSubtitle": "Code sahi hai ✓ Kam se kam 8 akshar ka naya password chuniye."
     },
     "layout": {
       "backToHome": "Home par wapas",

@@ -433,8 +433,11 @@
       "changeIdentifier": "Use another number or email",
       "errors": {
         "NO_ACCOUNT": "No account found for this mobile number or email",
-        "NO_PHONE": "This account has no mobile number, so we can't send a code. Sign in with Google, or contact VoiceMunshi support."
-      }
+        "NO_PHONE": "This account has no mobile number, so we can't send a code. Sign in with Google, or contact VoiceMunshi support.",
+        "RESET_EXPIRED": "This reset has expired. Please ask for a new code."
+      },
+      "newPasswordTitle": "Set a new password",
+      "newPasswordSubtitle": "Code verified ✓ Choose a new password of at least 8 characters."
     },
     "layout": {
       "backToHome": "Back to home",

@@ -55,11 +55,16 @@ export function startPasswordReset(
   return apiFetch("/auth/password/forgot", { method: "POST", body: JSON.stringify({ identifier }) });
 }
 
-/** Sets the new password with that code and signs in. */
-export function resetPassword(identifier: string, code: string, newPassword: string): Promise<AuthSession> {
+/** Checks the reset code on its own screen; the token then allows setting the new password. */
+export function verifyPasswordReset(identifier: string, code: string): Promise<{ resetToken: string }> {
+  return apiFetch("/auth/password/verify", { method: "POST", body: JSON.stringify({ identifier, code }) });
+}
+
+/** Sets the new password with the token from verifyPasswordReset and signs in. */
+export function resetPassword(resetToken: string, newPassword: string): Promise<AuthSession> {
   return apiFetch<AuthSession>("/auth/password/reset", {
     method: "POST",
-    body: JSON.stringify({ identifier, code, newPassword }),
+    body: JSON.stringify({ resetToken, newPassword }),
   });
 }
 
