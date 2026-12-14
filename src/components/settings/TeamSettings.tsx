@@ -1,3 +1,4 @@
+import { ContactPickButton } from "../ui/ContactPickButton";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -225,7 +226,10 @@ function AddMemberModal({ open, onClose, canAddManager }: { open: boolean; onClo
           </div>
         </div>
         <Field label={t("team.phone")} hint={t("team.phoneHint")} htmlFor="tm-phone">
-          <input id="tm-phone" type="tel" inputMode="numeric" maxLength={10} className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))} />
+          <div className="flex gap-2">
+            <input id="tm-phone" type="tel" inputMode="numeric" maxLength={10} className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))} />
+            <ContactPickButton className="rounded-lg border border-border" onPick={(contact) => setPhone(contact.phone.slice(-10))} />
+          </div>
         </Field>
         <p className="text-center text-xs font-semibold uppercase tracking-wide text-text-muted">{t("team.or")}</p>
         <div className="grid gap-4 sm:grid-cols-2">

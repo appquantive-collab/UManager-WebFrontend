@@ -32,11 +32,12 @@ export function ProductFormPage() {
     mutationFn: (input: Partial<ProductInput>) => updateProduct(id!, input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["products"] });
-      navigate("/app/inventory");
+      queryClient.invalidateQueries({ queryKey: ["product", id] });
+      navigate(`/app/inventory/${id}`);
     },
   });
 
-  const goBack = () => navigate("/app/inventory");
+  const goBack = () => navigate(isEdit ? `/app/inventory/${id}` : "/app/inventory");
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-10">

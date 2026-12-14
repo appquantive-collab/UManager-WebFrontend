@@ -2,15 +2,16 @@ import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
 import { usePaged } from "../../components/ui/Paged";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
-import { AlertTriangle, Boxes, Factory, Hammer, Package, PackagePlus, PackageX, Plus, QrCode, ShoppingCart, SquarePen, Trash2 } from "lucide-react";
+import { AlertTriangle, Boxes, Eye, Share2, Factory, Hammer, Package, PackagePlus, PackageX, Plus, QrCode, ShoppingCart, SquarePen, Trash2 } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { IconChip } from "../../components/ui/IconChip";
 import { SearchInput } from "../../components/ui/SearchInput";
 import { Tabs } from "../../components/ui/Tabs";
 import { deleteProduct, listProducts, type Product } from "../../lib/products-api";
+import { shareProduct } from "../../lib/share-product";
 import { assembleProduct } from "../../lib/assembly-api";
 import { createStockMovement, getStockLevels, type CreateMovementInput } from "../../lib/stock-api";
 import { MobileInventoryStock } from "./MobileInventoryStock";
@@ -270,7 +271,9 @@ export function InventoryPage() {
                         </IconChip>
                       )}
                       <div className="min-w-0">
-                        <p className="font-semibold text-text">{product.name}</p>
+                        <Link to={`/app/inventory/${product._id}`} className="font-semibold text-text outline-none hover:text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary/40">
+                          {product.name}
+                        </Link>
                         <p className="text-xs text-text-muted">
                           {product.sku}
                           {product.category ? ` · ${product.category}` : ""}
@@ -323,6 +326,24 @@ export function InventoryPage() {
                           <Hammer size={16} />
                         </button>
                       ) : null}
+                      <button
+                        type="button"
+                        aria-label={`${t("productPage.view")}: ${product.name}`}
+                        title={t("productPage.view")}
+                        onClick={() => navigate(`/app/inventory/${product._id}`)}
+                        className={actionButton}
+                      >
+                        <Eye size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`${t("productPage.share")}: ${product.name}`}
+                        title={t("productPage.share")}
+                        onClick={() => void shareProduct(product)}
+                        className={actionButton}
+                      >
+                        <Share2 size={16} />
+                      </button>
                       <button
                         type="button"
                         aria-label={t("inventory.inventoryPage.viewQrFor", { name: product.name })}

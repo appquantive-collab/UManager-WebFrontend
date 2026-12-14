@@ -71,12 +71,12 @@ export function CustomersPage() {
   return (
     <div className="space-y-5">
       <PageIntro text={t("customers.hub.intro")}>
-        <Button variant="secondary" onClick={() => openNewSale()}>
-          <ReceiptText size={16} className="me-1.5" aria-hidden="true" />
+        <Button variant="secondary" size="sm" onClick={() => openNewSale()}>
+          <ReceiptText size={15} aria-hidden="true" />
           {t("sales.salesPage.newSale")}
         </Button>
-        <Button onClick={() => setAddOpen(true)}>
-          <Plus size={16} className="me-1.5" aria-hidden="true" />
+        <Button size="sm" onClick={() => setAddOpen(true)}>
+          <Plus size={15} aria-hidden="true" />
           {t("customers.customersPage.addCustomer")}
         </Button>
       </PageIntro>

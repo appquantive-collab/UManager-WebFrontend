@@ -2,17 +2,21 @@ import { SearchToolbar } from "../../components/page/SearchToolbar";
 import { useMemo, useState } from "react";
 import { usePaged } from "../../components/ui/Paged";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { Link, useNavigate } from "react-router-dom";
+import { Trans, useTranslation } from "react-i18next";
 import clsx from "clsx";
-import { AlertTriangle, Ban, CheckCircle2, Hammer, Package, PackagePlus, Plus, Warehouse, Minus } from "lucide-react";
+import { AlertTriangle, Ban, CheckCircle2, Eye, Hammer, Package, PackagePlus, Plus, Share2, SquarePen, Trash2, Warehouse, Minus } from "lucide-react";
+import { useAuthStore } from "../../lib/auth-store";
+import { shareProduct } from "../../lib/share-product";
+import { errorMessage } from "../../lib/api-errors";
+import { showError, showSuccess } from "../../lib/toast";
 import { SearchInput } from "../../components/ui/SearchInput";
 import { Dialog } from "../../components/ui/Dialog";
 import { Button } from "../../components/ui/Button";
 import { InventoryExtraActions } from "../../components/inventory/InventoryExtraActions";
 import { useAppSetup } from "../../lib/use-app-setup";
 import { ExpiringPanel } from "../../components/inventory/ExpiringPanel";
-import { listProducts, type Product } from "../../lib/products-api";
+import { deleteProduct, listProducts, type Product } from "../../lib/products-api";
 import { createStockMovement, getStockLevels, listWarehouses, type CreateMovementInput } from "../../lib/stock-api";
 import { assembleProduct } from "../../lib/assembly-api";
 import { StockForm } from "./StockForm";
@@ -62,6 +66,20 @@ export function MobileInventoryStock() {
       queryClient.invalidateQueries({ queryKey: ["stock-level", stockProduct?._id] });
       setStockProduct(null);
     },
+  });
+
+  const role = useAuthStore((state) => state.user?.role);
+  const canEdit = role !== "SALESMAN";
+  const canDelete = role === "OWNER" || role === "MANAGER" || role === "SUPER_ADMIN";
+  const [pendingDelete, setPendingDelete] = useState<Product | null>(null);
+  const deleteMutation = useMutation({
+    mutationFn: async (id: string) => (await deleteProduct(id)) as unknown as { archived?: boolean } | undefined,
+    onSuccess: (result) => {
+      queryClient.invalidateQueries({ queryKey: ["products"] });
+      showSuccess(result?.archived ? t("productPage.archivedToast") : t("productPage.deleted"));
+      setPendingDelete(null);
+    },
+    onError: (err) => showError(errorMessage(err, t)),
   });
 
   const assembleMutation = useMutation({
@@ -328,6 +346,10 @@ export function MobileInventoryStock() {
               warehouses={warehouses}
               onAddStock={() => setStockProduct(product)}
               onAssemble={product.bom.length > 0 ? () => setAssembleProductState(product) : undefined}
+              onView={() => navigate(`/app/inventory/${product._id}`)}
+              onEdit={canEdit ? () => navigate(`/app/inventory/${product._id}/edit`) : undefined}
+              onShare={() => void shareProduct(product)}
+              onDelete={canDelete ? () => setPendingDelete(product) : undefined}
             />
           ))}
           {productsPaged.footer}
@@ -359,6 +381,20 @@ export function MobileInventoryStock() {
           />
         ) : null}
       </Dialog>
+
+      <Dialog open={pendingDelete !== null} onClose={() => setPendingDelete(null)} title={t("productPage.deleteTitle")}>
+        <p className="text-sm text-text-muted">
+          <Trans i18nKey="productPage.deleteBody" values={{ name: pendingDelete?.name }} />
+        </p>
+        <div className="mt-6 flex justify-end gap-3">
+          <Button variant="ghost" onClick={() => setPendingDelete(null)}>
+            {t("productPage.cancel")}
+          </Button>
+          <Button variant="danger" isLoading={deleteMutation.isPending} onClick={() => pendingDelete && deleteMutation.mutate(pendingDelete._id)}>
+            {t("productPage.delete")}
+          </Button>
+        </div>
+      </Dialog>
     </div>
   );
 }
@@ -370,6 +406,10 @@ function SkuCard({
   warehouses,
   onAddStock,
   onAssemble,
+  onView,
+  onEdit,
+  onShare,
+  onDelete,
 }: {
   product: Product;
   quantity: number;
@@ -377,6 +417,10 @@ function SkuCard({
   warehouses: { _id: string; name: string }[];
   onAddStock: () => void;
   onAssemble?: () => void;
+  onView: () => void;
+  onEdit?: () => void;
+  onShare: () => void;
+  onDelete?: () => void;
 }) {
   const { t } = useTranslation();
   const status = stockStatus(quantity, product.reorderLevel, product.trackStock !== false);
@@ -392,9 +436,17 @@ function SkuCard({
   return (
     <div className="flex flex-col space-y-3 rounded-2xl border border-border bg-surface p-4 shadow-elevation-1">
       <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 items-start gap-3">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border">
-            <Package size={22} strokeWidth={1.5} className="text-icon" aria-hidden="true" />
+        <Link
+          to={`/app/inventory/${product._id}`}
+          aria-label={t("productPage.open", { name: product.name })}
+          className="-m-1 flex min-w-0 items-start gap-3 rounded-xl p-1 outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+        >
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border">
+            {product.imageUrl ? (
+              <img src={product.imageUrl} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <Package size={22} strokeWidth={1.5} className="text-icon" aria-hidden="true" />
+            )}
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -410,7 +462,7 @@ function SkuCard({
               ) : null}
             </div>
           </div>
-        </div>
+        </Link>
         <span
           className={clsx(
             "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 font-label text-xs font-semibold",
@@ -427,7 +479,30 @@ function SkuCard({
         <StatCell label={t("inventory.mobileStock.price")} value={formatCurrency(product.wholesalePrice)} />
       </div>
 
-      <div className={clsx("grid gap-2 pt-1", onAssemble ? "grid-cols-2" : "grid-cols-1")}>
+      <div className="flex gap-1.5">
+        {[
+          { key: "view", icon: Eye, label: t("productPage.view"), onClick: onView },
+          ...(onEdit ? [{ key: "edit", icon: SquarePen, label: t("productPage.edit"), onClick: onEdit }] : []),
+          { key: "share", icon: Share2, label: t("productPage.share"), onClick: onShare },
+          ...(onDelete ? [{ key: "delete", icon: Trash2, label: t("productPage.delete"), onClick: onDelete, danger: true }] : []),
+        ].map((action) => (
+          <button
+            key={action.key}
+            type="button"
+            onClick={action.onClick}
+            aria-label={`${action.label}: ${product.name}`}
+            className={clsx(
+              "flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border px-1.5 font-label text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
+              "danger" in action ? "border-danger/25 text-danger hover:bg-danger-container" : "border-border text-text hover:bg-surface-muted"
+            )}
+          >
+            <action.icon size={14} className="shrink-0" aria-hidden="true" />
+            <span className="truncate">{action.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className={clsx("grid gap-2", onAssemble ? "grid-cols-2" : "grid-cols-1")}>
         <button
           type="button"
           onClick={onAddStock}

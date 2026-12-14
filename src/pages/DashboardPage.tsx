@@ -21,6 +21,7 @@ import clsx from "clsx";
 import { formatCurrency } from "../lib/format";
 import { MobileDashboard } from "./dashboard/MobileDashboard";
 import { NeedsAttention } from "../components/dashboard/NeedsAttention";
+import { useOrderOpener } from "../components/orders/useOrderOpener";
 import { getProfile, type AiDashboardLayout } from "../lib/auth-api";
 import { getDashboardSummary, type DashboardSummary } from "../lib/dashboard-api";
 import { useAuthStore } from "../lib/auth-store";
@@ -254,6 +255,7 @@ const statusTone: Record<string, string> = {
 function RecentOrders({ orders, language }: { orders: DashboardSummary["recentOrders"]; language: string }) {
   const { t } = useTranslation();
   const locale = dateLocale(language);
+  const orderOpener = useOrderOpener();
   return (
     <section className="glass-card h-full p-5" aria-labelledby="recent-orders">
       <div className="flex items-center justify-between">
@@ -279,9 +281,25 @@ function RecentOrders({ orders, language }: { orders: DashboardSummary["recentOr
           </thead>
           <tbody>
             {orders.map((order) => (
-              <tr key={order.id} className="[&>td]:border-y [&>td]:border-white/90 [&>td]:bg-white/75">
+              <tr
+                key={order.id}
+                onClick={() => void orderOpener.open(order.id)}
+                className={clsx(
+                  "cursor-pointer [&>td]:border-y [&>td]:border-white/90 [&>td]:bg-white/75 [&>td]:transition-colors hover:[&>td]:bg-white",
+                  orderOpener.loadingId === order.id && "opacity-60"
+                )}
+              >
                 <td className="rounded-s-2xl border-s border-white/90 px-3 py-2">
-                  <p className="font-semibold text-text">{order.customerName}</p>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void orderOpener.open(order.id);
+                    }}
+                    className="rounded text-start font-semibold text-text outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40"
+                  >
+                    {order.customerName}
+                  </button>
                   <p className="text-xs text-text-muted">
                     {new Date(order.createdAt).toLocaleDateString(locale, { day: "numeric", month: "short" })}
                   </p>
@@ -300,6 +318,7 @@ function RecentOrders({ orders, language }: { orders: DashboardSummary["recentOr
           </tbody>
         </table>
       )}
+      {orderOpener.modal}
     </section>
   );
 }

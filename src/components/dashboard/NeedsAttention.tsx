@@ -108,7 +108,12 @@ export function NeedsAttention({ summary, businessName }: { summary?: DashboardS
               </div>
               <ul className="space-y-1.5">
                 {lowStock.map((item) => (
-                  <li key={item.productId} className="glass-tile flex items-center justify-between gap-3 rounded-full px-3 py-1.5">
+                  <li key={item.productId}>
+                    <Link
+                      to={`/app/inventory/${item.productId}`}
+                      aria-label={t("productPage.open", { name: item.name })}
+                      className="glass-tile flex items-center justify-between gap-3 rounded-full px-3 py-1.5 outline-none hover:ring-1 hover:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary/40"
+                    >
                     <span className="min-w-0 truncate text-xs font-medium text-text">{item.name}</span>
                     <span
                       className={
@@ -121,6 +126,7 @@ export function NeedsAttention({ summary, businessName }: { summary?: DashboardS
                         ? t("dashboard.attention.outOfStock")
                         : t("dashboard.attention.leftOf", { quantity: item.quantity, reorder: item.reorderLevel })}
                     </span>
+                    </Link>
                   </li>
                 ))}
               </ul>

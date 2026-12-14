@@ -107,6 +107,7 @@ export function AddCustomerModal({
     handleSubmit,
     reset,
     setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(schema),
@@ -272,6 +273,10 @@ export function AddCustomerModal({
             placeholder="98765 43210"
             error={errors.phone?.message}
             {...register("phone")}
+            onContact={(contact) => {
+              setValue("phone", contact.phone, { shouldValidate: true, shouldDirty: true });
+              if (!getValues("name")?.trim() && contact.name) setValue("name", contact.name, { shouldValidate: true, shouldDirty: true });
+            }}
           />
           <div>
             <TextField

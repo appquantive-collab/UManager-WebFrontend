@@ -15,6 +15,7 @@ import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendM
 import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
 import { greetingName } from "../../lib/format";
+import { BillPreviewCard } from "./BillPreviewCard";
 import { WorkflowCard } from "./WorkflowCard";
 import { AiPageView, asksQuestion } from "./AiPageView";
 
@@ -462,7 +463,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     messages={messages} loading={messagesQuery.isLoading} error={messagesQuery.isError} onRetry={() => { void messagesQuery.refetch(); }}
     busy={busy} pendingText={pendingText} greeting={shownGreeting} input={input} onInput={setInput} onSend={handleSend}
     scrollRef={scrollRef} textareaRef={textareaRef} enterSends={enterSends}
-    renderAnswer={message => <><RichText text={message.content} highlightAmounts />{message.proposedAction && <ActionCard message={message} />}{Boolean(message.steps?.length) && <WorkflowCard message={message} />}</>}
+    renderAnswer={message => <><RichText text={message.content} highlightAmounts />{message.proposedAction && <ActionCard message={message} />}{Boolean(message.steps?.length) && <WorkflowCard message={message} />}{message.documents?.map(bill => <BillPreviewCard key={bill.id} bill={bill} />)}</>}
     onCopy={text => { void copy(text); }} onSpeak={message => speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })}
     speakingId={speakingId} transcribing={transcribing} recording={recorder.recording} recordingTimer={<RecordingTimer startedAt={recorder.startedAt} />}
     onCancelRecording={() => { void finishRecording(true); }} waitingForTap={waitingForTap}
@@ -562,6 +563,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
                       <RichText text={message.content} />
                       {message.proposedAction ? <ActionCard message={message} /> : null}
                       {message.steps?.length ? <WorkflowCard message={message} /> : null}
+                      {message.documents?.map((bill) => <BillPreviewCard key={bill.id} bill={bill} />)}
                     </div>
                     <div className="mt-1 flex items-center gap-0.5 ps-1 text-text-muted">
                       <span className="me-1 text-[0.6875rem]">{timeOf(message.createdAt)}</span>

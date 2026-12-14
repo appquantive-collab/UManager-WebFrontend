@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -6,6 +6,7 @@ import { ArrowDownLeft, ArrowLeft, ArrowUpRight, BookOpen, ChevronRight, Downloa
 import clsx from "clsx";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
+import { PhoneField } from "../../components/ui/PhoneField";
 import { TextField } from "../../components/ui/TextField";
 import { Field, inputClass } from "../../components/page/kit";
 import { InvoiceDetailModal } from "../../components/orders/InvoiceDetailModal";
@@ -75,7 +76,10 @@ export function KhataPage() {
   const datedRows = filterKhataRows(book?.rows ?? [], { from, to });
   const opening = from ? (book?.rows.filter(r => new Date(new Date(r.date).getTime() + 330 * 60_000).toISOString().slice(0, 10) < from).at(-1)?.balance ?? 0) : 0;
   const closing = datedRows.at(-1)?.balance ?? opening;
-  const balanceLabel = (n: number) => t(n > 0 ? "khata.toReceive" : n < 0 ? "khata.toPay" : "khata.settled");
+  // Money a customer paid beyond their dues, or paid to a supplier ahead, is an advance.
+  const isAdvance = (n: number) => (kind === "customer" && n < 0) || (kind === "supplier" && n > 0);
+  const balanceLabel = (n: number) => t(isAdvance(n) ? (kind === "customer" ? "khata.advanceHeld" : "khata.advanceGiven") : n > 0 ? "khata.toReceive" : n < 0 ? "khata.toPay" : "khata.settled");
+  const balanceTone = (n: number) => (isAdvance(n) ? "text-info" : n > 0 ? "text-success" : n < 0 ? "text-danger" : "text-text-muted");
   const fail = (error: Error) => showError(error.message || t("khata.error"));
   const remove = useMutation({
     mutationFn: () => confirmAction === "account" ? deleteKhata(kind, id) : deleteKhataEntry(kind, id, (confirmAction as KhataRow).sourceId),
@@ -128,7 +132,7 @@ export function KhataPage() {
         {accountsQuery.isPending ? <p className="p-6 text-sm text-text-muted">{t("khata.loading")}</p> : accountsQuery.isError ? <ErrorBox onRetry={() => void accountsQuery.refetch()} /> : visible.length === 0 ? <p className="p-8 text-center text-sm text-text-muted">{t(accounts.length ? "khata.noResults" : "khata.noAccounts")}</p> : <div className="max-h-[70vh] overflow-y-auto divide-y divide-border">{visible.map(a => <button key={a._id} type="button" onClick={() => select(kind, a._id)} className={clsx("flex w-full items-center gap-3 p-4 text-start transition-colors hover:bg-surface-muted focus-visible:outline-primary", id === a._id && "bg-primary/5")}>
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{a.name.slice(0, 2).toUpperCase()}</span>
           <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{a.name}</span><span className="block truncate text-xs text-text-muted">{a.phone || (a.stats.lastActivity ? dateText(a.stats.lastActivity) : t("khata.noEntries"))}</span></span>
-          <span className="shrink-0 text-end"><span className={clsx("block text-sm font-bold tabular-nums", a.stats.balance > 0 ? "text-success" : a.stats.balance < 0 ? "text-danger" : "text-text-muted")}>{money(a.stats.balance)}</span><span className="block text-[11px] text-text-muted">{balanceLabel(a.stats.balance)}</span></span><ChevronRight size={14} className="shrink-0 text-text-muted" />
+          <span className="shrink-0 text-end"><span className={clsx("block text-sm font-bold tabular-nums", balanceTone(a.stats.balance))}>{money(a.stats.balance)}</span><span className="block text-[11px] text-text-muted">{balanceLabel(a.stats.balance)}</span></span><ChevronRight size={14} className="shrink-0 text-text-muted" />
         </button>)}</div>}
       </section>
       <section className={clsx("min-w-0 space-y-4", !id && "hidden lg:block")}>
@@ -138,8 +142,8 @@ export function KhataPage() {
               {book.party.archivedAt ? <Button variant="secondary" isLoading={restore.isPending} onClick={() => restore.mutate()}><RotateCcw size={15} />{t("khata.restore")}</Button> : <><button aria-label={t("khata.editAccount")} type="button" onClick={() => setPartyForm("edit")} className="rounded-lg p-2 text-text-muted hover:bg-surface-muted"><Pencil size={17} /></button><button aria-label={t("khata.deleteAccount")} type="button" onClick={() => setConfirmAction("account")} className="rounded-lg p-2 text-danger hover:bg-danger/5"><Trash2 size={17} /></button></>}
             </div>
             {book.party.archivedAt && <p className="mt-3 rounded-lg bg-warning/10 p-3 text-sm">{t("khata.deletedHint")}</p>}
-            <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-4"><div><p className="text-xs font-medium text-text-muted">{t("khata.currentBalance")}</p><p className={clsx("mt-1 text-3xl font-bold tabular-nums", book.stats.balance >= 0 ? "text-success" : "text-danger")}>{money(book.stats.balance)}</p><p className="mt-1 text-sm font-semibold">{balanceLabel(book.stats.balance)}</p></div><div className="text-end text-xs text-text-muted"><p>{t("khata.received")}: <strong className="text-text">{money(book.stats.moneyIn)}</strong></p><p className="mt-2">{t("khata.given")}: <strong className="text-text">{money(book.stats.moneyOut)}</strong></p><p className="mt-2">{t("khata.allTime")}</p></div></div>
-            {!book.party.archivedAt && <div className="mt-4 grid grid-cols-2 gap-2"><Button variant="secondary" onClick={() => setEntry("gave")}><ArrowUpRight size={17} />{t("khata.youGave")}</Button><Button onClick={() => setEntry("received")}><ArrowDownLeft size={17} />{t("khata.youReceived")}</Button></div>}
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-4"><div><p className="text-xs font-medium text-text-muted">{t("khata.currentBalance")}</p><p className={clsx("mt-1 text-3xl font-bold tabular-nums", book.stats.balance === 0 ? "text-success" : balanceTone(book.stats.balance))}>{money(book.stats.balance)}</p><p className="mt-1 text-sm font-semibold">{balanceLabel(book.stats.balance)}</p></div><div className="text-end text-xs text-text-muted"><p>{t("khata.received")}: <strong className="text-text">{money(book.stats.moneyIn)}</strong></p><p className="mt-2">{t("khata.given")}: <strong className="text-text">{money(book.stats.moneyOut)}</strong></p><p className="mt-2">{t("khata.allTime")}</p></div></div>
+            {!book.party.archivedAt && (kind === "customer" ? <Button className="mt-4 w-full" onClick={() => setEntry("received")}><ArrowDownLeft size={17} />{t("khata.youReceived")}</Button> : kind === "supplier" ? <Button className="mt-4 w-full" onClick={() => setEntry("gave")}><ArrowUpRight size={17} />{t("khata.youGave")}</Button> : <div className="mt-4 grid grid-cols-2 gap-2"><Button variant="secondary" onClick={() => setEntry("gave")}><ArrowUpRight size={17} />{t("khata.youGave")}</Button><Button onClick={() => setEntry("received")}><ArrowDownLeft size={17} />{t("khata.youReceived")}</Button></div>)}
             {kind !== "staff" && !book.party.archivedAt && book.stats.balance !== 0 && <Button variant="ghost" className="mt-2 w-full" onClick={() => setReminderOpen(true)}>{t("notificationCenter.sendReminder")}</Button>}
             {book.stats.balance > 0 && book.party.phone && indianMobile(book.party.phone) && <a className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-success hover:bg-success/5" href={whatsappLink(indianMobile(book.party.phone)!, t("khata.reminderText", { name: book.party.name, amount: money(book.stats.balance) }))} target="_blank" rel="noreferrer"><MessageCircle size={16} />{t("khata.remind")}</a>}
           </div>
@@ -206,7 +210,7 @@ function PartyForm({ kind, book, onClose, onSaved }: { kind: KhataKind; book?: K
   return <Dialog open title={t(book ? "khata.editAccount" : "khata.addAccount")} onClose={() => { if (!save.isPending) onClose(); }}><form className="space-y-4" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
     <p className="text-sm text-text-muted">{t(`khata.${kind}`)} · {t("khata.linkHint")}</p>
     <TextField id="khata-name" label={t("khata.name")} value={name} maxLength={150} required onChange={e => setName(e.target.value)} autoFocus />
-    <TextField id="khata-phone" label={t("khata.phone")} type="tel" value={phone} maxLength={25} onChange={e => setPhone(e.target.value)} />
+    <PhoneField id="khata-phone" label={t("khata.phone")} value={phone} maxLength={10} onChange={e => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))} onContact={contact => { setPhone(contact.phone.slice(-10)); if (!name.trim() && contact.name) setName(contact.name); }} />
     {kind !== "staff" && <TextField id="khata-email" label={t("notificationCenter.contactEmail")} type="email" value={email} maxLength={254} onChange={e => setEmail(e.target.value)} />}
     {kind === "staff" && !book && <><Field label={t("khata.role")}><select className={inputClass} value={staffRole} onChange={e => setStaffRole(e.target.value as typeof staffRole)}>{["SALESMAN", "MANAGER", "WAREHOUSE_STAFF"].map(r => <option key={r} value={r}>{t(`staff.roles.${r}`, { defaultValue: r.replaceAll("_", " ") })}</option>)}</select></Field><Field label={t("khata.payType")}><select className={inputClass} value={payType} onChange={e => setPayType(e.target.value as typeof payType)}><option value="salary">{t("khata.monthly")}</option><option value="daily_wage">{t("khata.daily")}</option></select></Field><TextField id="khata-rate" label={t("khata.rate")} type="number" min="0.01" max="1000000000" step="0.01" required value={rate} onChange={e => setRate(e.target.value)} /></>}
     <Button type="submit" className="w-full" isLoading={save.isPending} disabled={!name.trim()}>{t("khata.save")}</Button>
@@ -222,16 +226,24 @@ function EntryForm({ kind, book, entry, onClose, onSaved }: { kind: KhataKind; b
   const [method, setMethod] = useState<KhataEntryInput["method"]>((editing?.method as KhataEntryInput["method"]) ?? "cash");
   const [note, setNote] = useState(editing?.note ?? "");
   const [purpose, setPurpose] = useState<"cash" | "adjustment">(editing?.purpose ?? "cash");
+  // A customer only pays you and you only pay a supplier; corrections and old entries keep both ways.
+  const oneWay = purpose === "cash" && (kind === "customer" || kind === "supplier") && (!editing || direction === (kind === "customer" ? "received" : "gave"));
+  const fixedDirection = oneWay ? (kind === "customer" ? "received" : "gave") : null;
+  useEffect(() => { if (fixedDirection && direction !== fixedDirection) setDirection(fixedDirection); }, [fixedDirection, direction]);
+  // Part of the payment beyond what's due becomes an advance.
+  const due = kind === "customer" ? Math.max(0, book.stats.balance) : kind === "supplier" ? Math.max(0, -book.stats.balance) : 0;
+  const previous = editing ? editing.debit || editing.credit : 0;
+  const extra = fixedDirection && Number(amount) > 0 ? Math.max(0, Number(amount) - (due + previous)) : 0;
   const save = useMutation({ mutationFn: () => saveKhataEntry(kind, book.party._id, { direction, purpose, amount: Number(amount), occurredAt: editing && date === new Date(new Date(editing.date).getTime() + 330 * 60_000).toISOString().slice(0, 10) ? editing.date : new Date(`${date}T12:00:00+05:30`).toISOString(), method, note: note.trim() }, editing?.sourceId), onSuccess: () => { showSuccess(t("khata.saved")); onSaved(); }, onError: (err: Error) => showError(err.message) });
   return <Dialog open title={`${book.party.name} · ${t(editing ? "khata.editEntry" : "khata.addEntry")}`} onClose={() => { if (!save.isPending) onClose(); }}><form className="space-y-4" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
     <p className="rounded-xl bg-primary/5 p-3 text-xs leading-relaxed text-text-muted">{t("khata.manualHint")}</p>
     <Field label={t("khata.purpose")}><select className={inputClass} value={purpose} onChange={e => setPurpose(e.target.value as typeof purpose)}><option value="cash">{t("khata.cashEntry")}</option><option value="adjustment">{t("khata.adjustment")}</option></select></Field>
-    <Field label={t("khata.transaction")}><select className={inputClass} value={direction} onChange={e => setDirection(e.target.value as typeof direction)}><option value="gave">{t(purpose === "cash" ? "khata.youGave" : "khata.toReceive")}</option><option value="received">{t(purpose === "cash" ? "khata.youReceived" : "khata.toPay")}</option></select></Field>
+    {fixedDirection ? <p className="text-sm font-semibold">{t(fixedDirection === "received" ? "khata.youReceived" : "khata.youGave")}</p> : <Field label={t("khata.transaction")}><select className={inputClass} value={direction} onChange={e => setDirection(e.target.value as typeof direction)}><option value="gave">{t(purpose === "cash" ? "khata.youGave" : "khata.toReceive")}</option><option value="received">{t(purpose === "cash" ? "khata.youReceived" : "khata.toPay")}</option></select></Field>}
     <TextField id="khata-amount" label={t("khata.amount")} autoFocus type="number" inputMode="decimal" min="0.01" max="1000000000" step="0.01" value={amount} onChange={e => setAmount(e.target.value)} required />
     <TextField id="khata-date" label={t("khata.date")} type="date" required value={date} onChange={e => setDate(e.target.value)} />
     {purpose === "cash" && <Field label={t("khata.method")}><select className={inputClass} value={method} onChange={e => setMethod(e.target.value as typeof method)}>{methods.map(m => <option key={m} value={m}>{t(`khata.methods.${m}`)}</option>)}</select></Field>}
     <Field label={t("khata.note")}><textarea className={inputClass} rows={3} value={note} onChange={e => setNote(e.target.value)} maxLength={1000} required /></Field>
-    <p className="text-xs text-text-muted">{t(direction === "gave" ? "khata.gaveHint" : "khata.receivedHint")}</p><Button className="w-full" type="submit" disabled={!note.trim()} isLoading={save.isPending}>{t("khata.save")}</Button>
+    {extra > 0 ? <p className="rounded-lg bg-info-container p-2.5 text-xs font-medium text-info">{t(kind === "customer" ? "khata.advanceExtraCustomer" : "khata.advanceExtraSupplier", { amount: money(extra) })}</p> : <p className="text-xs text-text-muted">{t(direction === "gave" ? "khata.gaveHint" : "khata.receivedHint")}</p>}<Button className="w-full" type="submit" disabled={!note.trim()} isLoading={save.isPending}>{t("khata.save")}</Button>
   </form></Dialog>;
 }
 

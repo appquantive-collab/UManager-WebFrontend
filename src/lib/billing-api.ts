@@ -223,12 +223,20 @@ export interface PlatformSettings {
   ttsVoice: string;
   sarvamVoiceAvailable: boolean;
   voices: { key: string; label: string; model: string }[];
+  /** Who answers Munshi's AI tasks first (Groq is always the backup). */
+  llmProvider: LlmProvider;
+  llmModels: Record<LlmProvider, string>;
+  llmKeys: Record<LlmProvider, boolean>;
+  /** Last time the chosen model failed and Groq answered instead. */
+  llmLastFailure: { provider: string; status: number | null; message: string; at: string } | null;
 }
+
+export type LlmProvider = "groq" | "gemini" | "sarvam";
 
 export function getPlatformSettings(): Promise<PlatformSettings> {
   return adminFetch<PlatformSettings>("/billing/admin/settings");
 }
 
-export function updatePlatformSettings(input: { sttEngine?: SttEngine; ttsEngine?: PlatformSettings["ttsEngine"]; ttsVoice?: string }): Promise<PlatformSettings> {
+export function updatePlatformSettings(input: { sttEngine?: SttEngine; ttsEngine?: PlatformSettings["ttsEngine"]; ttsVoice?: string; llmProvider?: LlmProvider }): Promise<PlatformSettings> {
   return adminFetch<PlatformSettings>("/billing/admin/settings", { method: "PATCH", body: JSON.stringify(input) });
 }

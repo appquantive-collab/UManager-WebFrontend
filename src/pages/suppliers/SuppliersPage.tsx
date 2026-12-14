@@ -57,12 +57,12 @@ export function SuppliersPage() {
   return (
     <div className="space-y-5">
       <PageIntro text={t("suppliers.hub.intro")}>
-        <Button variant="secondary" onClick={() => setPurchaseFor("")}>
-          <PackagePlus size={16} className="me-1.5" aria-hidden="true" />
+        <Button variant="secondary" size="sm" onClick={() => setPurchaseFor("")}>
+          <PackagePlus size={15} aria-hidden="true" />
           {t("purchases.page.newPurchase")}
         </Button>
-        <Button onClick={() => setAddOpen(true)}>
-          <Plus size={16} className="me-1.5" aria-hidden="true" />
+        <Button size="sm" onClick={() => setAddOpen(true)}>
+          <Plus size={15} aria-hidden="true" />
           {t("suppliers.suppliersPage.addSupplier")}
         </Button>
       </PageIntro>

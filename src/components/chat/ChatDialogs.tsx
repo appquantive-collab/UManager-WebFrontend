@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Ban, BookOpen, Building2, Download, MessageCircle, ReceiptText, Send, Share2, UserPlus, Users, Wallet, X } from "lucide-react";
+import { Ban, BookOpen, BookUser, Building2, Download, MessageCircle, MessageSquareText, ReceiptText, Send, Share2, UserPlus, Users, Wallet, X } from "lucide-react";
 import clsx from "clsx";
 import { Dialog } from "../ui/Dialog";
 import { Button } from "../ui/Button";
@@ -19,6 +19,7 @@ import { addFromDirectory, type AddAs } from "../../lib/directory-api";
 import { showError, showSuccess } from "../../lib/toast";
 import { ChatAvatar } from "./ConversationList";
 import { BusinessDirectory } from "../directory/BusinessDirectory";
+import { canPickContact, pickContact } from "../../lib/contact-picker";
 
 /** Pick a customer / supplier who is on VoiceMunshi, or type a number. Others can be invited. */
 export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -28,6 +29,9 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
   const [query, setQuery] = useState("");
   const [phone, setPhone] = useState("");
   const [error, setError] = useState<string | null>(null);
+  /** A number that isn't on VoiceMunshi yet: offer to invite it. */
+  const [inviting, setInviting] = useState<{ name: string; phone: string } | null>(null);
+  const [pickedName, setPickedName] = useState("");
   const contacts = useQuery({ queryKey: chatKeys.contacts, queryFn: listChatContacts, enabled: open, staleTime: 60_000 });
 
   const start = useMutation({
@@ -38,7 +42,13 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
       onClose();
       navigate(`/app/chats/${conv._id}`);
     },
-    onError: (err) => setError(err instanceof ApiError && err.code === "NOT_ON_PLATFORM" ? t("chat.new.notOnPlatform") : err instanceof ApiError && err.code === "BAD_PHONE" ? t("chat.new.badPhone") : t("chat.new.failed")),
+    onError: (err, body) => {
+      if (err instanceof ApiError && err.code === "NOT_ON_PLATFORM" && "phone" in body) {
+        setInviting({ name: pickedName, phone: body.phone });
+        return;
+      }
+      setError(err instanceof ApiError && err.code === "NOT_ON_PLATFORM" ? t("chat.new.notOnPlatform") : err instanceof ApiError && err.code === "BAD_PHONE" ? t("chat.new.badPhone") : t("chat.new.failed"));
+    },
   });
 
   const q = query.trim().toLowerCase();
@@ -50,6 +60,22 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
     const mobile = indianMobile(c.phone);
     if (!mobile) return;
     window.open(whatsappLink(mobile, t("chat.new.inviteText", { link: window.location.origin })), "_blank", "noopener");
+  };
+
+  const sendInvite = (via: "whatsapp" | "sms") => {
+    if (!inviting) return;
+    const text = t("chat.new.inviteText", { link: window.location.origin });
+    const mobile = indianMobile(inviting.phone) ?? inviting.phone.replace(/\D/g, "");
+    if (via === "whatsapp") window.open(whatsappLink(mobile, text), "_blank", "noopener");
+    else window.location.href = `sms:+${mobile.length === 10 ? `91${mobile}` : mobile}?body=${encodeURIComponent(text)}`;
+  };
+
+  const startWith = (number: string, name = "") => {
+    setError(null);
+    setInviting(null);
+    setPickedName(name);
+    if (number.replace(/\D/g, "").length < 10) return setError(t("chat.new.badPhone"));
+    start.mutate({ phone: number });
   };
 
   const open1 = (c: ChatContact) => {
@@ -70,13 +96,31 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
           </p>
         ) : null}
 
+        {canPickContact() ? (
+          <Button
+            type="button"
+            variant="secondary"
+            className="w-full"
+            onClick={() => {
+              pickContact()
+                .then((contact) => {
+                  if (!contact) return;
+                  setPhone(contact.phone);
+                  startWith(contact.phone, contact.name);
+                })
+                .catch(() => undefined);
+            }}
+          >
+            <BookUser size={16} aria-hidden="true" />
+            {t("chat.new.pickContact")}
+          </Button>
+        ) : null}
+
         <form
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault();
-            setError(null);
-            if (phone.replace(/\D/g, "").length < 10) return setError(t("chat.new.badPhone"));
-            start.mutate({ phone });
+            startWith(phone);
           }}
         >
           <label className="sr-only" htmlFor="chat-phone">
@@ -88,7 +132,10 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
             inputMode="tel"
             autoComplete="tel"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              setInviting(null);
+            }}
             placeholder={t("chat.new.byNumber")}
             className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 text-sm text-text outline-none focus:border-primary"
           />
@@ -96,6 +143,24 @@ export function NewChatDialog({ open, onClose }: { open: boolean; onClose: () =>
             {t("chat.new.start")}
           </Button>
         </form>
+
+        {inviting ? (
+          <div className="space-y-3 rounded-xl border border-primary/30 bg-primary/5 p-3">
+            <p className="text-sm font-semibold text-text">
+              {inviting.name ? t("chat.new.inviteNamed", { name: inviting.name }) : t("chat.new.notOnPlatform")}
+            </p>
+            <div className="flex gap-2">
+              <Button type="button" size="sm" className="flex-1" onClick={() => sendInvite("whatsapp")}>
+                <MessageCircle size={15} aria-hidden="true" />
+                {t("chat.new.viaWhatsApp")}
+              </Button>
+              <Button type="button" size="sm" variant="secondary" className="flex-1" onClick={() => sendInvite("sms")}>
+                <MessageSquareText size={15} aria-hidden="true" />
+                {t("chat.new.viaSms")}
+              </Button>
+            </div>
+          </div>
+        ) : null}
 
         <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chat.new.searchAll")} aria-label={t("chat.new.searchAll")} className="w-full" />
 

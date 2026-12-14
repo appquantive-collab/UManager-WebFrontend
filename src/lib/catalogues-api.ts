@@ -34,6 +34,8 @@ export interface PublicCatalogue {
     category: string | null;
     brand: string | null;
     imageUrl: string | null;
+    /** All photos, main one first (older servers send only imageUrl). */
+    images?: string[];
     unit: string;
     size: string | null;
     color: string | null;
@@ -64,6 +66,29 @@ export async function getPublicCatalogue(token: string): Promise<PublicCatalogue
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error((body as { error?: string }).error ?? "Couldn't open this catalogue.");
   return body as PublicCatalogue;
+}
+
+export interface PlacedCatalogueOrder {
+  id: string;
+  /** Short reference the shop sees on the order (last 6 of its id). */
+  reference: string;
+  total: number | null;
+  items: { name: string; quantity: number; unit: string; price: number | null }[];
+}
+
+/** Public: the customer sends their cart; it becomes a pending order for the shop. */
+export async function placeCatalogueOrder(
+  token: string,
+  input: { name: string; phone: string; note?: string; items: { id: string; quantity: number }[] }
+): Promise<PlacedCatalogueOrder> {
+  const res = await fetch(`${API_BASE_URL}/public/catalogues/${encodeURIComponent(token)}/orders`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((body as { error?: string }).error ?? "");
+  return body as PlacedCatalogueOrder;
 }
 
 /** The link to share: this site's /c/<token>. */

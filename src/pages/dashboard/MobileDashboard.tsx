@@ -17,6 +17,9 @@ import {
   ReceiptText,
   ShoppingCart,
   TrendingUp,
+  Truck,
+  UserCog,
+  UserPlus,
   UserRound,
   Wallet,
 } from "lucide-react";
@@ -29,6 +32,11 @@ import { useNewSaleModalStore } from "../../lib/new-sale-store";
 import { formatCurrency } from "../../lib/format";
 import { indianMobile, whatsappLink } from "../../lib/phone";
 import { IconTile, type TileTone } from "../../components/ui/IconTile";
+import { AddCustomerModal } from "../../components/customers/AddCustomerModal";
+import { AddSupplierModal } from "../../components/suppliers/AddSupplierModal";
+import { useOrderOpener } from "../../components/orders/useOrderOpener";
+import { canSee } from "../../lib/nav";
+import { useAppSetup } from "../../lib/use-app-setup";
 import { intlLocale } from "../../lib/i18n";
 
 interface MobileDashboardProps {
@@ -52,6 +60,20 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
   const navigate = useNavigate();
   const [selectedStat, setSelectedStat] = useState<HomeStat | null>(null);
   const selectStat = (stat: HomeStat) => setSelectedStat((current) => current === stat ? null : stat);
+  const [adding, setAdding] = useState<"customer" | "supplier" | null>(null);
+  const orderOpener = useOrderOpener();
+  const role = useAuthStore((state) => state.user?.role);
+  const { features } = useAppSetup();
+  // Same rules as the menu: who may add suppliers and staff.
+  const addActions: { key: string; icon: typeof UserPlus; tone: TileTone; label: string; onClick: () => void }[] = [
+    { key: "customer", icon: UserPlus, tone: "pay", label: t("customers.customersPage.addCustomer"), onClick: () => setAdding("customer") },
+    ...(canSee({ labelKey: "", path: "", icon: Truck, hiddenFor: ["SALESMAN"], feature: "purchases" }, role, features)
+      ? [{ key: "supplier", icon: Truck, tone: "order" as TileTone, label: t("suppliers.suppliersPage.addSupplier"), onClick: () => setAdding("supplier") }]
+      : []),
+    ...(canSee({ labelKey: "", path: "", icon: UserCog, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], feature: "staff" }, role, features)
+      ? [{ key: "staff", icon: UserCog, tone: "stock" as TileTone, label: t("staff.staffPage.addStaff"), onClick: () => void navigate("/app/staff/new") }]
+      : []),
+  ];
   const ownerName = useAuthStore((state) => state.user?.name) ?? "";
   const firstName = ownerName.trim().split(/\s+/)[0] ?? "";
   const openNewOrder = useNewOrderModalStore((state) => state.openModal);
@@ -101,18 +123,21 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
         </div>
       </section>
 
-      {/* ---------- Quick actions ---------- */}
-      <section className="grid grid-cols-4 gap-2.5" aria-label={t("dashboard.home.quickActions")}>
+      {/* ---------- Quick actions, then add a customer / supplier ---------- */}
+      <div className="space-y-2">
+      <section className="grid grid-cols-4 gap-2" aria-label={t("dashboard.home.quickActions")}>
         {quickActions.map((action) => (
           <button
             key={action.key}
             type="button"
             onClick={action.onClick}
-            className="flex min-w-0 flex-col items-center gap-2 rounded-2xl border border-border bg-surface px-1 py-3 shadow-card text-center outline-none transition-[transform,background-color] active:scale-[0.97] active:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+            aria-label={`${t(`dashboard.home.qa.${action.key}.title`)}: ${t(`dashboard.home.qa.${action.key}.sub`)}`}
+            className="flex min-w-0 flex-col items-center gap-1.5 rounded-xl border border-border bg-surface px-1 py-2.5 shadow-card text-center outline-none transition-[transform,background-color] active:scale-[0.97] active:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             <IconTile
               icon={action.icon}
               tone={action.tone}
+              size="sm"
               round
               badge={
                 action.badge ? (
@@ -122,13 +147,26 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
                 ) : null
               }
             />
-            <span className="w-full min-w-0">
-              <span className="block truncate text-[0.8125rem] font-semibold leading-tight text-text">{t(`dashboard.home.qa.${action.key}.title`)}</span>
-              <span className="mt-0.5 block truncate text-[0.6875rem] leading-tight text-text-muted">{t(`dashboard.home.qa.${action.key}.sub`)}</span>
-            </span>
+            <span className="block w-full min-w-0 truncate text-[0.8125rem] font-semibold leading-tight text-text">{t(`dashboard.home.qa.${action.key}.title`)}</span>
           </button>
         ))}
       </section>
+      <section className={clsx("grid gap-2", addActions.length === 3 ? "grid-cols-3" : addActions.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
+        {addActions.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            onClick={item.onClick}
+            className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-1.5 py-2.5 shadow-card outline-none transition-[transform,background-color] active:scale-[0.97] active:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+          >
+            <IconTile icon={item.icon} tone={item.tone} size="sm" className="!h-6 !w-6" />
+            <span className={clsx("line-clamp-2 min-w-0 font-semibold leading-tight text-text", addActions.length === 3 ? "text-xs" : "text-[0.8125rem]")}>{item.label}</span>
+          </button>
+        ))}
+      </section>
+      </div>
+      <AddCustomerModal open={adding === "customer"} onClose={() => setAdding(null)} />
+      <AddSupplierModal open={adding === "supplier"} onClose={() => setAdding(null)} />
 
       {/* ---------- Today's numbers ---------- */}
       <section className="space-y-3">
@@ -200,7 +238,7 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
             ) : null}
             {selectedStat === "stock" && !!summary?.lowStockDetails?.length ? (
               <ul className="mt-3 divide-y divide-border">
-                {summary.lowStockDetails.map((item) => <li key={item.productId} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="min-w-0 truncate text-text">{item.name}</span><span className="shrink-0 text-xs font-semibold text-danger">{item.quantity <= 0 ? t("dashboard.attention.outOfStock") : t("dashboard.attention.leftOf", { quantity: item.quantity, reorder: item.reorderLevel })}</span></li>)}
+                {summary.lowStockDetails.map((item) => <li key={item.productId}><Link to={`/app/inventory/${item.productId}`} aria-label={t("productPage.open", { name: item.name })} className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40"><span className="min-w-0 truncate text-text">{item.name}</span><span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-danger">{item.quantity <= 0 ? t("dashboard.attention.outOfStock") : t("dashboard.attention.leftOf", { quantity: item.quantity, reorder: item.reorderLevel })}<ChevronRight size={14} className="text-text-muted" aria-hidden="true" /></span></Link></li>)}
               </ul>
             ) : null}
           </div>
@@ -216,7 +254,16 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
           <h2 className="text-lg font-bold tracking-tight text-text">{t("dashboard.home.recentOrders")}</h2>
           <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
             {summary.recentOrders.map((order) => (
-              <li key={order.id} className="flex items-center gap-3 px-4 py-3">
+              <li key={order.id}>
+                <button
+                  type="button"
+                  onClick={() => void orderOpener.open(order.id)}
+                  aria-busy={orderOpener.loadingId === order.id}
+                  className={clsx(
+                    "flex w-full items-center gap-3 px-4 py-3 text-start outline-none transition-colors hover:bg-surface-muted active:bg-surface-muted focus-visible:bg-surface-muted",
+                    orderOpener.loadingId === order.id && "opacity-60"
+                  )}
+                >
                 <IconTile icon={ClipboardList} tone="neutral" size="sm" round />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-text">{order.customerName}</p>
@@ -230,11 +277,14 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
                     {t(`dashboard.mobileDashboard.statusLabel.${order.status}`)}
                   </span>
                 </div>
+                <ChevronRight size={16} className="shrink-0 text-text-subtle rtl:rotate-180" aria-hidden="true" />
+                </button>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
+      {orderOpener.modal}
     </div>
   );
 }

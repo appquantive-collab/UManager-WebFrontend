@@ -27,6 +27,8 @@ const CODE_KEYS: Record<string, string> = {
   BILL_NUMBER_TAKEN: "billNumberTaken",
   BELOW_PAID: "belowPaid",
   HAS_RETURN: "hasReturn",
+  IMAGE_TOO_BIG: "imageTooBig",
+  NOT_AN_IMAGE: "notAnImage",
 };
 
 /**
@@ -35,6 +37,7 @@ const CODE_KEYS: Record<string, string> = {
  */
 const MESSAGE_KEYS: [RegExp, string][] = [
   [/^Product not found/i, "productNotFound"],
+  [/^Image upload is not configured/i, "uploadNotConfigured"],
   [/^Customer not found/i, "customerNotFound"],
   [/^Supplier not found/i, "supplierNotFound"],
   [/^Staff member not found/i, "staffNotFound"],

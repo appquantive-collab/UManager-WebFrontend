@@ -1,4 +1,6 @@
 import clsx from "clsx";
+import { ImageCropDialog } from "../../components/inventory/ImageCropDialog";
+import { errorMessage as photoError } from "../../lib/api-errors";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -151,19 +153,22 @@ export function ProductForm({ initialValues, defaultIsRawMaterial, onSubmit, onC
     },
   });
 
+  // A chosen photo opens in the crop box first; the cropped, shrunk copy is uploaded.
+  const [pendingPhoto, setPendingPhoto] = useState<File | null>(null);
   const uploadImageMutation = useMutation({
     mutationFn: uploadProductImage,
     onSuccess: (result) => {
       setImageUrl(result.url);
+      setPendingPhoto(null);
     },
     onError: (err) => {
-      showError(err instanceof ApiError ? err.message : t("inventory.productForm.couldNotUploadImage"));
+      showError(err instanceof ApiError ? photoError(err, t) : t("inventory.productForm.couldNotUploadImage"));
     },
   });
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) uploadImageMutation.mutate(file);
+    if (file) setPendingPhoto(file);
     e.target.value = "";
   };
 
@@ -234,6 +239,12 @@ export function ProductForm({ initialValues, defaultIsRawMaterial, onSubmit, onC
                 <TextField label={t("inventory.productForm.productName")} error={errors.name?.message} {...register("name")} />
               </div>
               <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileSelect} className="hidden" />
+              <ImageCropDialog
+                file={pendingPhoto}
+                busy={uploadImageMutation.isPending}
+                onCancel={() => setPendingPhoto(null)}
+                onDone={(cropped) => uploadImageMutation.mutate(cropped)}
+              />
             </div>
 
             <label className="flex items-center gap-2.5 rounded-lg border border-border bg-surface-variant px-3.5 py-2.5">

@@ -108,6 +108,24 @@ export function customerMessageText(step: Pick<WorkflowStep, "payload" | "share"
   return step.share?.from ? `${text}\n\n— ${step.share.from}` : text;
 }
 
+/** A bill Munshi talked about (items, totals, payments). */
+export interface BillPreview {
+  kind: "invoice";
+  id: string;
+  number: string;
+  customerName: string;
+  date: string;
+  cancelled: boolean;
+  edited: boolean;
+  paymentStatus: "unpaid" | "partial" | "paid";
+  total: number;
+  paid: number;
+  due: number;
+  items: { name: string; quantity: number; unit: string; amount: number }[];
+  moreItems: number;
+  payments: { amount: number; method: string; paidAt: string; note?: string }[];
+}
+
 export interface AiChatMessage {
   _id: string;
   role: "user" | "assistant";
@@ -119,6 +137,8 @@ export interface AiChatMessage {
   quickReplies?: string[];
   /** Questions to ask next about this answer (suggestion chips). */
   followUps?: string[];
+  /** Bills the answer talks about, in full, shown under it. */
+  documents?: BillPreview[];
   /**
    * On a confirmed / skipped step only: Munshi's follow-up message, e.g. the
    * purchase that waited for its new item to be added.

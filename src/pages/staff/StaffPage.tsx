@@ -52,8 +52,8 @@ function TeamTab() {
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <Button onClick={() => navigate("/app/staff/new")}>
-          <Plus size={16} className="me-1.5" strokeWidth={2.5} />
+        <Button size="sm" onClick={() => navigate("/app/staff/new")}>
+          <Plus size={15} strokeWidth={2.5} aria-hidden="true" />
           {t("staff.staffPage.addStaff")}
         </Button>
       </div>

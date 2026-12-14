@@ -1,3 +1,4 @@
+import { ContactPickButton } from "../ui/ContactPickButton";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -470,13 +471,16 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
           <div className="mt-2 flex flex-wrap items-end gap-2">
             <label className="block min-w-0 flex-1 text-xs font-medium text-text-muted">
               {t("ai.workflow.request.phone", { name: partyName })}
-              <input
-                value={String(draft[phoneKey] ?? "")}
-                onChange={(e) => setDraft({ ...draft, [phoneKey]: e.target.value })}
-                inputMode="tel"
-                placeholder="98230 45812"
-                className={clsx(inputClass, "mt-1")}
-              />
+              <span className="mt-1 flex gap-1.5">
+                <input
+                  value={String(draft[phoneKey] ?? "")}
+                  onChange={(e) => setDraft({ ...draft, [phoneKey]: e.target.value })}
+                  inputMode="tel"
+                  placeholder="98230 45812"
+                  className={inputClass}
+                />
+                <ContactPickButton className="rounded-lg border border-border" onPick={(contact) => setDraft({ ...draft, [phoneKey]: contact.phone })} />
+              </span>
             </label>
             <button
               type="button"
@@ -630,6 +634,7 @@ function SupplierRequestActions({ message, step }: { message: AiChatMessage; ste
                 aria-label={t("ai.workflow.request.phone", { name: supplier })}
                 className={clsx(inputClass, "h-9")}
               />
+              <ContactPickButton className="rounded-lg border border-border" onPick={(contact) => setPhone(contact.phone)} />
               <button type="submit" disabled={!phone.trim() || savePhone.isPending} className={clsx(linkClass, "shrink-0")}>
                 {savePhone.isPending ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} className="text-icon" aria-hidden="true" />}
                 {t("ai.workflow.request.savePhone")}

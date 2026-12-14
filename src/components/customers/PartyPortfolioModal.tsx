@@ -233,7 +233,7 @@ export function PartyPortfolioModal({ customerId, onClose }: { customerId: strin
                             {o.itemCount === 1
                               ? t("customers.partyPortfolioModal.itemCountOne", { count: o.itemCount })
                               : t("customers.partyPortfolioModal.itemCountMany", { count: o.itemCount })}{" "}
-                            · {o.source === "ai_parsed" ? t("customers.partyPortfolioModal.aiOrder") : t("customers.partyPortfolioModal.manualOrder")}
+                            · {o.source === "ai_parsed" ? t("customers.partyPortfolioModal.aiOrder") : o.source === "catalogue" ? t("customers.partyPortfolioModal.catalogueOrder") : t("customers.partyPortfolioModal.manualOrder")}
                           </p>
                           <p className="mt-0.5 text-xs text-text-muted">{formatDate(o.createdAt)}</p>
                         </div>

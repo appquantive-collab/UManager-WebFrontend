@@ -52,6 +52,10 @@ function precacheAssets(): Plugin {
   }
 }
 
+// The dev server's API: the local backend, or the live one with DEV_API_TARGET=https://api.voicemunshi.com
+// (real accounts and data, so anything done there is real).
+const devApi = process.env.DEV_API_TARGET || 'http://127.0.0.1:4000';
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), developmentSitemap(), { name: 'site-seo', transformIndexHtml: html => html.replace('<!-- vm:seo-head -->', renderSeoHead()) }, precacheAssets()],
@@ -60,11 +64,11 @@ export default defineConfig({
     // Same-origin local API and live chat avoid browser CORS failures, even
     // when .env contains the public API URL used by production builds.
     proxy: {
-      '/api': { target: 'http://127.0.0.1:4000', changeOrigin: true },
-      '/health': { target: 'http://127.0.0.1:4000', changeOrigin: true },
-      '/socket.io': { target: 'http://127.0.0.1:4000', changeOrigin: true, ws: true },
+      '/api': { target: devApi, changeOrigin: true },
+      '/health': { target: devApi, changeOrigin: true },
+      '/socket.io': { target: devApi, changeOrigin: true, ws: true },
       '/website-api': {
-        target: 'http://127.0.0.1:4000',
+        target: devApi,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/website-api/, '/api'),
       },

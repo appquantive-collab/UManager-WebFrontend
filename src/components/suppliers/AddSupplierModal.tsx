@@ -5,6 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Dialog } from "../ui/Dialog";
 import { TextField } from "../ui/TextField";
+import { PhoneField } from "../ui/PhoneField";
 import { Button } from "../ui/Button";
 import { createSupplier } from "../../lib/suppliers-api";
 import { ApiError } from "../../lib/api";
@@ -26,6 +27,8 @@ export function AddSupplierModal({ open, onClose }: { open: boolean; onClose: ()
     register,
     handleSubmit,
     reset,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -70,11 +73,15 @@ export function AddSupplierModal({ open, onClose }: { open: boolean; onClose: ()
           error={errors.name?.message}
           {...register("name")}
         />
-        <TextField
+        <PhoneField
           label={t("suppliers.addSupplierModal.phoneLabel")}
-          placeholder="+91 98765 43210"
+          placeholder="98765 43210"
           error={errors.phone?.message}
           {...register("phone")}
+          onContact={(contact) => {
+            setValue("phone", contact.phone, { shouldValidate: true, shouldDirty: true });
+            if (!getValues("name")?.trim() && contact.name) setValue("name", contact.name, { shouldValidate: true, shouldDirty: true });
+          }}
         />
         <TextField
           label={t("suppliers.addSupplierModal.gstinLabel")}

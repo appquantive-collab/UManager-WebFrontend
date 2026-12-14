@@ -456,7 +456,7 @@ export function TenantAdminLayout() {
           )}
         >
           {chatRoute ? null : <PlanBanner />}
-          {!chatRoute && !["/app", "/app/", "/app/ai"].includes(location.pathname) && !isFullPageForm(location.pathname) ? <AskMunshiBanner /> : null}
+          {!chatRoute && !["/app", "/app/", "/app/ai", "/app/inventory"].includes(location.pathname) && !location.pathname.startsWith("/app/inventory/") && !isFullPageForm(location.pathname) ? <AskMunshiBanner /> : null}
           <Outlet />
         </main>
       </div>

@@ -15,6 +15,8 @@ export interface Product {
   category?: string;
   brand?: string;
   imageUrl?: string;
+  /** All photos, main one first. */
+  images?: string[];
   unit: string;
   hsn?: string;
   gstPercent?: number;
@@ -45,6 +47,8 @@ export interface ProductInput {
   category?: string;
   brand?: string;
   imageUrl?: string;
+  /** All photos, main one first. */
+  images?: string[];
   unit: string;
   hsn?: string;
   gstPercent?: number;

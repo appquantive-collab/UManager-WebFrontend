@@ -53,7 +53,28 @@ function TagInput({ label, values, onChange, placeholder }: { label: string; val
 }
 
 /** Garments/footwear: one design × sizes × colours → one item each, in one go. */
-export function VariantsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export interface VariantsPreset {
+  baseName: string;
+  retail?: number;
+  cost?: number;
+  gst?: number;
+  hsn?: string;
+  unit?: string;
+  category?: string;
+}
+
+export function VariantsModal({
+  open,
+  onClose,
+  preset,
+  onCreated,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** Opened from a product page: start from that product's design and prices. */
+  preset?: VariantsPreset;
+  onCreated?: () => void;
+}) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [baseName, setBaseName] = useState("");
@@ -65,7 +86,16 @@ export function VariantsModal({ open, onClose }: { open: boolean; onClose: () =>
   const [hsn, setHsn] = useState("");
 
   useEffect(() => {
-    if (open) return;
+    if (open) {
+      if (preset) {
+        setBaseName(preset.baseName);
+        setRetail(preset.retail ? String(preset.retail) : "");
+        setCost(preset.cost ? String(preset.cost) : "");
+        setGst(preset.gst !== undefined ? String(preset.gst) : "5");
+        setHsn(preset.hsn ?? "");
+      }
+      return;
+    }
     setBaseName("");
     setSizes([]);
     setColors([]);
@@ -73,6 +103,7 @@ export function VariantsModal({ open, onClose }: { open: boolean; onClose: () =>
     setCost("");
     setGst("5");
     setHsn("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const count = Math.max(1, sizes.length) * Math.max(1, colors.length);
@@ -87,10 +118,13 @@ export function VariantsModal({ open, onClose }: { open: boolean; onClose: () =>
         purchasePrice: Number(cost) || 0,
         gstPercent: Number(gst) || 0,
         hsn: hsn.trim() || undefined,
+        unit: preset?.unit,
+        category: preset?.category,
       }),
     onSuccess: (items) => {
       queryClient.invalidateQueries({ queryKey: ["products"] });
       showSuccess(t("variants.created", { count: items.length }));
+      onCreated?.();
       onClose();
     },
     onError: (err) => showError(errorMessage(err, t)),

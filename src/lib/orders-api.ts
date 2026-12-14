@@ -35,7 +35,7 @@ export interface CreateOrderInput {
   customerId: string;
   items: OrderLineItemInput[];
   notes?: string;
-  source: "manual" | "ai_parsed";
+  source: "manual" | "ai_parsed" | "catalogue";
   rawText?: string;
 }
 

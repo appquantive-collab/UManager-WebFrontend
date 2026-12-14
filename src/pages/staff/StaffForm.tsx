@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../components/ui/Button";
 import { TextField } from "../../components/ui/TextField";
+import { PhoneField } from "../../components/ui/PhoneField";
 import { PickOrCreateField } from "../../components/shared/PickOrCreateField";
 import { ApiError } from "../../lib/api";
 import { showError } from "../../lib/toast";
@@ -111,6 +112,8 @@ export function StaffForm({ initialValues, onSubmit, onCancel }: StaffFormProps)
     register,
     handleSubmit,
     trigger,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<StaffFormInput, unknown, StaffFormValues>({
     resolver: zodResolver(buildStaffSchema(payType)),
@@ -158,11 +161,15 @@ export function StaffForm({ initialValues, onSubmit, onCancel }: StaffFormProps)
               error={errors.name?.message}
               {...register("name")}
             />
-            <TextField
+            <PhoneField
               label={t("staff.staffForm.phoneOptional")}
               placeholder={t("staff.staffForm.phonePlaceholder")}
               error={errors.phone?.message}
               {...register("phone")}
+              onContact={(contact) => {
+                setValue("phone", contact.phone, { shouldValidate: true, shouldDirty: true });
+                if (!getValues("name")?.trim() && contact.name) setValue("name", contact.name, { shouldValidate: true, shouldDirty: true });
+              }}
             />
           </div>
 

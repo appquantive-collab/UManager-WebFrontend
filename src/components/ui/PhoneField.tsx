@@ -1,13 +1,17 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
 import clsx from "clsx";
+import { ContactPickButton } from "./ContactPickButton";
+import type { PickedContact } from "../../lib/contact-picker";
 
 interface PhoneFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: string;
   error?: string;
+  /** Shows a contact-book icon (on phones whose browser can open contacts). */
+  onContact?: (contact: PickedContact) => void;
 }
 
 export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(
-  ({ label, error, id, className, ...props }, ref) => {
+  ({ label, error, id, className, onContact, ...props }, ref) => {
     const inputId = id ?? props.name;
 
     return (
@@ -39,6 +43,7 @@ export const PhoneField = forwardRef<HTMLInputElement, PhoneFieldProps>(
             )}
             {...props}
           />
+          {onContact ? <ContactPickButton onPick={onContact} /> : null}
         </div>
         {error ? <span className="text-xs text-danger">{error}</span> : null}
       </div>
