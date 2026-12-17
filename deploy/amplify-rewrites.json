@@ -25,6 +25,131 @@
     "status": "200"
   },
   {
+    "source": "/gst-billing-software",
+    "target": "/gst-billing-software.html",
+    "status": "200"
+  },
+  {
+    "source": "/digital-khata-book",
+    "target": "/digital-khata-book.html",
+    "status": "200"
+  },
+  {
+    "source": "/inventory-management-software",
+    "target": "/inventory-management-software.html",
+    "status": "200"
+  },
+  {
+    "source": "/voice-bill-book",
+    "target": "/voice-bill-book.html",
+    "status": "200"
+  },
+  {
+    "source": "/bill-banane-wala-app",
+    "target": "/bill-banane-wala-app.html",
+    "status": "200"
+  },
+  {
+    "source": "/hindi-billing-app",
+    "target": "/hindi-billing-app.html",
+    "status": "200"
+  },
+  {
+    "source": "/kirana-billing-app",
+    "target": "/kirana-billing-app.html",
+    "status": "200"
+  },
+  {
+    "source": "/wholesale-billing-software",
+    "target": "/wholesale-billing-software.html",
+    "status": "200"
+  },
+  {
+    "source": "/privacy",
+    "target": "/privacy.html",
+    "status": "200"
+  },
+  {
+    "source": "/terms",
+    "target": "/terms.html",
+    "status": "200"
+  },
+  {
+    "source": "/voice-billing-app/",
+    "target": "/voice-billing-app",
+    "status": "301"
+  },
+  {
+    "source": "/awaz-se-hisaab/",
+    "target": "/awaz-se-hisaab",
+    "status": "301"
+  },
+  {
+    "source": "/munshi-ai/",
+    "target": "/munshi-ai",
+    "status": "301"
+  },
+  {
+    "source": "/suno-munshi-ji/",
+    "target": "/suno-munshi-ji",
+    "status": "301"
+  },
+  {
+    "source": "/bolo-munshi-ji/",
+    "target": "/bolo-munshi-ji",
+    "status": "301"
+  },
+  {
+    "source": "/gst-billing-software/",
+    "target": "/gst-billing-software",
+    "status": "301"
+  },
+  {
+    "source": "/digital-khata-book/",
+    "target": "/digital-khata-book",
+    "status": "301"
+  },
+  {
+    "source": "/inventory-management-software/",
+    "target": "/inventory-management-software",
+    "status": "301"
+  },
+  {
+    "source": "/voice-bill-book/",
+    "target": "/voice-bill-book",
+    "status": "301"
+  },
+  {
+    "source": "/bill-banane-wala-app/",
+    "target": "/bill-banane-wala-app",
+    "status": "301"
+  },
+  {
+    "source": "/hindi-billing-app/",
+    "target": "/hindi-billing-app",
+    "status": "301"
+  },
+  {
+    "source": "/kirana-billing-app/",
+    "target": "/kirana-billing-app",
+    "status": "301"
+  },
+  {
+    "source": "/wholesale-billing-software/",
+    "target": "/wholesale-billing-software",
+    "status": "301"
+  },
+  {
+    "source": "/privacy/",
+    "target": "/privacy",
+    "status": "301"
+  },
+  {
+    "source": "/terms/",
+    "target": "/terms",
+    "status": "301"
+  },
+  {
     "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|jpeg|js|mjs|png|txt|svg|woff|woff2|ttf|eot|map|json|webp|avif|webmanifest|pdf|mp3|mp4|wav|webm|ogg|xml|csv|xlsx|wasm)$)([^.]+$)/>",
     "target": "/index.html",
     "status": "200"

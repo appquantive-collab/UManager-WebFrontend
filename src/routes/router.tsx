@@ -41,6 +41,7 @@ import { CataloguesPage } from "../pages/catalogue/CataloguesPage";
 import { ChatsPage } from "../pages/chats/ChatsPage";
 import { PublicCataloguePage } from "../pages/catalogue/PublicCataloguePage";
 import { SeoPage } from "../pages/seo/SeoPage";
+import { NotFoundPage } from "../pages/NotFoundPage";
 import { LegalPage } from "../pages/legal/LegalPage";
 import { SEO_PAGES } from "../lib/seo-pages";
 
@@ -112,4 +113,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  // Unknown URLs: a friendly page (noindex via SiteMetadata) instead of the router's error screen.
+  { path: "*", element: <NotFoundPage /> },
 ]);

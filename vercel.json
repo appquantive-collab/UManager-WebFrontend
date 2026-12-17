@@ -1,4 +1,81 @@
 {
+  "redirects": [
+    {
+      "source": "/voice-billing-app/",
+      "destination": "/voice-billing-app",
+      "permanent": true
+    },
+    {
+      "source": "/awaz-se-hisaab/",
+      "destination": "/awaz-se-hisaab",
+      "permanent": true
+    },
+    {
+      "source": "/munshi-ai/",
+      "destination": "/munshi-ai",
+      "permanent": true
+    },
+    {
+      "source": "/suno-munshi-ji/",
+      "destination": "/suno-munshi-ji",
+      "permanent": true
+    },
+    {
+      "source": "/bolo-munshi-ji/",
+      "destination": "/bolo-munshi-ji",
+      "permanent": true
+    },
+    {
+      "source": "/gst-billing-software/",
+      "destination": "/gst-billing-software",
+      "permanent": true
+    },
+    {
+      "source": "/digital-khata-book/",
+      "destination": "/digital-khata-book",
+      "permanent": true
+    },
+    {
+      "source": "/inventory-management-software/",
+      "destination": "/inventory-management-software",
+      "permanent": true
+    },
+    {
+      "source": "/voice-bill-book/",
+      "destination": "/voice-bill-book",
+      "permanent": true
+    },
+    {
+      "source": "/bill-banane-wala-app/",
+      "destination": "/bill-banane-wala-app",
+      "permanent": true
+    },
+    {
+      "source": "/hindi-billing-app/",
+      "destination": "/hindi-billing-app",
+      "permanent": true
+    },
+    {
+      "source": "/kirana-billing-app/",
+      "destination": "/kirana-billing-app",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale-billing-software/",
+      "destination": "/wholesale-billing-software",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/voice-billing-app",
@@ -19,6 +96,74 @@
     {
       "source": "/bolo-munshi-ji",
       "destination": "/bolo-munshi-ji.html"
+    },
+    {
+      "source": "/gst-billing-software",
+      "destination": "/gst-billing-software.html"
+    },
+    {
+      "source": "/digital-khata-book",
+      "destination": "/digital-khata-book.html"
+    },
+    {
+      "source": "/inventory-management-software",
+      "destination": "/inventory-management-software.html"
+    },
+    {
+      "source": "/voice-bill-book",
+      "destination": "/voice-bill-book.html"
+    },
+    {
+      "source": "/bill-banane-wala-app",
+      "destination": "/bill-banane-wala-app.html"
+    },
+    {
+      "source": "/hindi-billing-app",
+      "destination": "/hindi-billing-app.html"
+    },
+    {
+      "source": "/kirana-billing-app",
+      "destination": "/kirana-billing-app.html"
+    },
+    {
+      "source": "/wholesale-billing-software",
+      "destination": "/wholesale-billing-software.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/forgot-password",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/welcome",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app-shell.html"
     },
     {
       "source": "/(.*)",

@@ -31,6 +31,7 @@ for (const { url, updated } of entries) {
   assert(/^\d{4}-\d{2}-\d{2}$/.test(updated) && !Number.isNaN(Date.parse(updated)), `Invalid lastmod: ${url}`);
   const file = pagePath === "/" ? "index.html" : pagePath.slice(1) + ".html";
   if (pagePath !== "/") assert.equal(config.routes[pagePath]?.to, "/" + file, `Missing static hosting route: ${url}`);
+  if (pagePath !== "/") assert.deepEqual(config.routes[pagePath + "/"], { status: 301, to: pagePath }, `Missing trailing-slash redirect: ${url}/`);
   const html = await read("dist/" + file);
   assert(html.includes(`<link rel="canonical" href="${url}"`), `Wrong canonical: ${url}`);
   assert(/name="robots" content="index, follow/.test(html) && !/name="robots" content="[^"]*noindex/.test(html), `Not indexable: ${url}`);
