@@ -1,7 +1,7 @@
 import { findSeoPage, type SeoPageContent } from "./seo-pages.ts";
 
 export const SITE_URL = "https://voicemunshi.com";
-export const HOME_UPDATED = "2026-12-07";
+export const HOME_UPDATED = "2026-12-17";
 export const HOME_TITLE = "VoiceMunshi – AI Munshi App for Voice Billing & Hisaab";
 export const HOME_DESCRIPTION = "VoiceMunshi is India's voice-first AI Munshi app. Awaz se hisaab: create GST bills, manage stock, khata and payments by voice in Hindi, Hinglish or English.";
 export const SHARE_TITLE = "VoiceMunshi - India ka Pehla AI Voice Munshi";
@@ -9,7 +9,7 @@ export const SHARE_DESCRIPTION = "Aap boliye, Munshi sambhale. Bill banaiye, sto
 export const SHARE_IMAGE = `${SITE_URL}/social/voicemunshi-hero-20261207-v3.jpg`;
 export const SHARE_IMAGE_ALT = "VoiceMunshi ke latest homepage ka snapshot: AI Munshi, voice billing, khata aur live demo.";
 
-export const BRAND_ALTERNATE_NAMES = ["Voice Munshi", "Munshi AI", "AI Munshi", "वॉइस मुंशी", "मुंशी AI"];
+export const BRAND_ALTERNATE_NAMES = ["Voice Munshi", "VoiceMunshi App", "Munshi AI", "AI Munshi", "Voice Bill Book", "वॉइस मुंशी", "मुंशी AI"];
 
 export const LANDING_FAQS = [
   { question: "What is Munshi AI?", answer: "Munshi AI is the AI assistant inside VoiceMunshi, an AI munshi app for Indian businesses. Speak to Munshi AI in Hindi, Hinglish or English to prepare bills, purchases, payments and stock entries for you to confirm, and ask questions about sales, profit, udhaar and stock." },
@@ -30,7 +30,7 @@ export const HOME_STRUCTURED_DATA = {
   "@graph": [
     { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "VoiceMunshi", alternateName: BRAND_ALTERNATE_NAMES, url: `${SITE_URL}/`, email: "namastey@voicemunshi.com", slogan: "Aap Boliye. Munshi Sambhale.", logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 } },
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "VoiceMunshi", url: `${SITE_URL}/`, datePublished: "2026-12-02", inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } },
-    { "@type": "SoftwareApplication", "@id": `${SITE_URL}/#software`, name: "VoiceMunshi", alternateName: ["Munshi AI", "AI Munshi", "VoiceMunshi AI Munshi app"], url: `${SITE_URL}/`, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: HOME_DESCRIPTION, image: SHARE_IMAGE, inLanguage: ["en-IN", "hi-IN", "hi-Latn"], publisher: { "@id": `${SITE_URL}/#organization` }, featureList: ["Voice-first AI business assistant in Hindi, Hinglish and English", "GST and non-GST billing by voice", "Voice commands for orders, purchases and expenses", "Customer khata and supplier payments by voice", "Product and stock updates by voice", "Staff attendance by voice", "Spoken confirmation and corrections for prepared tasks", "AI answers about sales, profit and business balances"] },
+    { "@type": "SoftwareApplication", "@id": `${SITE_URL}/#software`, name: "VoiceMunshi", alternateName: ["Munshi AI", "AI Munshi", "VoiceMunshi AI Munshi app"], url: `${SITE_URL}/`, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: HOME_DESCRIPTION, image: SHARE_IMAGE, inLanguage: ["en-IN", "hi-IN", "hi-Latn"], publisher: { "@id": `${SITE_URL}/#organization` }, featureList: ["Voice-first AI business assistant in Hindi, Hinglish and English", "GST and non-GST billing by voice", "Voice bill book with WhatsApp PDF bills","Voice commands for orders, purchases and expenses", "Customer khata and supplier payments by voice", "Product and stock updates by voice", "Staff attendance by voice", "Spoken confirmation and corrections for prepared tasks", "AI answers about sales, profit and business balances"] },
     { "@type": "WebPage", "@id": `${SITE_URL}/#webpage`, name: HOME_TITLE, description: HOME_DESCRIPTION, url: `${SITE_URL}/`, dateModified: HOME_UPDATED, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#software` }, inLanguage: "en-IN", primaryImageOfPage: { "@type": "ImageObject", url: SHARE_IMAGE, width: 1200, height: 630 } },
     { "@type": "FAQPage", "@id": `${SITE_URL}/#faq`, isPartOf: { "@id": `${SITE_URL}/#webpage` }, mainEntity: LANDING_FAQS.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
   ],

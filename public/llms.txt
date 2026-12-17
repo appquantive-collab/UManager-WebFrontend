@@ -2,8 +2,9 @@
 
 > VoiceMunshi (voicemunshi.com) is India's voice-first AI Munshi app for shops, retailers, wholesalers, distributors and mandi traders. Its AI assistant, Munshi AI, lets owners keep their hisaab by voice ("awaz se hisaab") in Hindi, Hinglish or English: create GST and non-GST bills, keep customer khata and udhaar, record purchases, payments and expenses, update stock, mark staff attendance, and ask business questions that Munshi answers in text and aloud.
 
-Also known as: Voice Munshi, Munshi AI, AI Munshi, वॉइस मुंशी. Tagline: "Aap boliye. Munshi sambhale."
+Also known as: Voice Munshi, VoiceMunshi App, Munshi AI, AI Munshi, Voice Bill Book, वॉइस मुंशी, मुंशी AI. Tagline: "Aap boliye. Munshi sambhale."
 
+Not to be confused with: other apps or open-source projects that use the word "Munshi" in their name. VoiceMunshi is the product at voicemunshi.com, built for Indian businesses; its assistant is Munshi AI.
 ## How it works
 
 - Tap the mic and speak a task in your own words, e.g. "Ramesh Traders ke naam 40 bori cheeni ka bill bana do."

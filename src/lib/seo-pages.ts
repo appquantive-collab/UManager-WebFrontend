@@ -6,6 +6,7 @@
  */
 
 import { FEATURE_SEO_PAGES } from "./seo-feature-pages.ts";
+import { GROWTH_SEO_PAGES } from "./seo-growth-pages.ts";
 
 export interface SeoTable { columns: string[]; rows: string[][]; }
 export interface SeoSection {
@@ -433,6 +434,7 @@ export const SEO_PAGES: SeoPageContent[] = [
     updated: UPDATED,
   },
   ...FEATURE_SEO_PAGES,
+  ...GROWTH_SEO_PAGES,
 ];
 
 export const SEO_PAGE_PATHS = SEO_PAGES.map(page => page.path);
