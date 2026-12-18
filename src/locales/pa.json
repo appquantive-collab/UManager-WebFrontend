@@ -778,6 +778,16 @@
         "sku": "SKU",
         "skuMeaning": "A short code for each product, used for search and QR labels."
       }
+    },
+    "archive": {
+      "button": "ਆਰਕਾਈਵ",
+      "title": "ਆਰਕਾਈਵ ਕੀਤੇ ਆਈਟਮ",
+      "intro": "ਹਟਾਏ ਗਏ ਆਈਟਮ ਜਿਨ੍ਹਾਂ ਦੇ ਪੁਰਾਣੇ ਬਿੱਲ ਜਾਂ ਸਟਾਕ ਐਂਟਰੀ ਹਨ। ਇਹ ਸੂਚੀਆਂ ਵਿੱਚ ਨਹੀਂ ਦਿਸਦੇ; ਜਦੋਂ ਚਾਹੋ ਵਾਪਸ ਲਿਆ ਸਕਦੇ ਹੋ।",
+      "empty": "ਕੋਈ ਆਰਕਾਈਵ ਆਈਟਮ ਨਹੀਂ।",
+      "restore": "ਵਾਪਸ ਲਿਆਓ",
+      "restored": "{{name}} ਵਾਪਸ ਆਈਟਮਾਂ ਵਿੱਚ ਆ ਗਿਆ।",
+      "failed": "ਵਾਪਸ ਨਹੀਂ ਆਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "back": "ਇਨਵੈਂਟਰੀ 'ਤੇ ਵਾਪਸ"
     }
   },
   "staff": {
@@ -1807,7 +1817,10 @@
         "direction": "In / out",
         "supplies": "Buy from them",
         "message": "Message",
-        "instant": "ਸਿੱਧਾ ਬਿੱਲ (ਸਟਾਕ ਵਿੱਚ ਨਹੀਂ ਜੁੜੇਗਾ)"
+        "instant": "ਸਿੱਧਾ ਬਿੱਲ (ਸਟਾਕ ਵਿੱਚ ਨਹੀਂ ਜੁੜੇਗਾ)",
+        "gst": "ਜੀਐਸਟੀ %",
+        "email": "ਈਮੇਲ",
+        "gstin": "GST ਨੰਬਰ"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -1865,7 +1878,10 @@
         "all": "ਹਾਂ, ਸਾਰੇ ਕਰ ਦਿਓ",
         "skip": "ਛੱਡੋ",
         "pending": "ਉੱਪਰ ਵਾਲਾ ਕੰਮ ਅਜੇ ਬਾਕੀ ਹੈ। ਦੇਖ ਕੇ \"ਹਾਂ\" ਬੋਲੋ, ਜਾਂ \"ਸਾਰੇ ਕਰ ਦਿਓ\" 👆"
-      }
+      },
+      "optionalHint": "ਜ਼ਰੂਰੀ ਨਹੀਂ",
+      "required": "{{field}} ਜ਼ਰੂਰੀ ਹੈ",
+      "formHint": "ਜੋ ਪਤਾ ਹੋਵੇ ਭਰ ਦਿਓ, ਜਾਂ ਮੁਨਸ਼ੀ ਨੂੰ ਬੋਲ ਦਿਓ।"
     },
     "chatUi": {
       "doneEditing": "Done",
@@ -4015,7 +4031,7 @@
     "passwordSaved": "Password changed"
   },
   "catalogue": {
-    "intro": "Pick items, choose if prices show, and send a neat catalogue link on WhatsApp. Customers can order or save it as PDF.",
+    "intro": "ਆਈਟਮ ਚੁਣੋ, ਕੀਮਤ ਦਿਖਾਉਣੀ ਹੈ ਜਾਂ ਨਹੀਂ ਤੈਅ ਕਰੋ, ਅਤੇ ਆਪਣੇ ਲੋਗੋ, ਜਾਣਕਾਰੀ ਅਤੇ ਸੰਪਰਕ ਨਾਲ ਸੋਹਣੀ ਦੁਕਾਨ ਦੀ ਵੈੱਬਸਾਈਟ ਬਣਾਓ। ਲਿੰਕ WhatsApp 'ਤੇ ਭੇਜੋ, ਗਾਹਕ ਉੱਥੋਂ ਹੀ ਆਰਡਰ ਕਰ ਸਕਦੇ ਹਨ।",
     "new": "New catalogue",
     "newTitle": "New catalogue",
     "editTitle": "Change catalogue",
@@ -4066,7 +4082,6 @@
       "orderItem": "Order {{item}} on WhatsApp",
       "orderText": "ਹੈਲੋ, ਮੈਂ ਤੁਹਾਡਾ ਕੈਟਾਲਾਗ \"{{title}}\" ਵੇਖਿਆ, ਆਰਡਰ ਕਰਨਾ ਹੈ।",
       "orderItemText": "ਹੈਲੋ, ਮੈਨੂੰ {{item}} ਆਰਡਰ ਕਰਨਾ ਹੈ (ਤੁਹਾਡੇ ਕੈਟਾਲਾਗ \"{{title}}\" ਤੋਂ)।",
-      "print": "Print / Save PDF",
       "inStock": "In stock",
       "outOfStock": "Out of stock",
       "askPrice": "Ask for price",
@@ -4114,7 +4129,57 @@
       "placing": "ਭੇਜ ਰਹੇ ਹਾਂ…",
       "placeOrder": "ਆਰਡਰ ਭੇਜੋ",
       "placeHint": "ਆਰਡਰ ਸਿੱਧਾ {{shop}} ਕੋਲ ਜਾਂਦਾ ਹੈ। ਹੁਣ ਕੋਈ ਭੁਗਤਾਨ ਨਹੀਂ।",
-      "orderFailed": "ਆਰਡਰ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+      "orderFailed": "ਆਰਡਰ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "aboutTitle": "ਸਾਡੇ ਬਾਰੇ",
+      "contactTitle": "ਸੰਪਰਕ ਕਰੋ",
+      "call": "ਕਾਲ ਕਰੋ",
+      "emailUs": "ਈਮੇਲ",
+      "hours": "ਸਮਾਂ",
+      "directions": "ਰਸਤਾ ਦੇਖੋ",
+      "productsTitle": "ਸਾਡੇ ਉਤਪਾਦ",
+      "shopNow": "ਸਾਮਾਨ ਦੇਖੋ",
+      "poweredBy": "ਵੈੱਬਸਾਈਟ VoiceMunshi ਨਾਲ ਬਣੀ ਹੈ",
+      "makeYours": "ਆਪਣੀ ਦੁਕਾਨ ਦੀ ਵੈੱਬਸਾਈਟ ਮੁਫ਼ਤ ਬਣਾਓ"
+    },
+    "tabs": {
+      "items": "ਆਈਟਮ",
+      "website": "ਵੈੱਬਸਾਈਟ"
+    },
+    "websiteBadge": "ਵੈੱਬਸਾਈਟ: {{theme}}",
+    "site": {
+      "hint": "ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਵੈੱਬਸਾਈਟ ਕਿਵੇਂ ਦਿਸੇਗੀ। ਸੰਪਰਕ ਖਾਲੀ ਛੱਡੋਗੇ ਤਾਂ ਕਾਰੋਬਾਰ ਦੀ ਜਾਣਕਾਰੀ ਲੱਗੇਗੀ।",
+      "theme": "ਥੀਮ",
+      "themes": {
+        "bazaar": "ਬਾਜ਼ਾਰ",
+        "royal": "ਸ਼ਾਹੀ",
+        "fresh": "ਤਾਜ਼ਾ"
+      },
+      "themeHints": {
+        "bazaar": "ਗਰਮ ਸੰਤਰੀ, VoiceMunshi ਵਰਗਾ",
+        "royal": "ਮੈਰੂਨ ਅਤੇ ਸੁਨਹਿਰੀ, ਸ਼ਾਹੀ ਰੂਪ",
+        "fresh": "ਸਾਫ਼ ਚਿੱਟਾ ਅਤੇ ਹਰਾ"
+      },
+      "logo": "ਦੁਕਾਨ ਦਾ ਲੋਗੋ",
+      "logoHint": "ਚੌਰਸ ਫ਼ੋਟੋ ਸਭ ਤੋਂ ਵਧੀਆ ਲੱਗਦੀ ਹੈ।",
+      "uploadLogo": "ਲੋਗੋ ਲਗਾਓ",
+      "changeLogo": "ਬਦਲੋ",
+      "removeLogo": "ਹਟਾਓ",
+      "logoFailed": "ਲੋਗੋ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "tagline": "ਟੈਗਲਾਈਨ",
+      "taglinePlaceholder": "ਜਿਵੇਂ: 1990 ਤੋਂ ਹੱਥ ਦੇ ਬਣੇ ਸਾਜ਼",
+      "about": "ਸਾਡੇ ਬਾਰੇ",
+      "aboutPlaceholder": "ਦੁਕਾਨ ਬਾਰੇ ਕੁਝ ਲਾਈਨਾਂ: ਕੀ ਬਣਾਉਂਦੇ ਜਾਂ ਵੇਚਦੇ ਹੋ, ਕਦੋਂ ਤੋਂ, ਤੁਹਾਡੀ ਖਾਸ ਗੱਲ ਕੀ ਹੈ।",
+      "contact": "ਸੰਪਰਕ",
+      "phone": "ਫ਼ੋਨ",
+      "whatsapp": "WhatsApp ਨੰਬਰ",
+      "email": "ਈਮੇਲ",
+      "address": "ਪਤਾ",
+      "hours": "ਦੁਕਾਨ ਦਾ ਸਮਾਂ",
+      "hoursPlaceholder": "ਜਿਵੇਂ: ਸੋਮ–ਸ਼ਨੀ, 10 ਵਜੇ–8 ਵਜੇ",
+      "instagram": "Instagram",
+      "instagramPlaceholder": "ਜਿਵੇਂ: @amanmusic",
+      "usesBusiness": "ਖਾਲੀ ਛੱਡੋਗੇ ਤਾਂ ਕਾਰੋਬਾਰ ਦੀ ਜਾਣਕਾਰੀ ਲੱਗੇਗੀ।",
+      "preview": "ਵੈੱਬਸਾਈਟ ਦੇਖੋ"
     }
   },
   "pager": {

@@ -778,6 +778,16 @@
         "sku": "SKU",
         "skuMeaning": "Har product ka chhota code, search aur QR label ke liye."
       }
+    },
+    "archive": {
+      "button": "Archive",
+      "title": "Archive kiye items",
+      "intro": "Hataye gaye items jinke purane bill ya stock entry hain. Ye liston mein nahi dikhte; jab chahein wapas la sakte hain.",
+      "empty": "Koi archive item nahi.",
+      "restore": "Wapas laayein",
+      "restored": "{{name}} wapas items mein aa gaya.",
+      "failed": "Wapas nahi aaya. Dobara koshish kijiye.",
+      "back": "Inventory par wapas"
     }
   },
   "staff": {
@@ -1807,7 +1817,10 @@
         "direction": "Jodna / nikaalna",
         "supplies": "Kya maal lete hain",
         "message": "Message",
-        "instant": "Seedha bill (stock mein nahi judega)"
+        "instant": "Seedha bill (stock mein nahi judega)",
+        "gst": "GST %",
+        "email": "Email",
+        "gstin": "GST number"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Itna stock nahi hai. Phir bhi bill banayein?",
@@ -1865,7 +1878,10 @@
         "all": "Haan, sab kar do",
         "skip": "Chhodo",
         "pending": "Upar wala kaam abhi baaki hai. Dekh kar \"haan\" boliye, ya \"sab kar do\" 👆"
-      }
+      },
+      "optionalHint": "Zaroori nahi",
+      "required": "{{field}} zaroori hai",
+      "formHint": "Jo pata ho bhar dijiye, ya Munshi ko bol dijiye."
     },
     "chatUi": {
       "doneEditing": "Ho gaya",
@@ -3890,7 +3906,7 @@
     "passwordSaved": "Password badal gaya"
   },
   "catalogue": {
-    "intro": "Items chunein, daam dikhana hai ya nahi tay karein, aur sundar catalogue ka link WhatsApp par bhejein. Customer wahin se order kar sakte hain ya PDF bana sakte hain.",
+    "intro": "Items chunein, daam dikhana hai ya nahi tay karein, aur apne logo, about aur contact ke saath sundar dukaan ki website banaiye. Link WhatsApp par bhejein, customer wahin se order kar sakte hain.",
     "new": "Naya catalogue",
     "newTitle": "Naya catalogue",
     "editTitle": "Catalogue badlein",
@@ -3941,7 +3957,6 @@
       "orderItem": "{{item}} WhatsApp par order karein",
       "orderText": "Hello, maine aapka catalogue \"{{title}}\" dekha, order karna hai.",
       "orderItemText": "Hello, mujhe {{item}} order karna hai (aapke catalogue \"{{title}}\" se).",
-      "print": "Print / PDF save karein",
       "inStock": "Stock mein",
       "outOfStock": "Stock khatam",
       "askPrice": "Daam ke liye poochhein",
@@ -3989,7 +4004,57 @@
       "placing": "Bhej rahe hain…",
       "placeOrder": "Order bhejein",
       "placeHint": "Order seedha {{shop}} ke paas jaata hai. Abhi koi payment nahi.",
-      "orderFailed": "Order nahi gaya. Dobara koshish kijiye."
+      "orderFailed": "Order nahi gaya. Dobara koshish kijiye.",
+      "aboutTitle": "Hamare baare mein",
+      "contactTitle": "Sampark karein",
+      "call": "Call karein",
+      "emailUs": "Email",
+      "hours": "Samay",
+      "directions": "Raasta dekhein",
+      "productsTitle": "Hamare products",
+      "shopNow": "Saamaan dekhein",
+      "poweredBy": "Website VoiceMunshi se bani hai",
+      "makeYours": "Apni dukaan ki website free banaiye"
+    },
+    "tabs": {
+      "items": "Items",
+      "website": "Website"
+    },
+    "websiteBadge": "Website: {{theme}}",
+    "site": {
+      "hint": "Aapki dukaan ki website kaisi dikhegi. Contact khaali chhodenge to business ki jaankari lagegi.",
+      "theme": "Theme",
+      "themes": {
+        "bazaar": "Bazaar",
+        "royal": "Shahi",
+        "fresh": "Taaza"
+      },
+      "themeHints": {
+        "bazaar": "Garam narangi, VoiceMunshi jaisa",
+        "royal": "Maroon aur sona, shahi look",
+        "fresh": "Saaf safed aur hara"
+      },
+      "logo": "Dukaan ka logo",
+      "logoHint": "Square photo sabse achhi lagti hai.",
+      "uploadLogo": "Logo lagayein",
+      "changeLogo": "Badlein",
+      "removeLogo": "Hatayein",
+      "logoFailed": "Logo upload nahi hua. Dobara koshish kijiye.",
+      "tagline": "Tagline",
+      "taglinePlaceholder": "jaise: 1990 se haath ke bane saaz",
+      "about": "Hamare baare mein",
+      "aboutPlaceholder": "Dukaan ke baare mein kuch lines: kya banate ya bechte hain, kab se, aapki khaas baat kya hai.",
+      "contact": "Contact",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp number",
+      "email": "Email",
+      "address": "Pata",
+      "hours": "Dukaan ka samay",
+      "hoursPlaceholder": "jaise: Som–Shani, 10 baje–8 baje",
+      "instagram": "Instagram",
+      "instagramPlaceholder": "jaise: @amanmusic",
+      "usesBusiness": "Khaali chhodenge to business ki jaankari lagegi.",
+      "preview": "Website dekhein"
     }
   },
   "pager": {
@@ -4852,7 +4917,7 @@
     "deleteBody": "{{name}} hata diya jayega. Agar iske stock entry ya bill bane hain, to ye band (archive) hoga taaki purane bill sahi rahein.",
     "deleteUsedIn": "Ye {{count}} item(s) mein raw material ki tarah lagta hai. Pehle wahan se hataiye.",
     "deleted": "Item hata diya",
-    "archivedToast": "Item ka purana record tha, isliye band (archive) kiya",
+    "archivedToast": "Item ka purana record tha, isliye archive kiya. Archive mein milega.",
     "cancel": "Rehne dein",
     "open": "{{name}} kholein",
     "view": "Dekhein",

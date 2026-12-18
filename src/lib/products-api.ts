@@ -74,6 +74,16 @@ export function listProducts(options?: { rawMaterial?: boolean }): Promise<Produ
   return apiFetch<Product[]>(`/products${qs}`);
 }
 
+/** Items removed with history: kept for old bills, out of the normal lists. */
+export function listArchivedProducts(): Promise<Product[]> {
+  return apiFetch<Product[]>("/products?archived=only");
+}
+
+/** Puts an archived item back into the lists. */
+export function restoreProduct(id: string): Promise<Product> {
+  return apiFetch<Product>(`/products/${id}/restore`, { method: "POST" });
+}
+
 export function getProduct(id: string): Promise<Product> {
   return apiFetch<Product>(`/products/${id}`);
 }

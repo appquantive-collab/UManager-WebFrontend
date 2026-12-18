@@ -4,6 +4,7 @@ import { DashboardPage } from "../pages/DashboardPage";
 import { InventoryPage } from "../pages/inventory/InventoryPage";
 import { ProductFormPage } from "../pages/inventory/ProductFormPage";
 import { ProductDetailPage } from "../pages/inventory/ProductDetailPage";
+import { ArchivedProductsPage } from "../pages/inventory/ArchivedProductsPage";
 import { SalesPage } from "../pages/sales/SalesPage";
 import { RecordBillsPage } from "../pages/sales/RecordBillsPage";
 import { PurchasesPage } from "../pages/purchases/PurchasesPage";
@@ -89,6 +90,7 @@ export const router = createBrowserRouter([
           { path: "purchases", element: <PurchasesPage /> },
           { path: "inventory", element: <InventoryPage /> },
           { path: "inventory/new", element: <ProductFormPage /> },
+          { path: "inventory/archive", element: <ArchivedProductsPage /> },
           { path: "inventory/:id/edit", element: <ProductFormPage /> },
           { path: "inventory/:id", element: <ProductDetailPage /> },
           { path: "customers", element: <CustomersPage /> },

@@ -1,6 +1,22 @@
 import { API_BASE_URL, apiFetch } from "./api";
 
 export type CataloguePrice = "retail" | "wholesale" | "hidden";
+export type CatalogueTheme = "bazaar" | "royal" | "fresh";
+export const CATALOGUE_THEMES: CatalogueTheme[] = ["bazaar", "royal", "fresh"];
+
+/** The shop's website: look, logo and the shop's own words. Blank contact fields use the business's details. */
+export interface CatalogueSite {
+  theme: CatalogueTheme;
+  logoUrl?: string;
+  tagline?: string;
+  about?: string;
+  phone?: string;
+  whatsapp?: string;
+  email?: string;
+  address?: string;
+  hours?: string;
+  instagram?: string;
+}
 
 export interface Catalogue {
   _id: string;
@@ -10,6 +26,7 @@ export interface Catalogue {
   price: CataloguePrice;
   showStock: boolean;
   token: string;
+  site?: CatalogueSite;
   productCount?: number;
   updatedAt: string;
 }
@@ -20,6 +37,7 @@ export interface CatalogueInput {
   productIds: string[];
   price: CataloguePrice;
   showStock: boolean;
+  site?: CatalogueSite;
 }
 
 export interface PublicCatalogue {
@@ -28,6 +46,17 @@ export interface PublicCatalogue {
   price: CataloguePrice;
   updatedAt: string;
   business: { name: string; phone: string | null; address: string | null };
+  /** Older servers don't send it: the page then uses the default look. */
+  site?: {
+    theme: CatalogueTheme;
+    logoUrl: string | null;
+    tagline: string | null;
+    about: string | null;
+    whatsapp: string | null;
+    email: string | null;
+    hours: string | null;
+    instagram: string | null;
+  };
   items: {
     id: string;
     name: string;

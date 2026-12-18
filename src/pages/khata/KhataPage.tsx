@@ -242,8 +242,8 @@ function EntryForm({ kind, book, entry, onClose, onSaved }: { kind: KhataKind; b
     <TextField id="khata-amount" label={t("khata.amount")} autoFocus type="number" inputMode="decimal" min="0.01" max="1000000000" step="0.01" value={amount} onChange={e => setAmount(e.target.value)} required />
     <TextField id="khata-date" label={t("khata.date")} type="date" required value={date} onChange={e => setDate(e.target.value)} />
     {purpose === "cash" && <Field label={t("khata.method")}><select className={inputClass} value={method} onChange={e => setMethod(e.target.value as typeof method)}>{methods.map(m => <option key={m} value={m}>{t(`khata.methods.${m}`)}</option>)}</select></Field>}
-    <Field label={t("khata.note")}><textarea className={inputClass} rows={3} value={note} onChange={e => setNote(e.target.value)} maxLength={1000} required /></Field>
-    {extra > 0 ? <p className="rounded-lg bg-info-container p-2.5 text-xs font-medium text-info">{t(kind === "customer" ? "khata.advanceExtraCustomer" : "khata.advanceExtraSupplier", { amount: money(extra) })}</p> : <p className="text-xs text-text-muted">{t(direction === "gave" ? "khata.gaveHint" : "khata.receivedHint")}</p>}<Button className="w-full" type="submit" disabled={!note.trim()} isLoading={save.isPending}>{t("khata.save")}</Button>
+    <Field label={`${t("khata.note")} (${t("ai.workflow.optionalHint")})`}><textarea className={inputClass} rows={2} value={note} onChange={e => setNote(e.target.value)} maxLength={1000} /></Field>
+    {extra > 0 ? <p className="rounded-xl bg-info-container px-3 py-2.5 text-sm font-semibold text-info">{t(kind === "customer" ? "khata.advanceExtraCustomer" : "khata.advanceExtraSupplier", { amount: money(extra) })}</p> : <p className="rounded-xl border border-primary/20 bg-primary-container px-3 py-2.5 text-sm font-semibold text-primary">{t(direction === "gave" ? "khata.gaveHint" : "khata.receivedHint")}</p>}<Button className="w-full" type="submit" disabled={!(Number(amount) > 0)} isLoading={save.isPending}>{t("khata.save")}</Button>
   </form></Dialog>;
 }
 

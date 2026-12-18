@@ -67,7 +67,7 @@ export function BillActions({ invoice, compact = false }: { invoice: Invoice; co
 
   return (
     <>
-      <div className={compact ? "flex flex-wrap gap-2" : "grid grid-cols-2 gap-2"}>
+      <div ref={menuRef} className={compact ? "flex flex-wrap gap-2" : "grid grid-cols-2 gap-2"}>
         <button type="button" className={button} disabled={printing} onClick={() => print(invoice, seller, "a4")}>
           <Printer size={18} className="text-icon" aria-hidden="true" />
           <span className={label}>{t("bill.printPdf")}</span>
@@ -76,13 +76,16 @@ export function BillActions({ invoice, compact = false }: { invoice: Invoice; co
           <ReceiptText size={18} className="text-icon" aria-hidden="true" />
           <span className={label}>{t("bill.smallReceipt")}</span>
         </button>
-        <div ref={menuRef} className={compact ? "relative flex flex-1" : "relative flex"}>
+        <div className={compact ? "flex flex-1" : "flex"}>
           <button type="button" className={`${button} w-full`} aria-haspopup="menu" aria-expanded={choosing} onClick={() => setChoosing(open => !open)}>
             <MessageCircle size={18} className="text-icon" aria-hidden="true" />
             <span className={label}>{t("bill.share.button")}</span>
           </button>
+        </div>
+        {canSign ? <button type="button" className={button} onClick={() => setSigning(true)}><PenLine size={18} className="text-icon" /><span className={label}>{t("signing.signBill")}</span></button> : null}
+          {/* The choices open inside the bill, full width, so none is cut off by the window around it. */}
           {choosing ? (
-            <div role="menu" aria-label={t("bill.share.title")} className="absolute bottom-full right-0 z-30 mb-2 w-72 max-w-[85vw] rounded-xl border border-border bg-surface p-1.5 shadow-lg">
+            <div role="menu" aria-label={t("bill.share.title")} className={compact ? "w-full basis-full rounded-xl border border-border bg-surface p-1.5 shadow-card" : "col-span-2 rounded-xl border border-border bg-surface p-1.5 shadow-card"}>
               <p className="px-3 pb-1 pt-1.5 text-xs font-semibold text-text-muted">{t("bill.share.title")}</p>
               {shareChoices.map(choice => (
                 <button key={choice.key} type="button" role="menuitem" onClick={choice.run} disabled={printing && choice.key !== "text"} className="flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left outline-none transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted disabled:opacity-50">
@@ -95,8 +98,6 @@ export function BillActions({ invoice, compact = false }: { invoice: Invoice; co
               ))}
             </div>
           ) : null}
-        </div>
-        {canSign ? <button type="button" className={button} onClick={() => setSigning(true)}><PenLine size={18} className="text-icon" /><span className={label}>{t("signing.signBill")}</span></button> : null}
       </div>
       {portal}
       {signing ? <SignBillDialog invoice={invoice} onClose={() => setSigning(false)} /> : null}

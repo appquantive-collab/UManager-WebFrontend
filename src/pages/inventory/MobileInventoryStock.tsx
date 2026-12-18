@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import clsx from "clsx";
-import { AlertTriangle, Ban, CheckCircle2, Eye, Hammer, Package, PackagePlus, Plus, Share2, SquarePen, Trash2, Warehouse, Minus } from "lucide-react";
+import { AlertTriangle, Archive, Ban, CheckCircle2, Eye, Hammer, Package, PackagePlus, Plus, Share2, SquarePen, Trash2, Warehouse, Minus } from "lucide-react";
 import { useAuthStore } from "../../lib/auth-store";
 import { shareProduct } from "../../lib/share-product";
 import { errorMessage } from "../../lib/api-errors";
@@ -159,6 +159,17 @@ export function MobileInventoryStock() {
             <Warehouse size={20} className="shrink-0 text-icon" aria-hidden="true" />
             <span className="truncate font-headline text-[0.9375rem] font-semibold text-text">{t("inventory.mobileStock.title")}</span>
           </div>
+          <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => navigate("/app/inventory/archive")}
+            aria-label={t("inventory.archive.button")}
+            title={t("inventory.archive.button")}
+            className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-border bg-surface px-2.5 text-xs font-semibold text-text-subtle outline-none transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+          >
+            <Archive size={15} aria-hidden="true" />
+            <span className="hidden min-[380px]:inline">{t("inventory.archive.button")}</span>
+          </button>
           <button
             type="button"
             onClick={() => navigate(typeFilter === "raw-materials" ? "/app/inventory/new?type=raw-material" : "/app/inventory/new")}
@@ -167,6 +178,7 @@ export function MobileInventoryStock() {
             <Plus size={15} strokeWidth={2.25} aria-hidden="true" />
             {typeFilter === "raw-materials" ? t("inventory.mobileStock.addRawMaterialShort") : t("inventory.mobileStock.addProductShort")}
           </button>
+          </div>
         </div>
 
         <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1">

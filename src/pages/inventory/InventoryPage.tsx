@@ -4,7 +4,7 @@ import { usePaged } from "../../components/ui/Paged";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
-import { AlertTriangle, Boxes, Eye, Share2, Factory, Hammer, Package, PackagePlus, PackageX, Plus, QrCode, ShoppingCart, SquarePen, Trash2 } from "lucide-react";
+import { AlertTriangle, Archive, Boxes, Eye, Share2, Factory, Hammer, Package, PackagePlus, PackageX, Plus, QrCode, ShoppingCart, SquarePen, Trash2 } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { IconChip } from "../../components/ui/IconChip";
@@ -142,6 +142,10 @@ export function InventoryPage() {
       <div className="hidden space-y-5 lg:block">
       <PageIntro text={t("inventory.hub.intro")}>
         <InventoryExtraActions />
+        <Button variant="secondary" onClick={() => navigate("/app/inventory/archive")}>
+          <Archive size={16} className="me-1.5" aria-hidden="true" />
+          {t("inventory.archive.button")}
+        </Button>
         <Button variant="secondary" onClick={() => setPurchaseOpen(true)}>
           <ShoppingCart size={16} className="me-1.5" aria-hidden="true" />
           {t("inventory.hub.recordPurchase")}

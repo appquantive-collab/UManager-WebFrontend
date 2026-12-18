@@ -778,6 +778,16 @@
         "sku": "SKU",
         "skuMeaning": "A short code for each product, used for search and QR labels."
       }
+    },
+    "archive": {
+      "button": "આર્કાઇવ",
+      "title": "આર્કાઇવ કરેલી આઇટમ",
+      "intro": "દૂર કરેલી આઇટમ જેના જૂના બિલ કે સ્ટોક એન્ટ્રી છે. એ યાદીઓમાં દેખાતી નથી; ગમે ત્યારે પાછી લાવી શકો છો.",
+      "empty": "કોઈ આર્કાઇવ આઇટમ નથી.",
+      "restore": "પાછી લાવો",
+      "restored": "{{name}} પાછી આઇટમમાં આવી ગઈ.",
+      "failed": "પાછી ન આવી. ફરી પ્રયાસ કરો.",
+      "back": "ઇન્વેન્ટરી પર પાછા"
     }
   },
   "staff": {
@@ -1807,7 +1817,10 @@
         "direction": "In / out",
         "supplies": "Buy from them",
         "message": "Message",
-        "instant": "સીધું બિલ (સ્ટોકમાં નહીં ઉમેરાય)"
+        "instant": "સીધું બિલ (સ્ટોકમાં નહીં ઉમેરાય)",
+        "gst": "જીએસટી %",
+        "email": "ઈમેલ",
+        "gstin": "GST નંબર"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -1865,7 +1878,10 @@
         "all": "હા, બધું કરી દો",
         "skip": "છોડો",
         "pending": "ઉપરનું કામ હજુ બાકી છે. જોઈને \"હા\" બોલો, અથવા \"બધું કરી દો\" 👆"
-      }
+      },
+      "optionalHint": "જરૂરી નથી",
+      "required": "{{field}} જરૂરી છે",
+      "formHint": "જે ખબર હોય તે ભરો, અથવા મુનશીને બોલી દો."
     },
     "chatUi": {
       "doneEditing": "Done",
@@ -4015,7 +4031,7 @@
     "passwordSaved": "Password changed"
   },
   "catalogue": {
-    "intro": "Pick items, choose if prices show, and send a neat catalogue link on WhatsApp. Customers can order or save it as PDF.",
+    "intro": "આઇટમ પસંદ કરો, ભાવ બતાવવો કે નહીં નક્કી કરો, અને તમારા લોગો, માહિતી અને સંપર્ક સાથે સુંદર દુકાનની વેબસાઇટ બનાવો. લિંક WhatsApp પર મોકલો, ગ્રાહકો ત્યાંથી જ ઓર્ડર કરી શકે છે.",
     "new": "New catalogue",
     "newTitle": "New catalogue",
     "editTitle": "Change catalogue",
@@ -4066,7 +4082,6 @@
       "orderItem": "Order {{item}} on WhatsApp",
       "orderText": "હેલો, મેં તમારો કૅટલોગ \"{{title}}\" જોયો, ઓર્ડર કરવો છે.",
       "orderItemText": "હેલો, મારે {{item}} ઓર્ડર કરવું છે (તમારા કૅટલોગ \"{{title}}\" માંથી).",
-      "print": "Print / Save PDF",
       "inStock": "In stock",
       "outOfStock": "Out of stock",
       "askPrice": "Ask for price",
@@ -4114,7 +4129,57 @@
       "placing": "મોકલી રહ્યા છીએ…",
       "placeOrder": "ઓર્ડર મોકલો",
       "placeHint": "ઓર્ડર સીધો {{shop}} પાસે જાય છે. હમણાં કોઈ ચુકવણી નહીં.",
-      "orderFailed": "ઓર્ડર ગયો નહીં. ફરી પ્રયત્ન કરો."
+      "orderFailed": "ઓર્ડર ગયો નહીં. ફરી પ્રયત્ન કરો.",
+      "aboutTitle": "અમારા વિશે",
+      "contactTitle": "સંપર્ક કરો",
+      "call": "કૉલ કરો",
+      "emailUs": "ઇમેઇલ",
+      "hours": "સમય",
+      "directions": "રસ્તો જુઓ",
+      "productsTitle": "અમારી પ્રોડક્ટ્સ",
+      "shopNow": "સામાન જુઓ",
+      "poweredBy": "વેબસાઇટ VoiceMunshi થી બની છે",
+      "makeYours": "તમારી દુકાનની વેબસાઇટ મફત બનાવો"
+    },
+    "tabs": {
+      "items": "આઇટમ",
+      "website": "વેબસાઇટ"
+    },
+    "websiteBadge": "વેબસાઇટ: {{theme}}",
+    "site": {
+      "hint": "તમારી દુકાનની વેબસાઇટ કેવી દેખાશે. સંપર્ક ખાલી રાખશો તો બિઝનેસની માહિતી વપરાશે.",
+      "theme": "થીમ",
+      "themes": {
+        "bazaar": "બજાર",
+        "royal": "શાહી",
+        "fresh": "તાજું"
+      },
+      "themeHints": {
+        "bazaar": "ગરમ કેસરી, VoiceMunshi જેવું",
+        "royal": "મરૂન અને સોનેરી, શાહી દેખાવ",
+        "fresh": "સ્વચ્છ સફેદ અને લીલું"
+      },
+      "logo": "દુકાનનો લોગો",
+      "logoHint": "ચોરસ ફોટો સૌથી સારો લાગે છે.",
+      "uploadLogo": "લોગો મૂકો",
+      "changeLogo": "બદલો",
+      "removeLogo": "દૂર કરો",
+      "logoFailed": "લોગો અપલોડ ન થયો. ફરી પ્રયાસ કરો.",
+      "tagline": "ટેગલાઇન",
+      "taglinePlaceholder": "જેમ કે: 1990 થી હાથે બનાવેલાં વાદ્યો",
+      "about": "અમારા વિશે",
+      "aboutPlaceholder": "દુકાન વિશે થોડી લાઇનો: શું બનાવો કે વેચો છો, ક્યારથી, તમારી ખાસ વાત શું છે.",
+      "contact": "સંપર્ક",
+      "phone": "ફોન",
+      "whatsapp": "WhatsApp નંબર",
+      "email": "ઇમેઇલ",
+      "address": "સરનામું",
+      "hours": "દુકાનનો સમય",
+      "hoursPlaceholder": "જેમ કે: સોમ–શનિ, 10 થી 8",
+      "instagram": "Instagram",
+      "instagramPlaceholder": "જેમ કે: @amanmusic",
+      "usesBusiness": "ખાલી રાખશો તો બિઝનેસની માહિતી વપરાશે.",
+      "preview": "વેબસાઇટ જુઓ"
     }
   },
   "pager": {

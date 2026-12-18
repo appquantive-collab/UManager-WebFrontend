@@ -1,5 +1,5 @@
 import { ContactPickButton } from "../ui/ContactPickButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Check, FileText, Loader2, MessageCircle, MessagesSquare, Pencil, Plus, X } from "lucide-react";
@@ -56,6 +56,7 @@ function useStepText() {
     add("purchasePrice", t("ai.workflow.fields.cost"), true);
     add("unit", t("ai.workflow.fields.unit"));
     add("reorderLevel", t("ai.workflow.fields.reorderLevel"));
+    if (payload.gstPercent !== undefined && payload.gstPercent !== null && payload.gstPercent !== "") parts.push(`GST ${String(payload.gstPercent)}%`);
     add("monthlySalary", t("ai.workflow.fields.salary"), true);
     add("dailyWage", t("ai.workflow.fields.dailyWage"), true);
     if (payload.role) parts.push(t(`team.role.${String(payload.role)}`));
@@ -154,19 +155,56 @@ function ReorderPreview({ draft, onChange }: { draft: Record<string, unknown>; o
 }
 
 /** Editable details of the open step. */
+/** Cards that open as a form: every field shows, so the owner sees what they can add. */
+const FORM_TYPES = new Set<StepType>(["create_customer", "create_supplier", "create_staff", "create_product", "receive_payment", "pay_supplier", "add_expense", "update_customer", "update_supplier", "update_staff"]);
+/** Fields a card can't be confirmed without. */
+const REQUIRED: Partial<Record<StepType, string[]>> = {
+  create_customer: ["name"],
+  create_supplier: ["name"],
+  create_staff: ["name"],
+  create_product: ["name"],
+  receive_payment: ["customerName", "amount"],
+  pay_supplier: ["supplierName", "amount"],
+  add_expense: ["amount"],
+  update_customer: ["name"],
+  update_supplier: ["name"],
+};
+const FIELD_LABEL: Record<string, string> = { customerName: "customer", supplierName: "supplier", name: "name", amount: "amount" };
+const isBlank = (v: unknown) => v === undefined || v === null || String(v).trim() === "";
+function missingRequired(type: StepType, draft: Record<string, unknown>): string | null {
+  return (REQUIRED[type] ?? []).find((key) => isBlank(draft[key])) ?? null;
+}
+
 function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Record<string, unknown>; setDraft: (next: Record<string, unknown>) => void }) {
   const { t } = useTranslation();
   const set = (key: string, value: unknown) => setDraft({ ...draft, [key]: value });
-  const text = (key: string, label: string, opts: { inputMode?: "tel" | "decimal"; placeholder?: string } = {}) => (
+  const form = FORM_TYPES.has(step.type);
+  const required = REQUIRED[step.type] ?? [];
+  const text = (key: string, label: string, opts: { inputMode?: "tel" | "decimal" | "email"; placeholder?: string; contact?: boolean } = {}) => (
     <label className="block min-w-0 text-xs font-medium text-text-muted">
       {label}
+      {required.includes(key) ? <span className="ml-0.5 text-danger" aria-hidden="true">*</span> : null}
+      {opts.contact ? (
+        <span className="mt-1 flex gap-1.5">
+          <input
+            value={draft[key] === undefined || draft[key] === null ? "" : String(draft[key])}
+            onChange={(e) => set(key, e.target.value)}
+            inputMode="tel"
+            placeholder={opts.placeholder ?? (form ? t("ai.workflow.optionalHint") : undefined)}
+            className={inputClass}
+          />
+          <ContactPickButton className="rounded-lg border border-border" onPick={(contact) => setDraft({ ...draft, [key]: contact.phone, ...(isBlank(draft.name) && contact.name ? { name: contact.name } : {}) })} />
+        </span>
+      ) : (
       <input
+        aria-required={required.includes(key) || undefined}
         value={draft[key] === undefined || draft[key] === null ? "" : String(draft[key])}
         onChange={(e) => set(key, opts.inputMode === "decimal" && e.target.value === "" && key !== "reorderLevel" ? undefined : e.target.value)}
         inputMode={opts.inputMode}
-        placeholder={opts.placeholder}
+        placeholder={opts.placeholder ?? (form && !required.includes(key) ? t("ai.workflow.optionalHint") : undefined)}
         className={clsx(inputClass, "mt-1")}
       />
+      )}
     </label>
   );
 
@@ -174,7 +212,10 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
     return (
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {text("name", t("ai.workflow.fields.name"))}
-        {text("phone", t("ai.workflow.fields.phone"), { inputMode: "tel", placeholder: "98230 45812" })}
+        {text("phone", t("ai.workflow.fields.phone"), { contact: true })}
+        {text("email", t("ai.workflow.fields.email"), { inputMode: "email" })}
+        {text("gstin", t("ai.workflow.fields.gstin"))}
+        <div className="sm:col-span-2">{text("address", t("ai.workflow.fields.address"))}</div>
         {step.type === "create_supplier" && !step.askSupplies ? (
           <div className="sm:col-span-2">{text("supplies", t("ai.workflow.fields.supplies"), { placeholder: t("suppliers.addSupplierModal.suppliesPlaceholder") })}</div>
         ) : null}
@@ -234,8 +275,10 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {text("name", t("ai.workflow.fields.name"))}
         {text("newName", t("ai.workflow.fields.newName"))}
-        {text("phone", t("ai.workflow.fields.phone"), { inputMode: "tel" })}
-        {step.type === "update_customer" ? text("address", t("ai.workflow.fields.address")) : text("gstin", "GSTIN")}
+        {text("phone", t("ai.workflow.fields.phone"), { contact: true })}
+        {text("email", t("ai.workflow.fields.email"), { inputMode: "email" })}
+        {text("gstin", t("ai.workflow.fields.gstin"))}
+        <div className="sm:col-span-2">{text("address", t("ai.workflow.fields.address"))}</div>
         {step.type === "update_supplier" ? <div className="sm:col-span-2">{text("supplies", t("ai.workflow.fields.supplies"))}</div> : null}
       </div>
     );
@@ -247,6 +290,7 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
         {text("newName", t("ai.workflow.fields.newName"))}
         {text("salePrice", t("ai.workflow.fields.salePrice"), { inputMode: "decimal" })}
         {text("purchasePrice", t("ai.workflow.fields.cost"), { inputMode: "decimal" })}
+        {text("gstPercent", t("ai.workflow.fields.gst"), { inputMode: "decimal" })}
         {draft.reorderLevel !== undefined && text("reorderLevel", t("ai.workflow.fields.reorderLevel"), { inputMode: "decimal" })}
       </div>
     );
@@ -294,8 +338,10 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
     return (
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {text("name", t("ai.workflow.fields.name"))}
-        {text("phone", t("ai.workflow.fields.phone"), { inputMode: "tel", placeholder: "98230 45812" })}
+        {text("phone", t("ai.workflow.fields.phone"), { contact: true })}
         {text("department", t("ai.workflow.fields.department"), { placeholder: t("ai.workflow.fields.departmentHint") })}
+        {text("monthlySalary", t("ai.workflow.fields.salary"), { inputMode: "decimal" })}
+        {text("dailyWage", t("ai.workflow.fields.dailyWage"), { inputMode: "decimal" })}
         <label className="block min-w-0 text-xs font-medium text-text-muted">
           {t("ai.workflow.fields.role")}
           <select value={String(draft.role ?? "WAREHOUSE_STAFF")} onChange={(e) => set("role", e.target.value)} className={clsx(inputClass, "mt-1")}>
@@ -396,6 +442,18 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
   const [draft, setDraft] = useState<Record<string, unknown>>(() => structuredClone(step.payload));
   const [warning, setWarning] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  // Munshi filled the card from what the owner said: show it (what the owner typed is kept on top).
+  const serverPayload = JSON.stringify(step.payload);
+  useEffect(() => {
+    setDraft((previous) => {
+      const next = structuredClone(step.payload) as Record<string, unknown>;
+      for (const [key, value] of Object.entries(previous)) if (isBlank(next[key]) && !isBlank(value)) next[key] = value;
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [serverPayload]);
+  const form = FORM_TYPES.has(step.type);
+  const missing = missingRequired(step.type, draft);
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: ["ai-chat-messages"] });
     // What a step changes shows up elsewhere in the app right away.
@@ -445,7 +503,7 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
 
       {editable ? (
         <div className="vm-ai-step-details mt-3">
-          {editing ? <StepEditor step={step} draft={draft} setDraft={setDraft} /> : step.type === "update_product" && draft.reorderLevel !== undefined ? <><ReorderPreview draft={draft} onChange={value => setDraft(previous => ({ ...previous, reorderLevel: value }))} /><StepPreview payload={Object.fromEntries(Object.entries(draft).filter(([key]) => !["name", "reorderLevel"].includes(key)))} /></> : <StepPreview payload={draft} />}
+          {form ? <><StepEditor step={step} draft={draft} setDraft={setDraft} /><p className="mt-2 text-xs text-text-muted">{t("ai.workflow.formHint")}</p></> : editing ? <StepEditor step={step} draft={draft} setDraft={setDraft} /> : step.type === "update_product" && draft.reorderLevel !== undefined ? <><ReorderPreview draft={draft} onChange={value => setDraft(previous => ({ ...previous, reorderLevel: value }))} /><StepPreview payload={Object.fromEntries(Object.entries(draft).filter(([key]) => !["name", "reorderLevel"].includes(key)))} /></> : <StepPreview payload={draft} />}
         </div>
       ) : null}
 
@@ -505,8 +563,10 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
         </div>
       ) : null}
 
+      {missing ? <p className="mt-2 text-xs font-medium text-danger">{t("ai.workflow.required", { field: t(`ai.workflow.fields.${FIELD_LABEL[missing] ?? missing}`) })}</p> : null}
+
       <div className="vm-ai-step-actions mt-3 flex flex-wrap gap-2">
-        {editable && <button type="button" className="vm-ai-step-edit" disabled={busy} onClick={() => setEditing(value => !value)} aria-expanded={editing}><Pencil size={12} aria-hidden="true" />{t(editing ? "ai.chatUi.doneEditing" : "ai.workflow.edit")}</button>}
+        {editable && !form && <button type="button" className="vm-ai-step-edit" disabled={busy} onClick={() => setEditing(value => !value)} aria-expanded={editing}><Pencil size={12} aria-hidden="true" />{t(editing ? "ai.chatUi.doneEditing" : "ai.workflow.edit")}</button>}
         <button
           type="button"
           onClick={() => skip.mutate()}
@@ -519,7 +579,7 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
         <button
           type="button"
           onClick={() => confirm.mutate({ force: Boolean(warning) })}
-          disabled={busy || (step.type === "update_product" && draft.reorderLevel !== undefined && (!String(draft.reorderLevel).trim() || !Number.isFinite(Number(draft.reorderLevel)) || Number(draft.reorderLevel) < 0))}
+          disabled={busy || Boolean(missing) || (step.type === "update_product" && draft.reorderLevel !== undefined && (!String(draft.reorderLevel).trim() || !Number.isFinite(Number(draft.reorderLevel)) || Number(draft.reorderLevel) < 0))}
           className={clsx(
             "vm-ai-step-confirm flex min-h-10 flex-[1.4] items-center justify-center gap-1 rounded-lg px-3 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50",
             warning ? "bg-danger text-white hover:bg-danger/90" : "bg-primary text-on-primary hover:bg-primary-hover"

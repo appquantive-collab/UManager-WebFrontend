@@ -778,6 +778,16 @@
         "sku": "SKU",
         "skuMeaning": "A short code for each product, used for search and QR labels."
       }
+    },
+    "archive": {
+      "button": "الأرشيف",
+      "title": "المنتجات المؤرشفة",
+      "intro": "منتجات حذفتها ولها فواتير أو حركات مخزون قديمة. لا تظهر في القوائم، ويمكنك إعادتها في أي وقت.",
+      "empty": "لا توجد منتجات مؤرشفة.",
+      "restore": "إعادة",
+      "restored": "عاد {{name}} إلى منتجاتك.",
+      "failed": "تعذّرت الإعادة. حاول مرة أخرى.",
+      "back": "العودة إلى المخزون"
     }
   },
   "staff": {
@@ -1807,7 +1817,10 @@
         "direction": "In / out",
         "supplies": "Buy from them",
         "message": "Message",
-        "instant": "فاتورة فورية (لا تُضاف إلى المخزون)"
+        "instant": "فاتورة فورية (لا تُضاف إلى المخزون)",
+        "gst": "ضريبة GST %",
+        "email": "البريد الإلكتروني",
+        "gstin": "رقم GST"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -1865,7 +1878,10 @@
         "all": "نعم، نفذ الكل",
         "skip": "تخطي",
         "pending": "الخطوات أعلاه ما زالت تنتظر. راجعها وقل \"نعم\"، أو \"نفذ الكل\" 👆"
-      }
+      },
+      "optionalHint": "اختياري",
+      "required": "{{field}} مطلوب",
+      "formHint": "املأ ما تعرفه، أو قله لمنشي."
     },
     "chatUi": {
       "doneEditing": "Done",
@@ -4015,7 +4031,7 @@
     "passwordSaved": "Password changed"
   },
   "catalogue": {
-    "intro": "Pick items, choose if prices show, and send a neat catalogue link on WhatsApp. Customers can order or save it as PDF.",
+    "intro": "اختر المنتجات وحدّد ما إذا كانت الأسعار تظهر، وأنشئ موقعًا جميلًا لمتجرك بشعارك ونبذة عنك وبيانات التواصل. شارك الرابط على واتساب، ويمكن للعملاء الطلب من هناك مباشرة.",
     "new": "New catalogue",
     "newTitle": "New catalogue",
     "editTitle": "Change catalogue",
@@ -4066,7 +4082,6 @@
       "orderItem": "Order {{item}} on WhatsApp",
       "orderText": "مرحبًا، رأيت كتالوجكم \"{{title}}\" وأريد الطلب.",
       "orderItemText": "مرحبًا، أريد طلب {{item}} (من كتالوجكم \"{{title}}\").",
-      "print": "Print / Save PDF",
       "inStock": "In stock",
       "outOfStock": "Out of stock",
       "askPrice": "Ask for price",
@@ -4114,7 +4129,57 @@
       "placing": "جارٍ الإرسال…",
       "placeOrder": "أرسل الطلب",
       "placeHint": "يصل طلبك مباشرة إلى {{shop}}. لا دفع الآن.",
-      "orderFailed": "لم يُرسل الطلب. حاول مرة أخرى."
+      "orderFailed": "لم يُرسل الطلب. حاول مرة أخرى.",
+      "aboutTitle": "من نحن",
+      "contactTitle": "تواصل معنا",
+      "call": "اتصال",
+      "emailUs": "البريد",
+      "hours": "المواعيد",
+      "directions": "الاتجاهات",
+      "productsTitle": "منتجاتنا",
+      "shopNow": "تصفّح المنتجات",
+      "poweredBy": "تم إنشاء الموقع باستخدام VoiceMunshi",
+      "makeYours": "أنشئ موقع متجرك مجانًا"
+    },
+    "tabs": {
+      "items": "المنتجات",
+      "website": "الموقع"
+    },
+    "websiteBadge": "الموقع: {{theme}}",
+    "site": {
+      "hint": "شكل موقع متجرك. إذا تركت بيانات التواصل فارغة نستخدم بيانات نشاطك.",
+      "theme": "التصميم",
+      "themes": {
+        "bazaar": "بازار",
+        "royal": "ملكي",
+        "fresh": "منعش"
+      },
+      "themeHints": {
+        "bazaar": "برتقالي دافئ مثل VoiceMunshi",
+        "royal": "عنابي وذهبي، مظهر فاخر",
+        "fresh": "أبيض وأخضر نظيف"
+      },
+      "logo": "شعار المتجر",
+      "logoHint": "الصورة المربعة هي الأفضل.",
+      "uploadLogo": "رفع الشعار",
+      "changeLogo": "تغيير",
+      "removeLogo": "إزالة",
+      "logoFailed": "تعذّر رفع الشعار. حاول مرة أخرى.",
+      "tagline": "الشعار النصي",
+      "taglinePlaceholder": "مثال: آلات مصنوعة يدويًا منذ 1990",
+      "about": "من نحن",
+      "aboutPlaceholder": "بضعة أسطر عن متجرك: ماذا تصنع أو تبيع، ومنذ متى، وما الذي يميّزك.",
+      "contact": "التواصل",
+      "phone": "الهاتف",
+      "whatsapp": "رقم واتساب",
+      "email": "البريد الإلكتروني",
+      "address": "العنوان",
+      "hours": "مواعيد العمل",
+      "hoursPlaceholder": "مثال: الاثنين–السبت، 10ص–8م",
+      "instagram": "Instagram",
+      "instagramPlaceholder": "مثال: @amanmusic",
+      "usesBusiness": "إذا تركته فارغًا نستخدم بيانات نشاطك.",
+      "preview": "معاينة الموقع"
     }
   },
   "pager": {
