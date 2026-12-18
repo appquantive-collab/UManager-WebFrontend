@@ -279,6 +279,15 @@ let silentUrl: string | null = null;
 /** Which clip owns the element; a late timer from an older clip must not touch it. */
 let playToken = 0;
 let cancelPlayback: (() => void) | null = null;
+/** When a tap last started a held-back reply (so that same tap's click doesn't stop it again). */
+let lastResumeAt = 0;
+/** A browser that hasn't started a clip by now never will on its own: ask for a tap instead of staying silent. */
+const START_TIMEOUT_MS = 8000;
+
+/** True for the click of the tap that just started a held-back reply. */
+export function tapJustResumedVoice(): boolean {
+  return Date.now() - lastResumeAt < 1500;
+}
 
 function getPlayer(): HTMLAudioElement | null {
   if (player) return player;
@@ -327,6 +336,7 @@ if (typeof window !== "undefined") {
     if (blockedResume) {
       const resume = blockedResume;
       blockedResume = null;
+      lastResumeAt = Date.now();
       useVoiceStore.setState({ waitingForTap: false });
       resume();
     } else if (!unlocked && !playerBusy) {
@@ -437,10 +447,16 @@ function playUrl(url: string): Promise<PlayResult> {
   return new Promise((resolve) => {
     let done = false;
     let guard: ReturnType<typeof setTimeout> | undefined;
+    // play() can hang without starting or failing; then the reply was silently lost until a reload.
+    const startGuard = setTimeout(() => {
+      if (token === playToken) el.pause();
+      finish("blocked");
+    }, START_TIMEOUT_MS);
     const finish = (result: PlayResult) => {
       if (done) return;
       done = true;
       clearTimeout(guard);
+      clearTimeout(startGuard);
       if (token === playToken) {
         cancelPlayback = null;
         el.onended = null;
@@ -457,6 +473,8 @@ function playUrl(url: string): Promise<PlayResult> {
     el.src = url;
     el.play().then(
       () => {
+        clearTimeout(startGuard);
+        if (done) return;
         unlocked = true;
         // Paused by the system (a call, another app) or stopped: move on.
         el.onpause = () => {

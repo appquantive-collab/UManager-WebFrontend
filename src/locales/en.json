@@ -1881,7 +1881,35 @@
       },
       "optionalHint": "Optional",
       "required": "{{field}} is needed",
-      "formHint": "Fill what you have, or just say it to Munshi."
+      "formHint": "Fill what you have, or just say it to Munshi.",
+      "product": {
+        "stepOf": "Step {{n}} of {{total}}",
+        "next": "Next",
+        "back": "Back",
+        "skipStep": "Skip",
+        "stages": {
+          "basic": "Name",
+          "price": "Price",
+          "stock": "Stock",
+          "photo": "Photo"
+        },
+        "help": {
+          "basic": "Write the item's name the way it should show on bills. Unit is how you sell it: kg, pcs, litre, metre.",
+          "price": "Buying price shows your profit; selling price is filled into bills by itself. Don't know yet? Leave it blank.",
+          "stock": "How much do you have in the shop right now? Then stock and low-stock alerts are right from day one. Not sure? Skip.",
+          "photo": "A photo makes the item easy to recognise and shows on your shop website. No photo? Skip."
+        },
+        "gst": "GST %",
+        "openingStock": "Stock in hand now",
+        "stockUnit": "in {{unit}}",
+        "uploadPhoto": "Upload photo",
+        "changePhoto": "Change photo",
+        "removePhoto": "Remove",
+        "uploading": "Uploading…",
+        "uploadFailed": "Photo didn't upload. Try again or skip.",
+        "noPhoto": "No photo — that's fine",
+        "add": "Add item"
+      }
     },
     "chatUi": {
       "doneEditing": "Done",

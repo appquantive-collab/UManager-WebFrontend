@@ -2,7 +2,7 @@ import { ContactPickButton } from "../ui/ContactPickButton";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, Check, FileText, Loader2, MessageCircle, MessagesSquare, Pencil, Plus, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, FileText, ImagePlus, Loader2, MessageCircle, MessagesSquare, Pencil, Plus, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { InvoiceDetailModal } from "../orders/InvoiceDetailModal";
 import { OrderDetailModal } from "../orders/OrderDetailModal";
@@ -20,7 +20,7 @@ import { showError } from "../../lib/toast";
 import { addSupplierPhone, confirmStep, customerMessageText, dismissStep, supplierRequestText, type AiChatMessage, type StepBill, type StepLine, type StepType, type WorkflowStep } from "../../lib/ai-chat-api";
 import { sendChatMessage, startChat } from "../../lib/chat-api";
 import { indianMobile, whatsappLink } from "../../lib/phone";
-import { listProducts } from "../../lib/products-api";
+import { listProducts, uploadProductImage } from "../../lib/products-api";
 import { getStockLevels } from "../../lib/stock-api";
 
 /**
@@ -416,6 +416,106 @@ function StepEditor({ step, draft, setDraft }: { step: WorkflowStep; draft: Reco
   return null;
 }
 
+/** Adding an item, one small step at a time: name → price → stock → photo. Each says what it's for; all but the name can be skipped. */
+const PRODUCT_STAGES = ["basic", "price", "stock", "photo"] as const;
+
+function ProductWizard({ draft, setDraft, stage, setStage }: { draft: Record<string, unknown>; setDraft: (next: Record<string, unknown>) => void; stage: number; setStage: (stage: number) => void }) {
+  const { t } = useTranslation();
+  const [uploading, setUploading] = useState(false);
+  const key = PRODUCT_STAGES[stage];
+  const set = (field: string, value: unknown) => setDraft({ ...draft, [field]: value });
+  const field = (name: string, label: string, opts: { inputMode?: "decimal"; placeholder?: string; required?: boolean } = {}) => (
+    <label className="block min-w-0 text-xs font-medium text-text-muted">
+      {label}
+      {opts.required ? <span className="ml-0.5 text-danger" aria-hidden="true">*</span> : null}
+      <input
+        aria-required={opts.required || undefined}
+        value={draft[name] === undefined || draft[name] === null ? "" : String(draft[name])}
+        onChange={(e) => set(name, e.target.value === "" ? undefined : e.target.value)}
+        inputMode={opts.inputMode}
+        placeholder={opts.placeholder ?? (opts.required ? undefined : t("ai.workflow.optionalHint"))}
+        className={clsx(inputClass, "mt-1")}
+      />
+    </label>
+  );
+  const unit = String(draft.unit ?? "").trim();
+  const photo = typeof draft.imageUrl === "string" && draft.imageUrl ? draft.imageUrl : null;
+  const upload = async (file: File | undefined) => {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const { url } = await uploadProductImage(file);
+      setDraft({ ...draft, imageUrl: url });
+    } catch (err) {
+      showError(err instanceof ApiError && err.status === 503 ? err.message : t("ai.workflow.product.uploadFailed"));
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div>
+      <ol className="mb-3 grid grid-cols-4 gap-1.5" aria-label={t("ai.workflow.product.stepOf", { n: stage + 1, total: PRODUCT_STAGES.length })}>
+        {PRODUCT_STAGES.map((name, i) => (
+          <li key={name}>
+            <button
+              type="button"
+              onClick={() => (i === 0 || !isBlank(draft.name) ? setStage(i) : undefined)}
+              aria-current={i === stage ? "step" : undefined}
+              className="flex w-full flex-col items-center gap-1 rounded-md py-1 text-[11px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
+              <span className={clsx("h-1.5 w-full rounded-full", i <= stage ? "bg-primary" : "bg-border")} />
+              <span className={i === stage ? "text-primary" : "text-text-muted"}>{t(`ai.workflow.product.stages.${name}`)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="mb-3 rounded-lg bg-primary/5 px-3 py-2 text-[13px] leading-relaxed text-text">
+        <span className="font-semibold">{t("ai.workflow.product.stepOf", { n: stage + 1, total: PRODUCT_STAGES.length })} · </span>
+        {t(`ai.workflow.product.help.${key}`)}
+      </p>
+      {key === "basic" ? (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_8rem]">
+          {field("name", t("ai.workflow.fields.item"), { required: true })}
+          {field("unit", t("ai.workflow.fields.unit"), { placeholder: "kg / pcs / litre" })}
+        </div>
+      ) : key === "price" ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {field("purchasePrice", t("ai.workflow.fields.cost"), { inputMode: "decimal" })}
+          {field("salePrice", t("ai.workflow.fields.salePrice"), { inputMode: "decimal" })}
+          <label className="col-span-2 block min-w-0 text-xs font-medium text-text-muted sm:col-span-1">
+            {t("ai.workflow.product.gst")}
+            <select value={draft.gstPercent === undefined || draft.gstPercent === null ? "" : String(draft.gstPercent)} onChange={(e) => set("gstPercent", e.target.value === "" ? undefined : e.target.value)} className={clsx(inputClass, "mt-1")}>
+              <option value="">{t("ai.workflow.optionalHint")}</option>
+              {[0, 3, 5, 12, 18, 28].map((rate) => <option key={rate} value={rate}>{rate}%</option>)}
+            </select>
+          </label>
+        </div>
+      ) : key === "stock" ? (
+        <div className="max-w-xs">{field("openingStock", `${t("ai.workflow.product.openingStock")}${unit ? ` (${t("ai.workflow.product.stockUnit", { unit })})` : ""}`, { inputMode: "decimal", placeholder: "0" })}</div>
+      ) : (
+        <div className="flex items-center gap-3">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-border bg-surface-muted">
+            {photo ? <img src={photo} alt={String(draft.name ?? "")} className="h-full w-full object-cover" /> : uploading ? <Loader2 size={20} className="animate-spin text-text-muted" /> : <ImagePlus size={22} className="text-text-muted" aria-hidden="true" />}
+          </div>
+          <div className="flex min-w-0 flex-col items-start gap-1.5">
+            <label className={clsx("inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/5 px-3 text-sm font-semibold text-primary hover:bg-primary/10 focus-within:ring-2 focus-within:ring-primary/40", uploading && "pointer-events-none opacity-60")}>
+              {uploading ? <Loader2 size={14} className="animate-spin" /> : <ImagePlus size={14} aria-hidden="true" />}
+              {uploading ? t("ai.workflow.product.uploading") : photo ? t("ai.workflow.product.changePhoto") : t("ai.workflow.product.uploadPhoto")}
+              <input type="file" accept="image/*" className="sr-only" disabled={uploading} onChange={(e) => { void upload(e.target.files?.[0]); e.target.value = ""; }} />
+            </label>
+            {photo ? (
+              <button type="button" onClick={() => set("imageUrl", undefined)} className="text-xs font-medium text-text-muted underline-offset-2 hover:underline">{t("ai.workflow.product.removePhoto")}</button>
+            ) : (
+              <span className="text-xs text-text-muted">{t("ai.workflow.product.noPhoto")}</span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** Clean up edits before sending: numbers as numbers, empty text dropped. */
 function cleanPayload(draft: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
@@ -428,7 +528,7 @@ function cleanPayload(draft: Record<string, unknown>): Record<string, unknown> {
         ...(l.unit ? { unit: l.unit } : {}),
         ...(l.price !== undefined && String(l.price) !== "" ? { price: Number(l.price) } : {}),
       }));
-    } else if (["purchasePrice", "salePrice", "paidAmount", "monthlySalary", "dailyWage", "amount", "quantity", "reorderLevel"].includes(key)) {
+    } else if (["purchasePrice", "salePrice", "paidAmount", "monthlySalary", "dailyWage", "amount", "quantity", "reorderLevel", "openingStock", "gstPercent"].includes(key)) {
       out[key] = Number(value);
     } else out[key] = value;
   }
@@ -442,6 +542,9 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
   const [draft, setDraft] = useState<Record<string, unknown>>(() => structuredClone(step.payload));
   const [warning, setWarning] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  const wizard = step.type === "create_product";
+  const [stage, setStage] = useState(0);
+  const lastStage = !wizard || stage === PRODUCT_STAGES.length - 1;
   // Munshi filled the card from what the owner said: show it (what the owner typed is kept on top).
   const serverPayload = JSON.stringify(step.payload);
   useEffect(() => {
@@ -503,7 +606,7 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
 
       {editable ? (
         <div className="vm-ai-step-details mt-3">
-          {form ? <><StepEditor step={step} draft={draft} setDraft={setDraft} /><p className="mt-2 text-xs text-text-muted">{t("ai.workflow.formHint")}</p></> : editing ? <StepEditor step={step} draft={draft} setDraft={setDraft} /> : step.type === "update_product" && draft.reorderLevel !== undefined ? <><ReorderPreview draft={draft} onChange={value => setDraft(previous => ({ ...previous, reorderLevel: value }))} /><StepPreview payload={Object.fromEntries(Object.entries(draft).filter(([key]) => !["name", "reorderLevel"].includes(key)))} /></> : <StepPreview payload={draft} />}
+          {wizard ? <ProductWizard draft={draft} setDraft={setDraft} stage={stage} setStage={setStage} /> : form ? <><StepEditor step={step} draft={draft} setDraft={setDraft} /><p className="mt-2 text-xs text-text-muted">{t("ai.workflow.formHint")}</p></> : editing ? <StepEditor step={step} draft={draft} setDraft={setDraft} /> : step.type === "update_product" && draft.reorderLevel !== undefined ? <><ReorderPreview draft={draft} onChange={value => setDraft(previous => ({ ...previous, reorderLevel: value }))} /><StepPreview payload={Object.fromEntries(Object.entries(draft).filter(([key]) => !["name", "reorderLevel"].includes(key)))} /></> : <StepPreview payload={draft} />}
         </div>
       ) : null}
 
@@ -565,9 +668,39 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
 
       {missing ? <p className="mt-2 text-xs font-medium text-danger">{t("ai.workflow.required", { field: t(`ai.workflow.fields.${FIELD_LABEL[missing] ?? missing}`) })}</p> : null}
 
+      {!lastStage ? (
+        <div className="vm-ai-step-actions mt-3 flex flex-wrap gap-2">
+          {stage === 0 ? (
+            <button type="button" onClick={() => skip.mutate()} disabled={busy} className="vm-ai-step-skip flex min-h-10 items-center justify-center gap-1 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text-muted outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50">
+              {skip.isPending ? <Loader2 size={14} className="animate-spin" /> : null}
+              {t("ai.workflow.skip")}
+            </button>
+          ) : (
+            <>
+              <button type="button" onClick={() => setStage(stage - 1)} className="vm-ai-step-skip flex min-h-10 items-center justify-center gap-1 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text-muted outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40">
+                <ArrowLeft size={14} aria-hidden="true" />
+                {t("ai.workflow.product.back")}
+              </button>
+              <button type="button" onClick={() => { setDraft({ ...draft, ...(stage === 1 ? { purchasePrice: undefined, salePrice: undefined, gstPercent: undefined } : { openingStock: undefined }) }); setStage(stage + 1); }} className="vm-ai-step-skip flex min-h-10 items-center justify-center rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text-muted outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40">
+                {t("ai.workflow.product.skipStep")}
+              </button>
+            </>
+          )}
+          <button type="button" onClick={() => setStage(stage + 1)} disabled={Boolean(missing)} className="vm-ai-step-confirm flex min-h-10 flex-[1.4] items-center justify-center gap-1 rounded-lg bg-primary px-3 text-sm font-semibold text-on-primary outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50">
+            {t("ai.workflow.product.next")}
+            <ArrowRight size={14} aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
       <div className="vm-ai-step-actions mt-3 flex flex-wrap gap-2">
+        {wizard ? (
+          <button type="button" onClick={() => setStage(stage - 1)} disabled={busy} className="vm-ai-step-skip flex min-h-10 items-center justify-center gap-1 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-text-muted outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50">
+            <ArrowLeft size={14} aria-hidden="true" />
+            {t("ai.workflow.product.back")}
+          </button>
+        ) : null}
         {editable && !form && <button type="button" className="vm-ai-step-edit" disabled={busy} onClick={() => setEditing(value => !value)} aria-expanded={editing}><Pencil size={12} aria-hidden="true" />{t(editing ? "ai.chatUi.doneEditing" : "ai.workflow.edit")}</button>}
-        <button
+        {wizard ? null : <button
           type="button"
           onClick={() => skip.mutate()}
           disabled={busy}
@@ -575,7 +708,7 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
         >
           {skip.isPending ? <Loader2 size={14} className="animate-spin" /> : null}
           {t("ai.workflow.skip")}
-        </button>
+        </button>}
         <button
           type="button"
           onClick={() => confirm.mutate({ force: Boolean(warning) })}
@@ -594,9 +727,12 @@ function ActiveStep({ message, step, index, total }: { message: AiChatMessage; s
                 ? t("ai.workflow.request.prepare")
                 : step.type === "message_customer"
                   ? t("ai.workflow.message.prepare")
-                  : t("ai.workflow.confirm")}
+                  : wizard
+                    ? t("ai.workflow.product.add")
+                    : t("ai.workflow.confirm")}
         </button>
       </div>
+      )}
     </li>
   );
 }

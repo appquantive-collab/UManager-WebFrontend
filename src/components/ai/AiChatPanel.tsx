@@ -10,7 +10,7 @@ import { ApiError } from "../../lib/api";
 import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
 import { currentLanguage } from "../../lib/i18n";
-import { transcribeVoice, useVoiceRecorder, useVoiceStore, voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
+import { tapJustResumedVoice, transcribeVoice, useVoiceRecorder, useVoiceStore, voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
 import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendMessage, waitingSteps, type AiChatMessage } from "../../lib/ai-chat-api";
 import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
@@ -464,7 +464,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     busy={busy} pendingText={pendingText} greeting={shownGreeting} input={input} onInput={setInput} onSend={handleSend}
     scrollRef={scrollRef} textareaRef={textareaRef} enterSends={enterSends}
     renderAnswer={message => <><RichText text={message.content} highlightAmounts />{message.proposedAction && <ActionCard message={message} />}{Boolean(message.steps?.length) && <WorkflowCard message={message} />}{message.documents?.map(bill => <BillPreviewCard key={bill.id} bill={bill} />)}</>}
-    onCopy={text => { void copy(text); }} onSpeak={message => speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })}
+    onCopy={text => { void copy(text); }} onSpeak={message => tapJustResumedVoice() ? undefined : speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })}
     speakingId={speakingId} transcribing={transcribing} recording={recorder.recording} recordingTimer={<RecordingTimer startedAt={recorder.startedAt} />}
     onCancelRecording={() => { void finishRecording(true); }} waitingForTap={waitingForTap}
     onStartRecording={startRecording} onStopRecording={() => { void finishRecording(false); }}
@@ -571,7 +571,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
                         <button
                           type="button"
                           onClick={() =>
-                            speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })
+                            tapJustResumedVoice() ? undefined : speakingId === message._id ? stopSpeaking() : speak(message._id, message.content, currentLanguage(), { interrupt: true })
                           }
                           aria-label={t(speakingId === message._id ? "welcomeChat.voice.stop" : "welcomeChat.voice.replay")}
                           title={t(speakingId === message._id ? "welcomeChat.voice.stop" : "welcomeChat.voice.replay")}

@@ -1881,7 +1881,35 @@
       },
       "optionalHint": "Zaroori nahi",
       "required": "{{field}} zaroori hai",
-      "formHint": "Jo pata ho bhar dijiye, ya Munshi ko bol dijiye."
+      "formHint": "Jo pata ho bhar dijiye, ya Munshi ko bol dijiye.",
+      "product": {
+        "stepOf": "Step {{n}} / {{total}}",
+        "next": "Aage",
+        "back": "Peeche",
+        "skipStep": "Chhodo",
+        "stages": {
+          "basic": "Naam",
+          "price": "Daam",
+          "stock": "Stock",
+          "photo": "Photo"
+        },
+        "help": {
+          "basic": "Item ka naam waise likho jaise bill par dikhna chahiye. Unit matlab aap kis hisaab se bechte ho: kg, pcs, litre, meter.",
+          "price": "Kharid daam se munafa pata chalta hai; bikri daam bill mein apne aap lag jayega. Abhi nahi pata? Khali chhod do.",
+          "stock": "Abhi dukaan mein kitna pada hai? Bata doge toh pehle din se stock aur 'kam stock' alert sahi rahenge. Pakka nahi pata? Chhodo dabao.",
+          "photo": "Photo se item pehchanna aasaan hota hai aur aapki shop website par bhi dikhega. Photo nahi hai? Chhodo dabao."
+        },
+        "gst": "GST %",
+        "openingStock": "Abhi kitna stock hai",
+        "stockUnit": "{{unit}} mein",
+        "uploadPhoto": "Photo daalo",
+        "changePhoto": "Photo badlo",
+        "removePhoto": "Hatao",
+        "uploading": "Photo ja rahi hai…",
+        "uploadFailed": "Photo upload nahi hui. Dobara try karo ya chhod do.",
+        "noPhoto": "Photo nahi — koi baat nahi",
+        "add": "Item jodo"
+      }
     },
     "chatUi": {
       "doneEditing": "Ho gaya",
