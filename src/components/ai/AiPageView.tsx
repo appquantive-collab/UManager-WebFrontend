@@ -84,6 +84,7 @@ export function AiPageView(props: AiPageViewProps) {
             return <button key={prompt} type="button" disabled={busy} onClick={() => props.onSend(prompt)}><span className="vm-ai-prompt-icon"><Icon size={18} aria-hidden="true" /></span><span>{prompt}</span><ArrowRight size={17} aria-hidden="true" /></button>;
           })}</div>
         </section>
+        {props.greeting?.split("\n\n").map(part => <p key={part} className="vm-ai-return-greeting">{part}</p>)}
       </> : <>
         <header className="sr-only"><h1>Munshi AI</h1><p>{copy.subtitle}</p></header>
         {messages.map(message => message.role === "user" ? <div key={message._id} data-ai-msg={message._id} className="vm-ai-user"><div className="vm-ai-user-bubble"><p>{message.content}</p><div className="vm-ai-user-meta"><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time><Check size={12} aria-hidden="true" /></div></div></div> :
@@ -99,7 +100,7 @@ export function AiPageView(props: AiPageViewProps) {
             </footer>
             </div>
           </article>)}
-        {props.greeting && <p className="vm-ai-return-greeting">{props.greeting}</p>}
+        {props.greeting?.split("\n\n").map(part => <p key={part} className="vm-ai-return-greeting">{part}</p>)}
         {pendingText && <div className="vm-ai-user vm-ai-user--pending"><div className="vm-ai-user-bubble"><p>{pendingText}</p><div className="vm-ai-user-meta"><LoaderCircle size={12} className="animate-spin" aria-hidden="true" /></div></div></div>}
         {busy && <div className="vm-ai-thinking" role="status"><LoaderCircle size={17} className="animate-spin" aria-hidden="true" />{t("ai.aiChatPanel.thinking")}</div>}
       </>}

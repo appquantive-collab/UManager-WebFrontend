@@ -33,6 +33,11 @@ import { CHAT_ROLES, getUnreadTotal } from "../lib/chat-api";
 import { chatKeys } from "../lib/chat-cache";
 import { readBrandStorage } from "../lib/brand-storage";
 import { AiPageHeader } from "../components/ai/AiPageHeader";
+import { StarterSetupModal } from "../components/ai/StarterSetupModal";
+import { starterSetupDone, useStarterSetupStore } from "../lib/starter-setup-store";
+import { listProducts } from "../lib/products-api";
+import { listCustomers } from "../lib/customers-api";
+import { listSuppliers } from "../lib/suppliers-api";
 
 const ONBOARDING_SKIPPED_KEY = "voicemunshi.onboarding-skipped";
 
@@ -142,6 +147,26 @@ export function TenantAdminLayout() {
   const showTour = Boolean(profile?.showFeatureTour) && !showOnboarding && !tourClosed && !tourSeen(profile?.userId);
   const tourOpen = useRef(showTour);
   tourOpen.current = showTour;
+
+  // A new business on Munshi for the first time (setup and tour done): Munshi asks for
+  // products, customers and suppliers, then a three-step popup opens. Once closed, never again.
+  const starterPhase = useStarterSetupStore((state) => state.phase);
+  const startStarter = useStarterSetupStore((state) => state.start);
+  const closeStarter = useStarterSetupStore((state) => state.close);
+  const starterEligible =
+    aiRoute && !showOnboarding && !showTour && starterPhase === "idle" && profile?.role === "OWNER" && Boolean(profile?.tenant?.onboarding.completed) && Boolean(profile?.showFeatureTour) && tenantId !== null && !starterSetupDone(tenantId);
+  const starterNeeded = useQuery({
+    queryKey: ["starter-setup-needed", tenantId],
+    enabled: starterEligible,
+    staleTime: Infinity,
+    queryFn: async () => {
+      const [products, customers, suppliers] = await Promise.all([listProducts(), listCustomers(), listSuppliers()]);
+      return products.length === 0 || customers.length === 0 || suppliers.length === 0;
+    },
+  });
+  useEffect(() => {
+    if (starterEligible && starterNeeded.data && tenantId) startStarter(tenantId);
+  }, [starterEligible, starterNeeded.data, tenantId, startStarter]);
 
   // Back after a while (30 min+): open Munshi with a greeting, like opening a chat.
   // Only when the app opens on its home screen, so a shared link still goes where it points.
@@ -484,6 +509,7 @@ export function TenantAdminLayout() {
       {canChat && !showOnboarding && !showTour ? <AppNotificationPrompt /> : null}
       <OnboardingModal open={showOnboarding} onClose={dismissOnboarding} />
       {showTour ? <FeatureTour userId={profile?.userId} onClose={() => setTourClosed(true)} /> : null}
+      <StarterSetupModal open={starterPhase === "open"} onClose={closeStarter} />
       <NewOrderModal open={newOrderOpen} onClose={closeNewOrder} />
       <NewSaleModal open={newSaleOpen} onClose={closeNewSale} />
       <NewPurchaseModal open={purchaseOpen} onClose={() => setPurchaseOpen(false)} />

@@ -1820,7 +1820,8 @@
         "instant": "Instant bill (not added to stock)",
         "gst": "GST %",
         "email": "Email",
-        "gstin": "GST number"
+        "gstin": "GST number",
+        "gstPercent": "GST %"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -4167,7 +4168,21 @@
       "productsTitle": "Our products",
       "shopNow": "See products",
       "poweredBy": "Website made with VoiceMunshi",
-      "makeYours": "Make your shop's website free"
+      "makeYours": "Make your shop's website free",
+      "trustDirect": "Straight from the shop",
+      "trustDirectSub": "Your order goes to the shop directly",
+      "trustNoPay": "No payment now",
+      "trustNoPaySub": "Pay when the shop confirms",
+      "trustChat": "Help on WhatsApp",
+      "trustChatSub": "Ask anything before you buy",
+      "sort": "Sort",
+      "sortFeatured": "Featured",
+      "sortPriceLow": "Price: low to high",
+      "sortPriceHigh": "Price: high to low",
+      "sortName": "Name: A–Z",
+      "addItem": "Add {{item}}",
+      "statProducts": "Products",
+      "statCategories": "Categories"
     },
     "tabs": {
       "items": "Items",
@@ -5111,5 +5126,69 @@
   },
   "contactPick": {
     "open": "Pick number from contacts"
+  },
+  "starterSetup": {
+    "title": "3 things to start",
+    "stepOf": "Step {{n}} of 3",
+    "munshiSays": "{{name}} ji, to work well for you, please add your products, customers and suppliers first. Then I'll do all your work in no time. If you'd rather add them by speaking, close the popup on the screen and just tell me.",
+    "munshiSaysNoName": "To work well for you, please add your products, customers and suppliers first. Then I'll do all your work in no time. If you'd rather add them by speaking, close the popup on the screen and just tell me.",
+    "voiceTip": "Rather speak? Close this popup with ✕ and tell Munshi, e.g. \"Add rice, 50 rupees a kilo\".",
+    "steps": {
+      "products": "Products",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "help": {
+      "products": "Add what you sell. When you make a bill, the name and price fill in by themselves.",
+      "customers": "People you bill or give credit to. Their account and WhatsApp bills work from here.",
+      "suppliers": "People you buy stock from. Purchases and what you owe them are tracked from here."
+    },
+    "fields": {
+      "productName": "Item name",
+      "unit": "Unit",
+      "cost": "Buying price",
+      "price": "Selling price",
+      "stock": "Stock now",
+      "customerName": "Customer name",
+      "phone": "Mobile",
+      "supplierName": "Supplier name",
+      "supplies": "What they supply"
+    },
+    "add": "Add",
+    "added": "Added {{name}}",
+    "sofar": "Added so far",
+    "none": "None yet",
+    "more": "+{{count}} more",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Done",
+    "optional": "Optional",
+    "failed": "Couldn't add. Please try again.",
+    "addMore": {
+      "products": "Add another product",
+      "customers": "Add another customer",
+      "suppliers": "Add another supplier"
+    },
+    "photo": "Photo",
+    "uploadPhoto": "Add photo",
+    "changePhoto": "Change",
+    "removePhoto": "Remove photo",
+    "uploading": "Uploading…",
+    "photoFailed": "Photo didn't upload. Try again or add without it.",
+    "cancel": "Cancel",
+    "count": "{{count}} added",
+    "perUnit": "₹{{price}} / {{unit}}",
+    "noPrice": "No price yet",
+    "newEntry": {
+      "products": "New product",
+      "customers": "New customer",
+      "suppliers": "New supplier"
+    },
+    "hello": "Namaste {{name}} ji! I'm your Munshi. Bills, stock and accounts — just tell me and I'll do it.",
+    "helloNoName": "Namaste! I'm your Munshi. Bills, stock and accounts — just tell me and I'll do it.",
+    "skippedReply": "That's fine, you don't want to add them now. No problem — whenever you need, just tell me and I'll add them.",
+    "doneReply": "Great, you're all set to start!",
+    "howTo": "Using Munshi is very easy. Tell me any task and I'll make a card for it. You just fill in or say the details the card needs. Long and big tasks get bigger cards. If anything isn't clear, just ask — Munshi is always here."
   }
 }

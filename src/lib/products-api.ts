@@ -64,6 +64,8 @@ export interface ProductInput {
   trackSerial?: boolean;
   /** false: no stock kept for this item (made to order, services). */
   trackStock?: boolean;
+  /** New items only: stock already in hand. */
+  openingStock?: number;
   variantGroup?: string;
   size?: string;
   color?: string;

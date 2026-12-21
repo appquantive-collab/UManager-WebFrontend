@@ -1820,7 +1820,8 @@
         "instant": "Seedha bill (stock mein nahi judega)",
         "gst": "GST %",
         "email": "Email",
-        "gstin": "GST number"
+        "gstin": "GST number",
+        "gstPercent": "GST %"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Itna stock nahi hai. Phir bhi bill banayein?",
@@ -4042,7 +4043,21 @@
       "productsTitle": "Hamare products",
       "shopNow": "Saamaan dekhein",
       "poweredBy": "Website VoiceMunshi se bani hai",
-      "makeYours": "Apni dukaan ki website free banaiye"
+      "makeYours": "Apni dukaan ki website free banaiye",
+      "trustDirect": "Seedha dukaan se",
+      "trustDirectSub": "Order seedha dukaan ko jaata hai",
+      "trustNoPay": "Abhi koi payment nahi",
+      "trustNoPaySub": "Dukaan confirm kare tab dena",
+      "trustChat": "WhatsApp par madad",
+      "trustChatSub": "Lene se pehle kuch bhi poochhiye",
+      "sort": "Kram",
+      "sortFeatured": "Khaas",
+      "sortPriceLow": "Daam: kam se zyada",
+      "sortPriceHigh": "Daam: zyada se kam",
+      "sortName": "Naam: A–Z",
+      "addItem": "{{item}} daalein",
+      "statProducts": "Products",
+      "statCategories": "Category"
     },
     "tabs": {
       "items": "Items",
@@ -4986,5 +5001,69 @@
   },
   "contactPick": {
     "open": "Contact list se number chuniye"
+  },
+  "starterSetup": {
+    "title": "Shuruaat ke 3 kaam",
+    "stepOf": "Step {{n}} / 3",
+    "munshiSays": "{{name}} ji, mujhe achhe se kaam karne ke liye pehle apne products, customers aur suppliers add kar lijiye, phir main aapke saare kaam fatafat kar dunga. Agar aap bolkar add karna chahte hain, toh screen wala popup band kar dijiye aur mujhe boliye.",
+    "munshiSaysNoName": "Mujhe achhe se kaam karne ke liye pehle apne products, customers aur suppliers add kar lijiye, phir main aapke saare kaam fatafat kar dunga. Agar aap bolkar add karna chahte hain, toh screen wala popup band kar dijiye aur mujhe boliye.",
+    "voiceTip": "Bolkar jodna hai? ✕ dabakar popup band karo aur Munshi ko bolo, jaise: \"Chawal jodo, 50 rupaye kilo\".",
+    "steps": {
+      "products": "Products",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "help": {
+      "products": "Jo saamaan aap bechte ho, woh yahan jodo. Bill banate waqt naam aur daam apne aap aa jayenge.",
+      "customers": "Jinhe aap bill ya udhaar dete ho. Unka hisaab aur WhatsApp par bill yahin se chalega.",
+      "suppliers": "Jinse aap maal kharidte ho. Kharid aur unka baaki hisaab yahin se chalega."
+    },
+    "fields": {
+      "productName": "Item ka naam",
+      "unit": "Unit",
+      "cost": "Kharid daam",
+      "price": "Bikri daam",
+      "stock": "Abhi stock",
+      "customerName": "Customer ka naam",
+      "phone": "Mobile",
+      "supplierName": "Supplier ka naam",
+      "supplies": "Kya maal dete hain"
+    },
+    "add": "Jodo",
+    "added": "{{name}} jud gaya",
+    "sofar": "Ab tak jude",
+    "none": "Abhi koi nahi",
+    "more": "+{{count}} aur",
+    "skip": "Chhodo",
+    "back": "Peeche",
+    "next": "Aage",
+    "finish": "Ho gaya",
+    "optional": "Zaroori nahi",
+    "failed": "Jod nahi paye. Dobara try karo.",
+    "addMore": {
+      "products": "Aur product jodo",
+      "customers": "Aur customer jodo",
+      "suppliers": "Aur supplier jodo"
+    },
+    "photo": "Photo",
+    "uploadPhoto": "Photo daalo",
+    "changePhoto": "Badlo",
+    "removePhoto": "Photo hatao",
+    "uploading": "Photo ja rahi hai…",
+    "photoFailed": "Photo upload nahi hui. Dobara try karo ya bina photo jodo.",
+    "cancel": "Rehne do",
+    "count": "{{count}} jude",
+    "perUnit": "₹{{price}} / {{unit}}",
+    "noPrice": "Daam abhi nahi",
+    "newEntry": {
+      "products": "Naya product",
+      "customers": "Naya customer",
+      "suppliers": "Naya supplier"
+    },
+    "hello": "Namaste {{name}} ji! Main aapka Munshi hoon. Bill, stock aur hisaab, bas boliye aur main kar dunga.",
+    "helloNoName": "Namaste! Main aapka Munshi hoon. Bill, stock aur hisaab, bas boliye aur main kar dunga.",
+    "skippedReply": "Theek hai, aap abhi add nahi karna chahte, koi baat nahi. Jab jab zaroorat ho, mujhe bolkar kar dijiyega.",
+    "doneReply": "Bahut badhiya, aapki shuruaat ho gayi!",
+    "howTo": "Munshi use karna bahut aasaan hai. Aap kaam boliye, main us kaam ka ek card banaunga. Aapko bas us card mein zaroori jaankari deni ya bolni hai. Lambe aur bade kaam ke cards bade hote hain. Kuch samajh na aaye toh poochh lijiye, Munshi hamesha haazir hai."
   }
 }

@@ -22,6 +22,10 @@ import {
   ShoppingBag,
   Trash2,
   X,
+  ArrowUpRight,
+  Store,
+  Wallet,
+  ArrowUpDown,
 } from "lucide-react";
 import clsx from "clsx";
 import { BrandIcon } from "../../components/layout/BrandIcon";
@@ -41,6 +45,17 @@ const cartKey = (token: string) => `vm-catalogue-cart:${token}`;
 const NO_SITE: Site = { theme: "bazaar", logoUrl: null, tagline: null, about: null, whatsapp: null, email: null, hours: null, instagram: null };
 
 /** "@shop", "shop" or an https link → the profile link; anything else is not linked. */
+type SortKey = "featured" | "priceLow" | "priceHigh" | "name";
+
+/** Items in the order picked; items with no price shown go last when sorting by price. */
+function sortItems(items: Item[], sort: SortKey): Item[] {
+  if (sort === "featured") return items;
+  const sorted = [...items];
+  if (sort === "name") return sorted.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+  const dir = sort === "priceLow" ? 1 : -1;
+  return sorted.sort((a, b) => (a.price === null ? 1 : b.price === null ? -1 : (a.price - b.price) * dir));
+}
+
 function instagramUrl(value: string): string | null {
   const v = value.trim();
   if (/^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/i.test(v)) return v;
@@ -81,6 +96,7 @@ export function PublicCataloguePage() {
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string | null>(null);
+  const [sort, setSort] = useState<SortKey>("featured");
   const [cart, setCart] = useState<Cart>(() => loadCart(token));
   const [cartOpen, setCartOpen] = useState(false);
   const [placed, setPlaced] = useState<{ order: PlacedCatalogueOrder; name: string } | null>(null);
@@ -115,10 +131,11 @@ export function PublicCataloguePage() {
   const categories = useMemo(() => [...new Set((data?.items ?? []).map((i) => i.category).filter(Boolean) as string[])], [data]);
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return (data?.items ?? []).filter(
+    const found = (data?.items ?? []).filter(
       (i) => (!category || i.category === category) && (!q || [i.name, i.category, i.brand, i.size, i.color].filter(Boolean).join(" ").toLowerCase().includes(q))
     );
-  }, [data, search, category]);
+    return sortItems(found, sort);
+  }, [data, search, category, sort]);
 
   const setQty = (id: string, qty: number) =>
     setCart((current) => {
@@ -217,84 +234,125 @@ export function PublicCataloguePage() {
       </div>
 
       {/* Hero */}
-      <header id="top" className="sf-hero px-4 pb-10 pt-10 sm:pb-14 sm:pt-14">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center">
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--sf-accent)]">{data.title}</p>
-            <h1 className="sf-serif mt-3 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">{data.business.name}</h1>
-            {site.tagline ? <p className="mt-3 text-lg text-[var(--sf-hero-muted)] sm:text-xl">{site.tagline}</p> : null}
+      <header id="top" className="sf-hero px-4 pb-12 pt-10 sm:pb-16 sm:pt-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-2 rounded-full bg-[var(--sf-hero-chip)] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[var(--sf-accent)]">
+              <Store size={14} aria-hidden="true" />
+              {data.title}
+            </p>
+            <h1 className="sf-serif mt-4 text-4xl font-bold leading-[1.05] tracking-tight [text-wrap:balance] sm:text-6xl">{data.business.name}</h1>
+            {site.tagline ? <p className="mt-4 max-w-xl text-lg text-[var(--sf-hero-muted)] sm:text-xl">{site.tagline}</p> : null}
             {data.note ? <p className="mt-3 max-w-2xl text-sm text-[var(--sf-hero-muted)] sm:text-base">{data.note}</p> : null}
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#products" className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--sf-hero-btn)] px-6 text-sm font-bold text-[var(--sf-hero-btn-ink)] shadow-lg hover:bg-[var(--sf-hero-btn-hover)] sf-ring">
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#products" className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--sf-hero-btn)] px-7 text-sm font-bold text-[var(--sf-hero-btn-ink)] shadow-lg transition-colors hover:bg-[var(--sf-hero-btn-hover)] sf-ring">
                 {t("catalogue.public.shopNow")}
                 <ArrowRight size={17} className="rtl:rotate-180" aria-hidden="true" />
               </a>
               {askLink() ? (
-                <a href={askLink()!} target="_blank" rel="noreferrer" className={clsx("inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-bold text-white shadow-lg sf-ring", WHATSAPP)}>
-                  <MessageCircle size={17} aria-hidden="true" />
+                <a href={askLink()!} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25d366] px-6 text-sm font-bold text-[#0b3d20] shadow-lg transition-colors hover:bg-[#20bd5a] sf-ring">
+                  <WhatsAppGlyph />
                   {t("catalogue.public.chat")}
                 </a>
               ) : null}
             </div>
-            <div className="mt-6 flex flex-wrap gap-2 text-sm">
-              {data.business.phone ? (
-                <a href={`tel:${data.business.phone.replace(/\s/g, "")}`} className="flex items-center gap-1.5 rounded-full bg-[var(--sf-hero-chip)] px-3 py-1.5 font-medium sf-ring">
-                  <Phone size={14} aria-hidden="true" />
-                  {data.business.phone}
-                </a>
+            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 [&>div]:flex [&>div]:flex-col">
+              <div>
+                <dt className="text-sm text-[var(--sf-hero-muted)]">{t("catalogue.public.statProducts")}</dt>
+                <dd className="sf-serif -order-1 text-2xl font-bold tabular-nums">{data.items.length}</dd>
+              </div>
+              {categories.length > 1 ? (
+                <div>
+                  <dt className="text-sm text-[var(--sf-hero-muted)]">{t("catalogue.public.statCategories")}</dt>
+                  <dd className="sf-serif -order-1 text-2xl font-bold tabular-nums">{categories.length}</dd>
+                </div>
               ) : null}
               {site.hours ? (
-                <span className="flex items-center gap-1.5 rounded-full bg-[var(--sf-hero-chip)] px-3 py-1.5 font-medium">
-                  <Clock size={14} aria-hidden="true" />
-                  {site.hours}
-                </span>
+                <div>
+                  <dt className="text-sm text-[var(--sf-hero-muted)]">{t("catalogue.public.hours")}</dt>
+                  <dd className="-order-1 flex h-8 items-center gap-1.5 text-base font-bold">
+                    <Clock size={16} aria-hidden="true" />
+                    {site.hours}
+                  </dd>
+                </div>
               ) : null}
-              {data.business.address ? (
-                <span className="flex max-w-full items-center gap-1.5 rounded-full bg-[var(--sf-hero-chip)] px-3 py-1.5 font-medium">
-                  <MapPin size={14} className="shrink-0" aria-hidden="true" />
-                  <span className="truncate">{data.business.address}</span>
-                </span>
-              ) : null}
-            </div>
+            </dl>
           </div>
-          {site.logoUrl ? (
-            <div className="hidden shrink-0 md:block">
-              <Logo site={site} name={data.business.name} size="lg" />
-            </div>
-          ) : null}
+          <HeroShowcase items={data.items} site={site} name={data.business.name} />
         </div>
       </header>
 
+      {/* Why order here */}
+      <div className="border-b border-[var(--sf-line)] bg-[var(--sf-surface)]">
+        <ul className="mx-auto grid max-w-6xl auto-cols-fr grid-flow-col gap-2 px-4">
+          {[
+            { icon: <Store size={20} aria-hidden="true" />, title: t("catalogue.public.trustDirect"), sub: t("catalogue.public.trustDirectSub") },
+            { icon: <Wallet size={20} aria-hidden="true" />, title: t("catalogue.public.trustNoPay"), sub: t("catalogue.public.trustNoPaySub") },
+            ...(shopMobile ? [{ icon: <MessageCircle size={20} aria-hidden="true" />, title: t("catalogue.public.trustChat"), sub: t("catalogue.public.trustChatSub") }] : []),
+          ].map((b) => (
+            <li key={b.title} className="flex flex-col items-center gap-2 py-4 text-center sm:flex-row sm:justify-center sm:gap-3 sm:text-start">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--sf-soft)] text-[var(--sf-primary)]">{b.icon}</span>
+              <span>
+                <span className="block text-xs font-bold leading-tight sm:text-sm">{b.title}</span>
+                <span className="hidden text-xs text-[var(--sf-muted)] sm:block">{b.sub}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <main>
         {/* Products */}
-        <section id="products" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-10">
+        <section id="products" className="mx-auto max-w-6xl scroll-mt-16 px-4 pt-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="sf-serif text-2xl font-bold sm:text-3xl">{t("catalogue.public.productsTitle")}</h2>
-              <p className="mt-1 text-sm text-[var(--sf-muted)]">{t("catalogue.itemsCount", { count: visible.length })}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--sf-accent)]">{data.business.name}</p>
+              <h2 className="sf-serif mt-1 text-3xl font-bold sm:text-4xl">{t("catalogue.public.productsTitle")}</h2>
             </div>
+            <p className="text-sm font-medium text-[var(--sf-muted)]" aria-live="polite">
+              {t("catalogue.itemsCount", { count: visible.length })}
+            </p>
           </div>
-          <div className="mt-4 space-y-3">
-            <label className="flex h-12 items-center gap-2 rounded-full border border-[var(--sf-line)] bg-[var(--sf-surface)] px-4 focus-within:border-[var(--sf-primary)]">
-              <Search size={17} className="shrink-0 text-[var(--sf-muted)]" aria-hidden="true" />
-              <span className="sr-only">{t("catalogue.public.search")}</span>
-              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("catalogue.public.search")} className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--sf-muted)]" />
-              {search ? (
-                <button type="button" onClick={() => setSearch("")} aria-label={t("catalogue.public.clear")} className="text-[var(--sf-muted)] hover:text-[var(--sf-ink)]">
-                  <X size={16} aria-hidden="true" />
-                </button>
-              ) : null}
-            </label>
+
+          {/* Search, sort and categories: stay in reach while scrolling the shop. */}
+          <div className="sticky top-16 z-20 -mx-4 mt-5 border-b border-transparent bg-[color-mix(in_srgb,var(--sf-bg)_94%,transparent)] px-4 py-3 backdrop-blur">
+            <div className="flex gap-2">
+              <label className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-full border border-[var(--sf-line)] bg-[var(--sf-surface)] px-4 shadow-sm focus-within:border-[var(--sf-primary)]">
+                <Search size={18} className="shrink-0 text-[var(--sf-muted)]" aria-hidden="true" />
+                <span className="sr-only">{t("catalogue.public.search")}</span>
+                <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("catalogue.public.search")} className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[var(--sf-muted)] sm:text-sm" />
+                {search ? (
+                  <button type="button" onClick={() => setSearch("")} aria-label={t("catalogue.public.clear")} className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--sf-muted)] hover:bg-[var(--sf-soft)] hover:text-[var(--sf-ink)]">
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                ) : null}
+              </label>
+              {/* A round button on phones, the picked order beside it on bigger screens; the real select sits on top. */}
+              <label className="relative flex h-12 w-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--sf-line)] bg-[var(--sf-surface)] shadow-sm focus-within:border-[var(--sf-primary)] sm:w-auto sm:justify-start sm:px-4">
+                <span className="sr-only">{t("catalogue.public.sort")}</span>
+                <ArrowUpDown size={16} className="text-[var(--sf-muted)]" aria-hidden="true" />
+                <span aria-hidden="true" className="hidden text-sm font-semibold sm:inline">
+                  {t(`catalogue.public.${({ featured: "sortFeatured", priceLow: "sortPriceLow", priceHigh: "sortPriceHigh", name: "sortName" } as const)[sort]}`)}
+                </span>
+                <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="absolute inset-0 cursor-pointer appearance-none rounded-full opacity-0">
+                  <option value="featured">{t("catalogue.public.sortFeatured")}</option>
+                  {pricesShown ? <option value="priceLow">{t("catalogue.public.sortPriceLow")}</option> : null}
+                  {pricesShown ? <option value="priceHigh">{t("catalogue.public.sortPriceHigh")}</option> : null}
+                  <option value="name">{t("catalogue.public.sortName")}</option>
+                </select>
+              </label>
+            </div>
             {categories.length > 1 ? (
-              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+              <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
                 {[null, ...categories].map((c) => (
                   <button
                     key={c ?? "all"}
                     type="button"
                     onClick={() => setCategory(c)}
+                    aria-pressed={category === c}
                     className={clsx(
-                      "h-9 shrink-0 rounded-full border px-4 text-sm font-semibold sf-ring",
-                      category === c ? "border-[var(--sf-primary)] bg-[var(--sf-primary)] text-[var(--sf-on-primary)]" : "border-[var(--sf-line)] bg-[var(--sf-surface)] hover:bg-[var(--sf-soft)]"
+                      "h-9 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors sf-ring",
+                      category === c ? "border-[var(--sf-ink)] bg-[var(--sf-ink)] text-[var(--sf-bg)]" : "border-[var(--sf-line)] bg-[var(--sf-surface)] hover:border-[var(--sf-ink)]"
                     )}
                   >
                     {c ?? t("catalogue.public.all")}
@@ -305,13 +363,21 @@ export function PublicCataloguePage() {
           </div>
 
           {visible.length ? (
-            <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-4">
               {visible.map((item) => (
                 <ItemCard key={item.id} item={item} qty={cart[item.id] ?? 0} onOpen={() => showItem(item.id)} onQty={(q) => setQty(item.id, q)} />
               ))}
             </ul>
           ) : (
-            <p className="sf-card mt-5 rounded-2xl px-4 py-10 text-center text-sm text-[var(--sf-muted)]">{t("catalogue.public.noResults")}</p>
+            <div className="sf-card mt-5 flex flex-col items-center rounded-2xl px-4 py-14 text-center">
+              <Search size={28} className="text-[var(--sf-muted)]" aria-hidden="true" />
+              <p className="mt-3 text-sm text-[var(--sf-muted)]">{t("catalogue.public.noResults")}</p>
+              {search || category ? (
+                <button type="button" onClick={() => { setSearch(""); setCategory(null); }} className="mt-4 h-10 rounded-full border border-[var(--sf-line)] px-5 text-sm font-semibold hover:border-[var(--sf-ink)] sf-ring">
+                  {t("catalogue.public.clear")}
+                </button>
+              ) : null}
+            </div>
           )}
         </section>
 
@@ -335,9 +401,9 @@ export function PublicCataloguePage() {
             <h2 className="sf-serif text-2xl font-bold sm:text-3xl">{t("catalogue.public.contactTitle")}</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {data.business.phone ? (
-                <ContactCard icon={<Phone size={20} aria-hidden="true" />} label={t("catalogue.public.call")} value={data.business.phone} href={`tel:${data.business.phone.replace(/\s/g, "")}`} />
+                <ContactCard icon={<Phone size={20} aria-hidden="true" />} label={t("catalogue.public.call")} value={shownMobile(data.business.phone)} href={`tel:${data.business.phone.replace(/\s/g, "")}`} />
               ) : null}
-              {shopMobile ? <ContactCard icon={<MessageCircle size={20} aria-hidden="true" />} label="WhatsApp" value={`+91 ${shopMobile}`} href={askLink()!} external /> : null}
+              {shopMobile ? <ContactCard icon={<WhatsAppGlyph />} tone="whatsapp" label="WhatsApp" value={shownMobile(shopMobile)} href={askLink()!} external /> : null}
               {site.email ? <ContactCard icon={<Mail size={20} aria-hidden="true" />} label={t("catalogue.public.emailUs")} value={site.email} href={`mailto:${site.email}`} /> : null}
               {data.business.address ? (
                 <ContactCard
@@ -449,18 +515,44 @@ function Logo({ site, name, size }: { site: Site; name: string; size: "sm" | "md
   );
 }
 
-function ContactCard({ icon, label, value, href, external, trailing }: { icon: React.ReactNode; label: string; value: string; href?: string; external?: boolean; trailing?: React.ReactNode }) {
+/** "+91 81929 99411": a mobile shown the way people read it (91 once, two groups of five). */
+function shownMobile(phone: string): string {
+  const mobile = indianMobile(phone);
+  return mobile ? `+91 ${mobile.slice(2, 7)} ${mobile.slice(7)}` : phone;
+}
+
+/** WhatsApp's own mark, so the card is recognised at a glance. */
+function WhatsAppGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41" />
+    </svg>
+  );
+}
+
+function ContactCard({ icon, label, value, href, external, trailing, tone = "brand" }: { icon: React.ReactNode; label: string; value: string; href?: string; external?: boolean; trailing?: React.ReactNode; tone?: "brand" | "whatsapp" }) {
   const body = (
     <>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--sf-soft)] text-[var(--sf-primary)]">{icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-xs font-bold uppercase tracking-wide text-[var(--sf-muted)]">{label}</span>
-        <span className="mt-0.5 block break-words text-sm font-semibold">{value}</span>
+      <span
+        className={clsx(
+          "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm",
+          tone === "whatsapp" ? "bg-[#25d366]" : "bg-[var(--sf-primary)]"
+        )}
+      >
+        {icon}
       </span>
-      {trailing ? <span className="text-[var(--sf-primary)]">{trailing}</span> : null}
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-[var(--sf-muted)]">{label}</span>
+        <span className="mt-1 block break-words text-[15px] font-semibold leading-snug">{value}</span>
+      </span>
+      {href ? (
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--sf-soft)] text-[var(--sf-primary)]">
+          {trailing ?? <ArrowUpRight size={16} aria-hidden="true" />}
+        </span>
+      ) : null}
     </>
   );
-  const cls = "sf-card flex items-center gap-3 rounded-2xl p-4";
+  const cls = "sf-card flex items-center gap-4 rounded-2xl p-4";
   return href ? (
     <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} className={clsx(cls, "transition-transform hover:-translate-y-0.5 sf-ring")}>
       {body}
@@ -482,9 +574,9 @@ function StockPill({ inStock }: { inStock: boolean | null }) {
 
 function Price({ item, large }: { item: Item; large?: boolean }) {
   const { t } = useTranslation();
-  if (item.price === null) return <p className="text-xs font-semibold text-[var(--sf-muted)]">{t("catalogue.public.askPrice")}</p>;
+  if (item.price === null) return <p className="inline-flex rounded-lg bg-[var(--sf-soft)] px-2.5 py-1 text-xs font-semibold leading-snug text-[var(--sf-primary)]">{t("catalogue.public.askPrice")}</p>;
   return (
-    <p className={clsx("font-bold tabular-nums", large ? "text-2xl" : "text-base")}>
+    <p className={clsx("font-bold tabular-nums", large ? "text-2xl" : "text-base sm:text-lg")}>
       {formatCurrency(item.price)}
       <span className={clsx("font-medium text-[var(--sf-muted)]", large ? "text-sm" : "text-xs")}> / {item.unit}</span>
     </p>
@@ -519,45 +611,96 @@ function Stepper({ qty, onQty, label, compact }: { qty: number; onQty: (q: numbe
 
 function ItemCard({ item, qty, onOpen, onQty }: { item: Item; qty: number; onOpen: () => void; onQty: (q: number) => void }) {
   const { t } = useTranslation();
-  const photo = photosOf(item)[0];
+  const photos = photosOf(item);
   const details = [item.brand, item.size, item.color].filter(Boolean).join(" · ");
+  const soldOut = item.inStock === false;
   return (
-    <li className="sf-card group flex flex-col overflow-hidden rounded-2xl transition-shadow hover:shadow-xl">
-      <button type="button" onClick={onOpen} className="flex flex-1 flex-col text-start outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--sf-primary)]" aria-label={t("catalogue.public.viewItem", { item: item.name })}>
-        <div className="relative aspect-square w-full overflow-hidden bg-[var(--sf-soft)]">
-          {photo ? (
-            <img src={photo} alt={item.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+    <li className="group flex flex-col">
+      <button type="button" onClick={onOpen} className="flex flex-1 flex-col rounded-2xl text-start sf-ring" aria-label={t("catalogue.public.viewItem", { item: item.name })}>
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--sf-line)] bg-[var(--sf-surface)] transition-shadow duration-300 group-hover:shadow-[0_18px_40px_-22px_rgb(0_0_0/0.35)]">
+          {photos[0] ? (
+            <img src={photos[0]} alt={item.name} loading="lazy" className={clsx("h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]", soldOut && "opacity-60 grayscale")} />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[var(--sf-primary)] opacity-60">
-              <Package size={38} strokeWidth={1.3} aria-hidden="true" />
-            </div>
+            <NoPhoto name={item.name} />
           )}
-          <span className="absolute start-2 top-2">
-            <StockPill inStock={item.inStock} />
-          </span>
-          {photosOf(item).length > 1 ? <span className="absolute bottom-2 end-2 rounded-full bg-black/55 px-2 py-0.5 text-[0.6875rem] font-semibold text-white">1/{photosOf(item).length}</span> : null}
+          {soldOut ? (
+            <span className="absolute start-2 top-2">
+              <StockPill inStock={false} />
+            </span>
+          ) : null}
+          {photos.length > 1 ? <span className="absolute bottom-2 end-2 rounded-full bg-black/60 px-2 py-0.5 text-[0.6875rem] font-semibold text-white">1/{photos.length}</span> : null}
         </div>
-        <div className="flex flex-1 flex-col p-3 pb-2 sm:p-4 sm:pb-2">
-          {item.category ? <p className="truncate text-[0.6875rem] font-bold uppercase tracking-wide text-[var(--sf-accent)]">{item.category}</p> : null}
-          <p className="line-clamp-2 text-sm font-semibold leading-snug sm:text-[0.95rem]">{item.name}</p>
+        <div className="flex flex-1 flex-col px-1 pt-3">
+          {item.category ? <p className="truncate text-[0.6875rem] font-bold uppercase tracking-wider text-[var(--sf-muted)]">{item.category}</p> : null}
+          <p className="line-clamp-2 text-[0.95rem] font-semibold leading-snug first-letter:uppercase">{item.name}</p>
           {details ? <p className="mt-0.5 truncate text-xs text-[var(--sf-muted)]">{details}</p> : null}
-          <div className="mt-auto pt-2">
-            <Price item={item} />
-          </div>
         </div>
       </button>
-      <div className="px-3 pb-3 sm:px-4 sm:pb-4">
-        {qty > 0 ? (
-          <Stepper compact qty={qty} onQty={onQty} label={item.name} />
-        ) : (
-          <button type="button" onClick={() => onQty(1)} className="flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--sf-primary)] bg-[var(--sf-soft)] text-sm font-semibold text-[var(--sf-primary)] hover:bg-[var(--sf-primary)] hover:text-[var(--sf-on-primary)] sf-ring">
-            <Plus size={15} aria-hidden="true" />
-            {t("catalogue.public.add")}
+      <div className="mt-2 flex min-h-11 items-center justify-between gap-2 px-1">
+        <Price item={item} />
+        {qty > 0 ? null : (
+          <button
+            type="button"
+            onClick={() => onQty(1)}
+            aria-label={t("catalogue.public.addItem", { item: item.name })}
+            title={t("catalogue.public.add")}
+            className={clsx("flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-md transition-transform active:scale-95 sf-ring", BTN_PRIMARY)}
+          >
+            <Plus size={20} aria-hidden="true" />
           </button>
         )}
       </div>
+      {qty > 0 ? (
+        <div className="mt-2 px-1">
+          <Stepper compact qty={qty} onQty={onQty} label={item.name} />
+        </div>
+      ) : null}
     </li>
   );
+}
+
+/** An item with no photo: its initials on a soft panel in the shop's colours, not an empty box. */
+function NoPhoto({ name, large }: { name: string; large?: boolean }) {
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+  return (
+    <div className="relative flex h-full w-full items-center justify-center bg-[radial-gradient(120%_120%_at_20%_10%,var(--sf-soft)_0%,color-mix(in_srgb,var(--sf-primary)_16%,var(--sf-soft))_100%)]">
+      <span aria-hidden="true" className={clsx("sf-serif select-none font-bold text-[color-mix(in_srgb,var(--sf-primary)_70%,transparent)]", large ? "text-8xl" : "text-5xl sm:text-6xl")}>
+        {initials}
+      </span>
+      <Package size={large ? 22 : 16} strokeWidth={1.6} className="absolute bottom-3 end-3 text-[color-mix(in_srgb,var(--sf-primary)_45%,transparent)]" aria-hidden="true" />
+    </div>
+  );
+}
+
+/** The hero's right side: up to four product photos, else the shop's logo. */
+function HeroShowcase({ items, site, name }: { items: Item[]; site: Site; name: string }) {
+  const shots = items.map((i) => ({ id: i.id, name: i.name, photo: photosOf(i)[0] })).filter((i) => i.photo).slice(0, 4);
+  if (shots.length >= 3)
+    return (
+      <div className="hidden w-[380px] grid-cols-2 gap-3 md:grid" aria-hidden="true">
+        {shots.slice(0, 4).map((s, i) => (
+          <div key={s.id} className={clsx("overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-black/5", i % 2 ? "translate-y-6" : "", shots.length === 3 && i === 2 && "col-span-2 aspect-[2/1]", !(shots.length === 3 && i === 2) && "aspect-square")}>
+            <img src={s.photo} alt="" className="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+    );
+  if (shots.length)
+    return (
+      <div className="hidden h-80 w-80 overflow-hidden rounded-[2rem] bg-white shadow-2xl ring-1 ring-black/5 md:block" aria-hidden="true">
+        <img src={shots[0].photo} alt="" className="h-full w-full object-cover" />
+      </div>
+    );
+  return site.logoUrl ? (
+    <div className="hidden shrink-0 md:block">
+      <Logo site={site} name={name} size="lg" />
+    </div>
+  ) : null;
 }
 
 /** One item, full screen on phones and a large panel on computers. */
@@ -588,9 +731,7 @@ function ItemSheet({ item, qty, askLink, onQty, onClose, onCart }: { item: Item;
             {photos.length ? (
               <img src={photos[index]} alt={item.name} className="h-full w-full object-contain" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-[var(--sf-primary)] opacity-60">
-                <Package size={56} strokeWidth={1.2} aria-hidden="true" />
-              </div>
+              <NoPhoto name={item.name} large />
             )}
             {photos.length > 1 ? (
               <>

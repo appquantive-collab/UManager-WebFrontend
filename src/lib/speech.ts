@@ -368,8 +368,13 @@ if (typeof window !== "undefined") {
 export type VoiceOutputFailure = "unavailable" | "limit";
 interface AudioResult { blob: Blob | null; error: VoiceOutputFailure | null; }
 
-async function fetchAudio(text: string, language: SupportedLanguageCode, anonymous: boolean): Promise<AudioResult> {
+async function fetchAudio(text: string, language: SupportedLanguageCode, anonymous: boolean, clip?: string): Promise<AudioResult> {
   try {
+    // A fixed line (new-user hello and tips): the server's saved clip, made once for everyone.
+    if (clip) {
+      const blob = await apiFetchBlob("/tts/clip", { method: "POST", signal: AbortSignal.timeout(45_000), body: JSON.stringify({ key: clip, lang: language }) }, { anonymous });
+      if (blob.size && blob.type.startsWith("audio/")) return { blob, error: null };
+    }
     // Resolve the voice on the server on every playback. Client-side text-only
     // caches or bundled recordings can outlive an admin voice change.
     const blob = await apiFetchBlob("/tts", {
@@ -421,7 +426,8 @@ interface Part {
   audio: Promise<AudioResult>;
 }
 
-async function planParts(text: string, language: SupportedLanguageCode, anonymous: boolean): Promise<Part[]> {
+async function planParts(text: string, language: SupportedLanguageCode, anonymous: boolean, clip?: string): Promise<Part[]> {
+  if (clip) return [{ text, audio: fetchAudio(text, language, anonymous, clip) }];
   const pieces = splitForSpeech(text).flatMap(piece => {
     const chunks: string[] = [];
     let remaining = piece;
@@ -567,7 +573,7 @@ interface VoiceState {
   waitingForTap: boolean;
   error: VoiceOutputFailure | null;
   setEnabled: (enabled: boolean) => void;
-  speak: (id: string, text: string, language: SupportedLanguageCode, options?: { interrupt?: boolean; anonymous?: boolean }) => void;
+  speak: (id: string, text: string, language: SupportedLanguageCode, options?: { interrupt?: boolean; anonymous?: boolean; clip?: string }) => void;
   stop: () => void;
 }
 
@@ -593,7 +599,7 @@ export const useVoiceStore = create<VoiceState>((set, get) => ({
     if (!spoken) return;
     if (options?.interrupt) get().stop();
     set({ error: null });
-    queue.push({ id, language, parts: planParts(spoken, language, options?.anonymous ?? false) });
+    queue.push({ id, language, parts: planParts(spoken, language, options?.anonymous ?? false, options?.clip) });
     playNext();
   },
 

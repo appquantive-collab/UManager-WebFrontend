@@ -15,6 +15,7 @@ import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendM
 import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
 import { greetingName } from "../../lib/format";
+import { useStarterSetupStore } from "../../lib/starter-setup-store";
 import { BillPreviewCard } from "./BillPreviewCard";
 import { WorkflowCard } from "./WorkflowCard";
 import { AiPageView, asksQuestion } from "./AiPageView";
@@ -226,6 +227,69 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     if (greeting && useVoiceStore.getState().enabled) useVoiceStore.getState().speak("return-greeting", greeting, currentLanguage(), { interrupt: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // A new business: the chat opens, Munshi says hello, then says what's needed first
+  // (products, customers, suppliers); 3 seconds after that the popup opens.
+  const starterPhase = useStarterSetupStore((state) => state.phase);
+  useEffect(() => {
+    if (starterPhase !== "greet" && starterPhase !== "closed") return;
+    let cancelled = false;
+    const timers: number[] = [];
+    const pause = (ms: number) => new Promise<void>((resolve) => timers.push(window.setTimeout(resolve, ms)));
+    // Speak a line and wait till it's done (or can't play); with the voice off, give time to read.
+    const say = (id: string, text: string, clip: string, readMs: number) =>
+      new Promise<void>((resolve) => {
+        const voice = useVoiceStore.getState();
+        if (!voice.enabled) {
+          timers.push(window.setTimeout(resolve, readMs));
+          return;
+        }
+        let unsubscribe = () => {};
+        const done = () => {
+          unsubscribe();
+          resolve();
+        };
+        unsubscribe = useVoiceStore.subscribe((state, previous) => {
+          if (state.waitingForTap || (previous.speakingId === id && state.speakingId !== id)) done();
+        });
+        timers.push(window.setTimeout(done, 30_000));
+        // Fixed lines play the server's saved clip (made once for every new user, no AI cost).
+        voice.speak(id, text, currentLanguage(), { interrupt: true, clip });
+      });
+    if (starterPhase === "closed") {
+      // The popup was closed: Munshi answers (skipped or done) and explains how cards work.
+      const { finished, replied } = useStarterSetupStore.getState();
+      if (replied) return;
+      useStarterSetupStore.setState({ replied: true });
+      const reply = t(finished ? "starterSetup.doneReply" : "starterSetup.skippedReply");
+      const howTo = t("starterSetup.howTo");
+      setGreeting((previous) => [previous, reply].filter(Boolean).join("\n\n"));
+      void (async () => {
+        await say("starter-reply", reply, finished ? "starter.done" : "starter.skipped", 1200);
+        if (cancelled) return;
+        setGreeting((previous) => [previous, howTo].filter(Boolean).join("\n\n"));
+        await say("starter-howto", howTo, "starter.howTo", 0);
+      })();
+    } else {
+      // Name-free lines, so the same saved voice clip works for every new user.
+      const hello = t("starterSetup.helloNoName");
+      const needed = t("starterSetup.munshiSaysNoName");
+      void (async () => {
+        setGreeting(hello);
+        await say("starter-hello", hello, "starter.hello", 1500);
+        if (cancelled) return;
+        setGreeting(`${hello}\n\n${needed}`);
+        await say("starter-greeting", needed, "starter.needed", 2500);
+        if (cancelled) return;
+        await pause(3000);
+        if (!cancelled) useStarterSetupStore.getState().open();
+      })();
+    }
+    return () => {
+      cancelled = true;
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [starterPhase]);
   const [transcribing, setTranscribing] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -625,7 +689,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
             })()}
             {greeting ? (
               <div className="flex min-w-0 justify-start">
-                <div className="min-w-0 max-w-[88%] rounded-2xl rounded-es-md border border-primary/20 bg-primary-container px-3.5 py-2 text-[0.9375rem] leading-relaxed text-text shadow-elevation-1 sm:max-w-lg">
+                <div className="min-w-0 max-w-[88%] rounded-2xl rounded-es-md border border-primary/20 bg-primary-container px-3.5 py-2 text-[0.9375rem] whitespace-pre-line leading-relaxed text-text shadow-elevation-1 sm:max-w-lg">
                   {shownGreeting}
                 </div>
               </div>

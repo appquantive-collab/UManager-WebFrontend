@@ -5,7 +5,8 @@ html.vm-ai-active, html.vm-ai-active[data-text-size], html.vm-ai-active[data-den
 .vm-ai-layout button, .vm-ai-layout textarea { font-family: inherit; }
 .vm-ai-layout button { -webkit-tap-highlight-color: transparent; }
 .vm-ai-layout :is(button, a, textarea):focus-visible { outline: 2px solid #9b2f00; outline-offset: 3px; }
-.vm-ai-layout > div { background: #fff8f5; }
+/* Page columns only: a popup's overlay (fixed) must stay see-through. */
+.vm-ai-layout > div:not(.fixed) { background: #fff8f5; }
 /* Use the same navigation component and brand styling as the public homepage. */
 .vm-ai-shared-header { position: relative; z-index: 20; flex-shrink: 0; }
 .vm-ai-shared-header .vm-header { padding-top: env(safe-area-inset-top); }
