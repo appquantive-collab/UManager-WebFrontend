@@ -244,7 +244,8 @@
       "activity": "Activity",
       "plan": "Plan",
       "allPlans": "All businesses",
-      "privacy": "Data & privacy"
+      "privacy": "Data & privacy",
+      "usage": "વપરાશ"
     },
     "businessName": "Business name",
     "businessType": "Business type",
@@ -2877,7 +2878,10 @@
     "autopayActive": "એક વખત ચુકવણીનો પ્લાન ખરીદતાં પહેલાં હાલનું ઑટોપે બંધ કરો.",
     "imageTooBig": "આ ફોટો બહુ મોટો છે (10 MB થી વધુ). નાનો ફોટો પસંદ કરો.",
     "notAnImage": "અહીં ફક્ત ફોટો અપલોડ થઈ શકે છે.",
-    "uploadNotConfigured": "આ સર્વર પર ફોટો અપલોડ હજુ ચાલુ નથી."
+    "uploadNotConfigured": "આ સર્વર પર ફોટો અપલોડ હજુ ચાલુ નથી.",
+    "productLimit": "તમારા પ્લાનમાં {{limit}} આઇટમ સુધી છે. જૂની આઇટમ આર્કાઇવ કરો કે સેટિંગ્સ → પ્લાનમાં અપગ્રેડ કરો.",
+    "employeeLimit": "તમારા પ્લાનમાં {{limit}} સ્ટાફ સુધી છે. કોઈને હટાવો કે સેટિંગ્સ → પ્લાનમાં અપગ્રેડ કરો.",
+    "loginLimit": "તમારા પ્લાનમાં {{limit}} સ્ટાફ લૉગિન સુધી છે (માલિક અલગ). કોઈ લૉગિન બંધ કરો કે સેટિંગ્સ → પ્લાનમાં અપગ્રેડ કરો."
   },
   "businessSettings": {
     "saved": "Saved. New bills will show these details.",
@@ -3567,18 +3571,20 @@
   "plan": {
     "name": {
       "basic": "Basic",
-      "pro": "Pro"
+      "pro": "Pro",
+      "enterprise": "એન્ટરપ્રાઇઝ"
     },
     "trialName": "Free trial",
     "proTag": "Pro",
     "tagline": {
-      "basic": "Everything to run your business, with Munshi AI.",
-      "pro": "Advanced stock, AI order reading and many times more Munshi AI."
+      "basic": "નાની દુકાન માટે: 50 આઇટમ અને 20 સ્ટાફ સુધી.",
+      "pro": "વધતા બિઝનેસ અને મોટી ટીમ માટે.",
+      "enterprise": "મોટી કંપની માટે: 500+ લોકો, 1000+ આઇટમ."
     },
     "period": {
       "monthly": "Monthly",
       "quarterly": "Quarterly",
-      "annual": "Annual",
+      "annual": "વાર્ષિક",
       "semiannual": "6 મહિના"
     },
     "perMonth": "per month",
@@ -3597,6 +3603,13 @@
         "orderReading": "Munshi AI reads WhatsApp and voice orders",
         "aiInsights": "AI dashboard made for your business",
         "importExport": "Excel item import and GST report for your CA"
+      },
+      "enterprise": {
+        "everythingPro": "પ્રોની બધી સુવિધા",
+        "custom": "તમારા બિઝનેસ પ્રમાણે કસ્ટમાઇઝ",
+        "onboarding": "આખી ટીમનું સેટઅપ અને તાલીમ",
+        "aiTokens": "ટીમ માટે વધુ મુનશી AI",
+        "support": "તમારા માટે અલગ મદદગાર"
       }
     },
     "currentLabel": "Your plan",
@@ -3718,11 +3731,34 @@
       "autopay": "ઑટોપે",
       "autoNote": "દર મહિને આપમેળે ચુકવણી થશે. પહેલી કપાત મફત અથવા હાલની ચૂકવેલી મુદત પછી થશે.",
       "onceNote": "એક મહિના માટે એક વખત ચુકવણી કરો. મુદત પૂરી થાય ત્યારે ફરી ચાલુ કરો.",
-      "prepaidNote": "6 મહિના અને વાર્ષિક પ્લાનની એક વખત ચુકવણી થાય છે. તે આપમેળે ફરી ચાલુ નહીં થાય.",
+      "prepaidNote": "વાર્ષિક પ્લાન એક વાર ચૂકવાય છે. તે આપમેળે રિન્યૂ થતો નથી.",
       "stopExisting": "બે વખત પૈસા કપાય નહીં તે માટે પહેલાં હાલનું ઑટોપે બંધ કરો.",
       "taxIncluded": "{{rate}}% જીએસટી સામેલ છે."
     },
-    "aiPeriodUsedUp": "આ મુદતનો એઆઈ ક્વોટા પૂરો થયો છે. તમે જાતે બિલ બનાવવાનું ચાલુ રાખી શકો છો."
+    "aiPeriodUsedUp": "આ મુદતનો એઆઈ ક્વોટા પૂરો થયો છે. તમે જાતે બિલ બનાવવાનું ચાલુ રાખી શકો છો.",
+    "limits": {
+      "products": "{{count}} આઇટમ સુધી",
+      "productsUnlimited": "1000+ આઇટમ, કોઈ મર્યાદા નહીં",
+      "employees": "{{count}} સ્ટાફ સુધી",
+      "employeesUnlimited": "500+ સ્ટાફ, કોઈ મર્યાદા નહીં",
+      "logins": "{{count}} સ્ટાફ લૉગિન + માલિક",
+      "loginsUnlimited": "બધાને ઍપ વાપરવાની સુવિધા"
+    },
+    "customTag": "કસ્ટમ",
+    "customPrice": "વાત કરીએ",
+    "customPriceBody": "માસિક કે વાર્ષિક, તમારા બિઝનેસ પ્રમાણે ભાવ",
+    "perYearEquiv": "{{amount}}/મહિનો, વર્ષમાં એક વાર",
+    "savePct": "{{pct}}% બચત · {{amount}}",
+    "yearlySave": "વાર્ષિક · {{pct}}% સુધી બચત",
+    "chooseSwipe": "બધા પ્લાન જોવા સ્લાઇડ કરો. તમે ચૂકવેલો સમય ક્યારેય જતો નથી.",
+    "prev": "પાછલો પ્લાન",
+    "next": "આગલો પ્લાન",
+    "contactWhatsapp": "WhatsApp કરો",
+    "contactEmail": "ઈમેલ કરો",
+    "contactSubject": "VoiceMunshi એન્ટરપ્રાઇઝ પ્લાન",
+    "contactMessage": "નમસ્તે VoiceMunshi ટીમ, મારે {{business}} માટે એન્ટરપ્રાઇઝ પ્લાન વિશે જાણવું છે. કૃપા કરી કૉલ કરો.",
+    "contactMyBusiness": "મારા બિઝનેસ",
+    "trialLimitsNote": "ફ્રી ટ્રાયલમાં બેસિકની મર્યાદા મળે છે: {{products}} આઇટમ, {{employees}} સ્ટાફ અને {{logins}} સ્ટાફ લૉગિન."
   },
   "planBanner": {
     "expired": "Your plan has ended. You can still see your records, but new bills and changes can't be saved.",
@@ -3759,7 +3795,11 @@
     "notePlaceholder": "e.g. UPI from 98xxxxxx10 on 12 Nov",
     "addsNote": "Same plan: added after their current end date. Different plan: unused time is converted at the two prices, so nothing paid is lost.",
     "confirm": "Give plan",
-    "given": "Plan given to {{business}}."
+    "given": "Plan given to {{business}}.",
+    "limitsTitle": "આ બિઝનેસની મર્યાદા",
+    "limitsHint": "ખાલી રાખો તો પ્લાનની મર્યાદા લાગશે. \"કોઈ મર્યાદા નહીં\" ટિક કરો તો મર્યાદા હટશે.",
+    "limitPlaceholder": "પ્લાનની મર્યાદા",
+    "noLimit": "કોઈ મર્યાદા નહીં"
   },
   "customerForm": {
     "kindLabel": "Who is this?",
@@ -4581,7 +4621,7 @@
     "description": "ધંધાના મિત્રને બોલાવો. તેઓ પ્લાન ખરીદે ત્યારે માસિક એક વખત ચુકવણીમાં 5% છૂટ મેળવો.",
     "discount": "{{percent}}% off your next purchase",
     "progress": "{{paid}} paid businesses · {{joined}} joined · {{pending}} awaiting a paid plan",
-    "terms": "દરેક ચૂકવણી કરનાર મિત્ર માટે માસિક એક વખત ચુકવણીમાં 5% છૂટ, વધુમાં વધુ 20%. 6 મહિના અને વાર્ષિક છૂટ સાથે રેફરલ જોડાતું નથી. બાકી ઇનામ આગળ વાપરી શકાય છે. મફત અને પૂરા રિફંડવાળી ખરીદી ગણાતી નથી.",
+    "terms": "દરેક ચૂકવનાર મિત્ર પર માસિક વન-ટાઇમ ખરીદી પર 5% છૂટ, 20% સુધી. વાર્ષિક બચત રેફરલ છૂટ સાથે જોડાતી નથી. બાકી છૂટ આગળ ચાલે છે; ફ્રી ટ્રાયલ અને પૂરા રિફંડવાળી ખરીદી ગણાતી નથી.",
     "codeOptional": "Referral code (optional)",
     "copy": "Copy invite link",
     "copied": "Invite link copied",
@@ -5550,5 +5590,28 @@
     "shareSub": "તેમને સારાંશ દેખાશે. આખો રેકોર્ડ ખોલવો તેમના પોતાના રોલ પર આધાર રાખે છે.",
     "shareNothing": "તમારો રોલ બિલ, ખરીદી કે આઇટમ ખોલી શકતો નથી, તેથી શેર કરવા કંઈ નથી.",
     "shareSearch": "નંબર, નામ કે પાર્ટીથી શોધો"
+  },
+  "usage": {
+    "title": "વપરાશ",
+    "linkBody": "પ્લાન પ્રમાણે આઇટમ, સ્ટાફ, લૉગિન અને મુનશી AI",
+    "limitsFrom": "મર્યાદા: {{plan}}",
+    "trialSource": "ફ્રી ટ્રાયલ (બેસિકની મર્યાદા)",
+    "products": "આઇટમ",
+    "productsHint": "આર્કાઇવ કરેલી આઇટમ ગણાતી નથી.",
+    "productsFull": "આઇટમની મર્યાદા પૂરી. જૂની આઇટમ આર્કાઇવ કરો કે પ્લાન અપગ્રેડ કરો.",
+    "employees": "સ્ટાફ",
+    "employeesHint": "My Team અને Other Staff મળીને.",
+    "employeesFull": "સ્ટાફની મર્યાદા પૂરી. કોઈને હટાવો કે પ્લાન અપગ્રેડ કરો.",
+    "logins": "સ્ટાફ લૉગિન",
+    "loginsHint": "માલિકનું લૉગિન અલગ છે, ગણાતું નથી.",
+    "loginsFull": "લૉગિનની મર્યાદા પૂરી. કોઈ લૉગિન બંધ કરો કે પ્લાન અપગ્રેડ કરો.",
+    "full": "મર્યાદા પૂરી",
+    "near": "લગભગ ભરાઈ ગયું",
+    "left_one": "{{count}} બાકી",
+    "left_other": "{{count}} બાકી",
+    "noLimit": "કોઈ મર્યાદા નહીં",
+    "upgrade": "{{plan}} લો",
+    "aiMonth": "આ મહિને",
+    "aiTrial": "આખા ટ્રાયલમાં"
   }
 }

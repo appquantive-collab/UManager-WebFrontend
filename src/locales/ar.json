@@ -244,7 +244,8 @@
       "activity": "Activity",
       "plan": "Plan",
       "allPlans": "All businesses",
-      "privacy": "Data & privacy"
+      "privacy": "Data & privacy",
+      "usage": "الاستخدام"
     },
     "businessName": "Business name",
     "businessType": "Business type",
@@ -2877,7 +2878,10 @@
     "autopayActive": "أوقف الدفع التلقائي الحالي قبل شراء خطة بدفعة واحدة.",
     "imageTooBig": "هذه الصورة كبيرة جدًا (أكثر من 10 ميغابايت). اختر صورة أصغر.",
     "notAnImage": "يمكن رفع الصور فقط هنا.",
-    "uploadNotConfigured": "رفع الصور غير مُعدّ على هذا الخادم بعد."
+    "uploadNotConfigured": "رفع الصور غير مُعدّ على هذا الخادم بعد.",
+    "productLimit": "تسمح باقتك بـ {{limit}} منتج. أرشف منتجًا قديمًا أو رقِّ الباقة من الإعدادات ← الباقة.",
+    "employeeLimit": "تسمح باقتك بـ {{limit}} موظف. احذف أحدًا أو رقِّ الباقة من الإعدادات ← الباقة.",
+    "loginLimit": "تسمح باقتك بـ {{limit}} تسجيل دخول للموظفين (المالك إضافي). أوقف تسجيل دخول أو رقِّ الباقة من الإعدادات ← الباقة."
   },
   "businessSettings": {
     "saved": "Saved. New bills will show these details.",
@@ -3567,18 +3571,20 @@
   "plan": {
     "name": {
       "basic": "Basic",
-      "pro": "Pro"
+      "pro": "Pro",
+      "enterprise": "المؤسسات"
     },
     "trialName": "Free trial",
     "proTag": "Pro",
     "tagline": {
-      "basic": "Everything to run your business, with Munshi AI.",
-      "pro": "Advanced stock, AI order reading and many times more Munshi AI."
+      "basic": "للمتاجر الصغيرة: حتى 50 منتجًا و20 موظفًا.",
+      "pro": "للأعمال النامية والفرق الأكبر.",
+      "enterprise": "للشركات الكبيرة: أكثر من 500 شخص و1000 منتج."
     },
     "period": {
       "monthly": "Monthly",
       "quarterly": "Quarterly",
-      "annual": "Annual",
+      "annual": "سنوي",
       "semiannual": "6 أشهر"
     },
     "perMonth": "per month",
@@ -3597,6 +3603,13 @@
         "orderReading": "Munshi AI reads WhatsApp and voice orders",
         "aiInsights": "AI dashboard made for your business",
         "importExport": "Excel item import and GST report for your CA"
+      },
+      "enterprise": {
+        "everythingPro": "كل ما في الباقة الاحترافية",
+        "custom": "مخصّص لطريقة عمل نشاطك",
+        "onboarding": "إعداد وتدريب لفريقك بالكامل",
+        "aiTokens": "رصيد أكبر من منشي AI لفريقك",
+        "support": "شخص مخصّص للتواصل معك"
       }
     },
     "currentLabel": "Your plan",
@@ -3718,11 +3731,34 @@
       "autopay": "الدفع التلقائي",
       "autoNote": "ادفع تلقائيًا كل شهر. يبدأ الخصم بعد انتهاء التجربة أو الفترة المدفوعة الحالية.",
       "onceNote": "دفعة واحدة لشهر واحد. جدّد عند انتهاء المدة.",
-      "prepaidNote": "خطط الستة أشهر والسنة تُدفع مرة واحدة ولا تتجدد تلقائيًا.",
+      "prepaidNote": "الباقات السنوية تُدفع مرة واحدة. لا تتجدد تلقائيًا.",
       "stopExisting": "أوقف الدفع التلقائي الحالي أولًا لتجنب الخصم مرتين.",
       "taxIncluded": "تشمل ضريبة السلع والخدمات بنسبة {{rate}}%."
     },
-    "aiPeriodUsedUp": "نفدت حصة الذكاء الاصطناعي لهذه الفترة. لا يزال بإمكانك إنشاء الفواتير يدويًا."
+    "aiPeriodUsedUp": "نفدت حصة الذكاء الاصطناعي لهذه الفترة. لا يزال بإمكانك إنشاء الفواتير يدويًا.",
+    "limits": {
+      "products": "حتى {{count}} منتج",
+      "productsUnlimited": "أكثر من 1000 منتج بلا حد",
+      "employees": "حتى {{count}} موظف",
+      "employeesUnlimited": "أكثر من 500 موظف بلا حد",
+      "logins": "{{count}} تسجيل دخول للموظفين + المالك",
+      "loginsUnlimited": "وصول للتطبيق للجميع"
+    },
+    "customTag": "مخصّص",
+    "customPrice": "لنتحدث",
+    "customPriceBody": "شهريًا أو سنويًا، بسعر يناسب نشاطك",
+    "perYearEquiv": "{{amount}}/شهر، تُدفع مرة في السنة",
+    "savePct": "وفّر {{pct}}% · {{amount}}",
+    "yearlySave": "سنوي · وفّر حتى {{pct}}%",
+    "chooseSwipe": "مرّر لرؤية كل الباقات. الوقت الذي دفعت ثمنه لا يضيع أبدًا.",
+    "prev": "الباقة السابقة",
+    "next": "الباقة التالية",
+    "contactWhatsapp": "راسلنا على واتساب",
+    "contactEmail": "راسلنا بالبريد",
+    "contactSubject": "باقة المؤسسات في VoiceMunshi",
+    "contactMessage": "مرحبًا فريق VoiceMunshi، أريد معرفة المزيد عن باقة المؤسسات لـ {{business}}. يرجى الاتصال بي.",
+    "contactMyBusiness": "نشاطي التجاري",
+    "trialLimitsNote": "خلال التجربة المجانية تحصل على حدود الباقة الأساسية: {{products}} منتج، {{employees}} موظف و{{logins}} تسجيل دخول للموظفين."
   },
   "planBanner": {
     "expired": "Your plan has ended. You can still see your records, but new bills and changes can't be saved.",
@@ -3759,7 +3795,11 @@
     "notePlaceholder": "e.g. UPI from 98xxxxxx10 on 12 Nov",
     "addsNote": "Same plan: added after their current end date. Different plan: unused time is converted at the two prices, so nothing paid is lost.",
     "confirm": "Give plan",
-    "given": "Plan given to {{business}}."
+    "given": "Plan given to {{business}}.",
+    "limitsTitle": "حدود هذا النشاط",
+    "limitsHint": "اتركه فارغًا لاستخدام حد الباقة. اختر \"بلا حد\" لإزالته.",
+    "limitPlaceholder": "حد الباقة",
+    "noLimit": "بلا حد"
   },
   "customerForm": {
     "kindLabel": "Who is this?",
@@ -4581,7 +4621,7 @@
     "description": "ادعُ صديقًا صاحب نشاط. عند شرائه خطة مدفوعة، تحصل على خصم 5% على شراء شهري بدفعة واحدة.",
     "discount": "{{percent}}% off your next purchase",
     "progress": "{{paid}} paid businesses · {{joined}} joined · {{pending}} awaiting a paid plan",
-    "terms": "خصم 5% لكل صديق يدفع، حتى 20% على شراء شهري بدفعة واحدة. لا تُجمع مكافآت الإحالة مع خصومات الستة أشهر والسنة. تُرحّل المكافآت غير المستخدمة. لا تُحتسب التجارب المجانية والمشتريات المستردة بالكامل.",
+    "terms": "كل صديق يدفع يمنحك خصم 5% على شراء شهري لمرة واحدة، حتى 20%. لا يُجمع التوفير السنوي مع مكافآت الإحالة. المكافآت غير المستخدمة تُرحّل؛ لا تُحتسب التجارب المجانية والمشتريات المستردّة بالكامل.",
     "codeOptional": "Referral code (optional)",
     "copy": "Copy invite link",
     "copied": "Invite link copied",
@@ -5550,5 +5590,28 @@
     "shareSub": "سيرون ملخصًا. فتح السجل الكامل يتبع دورهم.",
     "shareNothing": "دورك لا يسمح بفتح الفواتير أو المشتريات أو الأصناف، لذا لا يوجد ما تشاركه.",
     "shareSearch": "ابحث بالرقم أو الاسم أو الطرف"
+  },
+  "usage": {
+    "title": "الاستخدام",
+    "linkBody": "المنتجات والموظفون وتسجيلات الدخول ومنشي AI مقارنة بباقتك",
+    "limitsFrom": "الحدود من: {{plan}}",
+    "trialSource": "التجربة المجانية (حدود الأساسية)",
+    "products": "المنتجات",
+    "productsHint": "المنتجات المؤرشفة لا تُحتسب.",
+    "productsFull": "بلغت حد المنتجات. أرشف منتجًا قديمًا أو رقِّ باقتك.",
+    "employees": "الموظفون",
+    "employeesHint": "فريقي والموظفون الآخرون معًا.",
+    "employeesFull": "بلغت حد الموظفين. احذف أحدًا أو رقِّ باقتك.",
+    "logins": "تسجيلات دخول الموظفين",
+    "loginsHint": "تسجيل دخول المالك إضافي ولا يُحتسب.",
+    "loginsFull": "بلغت حد تسجيلات الدخول. أوقف تسجيل دخول أو رقِّ باقتك.",
+    "full": "بلغت الحد",
+    "near": "اقترب من الامتلاء",
+    "left_one": "متبقٍ {{count}}",
+    "left_other": "متبقٍ {{count}}",
+    "noLimit": "بلا حد",
+    "upgrade": "رقِّ إلى {{plan}}",
+    "aiMonth": "هذا الشهر",
+    "aiTrial": "طوال التجربة"
   }
 }

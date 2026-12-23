@@ -234,7 +234,7 @@ export interface AiDashboardLayout {
   quickActionLabels: Record<string, string>;
 }
 
-export type PlanKey = "basic" | "pro";
+export type PlanKey = "basic" | "pro" | "enterprise";
 export type BillingPeriod = "monthly" | "quarterly" | "semiannual" | "annual";
 
 /** The business's plan right now (see backend modules/billing). */
@@ -247,7 +247,7 @@ export interface PlanState {
   endsAt: string | null;
   daysLeft: number;
   /** Which Munshi AI daily allowance applies (null: plan ended). */
-  aiBudgetKey: "basic" | "pro" | "trial" | null;
+  aiBudgetKey: PlanKey | "trial" | null;
   /** No AI limit (set by the VoiceMunshi team). */
   aiUnlimited: boolean;
   /** Razorpay autopay (null: never set up). Older servers leave these out. */

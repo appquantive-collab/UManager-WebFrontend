@@ -216,6 +216,7 @@ export function deleteAdminUser(userId: string, confirmName: string, withBusines
 export interface AiBudgets {
   basic: number;
   pro: number;
+  enterprise: number;
   trial: number;
 }
 

@@ -16,6 +16,7 @@ import { BillSettings, BusinessDetailsSettings, GstSettings } from "../../compon
 import { TeamSettings } from "../../components/settings/TeamSettings";
 import { AppSetupCard } from "../../components/settings/AppSetupCard";
 import { PlanSettings } from "../../components/settings/PlanSettings";
+import { UsageSettings } from "../../components/settings/UsageSettings";
 import { ActivityLog } from "../../components/settings/ActivityLog";
 import { ProfileSettings } from "../../components/settings/ProfileSettings";
 import { DocumentSigner } from "../../components/documents/DocumentSigner";
@@ -90,7 +91,7 @@ export function SettingsPage() {
   const isManager = role === "OWNER" || role === "MANAGER" || role === "SUPER_ADMIN";
   const TAB_KEYS = [
     "profile",
-    ...(isManager ? ["business", "plan", "tax", "invoice", "team", "activity"] : []),
+    ...(isManager ? ["business", "plan", "usage", "tax", "invoice", "team", "activity"] : []),
     "language",
     "display",
     "documents",
@@ -104,6 +105,7 @@ export function SettingsPage() {
     { key: "profile", label: t("settingsPage.tabs.profile") },
     { key: "business", label: t("settingsPage.tabs.business") },
     { key: "plan", label: t("settingsPage.tabs.plan") },
+    { key: "usage", label: t("settingsPage.tabs.usage") },
     { key: "tax", label: t("settingsPage.tabs.tax") },
     { key: "invoice", label: t("settingsPage.tabs.invoice") },
     { key: "team", label: t("settingsPage.tabs.team") },
@@ -129,6 +131,7 @@ export function SettingsPage() {
       {tab === "team" && <TeamSettings />}
       {tab === "activity" && <ActivityLog />}
       {tab === "plan" && <PlanSettings />}
+      {tab === "usage" && <UsageSettings />}
       {tab === "documents" && <DocumentSigner />}
       {tab === "privacy" && <PrivacySettings />}
     </div>

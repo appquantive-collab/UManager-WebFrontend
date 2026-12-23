@@ -19,9 +19,24 @@ export interface PlanPrice {
   fullPrice: number;
 }
 
+/** How much a plan allows. null = no limit. */
+export interface PlanLimits {
+  products: number | null;
+  /** Everyone on the staff list (My Team + Other Staff). */
+  employees: number | null;
+  /** Staff who can sign in. The owner is always extra. */
+  logins: number | null;
+}
+
 export interface PlanInfo {
   key: PlanKey;
-  monthlyPrice: number;
+  /** null: priced per business (Enterprise, "contact us"). */
+  monthlyPrice: number | null;
+  /** Yearly discount for this plan, e.g. 20. */
+  annualDiscountPercent?: number;
+  /** Bought through the VoiceMunshi team, not in the app. */
+  contactOnly?: boolean;
+  limits?: PlanLimits;
   aiTokensPerMonth: number;
   /** Roughly how many Munshi AI questions the daily allowance covers. */
   aiQuestionsPerDay: number | null;
@@ -39,6 +54,8 @@ export interface PriceList {
   /** Day of the free month from which autopay is needed. */
   autopayRequiredAfterDays?: number;
   proFeatures: ProFeature[];
+  /** The free trial's limits (Basic's). */
+  trialLimits?: PlanLimits;
   plans: PlanInfo[];
 }
 
@@ -47,36 +64,76 @@ export const FALLBACK_PRICES: PriceList = {
   trialDays: 14,
   autopayRequiredAfterDays: 14,
   proFeatures: ["batch", "serial", "variants", "orderReading", "aiInsights", "import", "gstExport"],
+  trialLimits: { products: 50, employees: 20, logins: 8 },
   plans: [
     {
       key: "basic",
-      monthlyPrice: 999,
+      monthlyPrice: 849,
+      annualDiscountPercent: 20,
+      contactOnly: false,
+      limits: { products: 50, employees: 20, logins: 8 },
       aiTokensPerMonth: 0,
       aiQuestionsPerDay: null,
       aiTokensPerDay: null,
       proFeatures: false,
-      popular: true,
       prices: [
-        { period: "monthly", months: 1, discountPercent: 0, price: 999, fullPrice: 999 },
-        { period: "semiannual", months: 6, discountPercent: 15, price: 5095, fullPrice: 5994 },
-        { period: "annual", months: 12, discountPercent: 25, price: 8991, fullPrice: 11988 },
+        { period: "monthly", months: 1, discountPercent: 0, price: 849, fullPrice: 849 },
+        { period: "annual", months: 12, discountPercent: 20, price: 8150, fullPrice: 10188 },
       ],
     },
     {
       key: "pro",
-      monthlyPrice: 2999,
+      monthlyPrice: 2499,
+      annualDiscountPercent: 30,
+      contactOnly: false,
+      limits: { products: 100, employees: 50, logins: 30 },
       aiTokensPerMonth: 0,
       aiQuestionsPerDay: null,
       aiTokensPerDay: null,
       proFeatures: true,
+      popular: true,
       prices: [
-        { period: "monthly", months: 1, discountPercent: 0, price: 2999, fullPrice: 2999 },
-        { period: "semiannual", months: 6, discountPercent: 15, price: 15295, fullPrice: 17994 },
-        { period: "annual", months: 12, discountPercent: 25, price: 26991, fullPrice: 35988 },
+        { period: "monthly", months: 1, discountPercent: 0, price: 2499, fullPrice: 2499 },
+        { period: "annual", months: 12, discountPercent: 30, price: 20992, fullPrice: 29988 },
       ],
+    },
+    {
+      key: "enterprise",
+      monthlyPrice: null,
+      annualDiscountPercent: 0,
+      contactOnly: true,
+      limits: { products: null, employees: null, logins: null },
+      aiTokensPerMonth: 0,
+      aiQuestionsPerDay: null,
+      aiTokensPerDay: null,
+      proFeatures: true,
+      prices: [],
     },
   ],
 };
+
+/** Periods sold today. Older purchases may still show quarterly / 6 months. */
+export const SOLD_PERIODS: BillingPeriod[] = ["monthly", "annual"];
+
+/** Where Enterprise enquiries go. */
+export const SALES_EMAIL = "namastey@voicemunshi.com";
+export const SALES_WHATSAPP = "918192999411";
+
+export interface LimitUsage {
+  used: number;
+  limit: number | null;
+  left: number | null;
+  pct: number;
+  full: boolean;
+}
+
+export interface PlanUsage {
+  /** Whose limits apply: the running plan, or the trial (Basic's limits). */
+  source: PlanKey | "trial";
+  products: LimitUsage;
+  employees: LimitUsage;
+  logins: LimitUsage;
+}
 
 export interface BillingPayment {
   id: string;
@@ -95,6 +152,8 @@ export interface BillingPayment {
 export interface BillingOverview extends PriceList {
   referrals?: ReferralSummary;
   state: PlanState;
+  /** Products, staff and logins against the plan's limits. */
+  limits?: PlanUsage;
   /** Today's Munshi AI allowance, as percentages (resets at midnight, India time). */
   usage: {
     todayPct: number;
@@ -192,6 +251,8 @@ export interface AdminTenantRow {
   createdAt: string;
   state: PlanState;
   aiTokensUsed: number;
+  limits?: PlanLimits;
+  customLimits?: Partial<Record<keyof PlanLimits, number | null>> | null;
 }
 
 export function listAllBusinesses(q: string): Promise<AdminTenantRow[]> {
@@ -205,6 +266,8 @@ export function grantPlan(input: {
   days?: number;
   amount: number;
   note?: string;
+  /** Enterprise customisation: null = plan's limit, -1 = no limit. */
+  customLimits?: Partial<Record<keyof PlanLimits, number | null>> | null;
 }): Promise<{ state: PlanState }> {
   return adminFetch<{ state: PlanState }>("/billing/admin/grant", { method: "POST", body: JSON.stringify(input) });
 }

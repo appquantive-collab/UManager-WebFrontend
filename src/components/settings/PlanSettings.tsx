@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Check, Receipt, Repeat, ShieldCheck, Sparkles } from "lucide-react";
+import { BarChart3, Check, Receipt, Repeat, ShieldCheck } from "lucide-react";
 import clsx from "clsx";
 import { Button } from "../ui/Button";
 import { SegmentedControl } from "../ui/SegmentedControl";
 import { LoadingRows, StatusPill } from "../page/kit";
-import { cancelAutopay, getBilling, startAutopay, startCheckout, verifyPayment, type BillingOverview, type PlanInfo } from "../../lib/billing-api";
+import { cancelAutopay, getBilling, SOLD_PERIODS, startAutopay, startCheckout, verifyPayment, type BillingOverview } from "../../lib/billing-api";
+import { getProfile } from "../../lib/auth-api";
+import { ContactSales, PlanCarousel } from "./PlanCarousel";
 import type { BillingPeriod, PlanKey, PlanState } from "../../lib/auth-api";
 import { openRazorpay } from "../../lib/razorpay-checkout";
 import { useAuthStore } from "../../lib/auth-store";
@@ -18,11 +20,6 @@ import { ReferralRewards } from "./ReferralRewards";
 import { intlLocale } from "../../lib/i18n";
 import { LEGAL_CONTACT } from "../../lib/legal-content";
 
-const PERIODS: BillingPeriod[] = ["monthly", "semiannual", "annual"];
-const FEATURE_KEYS: Record<PlanKey, string[]> = {
-  basic: ["allCrm", "aiTokens", "noLimits", "support"],
-  pro: ["everythingBasic", "aiTokens", "advancedStock", "orderReading", "aiInsights", "importExport"],
-};
 
 function dateLabel(iso: string | null, locale: string) {
   return iso ? new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) : "";
@@ -36,10 +33,11 @@ export function PlanSettings() {
   const canPay = role === "OWNER" || role === "SUPER_ADMIN";
   const locale = intlLocale(i18n.resolvedLanguage);
   const billing = useQuery({ queryKey: ["billing"], queryFn: getBilling });
+  const profile = useQuery({ queryKey: ["profile"], queryFn: getProfile, staleTime: 60_000 });
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
   const [paymentMode,setPaymentMode]=useState<"once"|"autopay">("once");
   const useAutopay=period==="monthly" && paymentMode==="autopay";
-  const [selectedPlan, setSelectedPlan] = useState<PlanKey>("basic");
+  const [selectedPlan, setSelectedPlan] = useState<PlanKey | null>(null);
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ["billing"] });
@@ -110,9 +108,15 @@ export function PlanSettings() {
     );
   }
   const data = billing.data;
-  const { state, usage } = data;
-  const usedPct = usage.unlimited ? 0 : usage.todayPct;
-  const num = (n: number) => Math.round(n).toLocaleString("en-IN");
+  const { state } = data;
+  const bestYearly = Math.max(0, ...data.plans.map((p) => p.annualDiscountPercent ?? 0));
+  const canBuy = (key: PlanKey) =>
+    canPay &&
+    (useAutopay
+      ? Boolean(data.autopayAvailable) && !(state.autopay?.status === "active" && state.autopay.plan === key && state.autopay.period === period)
+      : data.onlinePayments &&
+        (!state.autopay || state.autopay.status === "cancelled") &&
+        (!data.referrals?.pendingCheckout || (data.referrals.pendingCheckout.plan === key && data.referrals.pendingCheckout.period === period)));
 
   return (
     // Wide screens: buying on the left; what you have, AI use, referrals and history on the right.
@@ -134,42 +138,76 @@ export function PlanSettings() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="text-base font-bold text-text">{t("plan.chooseTitle")}</h3>
-              <p className="text-sm text-text-muted">{t("plan.chooseBody")}</p>
+              <p className="text-sm text-text-muted">{t("plan.chooseSwipe")}</p>
             </div>
             <SegmentedControl
               className="w-full sm:w-auto"
-              segments={PERIODS.map((p) => {
-                const off = (data.plans.find((x) => x.popular) ?? data.plans[0])?.prices.find((x) => x.period === p)?.discountPercent ?? 0;
-                return { key: p, label: off ? `${t(`plan.period.${p}`)} −${off}%` : t(`plan.period.${p}`) };
-              })}
+              segments={SOLD_PERIODS.map((p) => ({
+                key: p,
+                label: p === "annual" && bestYearly ? t("plan.yearlySave", { pct: bestYearly }) : t(`plan.period.${p}`),
+              }))}
               active={period}
               onChange={(k) => setPeriod(k as BillingPeriod)}
             />
           </div>
 
-          {period==="monthly" ? <div className="mt-4 space-y-2">
-            <p className="text-sm font-semibold">{t("plan.paymentChoice.title")}</p>
-            <SegmentedControl segments={[{key:"once",label:t("plan.paymentChoice.once")},{key:"autopay",label:t("plan.paymentChoice.autopay")}]} active={paymentMode} onChange={key=>setPaymentMode(key as "once"|"autopay")} />
-            <p className="text-xs text-text-muted">{t(useAutopay?"plan.paymentChoice.autoNote":"plan.paymentChoice.onceNote")}</p>
-            {useAutopay && !data.autopayAvailable && <p className="text-sm text-danger">{t("errors.paymentsOff")}</p>}
-          </div> : <p className="mt-4 text-sm text-text-muted">{t("plan.paymentChoice.prepaidNote")}</p>}
-          {!useAutopay && state.autopay && state.autopay.status!=="cancelled" && <p className="mt-3 text-sm text-danger">{t("plan.paymentChoice.stopExisting")}</p>}
-          <div role="radiogroup" aria-label={t("plan.chooseTitle")} className="mt-5 grid gap-4 sm:grid-cols-2">
-            {data.plans.map((plan) => (
-              <PlanCard
-                key={plan.key}
-                plan={plan}
-                period={period}
-                state={state}
-                selected={selectedPlan === plan.key}
-                onSelect={() => setSelectedPlan(plan.key)}
-                canPay={canPay && (useAutopay ? Boolean(data.autopayAvailable) && !(state.autopay?.status === "active" && state.autopay.plan === plan.key && state.autopay.period === period) : data.onlinePayments && (!state.autopay || state.autopay.status==="cancelled") && (!data.referrals?.pendingCheckout || (data.referrals.pendingCheckout.plan === plan.key && data.referrals.pendingCheckout.period === period)))}
-                autopay={useAutopay ? (state.autopay?.status === "active" ? "switch" : "setup") : null}
-                paying={(pay.isPending && pay.variables?.plan === plan.key) || (autopay.isPending && autopay.variables?.plan === plan.key)}
-                disabled={pay.isPending || autopay.isPending}
-                onPay={() => (useAutopay ? autopay.mutate({ plan: plan.key, period }) : pay.mutate({ plan: plan.key, period }))}
-              />
-            ))}
+          {period === "monthly" ? (
+            <div className="mt-4 space-y-2">
+              <p className="text-sm font-semibold">{t("plan.paymentChoice.title")}</p>
+              <SegmentedControl segments={[{ key: "once", label: t("plan.paymentChoice.once") }, { key: "autopay", label: t("plan.paymentChoice.autopay") }]} active={paymentMode} onChange={(key) => setPaymentMode(key as "once" | "autopay")} />
+              <p className="text-xs text-text-muted">{t(useAutopay ? "plan.paymentChoice.autoNote" : "plan.paymentChoice.onceNote")}</p>
+              {useAutopay && !data.autopayAvailable && <p className="text-sm text-danger">{t("errors.paymentsOff")}</p>}
+            </div>
+          ) : (
+            <p className="mt-4 text-sm text-text-muted">{t("plan.paymentChoice.prepaidNote")}</p>
+          )}
+          {!useAutopay && state.autopay && state.autopay.status !== "cancelled" && <p className="mt-3 text-sm text-danger">{t("plan.paymentChoice.stopExisting")}</p>}
+          {state.status === "trial" && data.trialLimits ? (
+            <p className="mt-3 rounded-xl bg-surface-muted px-4 py-3 text-sm text-text">
+              {t("plan.trialLimitsNote", { products: data.trialLimits.products, employees: data.trialLimits.employees, logins: data.trialLimits.logins })}
+            </p>
+          ) : null}
+
+          <div className="mt-4">
+            <PlanCarousel
+              plans={data.plans}
+              period={period}
+              currentKey={state.status === "active" ? state.plan : null}
+              selectedKey={selectedPlan}
+              onSelect={setSelectedPlan}
+              priceOverride={(plan) => {
+                const p = plan.prices.find((x) => x.period === period);
+                return p && useAutopay && p.basePrice != null ? { ...p, price: p.basePrice } : null;
+              }}
+              renderAction={(plan) => {
+                if (plan.contactOnly || plan.monthlyPrice === null) {
+                  return <ContactSales businessName={profile.data?.tenant?.businessName} />;
+                }
+                const listed = plan.prices.find((x) => x.period === period);
+                if (!listed || !canBuy(plan.key)) return null;
+                const amount = formatMoney(useAutopay && listed.basePrice != null ? listed.basePrice : listed.price);
+                const isCurrent = state.status === "active" && state.plan === plan.key;
+                return (
+                  <Button
+                    className="w-full"
+                    variant={plan.popular || selectedPlan === plan.key ? "primary" : "secondary"}
+                    isLoading={(pay.isPending && pay.variables?.plan === plan.key) || (autopay.isPending && autopay.variables?.plan === plan.key)}
+                    disabled={pay.isPending || autopay.isPending}
+                    onClick={() => {
+                      setSelectedPlan(plan.key);
+                      if (useAutopay) autopay.mutate({ plan: plan.key, period });
+                      else pay.mutate({ plan: plan.key, period });
+                    }}
+                  >
+                    {useAutopay
+                      ? t(state.autopay?.status === "active" ? "plan.autopay.switchButton" : "plan.autopay.button", { plan: `${t(`plan.name.${plan.key}`)} · ${amount}` })
+                      : isCurrent
+                        ? t("plan.renew", { amount })
+                        : t("plan.choose", { plan: t(`plan.name.${plan.key}`), amount })}
+                  </Button>
+                );
+              }}
+            />
           </div>
 
           {useAutopay ? (
@@ -185,57 +223,16 @@ export function PlanSettings() {
       </div>
       <aside className="min-w-0 space-y-5">
         <BillingSummary data={data} locale={locale} />
-        <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card">
-          <div className="flex items-start gap-3">
-            <Sparkles size={18} className="mt-0.5 shrink-0 text-icon" aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base font-bold text-text">{t("plan.aiTitle")}</h3>
-                <p className="text-sm font-semibold tabular-nums text-text">
-                  {usage.unlimited ? t("plan.aiUnlimited") : t("plan.aiTokensUsed", { used: num(usage.todayTokens), total: num(usage.dailyTokens), pct: usedPct })}
-                </p>
-              </div>
-              <div
-                className="mt-2 h-2 overflow-hidden rounded-full bg-surface-variant"
-                role="progressbar"
-                aria-valuenow={usedPct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={t("plan.aiTitle")}
-              >
-                <div className={clsx("h-full rounded-full", usedPct >= 100 ? "bg-danger" : "bg-primary")} style={{ width: `${usedPct}%` }} />
-              </div>
-              {usage.unlimited ? (
-                <p className="mt-2 text-xs text-text-muted">{t("plan.aiUnlimitedHint")}</p>
-              ) : (
-                <>
-                  {/* What's left today, in plain terms: tokens ≈ questions or minutes of speaking. */}
-                  <p className={clsx("mt-2 text-sm", usage.exhausted ? "font-semibold text-danger" : "text-text")}>
-                    {usage.exhausted
-                      ? t(usage.monthPct>=100?"plan.aiPeriodUsedUp":"plan.aiUsedUp")
-                      : t("plan.aiLeft", { tokens: num(usage.remainingTokens), questions: num(usage.remainingQuestions), minutes: usage.remainingSpeechMinutes })}
-                  </p>
-                  {/* Where today's tokens went: voice use shows up here. */}
-                  {usage.todayTokens > 0 ? (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {(["questions", "speaking", "voice", "other"] as const)
-                        .filter((k) => usage.todayByUse[k] > 0)
-                        .map((k) => (
-                          <span key={k} className="rounded-full border border-border px-2.5 py-1 text-xs tabular-nums text-text">
-                            {t(`plan.aiUse.${k}`)}: {num(usage.todayByUse[k])}
-                          </span>
-                        ))}
-                    </div>
-                  ) : null}
-                  <p className="mt-2 text-xs text-text-muted">
-                    {t("plan.aiScale", { perQuestion: num(usage.tokensPerQuestion), perMinute: num(usage.tokensPerSpeechMinute) })}{" "}
-                    {t("plan.aiMonthTokens", { used: num(usage.monthTokens), total: num(usage.monthlyTokens) })}
-                  </p>
-                </>
-              )}
-            </div>
+        <Link
+          to="/app/settings?tab=usage"
+          className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors hover:border-primary/40 sm:p-6"
+        >
+          <BarChart3 size={18} className="shrink-0 text-icon" aria-hidden="true" />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-text">{t("usage.title")}</h3>
+            <p className="text-sm text-text-muted">{t("usage.linkBody")}</p>
           </div>
-        </section>
+        </Link>
         {data.referrals ? <ReferralRewards data={data.referrals} busy={pay.isPending} onResume={canPay && data.referrals.pendingCheckout ? () => pay.mutate({ plan: data.referrals!.pendingCheckout!.plan, period: data.referrals!.pendingCheckout!.period }) : undefined} /> : null}
         {data.payments.length > 0 ? (
           <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-card">
@@ -415,90 +412,5 @@ function CurrentPlan({ state, locale }: { state: PlanState; locale: string }) {
             : t("plan.expiredBody", { date: dateLabel(state.endsAt, locale) })}
       </p>
     </section>
-  );
-}
-
-function PlanCard({
-  plan,
-  period,
-  state,
-  selected,
-  onSelect,
-  canPay,
-  autopay,
-  paying,
-  disabled,
-  onPay,
-}: {
-  plan: PlanInfo;
-  period: BillingPeriod;
-  state: PlanState;
-  selected: boolean;
-  onSelect: () => void;
-  canPay: boolean;
-  /** Autopay is on the server: the button sets up (or switches) autopay. */
-  autopay: "setup" | "switch" | null;
-  paying: boolean;
-  disabled: boolean;
-  onPay: () => void;
-}) {
-  const { t } = useTranslation();
-  const originalPrice = plan.prices.find((p) => p.period === period);
-  if (!originalPrice) return null;
-  const price = autopay && originalPrice.basePrice!=null ? {...originalPrice,price:originalPrice.basePrice} : originalPrice;
-  const perMonth = Math.round(price.price / price.months);
-  const isCurrent = state.status === "active" && state.plan === plan.key;
-  const popular = plan.popular ?? plan.key === "basic";
-  return (
-    // The whole card picks the plan; the button pays for it.
-    <div
-      role="radio"
-      aria-checked={selected}
-      tabIndex={0}
-      onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.target === e.currentTarget && (e.key === " " || e.key === "Enter")) {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
-      className={clsx(
-        "flex cursor-pointer flex-col rounded-2xl p-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40",
-        selected ? "border-2 border-primary bg-primary-container/30" : "border-2 border-border hover:border-primary/40"
-      )}
-    >
-      <div className="flex items-center justify-between gap-2">
-        <h4 className="text-lg font-bold text-text">{t(`plan.name.${plan.key}`)}</h4>
-        {isCurrent ? <StatusPill tone="success">{t("plan.current")}</StatusPill> : popular ? <StatusPill tone="primary">{t("plan.popular")}</StatusPill> : plan.key === "pro" ? <StatusPill tone="neutral">{t("plan.advanced")}</StatusPill> : null}
-      </div>
-      <p className="mt-0.5 text-sm text-text-muted">{t(`plan.tagline.${plan.key}`)}</p>
-      <div className="mt-4 flex flex-wrap items-baseline gap-x-2">
-        <span className="text-3xl font-bold tabular-nums text-text">{formatMoney(price.price)}</span>
-        {price.fullPrice > price.price ? <span className="text-sm text-text-muted line-through tabular-nums">{formatCurrency(price.fullPrice)}</span> : null}
-      </div>
-      <p className="text-sm text-text-muted">
-        {price.months > 1
-          ? t("plan.perMonthEquiv", { amount: formatCurrency(perMonth), months: price.months, save: formatCurrency(price.fullPrice - price.price) })
-          : t("plan.perMonth")}
-      </p>
-      {(price.gstRate??0)>0 && <p className="mt-1 text-xs text-text-muted">{t("plan.paymentChoice.taxIncluded",{rate:price.gstRate})}</p>}
-      <ul className="mt-4 flex-1 space-y-2">
-        {FEATURE_KEYS[plan.key].map((key) => (
-          <li key={key} className="flex items-start gap-2 text-sm text-text">
-            <Check size={16} className="mt-0.5 shrink-0 text-icon" aria-hidden="true" />
-            {t(`plan.features.${plan.key}.${key}`, { questions: plan.aiQuestionsPerDay ?? "—", tokens: plan.aiTokensPerDay ? plan.aiTokensPerDay.toLocaleString("en-IN") : "—" })}
-          </li>
-        ))}
-      </ul>
-      {canPay ? (
-        <Button className="mt-5 w-full" variant={selected ? "primary" : "secondary"} isLoading={paying} disabled={disabled} onClick={onPay}>
-          {autopay
-            ? t(autopay === "switch" ? "plan.autopay.switchButton" : "plan.autopay.button", { plan: `${t(`plan.name.${plan.key}`)} · ${formatMoney(price.price)}` })
-            : isCurrent
-              ? t("plan.renew", { amount: formatMoney(price.price) })
-              : t("plan.choose", { plan: t(`plan.name.${plan.key}`), amount: formatMoney(price.price) })}
-        </Button>
-      ) : null}
-    </div>
   );
 }

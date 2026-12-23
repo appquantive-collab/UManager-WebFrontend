@@ -15,6 +15,9 @@ const CODE_KEYS: Record<string, string> = {
   FORBIDDEN: "forbidden",
   PLAN_EXPIRED: "planExpired",
   PRO_REQUIRED: "proRequired",
+  PRODUCT_LIMIT: "productLimit",
+  EMPLOYEE_LIMIT: "employeeLimit",
+  LOGIN_LIMIT: "loginLimit",
   AUTOPAY_REQUIRED: "autopayRequired",
   AI_LIMIT: "aiLimit",
   AI_PERIOD_LIMIT: "aiPeriodLimit",
@@ -71,7 +74,9 @@ const MESSAGE_KEYS: [RegExp, string][] = [
 export function errorMessage(err: unknown, t: TFunction): string {
   if (err instanceof ApiError) {
     const byCode = err.code ? CODE_KEYS[err.code] : undefined;
-    if (byCode) return t(`errors.${byCode}`);
+    // Facts from the server (e.g. the plan's limit) fill the message's {{placeholders}}.
+    const values = err.details && typeof err.details === "object" && !Array.isArray(err.details) ? (err.details as Record<string, unknown>) : {};
+    if (byCode) return t(`errors.${byCode}`, values);
     const match = MESSAGE_KEYS.find(([pattern]) => pattern.test(err.message));
     if (match) return t(`errors.${match[1]}`);
     if (err.status >= 500) return t("errors.generic");

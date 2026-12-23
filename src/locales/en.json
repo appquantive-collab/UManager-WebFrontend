@@ -244,7 +244,8 @@
       "activity": "Activity",
       "plan": "Plan",
       "allPlans": "All businesses",
-      "privacy": "Data & privacy"
+      "privacy": "Data & privacy",
+      "usage": "Usage"
     },
     "businessName": "Business name",
     "businessType": "Business type",
@@ -2877,7 +2878,10 @@
     "autopayActive": "Turn off your existing AutoPay before buying a one-time plan.",
     "imageTooBig": "This photo is too big (over 10 MB). Choose a smaller one.",
     "notAnImage": "Only photos can be uploaded here.",
-    "uploadNotConfigured": "Photo upload isn't set up on this server yet."
+    "uploadNotConfigured": "Photo upload isn't set up on this server yet.",
+    "productLimit": "Your plan allows {{limit}} products. Archive an old item or upgrade in Settings → Plan.",
+    "employeeLimit": "Your plan allows {{limit}} staff. Remove someone or upgrade in Settings → Plan.",
+    "loginLimit": "Your plan allows {{limit}} staff logins (the owner is extra). Turn off a login or upgrade in Settings → Plan."
   },
   "businessSettings": {
     "saved": "Saved. New bills will show these details.",
@@ -3567,18 +3571,20 @@
   "plan": {
     "name": {
       "basic": "Basic",
-      "pro": "Pro"
+      "pro": "Pro",
+      "enterprise": "Enterprise"
     },
     "trialName": "Free trial",
     "proTag": "Pro",
     "tagline": {
-      "basic": "Everything to run your business, with Munshi AI.",
-      "pro": "Advanced stock, AI order reading and many times more Munshi AI."
+      "basic": "For small shops: up to 50 products and 20 staff.",
+      "pro": "For growing businesses with a bigger team.",
+      "enterprise": "For large companies: 500+ people, 1000+ products."
     },
     "period": {
       "monthly": "Monthly",
       "quarterly": "Quarterly",
-      "annual": "Annual",
+      "annual": "Yearly",
       "semiannual": "6 months"
     },
     "perMonth": "per month",
@@ -3597,6 +3603,13 @@
         "orderReading": "Munshi AI reads WhatsApp and voice orders",
         "aiInsights": "AI dashboard made for your business",
         "importExport": "Excel item import and GST report for your CA"
+      },
+      "enterprise": {
+        "everythingPro": "Everything in Pro",
+        "custom": "Customised to how your business works",
+        "onboarding": "Setup and training for your whole team",
+        "aiTokens": "A bigger Munshi AI allowance for your team",
+        "support": "A dedicated person to call"
       }
     },
     "currentLabel": "Your plan",
@@ -3718,11 +3731,34 @@
       "autopay": "AutoPay",
       "autoNote": "Pay monthly automatically. The first debit starts after your trial or current paid period.",
       "onceNote": "One payment for one month. Renew when it ends.",
-      "prepaidNote": "Six-month and annual plans are paid once. They do not renew automatically.",
+      "prepaidNote": "Yearly plans are paid once. They do not renew automatically.",
       "stopExisting": "Turn off your existing AutoPay first to avoid being charged twice.",
       "taxIncluded": "Includes {{rate}}% GST."
     },
-    "aiPeriodUsedUp": "This period’s AI allowance is used up. Manual billing is still available."
+    "aiPeriodUsedUp": "This period’s AI allowance is used up. Manual billing is still available.",
+    "limits": {
+      "products": "Up to {{count}} products",
+      "productsUnlimited": "1000+ products, no limit",
+      "employees": "Up to {{count}} staff",
+      "employeesUnlimited": "500+ staff, no limit",
+      "logins": "{{count}} staff logins + owner",
+      "loginsUnlimited": "App access for everyone"
+    },
+    "customTag": "Custom",
+    "customPrice": "Let's talk",
+    "customPriceBody": "Monthly or yearly, priced for your business",
+    "perYearEquiv": "{{amount}}/month, paid once a year",
+    "savePct": "Save {{pct}}% · {{amount}}",
+    "yearlySave": "Yearly · save up to {{pct}}%",
+    "chooseSwipe": "Slide to see every plan. Time you've already paid for is never lost.",
+    "prev": "Previous plan",
+    "next": "Next plan",
+    "contactWhatsapp": "WhatsApp us",
+    "contactEmail": "Email us",
+    "contactSubject": "VoiceMunshi Enterprise plan",
+    "contactMessage": "Hello VoiceMunshi team, I want to know about the Enterprise plan for {{business}}. Please call me.",
+    "contactMyBusiness": "my business",
+    "trialLimitsNote": "During the free trial you get Basic limits: {{products}} products, {{employees}} staff and {{logins}} staff logins."
   },
   "planBanner": {
     "expired": "Your plan has ended. You can still see your records, but new bills and changes can't be saved.",
@@ -3759,7 +3795,11 @@
     "notePlaceholder": "e.g. UPI from 98xxxxxx10 on 12 Nov",
     "addsNote": "Same plan: added after their current end date. Different plan: unused time is converted at the two prices, so nothing paid is lost.",
     "confirm": "Give plan",
-    "given": "Plan given to {{business}}."
+    "given": "Plan given to {{business}}.",
+    "limitsTitle": "Limits for this business",
+    "limitsHint": "Leave empty to use the plan's limit. Tick \"No limit\" to remove it.",
+    "limitPlaceholder": "Plan's limit",
+    "noLimit": "No limit"
   },
   "customerForm": {
     "kindLabel": "Who is this?",
@@ -4581,7 +4621,7 @@
     "description": "Invite a business friend. Earn 5% off a monthly one-time plan purchase when they buy a paid plan.",
     "discount": "{{percent}}% off your next purchase",
     "progress": "{{paid}} paid businesses · {{joined}} joined · {{pending}} awaiting a paid plan",
-    "terms": "Each paid friend earns 5% off a monthly one-time purchase, up to 20%. Six-month and annual savings do not combine with referral rewards. Unused rewards carry forward; free trials and fully refunded purchases do not qualify.",
+    "terms": "Each paid friend earns 5% off a monthly one-time purchase, up to 20%. Yearly savings do not combine with referral rewards. Unused rewards carry forward; free trials and fully refunded purchases do not qualify.",
     "codeOptional": "Referral code (optional)",
     "copy": "Copy invite link",
     "copied": "Invite link copied",
@@ -5550,5 +5590,28 @@
     "shareSub": "They see a summary. Opening the full record follows their own role.",
     "shareNothing": "Your role can't open bills, purchases or items, so there is nothing to share.",
     "shareSearch": "Search by number, name or party"
+  },
+  "usage": {
+    "title": "Usage",
+    "linkBody": "Products, staff, logins and Munshi AI against your plan",
+    "limitsFrom": "Limits from: {{plan}}",
+    "trialSource": "Free trial (Basic limits)",
+    "products": "Products",
+    "productsHint": "Archived items don't count.",
+    "productsFull": "Product limit reached. Archive an old item or upgrade.",
+    "employees": "Staff",
+    "employeesHint": "My Team and Other Staff together.",
+    "employeesFull": "Staff limit reached. Remove someone or upgrade.",
+    "logins": "Staff logins",
+    "loginsHint": "The owner's login is extra and never counts.",
+    "loginsFull": "Login limit reached. Turn off a login or upgrade.",
+    "full": "Limit reached",
+    "near": "Almost full",
+    "left_one": "{{count}} left",
+    "left_other": "{{count}} left",
+    "noLimit": "No limit",
+    "upgrade": "Upgrade to {{plan}}",
+    "aiMonth": "This month",
+    "aiTrial": "Whole trial"
   }
 }

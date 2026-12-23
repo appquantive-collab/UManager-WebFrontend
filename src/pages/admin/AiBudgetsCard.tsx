@@ -9,8 +9,9 @@ import { showError, showSuccess } from "../../lib/toast";
 import { inr } from "./admin-format";
 
 const PLANS: { key: keyof AiBudgets; label: string }[] = [
-  { key: "basic", label: "₹999 plan (Basic)" },
-  { key: "pro", label: "₹2,999 plan (Pro)" },
+  { key: "basic", label: "₹849 plan (Basic)" },
+  { key: "pro", label: "₹2,499 plan (Pro)" },
+  { key: "enterprise", label: "Enterprise (default)" },
   { key: "trial", label: "Free trial" },
 ];
 

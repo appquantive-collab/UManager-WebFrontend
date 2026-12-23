@@ -244,7 +244,8 @@
       "activity": "Gatividhi",
       "plan": "Plan",
       "allPlans": "Saare business",
-      "privacy": "Data aur privacy"
+      "privacy": "Data aur privacy",
+      "usage": "Istemaal"
     },
     "businessName": "Business ka naam",
     "businessType": "Business type",
@@ -2877,7 +2878,10 @@
     "autopayActive": "Ek baar payment wala plan kharidne se pehle abhi ka AutoPay band karein.",
     "imageTooBig": "Ye photo bahut badi hai (10 MB se zyada). Chhoti photo chuniye.",
     "notAnImage": "Yahan sirf photo upload ho sakti hai.",
-    "uploadNotConfigured": "Is server par photo upload abhi chalu nahi hai."
+    "uploadNotConfigured": "Is server par photo upload abhi chalu nahi hai.",
+    "productLimit": "Aapke plan mein {{limit}} items tak hain. Koi purana item archive kijiye ya Settings → Plan mein upgrade kijiye.",
+    "employeeLimit": "Aapke plan mein {{limit}} staff tak hain. Kisi ko hataiye ya Settings → Plan mein upgrade kijiye.",
+    "loginLimit": "Aapke plan mein {{limit}} staff login tak hain (malik alag). Koi login band kijiye ya Settings → Plan mein upgrade kijiye."
   },
   "businessSettings": {
     "saved": "Save ho gaya. Naye bill par yeh vivaran dikhega.",
@@ -3567,18 +3571,20 @@
   "plan": {
     "name": {
       "basic": "Basic",
-      "pro": "Pro"
+      "pro": "Pro",
+      "enterprise": "Enterprise"
     },
     "trialName": "Free trial",
     "proTag": "Pro",
     "tagline": {
-      "basic": "Business chalane ke liye sab kuch, Munshi AI ke saath.",
-      "pro": "Advanced stock, AI se order padhna aur Basic se kai guna zyada Munshi AI."
+      "basic": "Chhoti dukaan ke liye: 50 items aur 20 staff tak.",
+      "pro": "Badhte business aur badi team ke liye.",
+      "enterprise": "Badi company ke liye: 500+ log, 1000+ items."
     },
     "period": {
       "monthly": "Mahina",
       "quarterly": "3 mahine",
-      "annual": "Saal",
+      "annual": "Saalana",
       "semiannual": "6 mahine"
     },
     "perMonth": "har mahine",
@@ -3597,6 +3603,13 @@
         "orderReading": "Munshi AI WhatsApp aur voice order padh leta hai",
         "aiInsights": "Aapke business ke hisaab se AI dashboard",
         "importExport": "Excel se saamaan import aur CA ke liye GST report"
+      },
+      "enterprise": {
+        "everythingPro": "Pro ki har cheez",
+        "custom": "Aapke business ke hisaab se customise",
+        "onboarding": "Poori team ka setup aur training",
+        "aiTokens": "Team ke liye zyada Munshi AI",
+        "support": "Aapke liye ek alag madadgaar"
       }
     },
     "currentLabel": "Aapka plan",
@@ -3718,11 +3731,34 @@
       "autopay": "AutoPay",
       "autoNote": "Har mahine apne aap payment hoga. Pehli katauti free trial ya abhi ke paid period ke baad hogi.",
       "onceNote": "Ek mahine ke liye ek baar payment karein. Khatam hone par phir renew karein.",
-      "prepaidNote": "6 mahine aur saalana plan ka ek baar payment hota hai. Apne aap renew nahi honge.",
+      "prepaidNote": "Saalana plan ek baar mein pay hota hai. Woh apne aap renew nahi hota.",
       "stopExisting": "Do baar paise katne se bachne ke liye pehle abhi ka AutoPay band karein.",
       "taxIncluded": "{{rate}}% GST shamil hai."
     },
-    "aiPeriodUsedUp": "Is period ka AI quota poora ho gaya. Aap khud bill banana jaari rakh sakte hain."
+    "aiPeriodUsedUp": "Is period ka AI quota poora ho gaya. Aap khud bill banana jaari rakh sakte hain.",
+    "limits": {
+      "products": "{{count}} items tak",
+      "productsUnlimited": "1000+ items, koi limit nahi",
+      "employees": "{{count}} staff tak",
+      "employeesUnlimited": "500+ staff, koi limit nahi",
+      "logins": "{{count}} staff login + malik",
+      "loginsUnlimited": "Sabko app chalane ki suvidha"
+    },
+    "customTag": "Custom",
+    "customPrice": "Baat karein",
+    "customPriceBody": "Mahine ya saal ka, aapke business ke hisaab se daam",
+    "perYearEquiv": "{{amount}}/mahina, saal mein ek baar",
+    "savePct": "{{pct}}% bachat · {{amount}}",
+    "yearlySave": "Saalana · {{pct}}% tak bachat",
+    "chooseSwipe": "Saare plan dekhne ke liye slide kijiye. Jo samay aap pay kar chuke hain, woh kabhi nahi jaata.",
+    "prev": "Pichhla plan",
+    "next": "Agla plan",
+    "contactWhatsapp": "WhatsApp kijiye",
+    "contactEmail": "Email kijiye",
+    "contactSubject": "VoiceMunshi Enterprise plan",
+    "contactMessage": "Namaste VoiceMunshi team, mujhe {{business}} ke liye Enterprise plan ke baare mein jaanna hai. Kripya call kijiye.",
+    "contactMyBusiness": "mere business",
+    "trialLimitsNote": "Free trial mein Basic ki limit milti hai: {{products}} items, {{employees}} staff aur {{logins}} staff login."
   },
   "planBanner": {
     "expired": "Aapka plan khatam ho gaya. Purana hisaab dekh sakte hain, par naya bill ya badlav save nahi hoga.",
@@ -3759,7 +3795,11 @@
     "notePlaceholder": "jaise 12 Nov ko 98xxxxxx10 se UPI",
     "addsNote": "Wahi plan: abhi ke plan ke khatam hone ke baad judega. Alag plan: bacha hua samay dono ke daam ke hisaab se badla jaata hai, kuch bekaar nahi jaata.",
     "confirm": "Plan dein",
-    "given": "{{business}} ko plan de diya."
+    "given": "{{business}} ko plan de diya.",
+    "limitsTitle": "Is business ki limit",
+    "limitsHint": "Khaali chhodein to plan ki limit lagegi. \"Koi limit nahi\" tick karein to limit hat jayegi.",
+    "limitPlaceholder": "Plan ki limit",
+    "noLimit": "Koi limit nahi"
   },
   "customerForm": {
     "kindLabel": "Yeh kaun hai?",
@@ -4456,7 +4496,7 @@
     "description": "Business ke dost ko bulayein. Unke paid plan lene par monthly ek baar payment mein 5% chhoot paayein.",
     "discount": "Agli purchase par {{percent}}% chhoot",
     "progress": "{{paid}} ne plan liya · {{joined}} jude · {{pending}} ki purchase baaki",
-    "terms": "Har paid dost par monthly ek baar payment mein 5% chhoot, zyada se zyada 20%. 6 mahine aur saalana chhoot ke saath referral nahi judta. Bache rewards aage istemaal honge. Free trial aur poore refund wale payments nahi gine jaate.",
+    "terms": "Har pay karne wale dost par mahine ki one-time kharid par 5% chhoot, 20% tak. Saalana bachat referral chhoot ke saath nahi judti. Bachi chhoot aage chalti hai; free trial aur poora refund wali kharid gini nahi jaati.",
     "codeOptional": "Referral code (optional)",
     "copy": "Invite link copy karein",
     "copied": "Invite link copy ho gaya",
@@ -5425,5 +5465,28 @@
     "shareSub": "Unhe summary dikhegi. Poora record kholna unke apne role par chalta hai.",
     "shareNothing": "Aapka role bill, purchase ya item nahi khol sakta, isliye share karne ko kuch nahi.",
     "shareSearch": "Number, naam ya party se dhundho"
+  },
+  "usage": {
+    "title": "Istemaal",
+    "linkBody": "Plan ke hisaab se items, staff, login aur Munshi AI",
+    "limitsFrom": "Limit: {{plan}}",
+    "trialSource": "Free trial (Basic ki limit)",
+    "products": "Items",
+    "productsHint": "Archive kiye items gine nahi jaate.",
+    "productsFull": "Items ki limit poori. Koi purana item archive kijiye ya plan upgrade kijiye.",
+    "employees": "Staff",
+    "employeesHint": "My Team aur Other Staff milakar.",
+    "employeesFull": "Staff ki limit poori. Kisi ko hataiye ya plan upgrade kijiye.",
+    "logins": "Staff login",
+    "loginsHint": "Malik ka login alag hai, gina nahi jaata.",
+    "loginsFull": "Login ki limit poori. Koi login band kijiye ya plan upgrade kijiye.",
+    "full": "Limit poori",
+    "near": "Lagbhag bhar gaya",
+    "left_one": "{{count}} bacha",
+    "left_other": "{{count}} bache",
+    "noLimit": "Koi limit nahi",
+    "upgrade": "{{plan}} lijiye",
+    "aiMonth": "Is mahine",
+    "aiTrial": "Poore trial mein"
   }
 }

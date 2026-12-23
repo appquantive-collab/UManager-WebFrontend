@@ -74,6 +74,8 @@ export function PlatformAdminPlans() {
   );
 }
 
+type LimitKey = "products" | "employees" | "logins";
+
 export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClose: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -82,6 +84,8 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
   const [days, setDays] = useState("30");
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
+  // Limits agreed with this business: "" = the plan's limit, "none" = no limit, else a number.
+  const [limits, setLimits] = useState<Record<LimitKey, string>>({ products: "", employees: "", logins: "" });
 
   useEffect(() => {
     if (!row) return;
@@ -90,7 +94,11 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
     setDays("30");
     setAmount("");
     setNote("");
+    const from = (v: number | null | undefined) => (v === null || v === undefined ? "" : v < 0 ? "none" : String(v));
+    setLimits({ products: from(row.customLimits?.products), employees: from(row.customLimits?.employees), logins: from(row.customLimits?.logins) });
   }, [row]);
+  const limitValue = (v: string): number | null => (v === "" ? null : v === "none" ? -1 : Math.max(0, Math.round(Number(v) || 0)));
+  const limitsValid = (Object.values(limits) as string[]).every((v) => v === "" || v === "none" || (/^\d+$/.test(v) && Number(v) <= 1_000_000));
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -100,6 +108,7 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
         ...(length === "days" ? { days: Math.max(1, Math.round(Number(days) || 0)) } : { period: length }),
         amount: Number(amount) || 0,
         note: note.trim() || undefined,
+        customLimits: { products: limitValue(limits.products), employees: limitValue(limits.employees), logins: limitValue(limits.logins) },
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-businesses"] });
@@ -120,6 +129,7 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
             segments={[
               { key: "basic", label: t("plan.name.basic") },
               { key: "pro", label: t("plan.name.pro") },
+              { key: "enterprise", label: t("plan.name.enterprise") },
             ]}
             active={plan}
             onChange={(k) => setPlan(k as PlanKey)}
@@ -130,7 +140,6 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
             className="w-full"
             segments={[
               { key: "monthly", label: t("plan.period.monthly") },
-              { key: "semiannual", label: t("plan.period.semiannual") },
               { key: "annual", label: t("plan.period.annual") },
               { key: "days", label: t("planAdmin.customDays") },
             ]}
@@ -143,6 +152,28 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
             <input id="grant-days" type="number" inputMode="numeric" min={1} max={730} className={inputClass} value={days} onChange={(e) => setDays(e.target.value)} />
           </Field>
         ) : null}
+        <fieldset className="space-y-2 rounded-xl border border-border p-3">
+          <legend className="px-1 text-sm font-semibold text-text">{t("planAdmin.limitsTitle")}</legend>
+          <p className="text-xs text-text-muted">{t("planAdmin.limitsHint")}</p>
+          {(["products", "employees", "logins"] as const).map((key) => (
+            <div key={key} className="flex items-center gap-2">
+              <label htmlFor={`grant-limit-${key}`} className="w-28 shrink-0 text-sm text-text">{t(`usage.${key}`)}</label>
+              <input
+                id={`grant-limit-${key}`}
+                inputMode="numeric"
+                className={inputClass}
+                disabled={limits[key] === "none"}
+                value={limits[key] === "none" ? "" : limits[key]}
+                placeholder={t("planAdmin.limitPlaceholder")}
+                onChange={(e) => setLimits((l) => ({ ...l, [key]: e.target.value.replace(/[^\d]/g, "") }))}
+              />
+              <label className="flex shrink-0 items-center gap-1.5 text-xs text-text">
+                <input type="checkbox" checked={limits[key] === "none"} onChange={(e) => setLimits((l) => ({ ...l, [key]: e.target.checked ? "none" : "" }))} />
+                {t("planAdmin.noLimit")}
+              </label>
+            </div>
+          ))}
+        </fieldset>
         <Field label={t("planAdmin.amount")} hint={t("planAdmin.amountHint")} htmlFor="grant-amount">
           <input id="grant-amount" type="number" inputMode="decimal" min={0} className={inputClass} value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" />
         </Field>
@@ -150,7 +181,7 @@ export function GrantModal({ row, onClose }: { row: AdminTenantRow | null; onClo
           <input id="grant-note" className={inputClass} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("planAdmin.notePlaceholder")} />
         </Field>
         <p className="text-xs text-text-muted">{t("planAdmin.addsNote")}</p>
-        <Button className="w-full" isLoading={mutation.isPending} disabled={!daysValid} onClick={() => mutation.mutate()}>
+        <Button className="w-full" isLoading={mutation.isPending} disabled={!daysValid || !limitsValid} onClick={() => mutation.mutate()}>
           {t("planAdmin.confirm")}
         </Button>
       </div>
