@@ -1,4 +1,4 @@
-import { apiFetch } from "./api";
+import { apiFetch, apiUpload } from "./api";
 import { currentLanguage, type SupportedLanguageCode } from "./i18n";
 export { replyMatchesLanguage } from "./ai-chat-language";
 
@@ -144,7 +144,17 @@ export interface AiChatMessage {
    * purchase that waited for its new item to be added.
    */
   next?: AiChatMessage;
+  /** A photo / PDF the user gave Munshi with this message. */
+  attachment?: MunshiFile | null;
   createdAt: string;
+}
+
+/** A photo or PDF for Munshi to read. */
+export interface MunshiFile {
+  url: string;
+  name?: string;
+  mime?: string;
+  size?: number;
 }
 
 /** Do a step; `payload` carries the user's edits, `force` goes ahead after a stock/credit warning. */
@@ -164,18 +174,31 @@ export function dismissStep(messageId: string, stepId: string): Promise<AiChatMe
 export interface SendMessageResult {
   userMessage: AiChatMessage;
   assistantMessage: AiChatMessage;
+  /** The photo / PDF message saved before the words sent with it. */
+  attachmentMessage?: AiChatMessage;
 }
+
+/** Words, or a photo / PDF (own upload, or `chatMessageId` = a file from one of the shop's chats) with optional words. */
+export type SendInput = string | { content?: string; attachment?: MunshiFile; chatMessageId?: string };
 
 export function listMessages(): Promise<AiChatMessage[]> {
   return apiFetch("/ai-chat/messages");
 }
 
-export function sendMessage(content: string): Promise<SendMessageResult> {
+export function sendMessage(input: SendInput): Promise<SendMessageResult> {
+  const body = typeof input === "string" ? { content: input } : { ...input, content: input.content ?? "" };
   return apiFetch("/ai-chat/messages", {
     method: "POST",
     // Munshi AI replies in the app's language.
-    body: JSON.stringify({ content, language: currentLanguage() }),
+    body: JSON.stringify({ ...body, language: currentLanguage() }),
   });
+}
+
+/** Upload a photo / PDF for Munshi (then send it with `sendMessage({ attachment })`). */
+export function uploadMunshiFile(file: Blob, name: string): Promise<MunshiFile> {
+  const form = new FormData();
+  form.append("file", file, name);
+  return apiUpload<MunshiFile>("/ai-chat/upload", form);
 }
 
 export function confirmAction(messageId: string): Promise<AiChatMessage> {

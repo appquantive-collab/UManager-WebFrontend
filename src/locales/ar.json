@@ -151,7 +151,9 @@
     "catalogue": "Catalogue",
     "chats": "Chats",
     "khata": "Khata Book",
-    "recordBills": "Record bills"
+    "recordBills": "Record bills",
+    "approvals": "الموافقات",
+    "teamChat": "محادثة الفريق"
   },
   "language": {
     "label": "Language",
@@ -360,6 +362,14 @@
     "recordBills": {
       "title": "Record bills",
       "subtitle": "Simple bills (R-0001…) kept apart from GST invoices"
+    },
+    "approvals": {
+      "title": "الموافقات",
+      "subtitle": "طلبات مرفوعة للموافقة، والطلبات التي تنتظر ردك."
+    },
+    "teamChat": {
+      "title": "محادثة الفريق",
+      "subtitle": "رسائل وملفات وسجلات بين موظفيك ومديريك وبينك"
     }
   },
   "auth": {
@@ -1724,7 +1734,12 @@
       "usageExhausted": "Used up · refills at midnight",
       "usageAria": "Munshi AI today: {{left}} of {{total}} tokens left. Open plan.",
       "returnGreeting": "Hello {{name}} ji 👋 How can I help you today? Just tell me.",
-      "returnGreetingNoName": "Hello ji 👋 How can I help you today? Just tell me."
+      "returnGreetingNoName": "Hello ji 👋 How can I help you today? Just tell me.",
+      "attach": "أرفق صورة أو PDF",
+      "file": "ملف",
+      "fileType": "يستطيع منشي قراءة الصور وملفات PDF فقط",
+      "fileTooBig": "الملف أكبر من 16 ميغابايت",
+      "uploadFailed": "تعذّر رفع الملف. حاول مرة أخرى."
     },
     "workflow": {
       "heading": "To do",
@@ -1821,7 +1836,9 @@
         "gst": "ضريبة GST %",
         "email": "البريد الإلكتروني",
         "gstin": "رقم GST",
-        "gstPercent": "GST %"
+        "gstPercent": "GST %",
+        "supplierBillNumber": "رقم فاتورة المورّد",
+        "billDate": "تاريخ الفاتورة"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -3183,13 +3200,16 @@
       "SUPER_ADMIN": "Admin",
       "MANAGER": "Manager",
       "SALESMAN": "Salesman / counter",
-      "WAREHOUSE_STAFF": "Godown / stock staff"
+      "WAREHOUSE_STAFF": "Godown / stock staff",
+      "MEMBER": "دور مخصص"
     },
     "can": {
       "MANAGER": "Everything except changing the owner. Can cancel bills, see reports and the cash book.",
       "SALESMAN": "Make bills, take payments, add customers, take orders and returns. Can't see purchases, reports, cash book or change prices.",
       "WAREHOUSE_STAFF": "Add and adjust stock, record purchases (goods in), manage items and godowns. Can't see sales or money."
-    }
+    },
+    "movedNote": "الأدوار المخصصة والأقسام وخطوط التبعية والموافقات موجودة الآن في الموظفون ← فريقي.",
+    "openTeam": "افتح فريقي"
   },
   "activity": {
     "title": "Activity",
@@ -4383,7 +4403,8 @@
       "deleteForEveryone": "Delete for everyone",
       "cancel": "Cancel",
       "viewCustomer": "View customer",
-      "viewSupplier": "View supplier"
+      "viewSupplier": "View supplier",
+      "sendToMunshi": "أرسل إلى منشي"
     },
     "attach": {
       "open": "Attach",
@@ -4810,7 +4831,8 @@
       "inventory": "Low stock and inventory",
       "payroll": "Salary payments",
       "munshi": "تذكيرات منشي في 10 صباحًا و10 مساءً",
-      "updates": "عروض وأخبار VoiceMunshi"
+      "updates": "عروض وأخبار VoiceMunshi",
+      "approvals": "طلبات الموافقة"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",
@@ -5190,5 +5212,343 @@
     "skippedReply": "لا بأس، لا تريد إضافتهم الآن. لا مشكلة — متى احتجت، أخبرني بالكلام وسأضيفهم.",
     "doneReply": "رائع، لقد بدأت!",
     "howTo": "استخدام منشي سهل جدًا. قل لي أي مهمة وسأعدّ لها بطاقة. فقط املأ أو قل المعلومات المطلوبة في البطاقة. المهام الطويلة والكبيرة لها بطاقات أكبر. وإن لم يتضح شيء فاسأل، منشي حاضر دائمًا."
+  },
+  "org": {
+    "tabs": {
+      "team": "فريقي",
+      "other": "موظفون آخرون",
+      "roles": "الأدوار",
+      "org": "الأقسام",
+      "activity": "النشاط"
+    },
+    "noAccess": "دورك لا يشمل الموظفين أو الفريق.",
+    "none": "لا شيء",
+    "saved": "تم الحفظ",
+    "deleted": "تم الحذف",
+    "membersCount": "{{count}} أشخاص",
+    "other": {
+      "intro": "العمال والمساعدون ومن لا يستخدم VoiceMunshi: الحضور والراتب فقط. امنح شخصًا تسجيل دخول لنقله إلى فريقي.",
+      "empty": "لا يوجد موظفون آخرون",
+      "emptyBody": "أضف العمال والمساعدين هنا لتسجيل حضورهم ورواتبهم."
+    },
+    "team": {
+      "intro": "{{count}} أشخاص يسجلون الدخول إلى VoiceMunshi. كل واحد يرى ما يسمح به دوره فقط، وأنت ترى نشاط الجميع.",
+      "giveAccess": "امنح الوصول",
+      "giveAccessTo": "امنح {{name}} تسجيل دخول",
+      "search": "ابحث بالاسم أو الجوال أو الدور أو المسمى",
+      "allDepartments": "كل الأقسام",
+      "noDepartment": "بدون قسم",
+      "empty": "لا أحد هنا بعد",
+      "emptyBody": "امنح تسجيل الدخول لمن يساعد في إدارة العمل: الفوترة، المخزون، المشتريات، الموارد البشرية…",
+      "reportsToName": "يتبع {{name}}",
+      "noDesignation": "لا يوجد مسمى بعد",
+      "noRole": "بدون دور",
+      "editSub": "الدور والمسمى والقسم ولمن يتبع.",
+      "addSub": "يسجل الدخول برقم جواله (OTP)، أو ببريد وكلمة مرور تشاركها معه.",
+      "added": "يمكن لـ {{name}} تسجيل الدخول الآن",
+      "removed": "انتقل {{name}} إلى موظفون آخرون",
+      "remove": "إلغاء تسجيل الدخول",
+      "removeConfirm": "سينتقل إلى موظفون آخرون. متأكد؟",
+      "removeYes": "نعم، ألغِه",
+      "mobileHint": "يسجل الدخول برمز OTP على هذا الرقم.",
+      "passwordHint": "8 أحرف على الأقل.",
+      "noRolesHint": "أنشئ أدوارًا مثل الموارد البشرية أو الفوترة أو المشتريات في تبويب الأدوار لوصول دقيق.",
+      "yourRoles": "أدوارك",
+      "fixedRoles": "تسجيلات جاهزة",
+      "reportsToHint": "طلبات الموافقة الخاصة به تذهب إلى هذا الشخص أولاً.",
+      "reportsToNone": "لا أحد (رئيس القسم، وإلا المالك)",
+      "loginOn": "تسجيل الدخول مفعّل",
+      "fromStaffHint": "يبقى حضوره وراتبه كما هما."
+    },
+    "fields": {
+      "name": "الاسم",
+      "mobile": "رقم الجوال",
+      "newPassword": "كلمة مرور جديدة (اختياري)",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "role": "الدور",
+      "designation": "المسمى الوظيفي",
+      "department": "القسم",
+      "reportsTo": "يتبع",
+      "roleName": "اسم الدور",
+      "approvalLimit": "حد الموافقة (₹)",
+      "description": "الوصف",
+      "head": "رئيس القسم",
+      "title": "المسمى",
+      "level": "المستوى",
+      "defaultRole": "الدور الافتراضي"
+    },
+    "roles": {
+      "intro": "أنشئ دورًا لكل نوع عمل وحدّد ما يمكنه فتحه. غيّر الدور فيتغير كل من يحمله في الحال.",
+      "new": "دور جديد",
+      "empty": "لا توجد أدوار بعد",
+      "emptyBody": "ابدأ من دور جاهز (موارد بشرية، فوترة، مشتريات…) وعدّله كما تريد.",
+      "nothing": "لا شيء بعد: موافقاته الخاصة ومحادثة منشي فقط.",
+      "noLimit": "بدون حد للموافقة",
+      "limitShort": "يمكنه الموافقة حتى ₹{{amount}}",
+      "saved": "تم حفظ الدور",
+      "deleted": "تم حذف الدور",
+      "modalSub": "حدّد ما يمكن لهذا الدور فعله في كل جزء من التطبيق.",
+      "deleteConfirm": "حذف هذا الدور؟",
+      "startFrom": "ابدأ من",
+      "namePlaceholder": "مثلاً مدير المشتريات",
+      "limitHint": "ما فوق هذا يوافق عليه ويرفعه لأعلى. اتركه فارغًا لعدم وجود حد.",
+      "module": "جزء التطبيق",
+      "matrixHint": "تحديد الإضافة أو التعديل أو الحذف يمنح العرض أيضًا. المالك لديه كل شيء دائمًا.",
+      "chatScope": "من يمكنهم مراسلته في محادثة الفريق؟",
+      "chatScopeHint": "يمكن دائمًا مراسلة المالك والمديرين.",
+      "scope": {
+        "everyone": "الجميع",
+        "department": "قسمهم فقط",
+        "line": "تسلسلهم الإداري فقط"
+      },
+      "scopeHint": {
+        "everyone": "كل من لديه محادثة الفريق في النشاط",
+        "department": "قسمهم ومديرهم ومن يتبعونهم",
+        "line": "مديرهم ومن يتبعونهم فقط"
+      }
+    },
+    "module": {
+      "sales": "الفواتير والطلبات",
+      "customers": "العملاء",
+      "khata": "الدفتر والمدفوعات",
+      "products": "الأصناف والكتالوج",
+      "stock": "المخزون والمستودعات",
+      "purchases": "المشتريات وأوامر الشراء",
+      "suppliers": "الموردون",
+      "expenses": "المصروفات ودفتر النقدية",
+      "reports": "التقارير",
+      "staff": "الموظفون والأقسام",
+      "attendance": "الحضور",
+      "payroll": "الرواتب",
+      "team": "الفريق والأدوار والنشاط",
+      "settings": "إعدادات النشاط التجاري",
+      "chats": "محادثة الأعمال",
+      "teamchat": "محادثة الفريق"
+    },
+    "moduleHint": {
+      "sales": "الفواتير والطلبات والمرتجعات وعروض الأسعار",
+      "customers": "قائمة العملاء وتفاصيلهم",
+      "khata": "الآجل والمقبوضات والمدفوعات",
+      "products": "الأصناف والأسعار والكتالوج",
+      "stock": "حركة المخزون والمستودعات والتجميع",
+      "purchases": "المشتريات وأوامر الشراء",
+      "suppliers": "قائمة الموردين وتفاصيلهم",
+      "expenses": "المصروفات ودفتر النقدية",
+      "reports": "تقارير المبيعات والأرباح والضريبة",
+      "staff": "سجلات الموظفين والأقسام والمسميات",
+      "attendance": "تسجيل الحضور وعرضه",
+      "payroll": "الرواتب والمدفوعات",
+      "team": "تسجيلات الدخول والأدوار والنشاط",
+      "settings": "ملف النشاط وإعدادات الفواتير",
+      "chats": "المحادثة مع أعمال أخرى",
+      "teamchat": "التحدث مع الموظفين داخل النشاط"
+    },
+    "action": {
+      "view": "عرض",
+      "create": "إضافة",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "all": "الكل"
+    },
+    "template": {
+      "manager": {
+        "name": "مدير",
+        "description": "يدير العمل اليومي: كل شيء عدا وصول الفريق والإعدادات."
+      },
+      "hr": {
+        "name": "الموارد البشرية",
+        "description": "سجلات الموظفين والحضور والرواتب."
+      },
+      "billing": {
+        "name": "الفوترة / الكاونتر",
+        "description": "يصدر الفواتير والطلبات، يستلم المدفوعات، يضيف العملاء."
+      },
+      "stock": {
+        "name": "المخزون / المستودع",
+        "description": "الأصناف وحركة المخزون والمستودعات."
+      },
+      "purchase": {
+        "name": "المشتريات / أوامر الشراء",
+        "description": "يشتري البضائع، يصدر أوامر الشراء، يتعامل مع الموردين."
+      },
+      "accounts": {
+        "name": "محاسب",
+        "description": "الدفتر والمدفوعات والمصروفات والتقارير."
+      }
+    },
+    "departments": {
+      "title": "الأقسام",
+      "intro": "قسّم الأشخاص حسب العمل. رئيس القسم يستلم موافقات من لا يتبع أحدًا.",
+      "add": "أضف قسمًا",
+      "empty": "لا توجد أقسام بعد",
+      "headName": "الرئيس: {{name}}",
+      "noHead": "بدون رئيس",
+      "deleteWarn": "سيصبح أفراده بدون قسم. متأكد؟",
+      "placeholder": "مثلاً المشتريات، الحسابات، المستودع",
+      "headHint": "يجب أن يكون لديه تسجيل دخول."
+    },
+    "designations": {
+      "title": "المسميات الوظيفية",
+      "intro": "مسميات وظيفية مع مستوى (1 = الأعلى). يُمنح الدور الافتراضي لتسجيلات الدخول الجديدة بهذا المسمى.",
+      "add": "أضف مسمى",
+      "empty": "لا توجد مسميات بعد",
+      "levelN": "المستوى {{level}}",
+      "defaultRoleName": "الدور الافتراضي: {{name}}",
+      "deleteWarn": "سيصبح حاملوه بدون مسمى. متأكد؟",
+      "placeholder": "مثلاً موظف مشتريات",
+      "levelHint": "1 = الأعلى (المالك، المدير العام) … 10 = مستوى مبتدئ.",
+      "defaultRoleHint": "تسجيلات الدخول الجديدة بهذا المسمى تحصل على هذا الدور."
+    },
+    "home": {
+      "hello": "مرحبًا بعودتك",
+      "approvals": "{{inbox}} بانتظارك · {{sent}} من طلباتك بانتظار",
+      "munshi": "أخبر منشي بما يفعله",
+      "yourWork": "عملك",
+      "nothing": "دورك لا يفتح أي قسم بعد. اسأل المالك."
+    }
+  },
+  "approvals": {
+    "intro": "ارفع شيئًا للموافقة: شراء، عرض سعر، مصروف، إجازة… يذهب إلى من تتبعه، فيوافق أو يرفض أو يوافق ويرفعه لأعلى.",
+    "goesTo": "طلباتك تذهب إلى {{name}}.",
+    "new": "طلب جديد",
+    "newSub": "ما الذي تحتاج الموافقة عليه؟",
+    "send": "أرسل للموافقة",
+    "sent": "أُرسل إلى {{name}}",
+    "box": {
+      "inbox": "بانتظاري",
+      "sent": "أرسلتها",
+      "done": "رددت عليها",
+      "all": "كل الطلبات"
+    },
+    "empty": {
+      "inbox": "لا شيء بانتظارك",
+      "sent": "لم ترسل شيئًا بعد",
+      "done": "لم ترد على أي طلب بعد",
+      "all": "لا توجد طلبات بعد"
+    },
+    "emptyBody": "تظهر الطلبات وردودها هنا.",
+    "kind": {
+      "purchase": "شراء / أمر شراء",
+      "quotation": "عرض سعر",
+      "expense": "مصروف",
+      "payment": "دفعة",
+      "discount": "خصم",
+      "leave": "إجازة",
+      "advance": "سلفة راتب",
+      "other": "أخرى"
+    },
+    "status": {
+      "pending": "بانتظار",
+      "approved": "موافق عليه",
+      "rejected": "مرفوض",
+      "cancelled": "مسحوب"
+    },
+    "fromTo": "{{from}} ← {{to}}",
+    "fields": {
+      "kind": "النوع",
+      "amount": "المبلغ (₹)",
+      "title": "ما هو؟",
+      "details": "التفاصيل",
+      "reference": "رقم الفاتورة / أمر الشراء",
+      "to": "أرسل إلى",
+      "note": "ملاحظة",
+      "forwardTo": "ارفع إلى"
+    },
+    "titlePlaceholder": "مثلاً 50 كيس إسمنت من شارما للتجارة",
+    "defaultTo": "{{name}} (من تتبعه)",
+    "pickSomeone": "اختر شخصًا",
+    "notePlaceholder": "ملاحظة (اختياري)",
+    "forwardDefault": "ارفع: إلى من هو أعلى مني",
+    "forwardToName": "ارفع إلى {{name}}",
+    "overLimit": "هذا أعلى من حد موافقتك {{limit}}. وافق وارفعه لأعلى.",
+    "reject": "ارفض",
+    "forward": "وافق وارفع",
+    "approve": "وافق",
+    "takeBack": "اسحب",
+    "done": {
+      "approve": "تمت الموافقة",
+      "forward": "رُفع إلى {{name}}",
+      "reject": "تم الرفض",
+      "cancel": "تم السحب"
+    },
+    "refName": "المرجع: {{ref}}",
+    "waitingOn": "بانتظار {{name}}",
+    "event": {
+      "submitted": "أرسله {{by}} إلى {{to}}",
+      "approved": "وافق عليه {{by}}",
+      "forwarded": "وافق عليه {{by}} ورفعه إلى {{to}}",
+      "rejected": "رفضه {{by}}",
+      "cancelled": "سحبه {{by}}"
+    }
+  },
+  "teamChat": {
+    "title": "محادثة الفريق",
+    "subtitle": "أفراد فريقك فقط — بلا عملاء أو موردين",
+    "new": "محادثة جديدة",
+    "search": "ابحث في محادثات الفريق",
+    "filter": {
+      "all": "الكل",
+      "unread": "غير مقروءة",
+      "groups": "مجموعات"
+    },
+    "emptyTitle": "لا توجد محادثات فريق بعد",
+    "emptyBody": "راسل موظفيك ومديريك، وأرسل صور الفواتير، وشارك الفواتير أو المشتريات أو الأصناف.",
+    "pickTitle": "اختر محادثة",
+    "pickBody": "تحدث مع فريقك. يمكن إرسال الصور وملفات PDF مباشرة إلى منشي لإنشاء فاتورة أو مشتريات.",
+    "seen": "تمت المشاهدة",
+    "typingNames": "{{names}} يكتب…",
+    "groupInfo": "معلومات المجموعة",
+    "startHint": "قل مرحبًا. يمكنك أيضًا إرسال صورة أو PDF أو مشاركة فاتورة.",
+    "placeholder": "اكتب رسالة",
+    "attach": "أرسل صورة أو ملفًا",
+    "share": "شارك فاتورة أو مشتريات أو صنفًا",
+    "fileTooBig": "الملف أكبر من 16 ميجابايت",
+    "notFound": "هذه المحادثة غير متاحة لك",
+    "backToList": "العودة إلى محادثات الفريق",
+    "cantSend": "يمكنك قراءة هذه المحادثة لكن دورك لا يسمح بالإرسال هنا.",
+    "deleted": "تم حذف هذه الرسالة",
+    "loadOlder": "عرض الرسائل الأقدم",
+    "system": {
+      "created": "أنشأ {{by}} هذه المجموعة",
+      "added": "أضاف {{by}} {{names}}",
+      "removed": "أزال {{by}} {{names}}",
+      "left": "غادر {{by}}",
+      "renamed": "غيّر {{by}} اسم المجموعة إلى {{names}}"
+    },
+    "card": {
+      "bill": "فاتورة",
+      "purchase": "مشتريات",
+      "product": "صنف",
+      "cancelled": "ملغاة",
+      "total": "الإجمالي",
+      "due": "المتبقي",
+      "open": "فتح"
+    },
+    "owner": "المالك",
+    "manager": "مدير",
+    "newGroup": "مجموعة جديدة",
+    "newSub": "يظهر فقط الأشخاص الذين يسمح دورك بمراسلتهم.",
+    "createGroup_one": "إنشاء مجموعة ({{count}} شخص)",
+    "createGroup_other": "إنشاء مجموعة ({{count}} أشخاص)",
+    "newGroupHint": "فريق مثل المستودع أو الفوترة أو الحسابات",
+    "groupName": "اسم المجموعة",
+    "groupNamePlaceholder": "مثال: فريق المستودع",
+    "searchPeople": "ابحث بالاسم أو المسمى أو القسم",
+    "noPeople": "لا يوجد أحد يمكنك مراسلته بعد. أضف أعضاء فريق لديهم تسجيل دخول من الموظفون ← فريقي.",
+    "membersCount_one": "عضو واحد",
+    "membersCount_other": "{{count}} أعضاء",
+    "groupSaved": "تم تحديث المجموعة",
+    "members": "الأعضاء",
+    "addPeople": "إضافة أشخاص",
+    "everyoneIn": "كل من يمكنك إضافته موجود بالفعل",
+    "you": "أنت",
+    "inactive": "لم يعد نشطًا",
+    "admin": "مشرف",
+    "remove": "إزالة {{name}}",
+    "leave": "مغادرة المجموعة",
+    "shareSub": "سيرون ملخصًا. فتح السجل الكامل يتبع دورهم.",
+    "shareNothing": "دورك لا يسمح بفتح الفواتير أو المشتريات أو الأصناف، لذا لا يوجد ما تشاركه.",
+    "shareSearch": "ابحث بالرقم أو الاسم أو الطرف"
   }
 }

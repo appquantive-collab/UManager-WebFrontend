@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowDown, ArrowLeft, Ban, Bell, Copy, CornerUpLeft, Lock, MessageCircle, MoreVertical, Trash2, UserPlus, UserRound } from "lucide-react";
+import { ArrowDown, ArrowLeft, Ban, Bell, Copy, CornerUpLeft, Lock, MessageCircle, MoreVertical, Sparkles, Trash2, UserPlus, UserRound } from "lucide-react";
 import clsx from "clsx";
 import { useAuthStore } from "../../lib/auth-store";
 import { ApiError } from "../../lib/api";
@@ -31,7 +31,7 @@ import { bumpConversation, chatKeys, clearUnread, patchMessage, upsertMessage, t
 import { sendTyping, useChatLive } from "../../lib/chat-socket";
 import { enablePush, pushState } from "../../lib/push";
 import { ChatAvatar } from "./ConversationList";
-import { MessageBubble, type BubbleActions } from "./MessageBubble";
+import { MessageBubble, munshiCanRead, type BubbleActions } from "./MessageBubble";
 import { Composer } from "./Composer";
 import { BillCardDialog, ChatProfileDialog, ImageViewer, ShareCardDialog } from "./ChatDialogs";
 import { dayLabel, lastSeenLabel, sameDay } from "./chat-format";
@@ -294,6 +294,7 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
     onMenu: (m) => setMenu(m),
     onOpenImage: setImage,
     onOpenBill: (m) => m.card?.type === "bill" && setBillView(m.card.data),
+    onSendToMunshi: (m) => navigate("/app/ai", { state: { chatFile: { id: m._id, name: m.attachment?.name } } }),
     onRetry: (m) => m.clientId && retries.current.get(m.clientId)?.(),
     onJumpTo: jumpTo,
   };
@@ -546,6 +547,21 @@ export function ChatThread({ conversationId }: { conversationId: string }) {
               <button type="button" role="menuitem" onClick={() => (setReplyTo(menu), setMenu(null))} className="flex w-full items-center gap-3 px-5 py-3.5 text-start text-[0.9375rem] text-text hover:bg-surface-muted">
                 <CornerUpLeft size={19} className="text-icon" aria-hidden="true" />
                 {t("chat.menu.reply")}
+              </button>
+            ) : null}
+            {munshiCanRead(menu) ? (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  const target = menu;
+                  setMenu(null);
+                  actions.onSendToMunshi?.(target);
+                }}
+                className="flex w-full items-center gap-3 px-5 py-3.5 text-start text-[0.9375rem] text-text hover:bg-surface-muted"
+              >
+                <Sparkles size={19} className="text-primary" aria-hidden="true" />
+                {t("chat.menu.sendToMunshi")}
               </button>
             ) : null}
             {menu.text && !menu.deleted ? (

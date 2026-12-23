@@ -151,7 +151,9 @@
     "catalogue": "Catalogue",
     "chats": "Chats",
     "khata": "Khata Book",
-    "recordBills": "Kachchi parchi"
+    "recordBills": "Kachchi parchi",
+    "approvals": "Approvals",
+    "teamChat": "Team chat"
   },
   "language": {
     "label": "Bhasha",
@@ -360,6 +362,14 @@
     "recordBills": {
       "title": "Kachchi parchi",
       "subtitle": "Bina GST ke bill (R-0001…), GST bills se alag"
+    },
+    "approvals": {
+      "title": "Approvals",
+      "subtitle": "Upar bheji gayi requests, aur jo aapke jawab ka intezaar kar rahi hain."
+    },
+    "teamChat": {
+      "title": "Team chat",
+      "subtitle": "Staff, manager aur aapke beech messages, files aur records"
     }
   },
   "auth": {
@@ -1724,7 +1734,12 @@
       "usageExhausted": "Khatam · raat 12 baje phir milenge",
       "usageAria": "Munshi AI aaj: {{total}} mein se {{left}} tokens bache. Plan kholein.",
       "returnGreeting": "Hello {{name}} ji 👋 Main aapki kis kaam mein madad karun? Batayein.",
-      "returnGreetingNoName": "Hello ji 👋 Main aapki kis kaam mein madad karun? Batayein."
+      "returnGreetingNoName": "Hello ji 👋 Main aapki kis kaam mein madad karun? Batayein.",
+      "attach": "Photo ya PDF lagao",
+      "file": "File",
+      "fileType": "Munshi sirf photo aur PDF padh sakta hai",
+      "fileTooBig": "File 16 MB se badi hai",
+      "uploadFailed": "File upload nahi hui. Dobara try karein."
     },
     "workflow": {
       "heading": "Kaam ki list",
@@ -1821,7 +1836,9 @@
         "gst": "GST %",
         "email": "Email",
         "gstin": "GST number",
-        "gstPercent": "GST %"
+        "gstPercent": "GST %",
+        "supplierBillNumber": "Supplier bill no.",
+        "billDate": "Bill ki tareekh"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Itna stock nahi hai. Phir bhi bill banayein?",
@@ -3183,13 +3200,16 @@
       "SUPER_ADMIN": "Admin",
       "MANAGER": "Manager",
       "SALESMAN": "Salesman / counter",
-      "WAREHOUSE_STAFF": "Godaam / stock staff"
+      "WAREHOUSE_STAFF": "Godaam / stock staff",
+      "MEMBER": "Apna role"
     },
     "can": {
       "MANAGER": "Maalik ko badalne ke alawa sab kuch. Bill radd kar sakte hain, report aur rokad bahi dekh sakte hain.",
       "SALESMAN": "Bill banana, bhugtaan lena, grahak jodna, order aur wapasi lena. Khareed, report, rokad bahi nahi dekh sakte, daam nahi badal sakte.",
       "WAREHOUSE_STAFF": "Stock jodna/badalna, khareed (maal aaya) darj karna, saamaan aur godaam sambhalna. Bikri aur paisa nahi dekh sakte."
-    }
+    },
+    "movedNote": "Apne roles, departments, kaun kisko report karta hai aur approvals ab Staff → My Team mein hain.",
+    "openTeam": "My Team kholo"
   },
   "activity": {
     "title": "Gatividhi",
@@ -4258,7 +4278,8 @@
       "deleteForEveryone": "Sabke liye delete",
       "cancel": "Rehne dein",
       "viewCustomer": "Grahak dekhein",
-      "viewSupplier": "Supplier dekhein"
+      "viewSupplier": "Supplier dekhein",
+      "sendToMunshi": "Munshi ko bhejo"
     },
     "attach": {
       "open": "Jodein",
@@ -4685,7 +4706,8 @@
       "inventory": "Kam stock aur inventory",
       "payroll": "Salary payments",
       "munshi": "Munshi ki subah 10 aur raat 10 baje ki yaad",
-      "updates": "VoiceMunshi ke offers aur khabrein"
+      "updates": "VoiceMunshi ke offers aur khabrein",
+      "approvals": "Approval requests"
     },
     "sendReminder": "Email / app par hisaab yaad dilayein",
     "reminderPreview": "Reminder check karein",
@@ -5065,5 +5087,343 @@
     "skippedReply": "Theek hai, aap abhi add nahi karna chahte, koi baat nahi. Jab jab zaroorat ho, mujhe bolkar kar dijiyega.",
     "doneReply": "Bahut badhiya, aapki shuruaat ho gayi!",
     "howTo": "Munshi use karna bahut aasaan hai. Aap kaam boliye, main us kaam ka ek card banaunga. Aapko bas us card mein zaroori jaankari deni ya bolni hai. Lambe aur bade kaam ke cards bade hote hain. Kuch samajh na aaye toh poochh lijiye, Munshi hamesha haazir hai."
+  },
+  "org": {
+    "tabs": {
+      "team": "My Team",
+      "other": "Other Staff",
+      "roles": "Roles",
+      "org": "Departments",
+      "activity": "Activity"
+    },
+    "noAccess": "Aapke role mein staff ya team nahi hai.",
+    "none": "Koi nahi",
+    "saved": "Save ho gaya",
+    "deleted": "Hata diya",
+    "membersCount": "{{count}} log",
+    "other": {
+      "intro": "Labour, helper aur jo VoiceMunshi use nahi karte: sirf hazri aur salary. Login doge toh woh My Team mein aa jayenge.",
+      "empty": "Koi other staff nahi",
+      "emptyBody": "Labour aur helpers yahan jodo, unki hazri aur salary rakhne ke liye."
+    },
+    "team": {
+      "intro": "{{count}} log VoiceMunshi mein login karte hain. Har koi sirf wahi dekhta hai jo uske role mein hai, aur aap sabki activity dekhte ho.",
+      "giveAccess": "Access do",
+      "giveAccessTo": "{{name}} ko login do",
+      "search": "Naam, mobile, role ya designation se dhoondo",
+      "allDepartments": "Saare departments",
+      "noDepartment": "Bina department",
+      "empty": "Abhi yahan koi nahi",
+      "emptyBody": "Jo log business chalane mein madad karte hain unhe login do: billing, stock, purchase, HR…",
+      "reportsToName": "{{name}} ko report karte hain",
+      "noDesignation": "Designation abhi nahi",
+      "noRole": "Koi role nahi",
+      "editSub": "Role, designation, department aur kisko report karte hain.",
+      "addSub": "Woh apne mobile (OTP) se login karenge, ya aapka diya email aur password se.",
+      "added": "{{name}} ab login kar sakte hain",
+      "removed": "{{name}} Other Staff mein chale gaye",
+      "remove": "Login hatao",
+      "removeConfirm": "Woh Other Staff mein chale jayenge. Pakka?",
+      "removeYes": "Haan, hatao",
+      "mobileHint": "Is number par OTP se login karenge.",
+      "passwordHint": "Kam se kam 8 akshar.",
+      "noRolesHint": "Sahi access ke liye Roles tab mein HR, Billing ya Purchase jaise roles banao.",
+      "yourRoles": "Aapke roles",
+      "fixedRoles": "Bane-banaye login",
+      "reportsToHint": "Inki approval requests pehle isi ke paas jayengi.",
+      "reportsToNone": "Koi nahi (department head, warna owner)",
+      "loginOn": "Login chalu hai (login kar sakte hain)",
+      "fromStaffHint": "Inki hazri aur salary waise hi rahegi."
+    },
+    "fields": {
+      "name": "Naam",
+      "mobile": "Mobile number",
+      "newPassword": "Naya password (zaroori nahi)",
+      "email": "Email",
+      "password": "Password",
+      "role": "Role",
+      "designation": "Designation",
+      "department": "Department",
+      "reportsTo": "Kisko report karte hain",
+      "roleName": "Role ka naam",
+      "approvalLimit": "Approval limit (₹)",
+      "description": "Detail",
+      "head": "Department head",
+      "title": "Title",
+      "level": "Level",
+      "defaultRole": "Default role"
+    },
+    "roles": {
+      "intro": "Har tarah ke kaam ka ek role banao aur tick karo ki woh kya khol sakta hai. Role badlo toh us role wale sab ek saath badal jayenge.",
+      "new": "Naya role",
+      "empty": "Abhi koi role nahi",
+      "emptyBody": "Bane-banaye role (HR, Billing, Purchase…) se shuru karo aur jaise chaho badlo.",
+      "nothing": "Abhi kuch nahi: sirf apni approvals aur Munshi chat.",
+      "noLimit": "Koi approval limit nahi",
+      "limitShort": "₹{{amount}} tak approve kar sakte hain",
+      "saved": "Role save ho gaya",
+      "deleted": "Role hata diya",
+      "modalSub": "App ke har hisse mein yeh role kya kar sakta hai, tick karo.",
+      "deleteConfirm": "Yeh role hatayein?",
+      "startFrom": "Isse shuru karo",
+      "namePlaceholder": "jaise Purchase Manager",
+      "limitHint": "Isse upar ki request woh OK karke upar bhejenge. Khaali = koi limit nahi.",
+      "module": "App ka hissa",
+      "matrixHint": "Jodna, badalna ya hatana tick karne se dekhna bhi mil jaata hai. Owner ke paas hamesha sab kuch hota hai.",
+      "chatScope": "Team chat mein kisko message kar sakte hain?",
+      "chatScopeHint": "Malik aur manager ko hamesha message kar sakte hain.",
+      "scope": {
+        "everyone": "Sabko",
+        "department": "Apna department",
+        "line": "Sirf apni reporting line"
+      },
+      "scopeHint": {
+        "everyone": "Business mein jinke paas team chat hai, sabko",
+        "department": "Apna department, apna boss aur unke neeche wale",
+        "line": "Sirf apna boss aur unke neeche wale"
+      }
+    },
+    "module": {
+      "sales": "Bills aur orders",
+      "customers": "Customers",
+      "khata": "Khata aur payments",
+      "products": "Items aur catalogue",
+      "stock": "Stock aur godown",
+      "purchases": "Purchase aur PO",
+      "suppliers": "Suppliers",
+      "expenses": "Kharche aur cash book",
+      "reports": "Reports",
+      "staff": "Staff aur departments",
+      "attendance": "Hazri",
+      "payroll": "Salary",
+      "team": "Team, roles aur activity",
+      "settings": "Business settings",
+      "chats": "Business chat",
+      "teamchat": "Team chat"
+    },
+    "moduleHint": {
+      "sales": "Bills, orders, returns, quotation",
+      "customers": "Customer list aur detail",
+      "khata": "Udhaar, paisa aaya aur gaya",
+      "products": "Items, rate, catalogue",
+      "stock": "Stock in/out, godown, assembly",
+      "purchases": "Purchase aur purchase order",
+      "suppliers": "Supplier list aur detail",
+      "expenses": "Kharche aur cash book",
+      "reports": "Sale, munafa aur GST reports",
+      "staff": "Staff records, departments, designations",
+      "attendance": "Hazri lagao aur dekho",
+      "payroll": "Salary aur payment",
+      "team": "Logins, roles, activity log",
+      "settings": "Business profile aur bill settings",
+      "chats": "Doosre businesses se chat",
+      "teamchat": "Business ke andar staff se baat"
+    },
+    "action": {
+      "view": "Dekhna",
+      "create": "Jodna",
+      "edit": "Badalna",
+      "delete": "Hatana",
+      "all": "Sab"
+    },
+    "template": {
+      "manager": {
+        "name": "Manager",
+        "description": "Roz ka kaam chalate hain: team access aur settings chhod kar sab kuch."
+      },
+      "hr": {
+        "name": "HR",
+        "description": "Staff records, hazri aur salary."
+      },
+      "billing": {
+        "name": "Billing / Counter",
+        "description": "Bill aur order banate hain, payment lete hain, customer jodte hain."
+      },
+      "stock": {
+        "name": "Stock / Godown",
+        "description": "Items, stock aana-jaana, godown."
+      },
+      "purchase": {
+        "name": "Purchase / PO",
+        "description": "Maal kharidte hain, purchase order banate hain, suppliers dekhte hain."
+      },
+      "accounts": {
+        "name": "Accountant",
+        "description": "Khata, payments, kharche aur reports."
+      }
+    },
+    "departments": {
+      "title": "Departments",
+      "intro": "Logon ko kaam ke hisaab se baanto. Jo kisi ko report nahi karte, unki approvals department head ke paas jaati hain.",
+      "add": "Department jodo",
+      "empty": "Abhi koi department nahi",
+      "headName": "Head: {{name}}",
+      "noHead": "Koi head nahi",
+      "deleteWarn": "Isme ke log bina department ke ho jayenge. Pakka?",
+      "placeholder": "jaise Purchase, Accounts, Godown",
+      "headHint": "Unka login hona chahiye."
+    },
+    "designations": {
+      "title": "Designations",
+      "intro": "Pad (job title) aur unka level (1 = sabse upar). Is title wale naye login ko default role milta hai.",
+      "add": "Designation jodo",
+      "empty": "Abhi koi designation nahi",
+      "levelN": "Level {{level}}",
+      "defaultRoleName": "Default role: {{name}}",
+      "deleteWarn": "Is designation wale bina designation ke ho jayenge. Pakka?",
+      "placeholder": "jaise Purchase Executive",
+      "levelHint": "1 = sabse upar (owner, GM) … 10 = shuruaati level.",
+      "defaultRoleHint": "Is title wale naye login ko yeh role milega."
+    },
+    "home": {
+      "hello": "Wapas swagat hai",
+      "approvals": "{{inbox}} aapke paas pending · aapki {{sent}} pending",
+      "munshi": "Munshi ko kaam batao",
+      "yourWork": "Aapka kaam",
+      "nothing": "Aapke role mein abhi koi hissa nahi khulta. Owner se poochho."
+    }
+  },
+  "approvals": {
+    "intro": "Kisi cheez ki haan chahiye toh upar bhejo: purchase, quotation, kharcha, chhutti… Yeh jisko aap report karte ho unke paas jaati hai. Woh approve karenge, mana karenge, ya OK karke aur upar bhejenge.",
+    "goesTo": "Aapki requests {{name}} ke paas jaati hain.",
+    "new": "Nayi request",
+    "newSub": "Kis cheez ki approval chahiye?",
+    "send": "Approval ke liye bhejo",
+    "sent": "{{name}} ko bhej diya",
+    "box": {
+      "inbox": "Mere paas pending",
+      "sent": "Maine bheji",
+      "done": "Maine jawab diya",
+      "all": "Saari requests"
+    },
+    "empty": {
+      "inbox": "Aapke paas kuch pending nahi",
+      "sent": "Aapne abhi kuch nahi bheja",
+      "done": "Aapne abhi kisi ka jawab nahi diya",
+      "all": "Abhi koi request nahi"
+    },
+    "emptyBody": "Requests aur unke jawab yahan dikhenge.",
+    "kind": {
+      "purchase": "Purchase / PO",
+      "quotation": "Quotation",
+      "expense": "Kharcha",
+      "payment": "Payment",
+      "discount": "Discount",
+      "leave": "Chhutti",
+      "advance": "Salary advance",
+      "other": "Aur kuch"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Mana",
+      "cancelled": "Wapas li"
+    },
+    "fromTo": "{{from}} → {{to}}",
+    "fields": {
+      "kind": "Kis cheez ki",
+      "amount": "Rakam (₹)",
+      "title": "Kya chahiye?",
+      "details": "Detail",
+      "reference": "Bill / PO number",
+      "to": "Kisko bhejein",
+      "note": "Note",
+      "forwardTo": "Upar kisko bhejein"
+    },
+    "titlePlaceholder": "jaise Sharma Traders se 50 bori cement",
+    "defaultTo": "{{name}} (jinko aap report karte ho)",
+    "pickSomeone": "Kisi ko chuno",
+    "notePlaceholder": "Note (zaroori nahi)",
+    "forwardDefault": "Upar bhejo: mere upar wale ko",
+    "forwardToName": "{{name}} ko upar bhejo",
+    "overLimit": "Yeh aapki approval limit {{limit}} se zyada hai. OK karke upar bhejo.",
+    "reject": "Mana karo",
+    "forward": "OK karke upar bhejo",
+    "approve": "Approve karo",
+    "takeBack": "Wapas lo",
+    "done": {
+      "approve": "Approve ho gaya",
+      "forward": "{{name}} ko upar bhej diya",
+      "reject": "Mana kar diya",
+      "cancel": "Wapas le liya"
+    },
+    "refName": "Ref: {{ref}}",
+    "waitingOn": "{{name}} ke jawab ka intezaar",
+    "event": {
+      "submitted": "{{by}} ne {{to}} ko bheja",
+      "approved": "{{by}} ne approve kiya",
+      "forwarded": "{{by}} ne OK karke {{to}} ko bheja",
+      "rejected": "{{by}} ne mana kiya",
+      "cancelled": "{{by}} ne wapas le liya"
+    }
+  },
+  "teamChat": {
+    "title": "Team chat",
+    "subtitle": "Sirf aapke apne log — grahak ya supplier nahi",
+    "new": "Nayi chat",
+    "search": "Team chat dhundho",
+    "filter": {
+      "all": "Sab",
+      "unread": "Unread",
+      "groups": "Groups"
+    },
+    "emptyTitle": "Abhi koi team chat nahi",
+    "emptyBody": "Staff aur manager ko message karo, bill ki photo bhejo, aur bill, purchase ya item share karo.",
+    "pickTitle": "Koi chat chuno",
+    "pickBody": "Apni team se baat karo. Photo aur PDF seedha Munshi ko bhej kar bill ya purchase banwa sakte ho.",
+    "seen": "Dekh liya",
+    "typingNames": "{{names}} likh rahe hain…",
+    "groupInfo": "Group ki jaankari",
+    "startHint": "Namaste bolo. Photo, PDF bhej sakte ho ya bill share kar sakte ho.",
+    "placeholder": "Message likho",
+    "attach": "Photo ya file bhejo",
+    "share": "Bill, purchase ya item share karo",
+    "fileTooBig": "File 16 MB se badi hai",
+    "notFound": "Yeh chat aapke liye nahi hai",
+    "backToList": "Team chat par wapas",
+    "cantSend": "Aap yeh chat padh sakte ho, par aapka role yahan bhejne nahi deta.",
+    "deleted": "Yeh message delete ho gaya",
+    "loadOlder": "Purane message dikhao",
+    "system": {
+      "created": "{{by}} ne yeh group banaya",
+      "added": "{{by}} ne {{names}} ko joda",
+      "removed": "{{by}} ne {{names}} ko hataya",
+      "left": "{{by}} group se nikal gaye",
+      "renamed": "{{by}} ne group ka naam {{names}} rakha"
+    },
+    "card": {
+      "bill": "Bill",
+      "purchase": "Purchase",
+      "product": "Item",
+      "cancelled": "Cancel",
+      "total": "Total",
+      "due": "Baaki",
+      "open": "Kholo"
+    },
+    "owner": "Malik",
+    "manager": "Manager",
+    "newGroup": "Naya group",
+    "newSub": "Sirf woh log dikhte hain jinhe aapka role message karne deta hai.",
+    "createGroup_one": "Group banao ({{count}} log)",
+    "createGroup_other": "Group banao ({{count}} log)",
+    "newGroupHint": "Jaise Godown, Billing ya Accounts ki team",
+    "groupName": "Group ka naam",
+    "groupNamePlaceholder": "jaise Godown team",
+    "searchPeople": "Naam, designation ya department se dhundho",
+    "noPeople": "Abhi koi nahi jise aap message kar sako. Staff → My Team mein login wale log jodo.",
+    "membersCount_one": "{{count}} member",
+    "membersCount_other": "{{count}} members",
+    "groupSaved": "Group badal gaya",
+    "members": "Members",
+    "addPeople": "Log jodo",
+    "everyoneIn": "Jinhe aap jod sakte ho, sab pehle se hain",
+    "you": "Aap",
+    "inactive": "ab active nahi",
+    "admin": "Admin",
+    "remove": "{{name}} ko hatao",
+    "leave": "Group chhodo",
+    "shareSub": "Unhe summary dikhegi. Poora record kholna unke apne role par chalta hai.",
+    "shareNothing": "Aapka role bill, purchase ya item nahi khol sakta, isliye share karne ko kuch nahi.",
+    "shareSearch": "Number, naam ya party se dhundho"
   }
 }

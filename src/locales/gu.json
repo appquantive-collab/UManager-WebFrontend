@@ -151,7 +151,9 @@
     "catalogue": "Catalogue",
     "chats": "Chats",
     "khata": "Khata Book",
-    "recordBills": "Record bills"
+    "recordBills": "Record bills",
+    "approvals": "મંજૂરી",
+    "teamChat": "ટીમ ચેટ"
   },
   "language": {
     "label": "Language",
@@ -360,6 +362,14 @@
     "recordBills": {
       "title": "Record bills",
       "subtitle": "Simple bills (R-0001…) kept apart from GST invoices"
+    },
+    "approvals": {
+      "title": "મંજૂરી",
+      "subtitle": "ઉપર મોકલેલી અરજીઓ, અને જે તમારા જવાબની રાહ જુએ છે."
+    },
+    "teamChat": {
+      "title": "ટીમ ચેટ",
+      "subtitle": "સ્ટાફ, મેનેજર અને તમારી વચ્ચે મેસેજ, ફાઇલો અને રેકોર્ડ"
     }
   },
   "auth": {
@@ -1724,7 +1734,12 @@
       "usageExhausted": "Used up · refills at midnight",
       "usageAria": "Munshi AI today: {{left}} of {{total}} tokens left. Open plan.",
       "returnGreeting": "Hello {{name}} ji 👋 How can I help you today? Just tell me.",
-      "returnGreetingNoName": "Hello ji 👋 How can I help you today? Just tell me."
+      "returnGreetingNoName": "Hello ji 👋 How can I help you today? Just tell me.",
+      "attach": "ફોટો કે PDF જોડો",
+      "file": "ફાઈલ",
+      "fileType": "મુનશી ફક્ત ફોટો અને PDF વાંચી શકે છે",
+      "fileTooBig": "ફાઈલ 16 MB કરતાં મોટી છે",
+      "uploadFailed": "ફાઈલ અપલોડ ન થઈ. ફરી પ્રયાસ કરો."
     },
     "workflow": {
       "heading": "To do",
@@ -1821,7 +1836,9 @@
         "gst": "જીએસટી %",
         "email": "ઈમેલ",
         "gstin": "GST નંબર",
-        "gstPercent": "GST %"
+        "gstPercent": "GST %",
+        "supplierBillNumber": "સપ્લાયર બિલ નં.",
+        "billDate": "બિલની તારીખ"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -3183,13 +3200,16 @@
       "SUPER_ADMIN": "Admin",
       "MANAGER": "Manager",
       "SALESMAN": "Salesman / counter",
-      "WAREHOUSE_STAFF": "Godown / stock staff"
+      "WAREHOUSE_STAFF": "Godown / stock staff",
+      "MEMBER": "પોતાનો રોલ"
     },
     "can": {
       "MANAGER": "Everything except changing the owner. Can cancel bills, see reports and the cash book.",
       "SALESMAN": "Make bills, take payments, add customers, take orders and returns. Can't see purchases, reports, cash book or change prices.",
       "WAREHOUSE_STAFF": "Add and adjust stock, record purchases (goods in), manage items and godowns. Can't see sales or money."
-    }
+    },
+    "movedNote": "પોતાના રોલ, વિભાગ, કોણ કોને રિપોર્ટ કરે અને મંજૂરી હવે સ્ટાફ → મારી ટીમમાં છે.",
+    "openTeam": "મારી ટીમ ખોલો"
   },
   "activity": {
     "title": "Activity",
@@ -4383,7 +4403,8 @@
       "deleteForEveryone": "Delete for everyone",
       "cancel": "Cancel",
       "viewCustomer": "View customer",
-      "viewSupplier": "View supplier"
+      "viewSupplier": "View supplier",
+      "sendToMunshi": "મુનશીને મોકલો"
     },
     "attach": {
       "open": "Attach",
@@ -4810,7 +4831,8 @@
       "inventory": "Low stock and inventory",
       "payroll": "Salary payments",
       "munshi": "મુનશીની સવારે 10 અને રાત્રે 10 વાગ્યાની યાદ",
-      "updates": "VoiceMunshi ની ઑફર અને સમાચાર"
+      "updates": "VoiceMunshi ની ઑફર અને સમાચાર",
+      "approvals": "મંજૂરીની અરજીઓ"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",
@@ -5190,5 +5212,343 @@
     "skippedReply": "બરાબર, તમે હમણાં ઉમેરવા નથી માંગતા, કોઈ વાંધો નહીં. જ્યારે પણ જરૂર હોય, મને બોલીને કરી દેજો.",
     "doneReply": "ખૂબ સરસ, તમારી શરૂઆત થઈ ગઈ!",
     "howTo": "મુનશી વાપરવું ખૂબ સહેલું છે. તમે કામ કહો, હું એ કામનું એક કાર્ડ બનાવીશ. તમારે બસ એ કાર્ડમાં જરૂરી માહિતી આપવી કે બોલવી છે. લાંબા અને મોટા કામનાં કાર્ડ મોટાં હોય છે. કંઈ સમજ ન પડે તો પૂછી લો, મુનશી હંમેશા હાજર છે."
+  },
+  "org": {
+    "tabs": {
+      "team": "મારી ટીમ",
+      "other": "અન્ય સ્ટાફ",
+      "roles": "રોલ",
+      "org": "વિભાગ",
+      "activity": "પ્રવૃત્તિ"
+    },
+    "noAccess": "તમારા રોલમાં સ્ટાફ કે ટીમ નથી.",
+    "none": "કોઈ નહીં",
+    "saved": "સેવ થયું",
+    "deleted": "કાઢી નાખ્યું",
+    "membersCount": "{{count}} લોકો",
+    "other": {
+      "intro": "મજૂર, હેલ્પર અને જે VoiceMunshi વાપરતા નથી: ફક્ત હાજરી અને પગાર. લોગિન આપશો તો તેઓ મારી ટીમમાં આવી જશે.",
+      "empty": "કોઈ અન્ય સ્ટાફ નથી",
+      "emptyBody": "મજૂર અને હેલ્પર અહીં ઉમેરો, તેમની હાજરી અને પગાર રાખવા માટે."
+    },
+    "team": {
+      "intro": "{{count}} લોકો VoiceMunshi માં લોગિન કરે છે. દરેક ફક્ત તેમના રોલમાં હોય તે જ જુએ છે, અને તમે બધાની પ્રવૃત્તિ જુઓ છો.",
+      "giveAccess": "એક્સેસ આપો",
+      "giveAccessTo": "{{name}} ને લોગિન આપો",
+      "search": "નામ, મોબાઇલ, રોલ કે હોદ્દાથી શોધો",
+      "allDepartments": "બધા વિભાગ",
+      "noDepartment": "વિભાગ વગર",
+      "empty": "હજી અહીં કોઈ નથી",
+      "emptyBody": "જે લોકો ધંધો ચલાવવામાં મદદ કરે છે તેમને લોગિન આપો: બિલિંગ, સ્ટોક, ખરીદી, HR…",
+      "reportsToName": "{{name}} ને રિપોર્ટ કરે છે",
+      "noDesignation": "હજી હોદ્દો નથી",
+      "noRole": "કોઈ રોલ નથી",
+      "editSub": "રોલ, હોદ્દો, વિભાગ અને કોને રિપોર્ટ કરે છે.",
+      "addSub": "તેઓ પોતાના મોબાઇલ (OTP) થી લોગિન કરશે, અથવા તમે આપેલા ઈમેલ અને પાસવર્ડથી.",
+      "added": "{{name}} હવે લોગિન કરી શકે છે",
+      "removed": "{{name}} અન્ય સ્ટાફમાં ગયા",
+      "remove": "લોગિન કાઢો",
+      "removeConfirm": "તેઓ અન્ય સ્ટાફમાં જશે. ચોક્કસ?",
+      "removeYes": "હા, કાઢો",
+      "mobileHint": "આ નંબર પર OTP થી લોગિન કરશે.",
+      "passwordHint": "ઓછામાં ઓછા 8 અક્ષર.",
+      "noRolesHint": "ચોક્કસ એક્સેસ માટે રોલ ટેબમાં HR, બિલિંગ કે ખરીદી જેવા રોલ બનાવો.",
+      "yourRoles": "તમારા રોલ",
+      "fixedRoles": "તૈયાર લોગિન",
+      "reportsToHint": "તેમની મંજૂરીની અરજીઓ પહેલા આમની પાસે જશે.",
+      "reportsToNone": "કોઈ નહીં (વિભાગના વડા, નહીં તો માલિક)",
+      "loginOn": "લોગિન ચાલુ છે (લોગિન કરી શકે છે)",
+      "fromStaffHint": "તેમની હાજરી અને પગાર એમ જ રહેશે."
+    },
+    "fields": {
+      "name": "નામ",
+      "mobile": "મોબાઇલ નંબર",
+      "newPassword": "નવો પાસવર્ડ (જરૂરી નથી)",
+      "email": "ઈમેલ",
+      "password": "પાસવર્ડ",
+      "role": "રોલ",
+      "designation": "હોદ્દો",
+      "department": "વિભાગ",
+      "reportsTo": "કોને રિપોર્ટ કરે છે",
+      "roleName": "રોલનું નામ",
+      "approvalLimit": "મંજૂરીની મર્યાદા (₹)",
+      "description": "વિગત",
+      "head": "વિભાગના વડા",
+      "title": "હોદ્દાનું નામ",
+      "level": "સ્તર",
+      "defaultRole": "ડિફોલ્ટ રોલ"
+    },
+    "roles": {
+      "intro": "દરેક પ્રકારના કામનો એક રોલ બનાવો અને ટિક કરો કે તે શું ખોલી શકે. રોલ બદલો તો તે રોલવાળા બધા એકસાથે બદલાશે.",
+      "new": "નવો રોલ",
+      "empty": "હજી કોઈ રોલ નથી",
+      "emptyBody": "તૈયાર રોલ (HR, બિલિંગ, ખરીદી…) થી શરૂ કરો અને જેમ ગમે તેમ બદલો.",
+      "nothing": "હજી કંઈ નહીં: ફક્ત પોતાની મંજૂરી અને મુનશી ચેટ.",
+      "noLimit": "મંજૂરીની કોઈ મર્યાદા નથી",
+      "limitShort": "₹{{amount}} સુધી મંજૂર કરી શકે",
+      "saved": "રોલ સેવ થયો",
+      "deleted": "રોલ કાઢી નાખ્યો",
+      "modalSub": "એપના દરેક ભાગમાં આ રોલ શું કરી શકે, ટિક કરો.",
+      "deleteConfirm": "આ રોલ કાઢી નાખીએ?",
+      "startFrom": "આનાથી શરૂ કરો",
+      "namePlaceholder": "જેમ કે ખરીદી મેનેજર",
+      "limitHint": "આનાથી ઉપરની અરજી તેઓ ઠીક કરીને ઉપર મોકલશે. ખાલી = કોઈ મર્યાદા નહીં.",
+      "module": "એપનો ભાગ",
+      "matrixHint": "ઉમેરવું, બદલવું કે કાઢવું ટિક કરવાથી જોવાનું પણ મળે છે. માલિક પાસે હંમેશા બધું હોય છે.",
+      "chatScope": "ટીમ ચેટમાં કોને મેસેજ કરી શકે?",
+      "chatScopeHint": "માલિક અને મેનેજરને હંમેશા મેસેજ કરી શકાય.",
+      "scope": {
+        "everyone": "બધાને",
+        "department": "પોતાનો વિભાગ",
+        "line": "ફક્ત પોતાની રિપોર્ટિંગ લાઇન"
+      },
+      "scopeHint": {
+        "everyone": "બિઝનેસમાં જેમની પાસે ટીમ ચેટ છે તે બધા",
+        "department": "પોતાનો વિભાગ, પોતાના બોસ અને તેમના નીચેના લોકો",
+        "line": "ફક્ત પોતાના બોસ અને તેમના નીચેના લોકો"
+      }
+    },
+    "module": {
+      "sales": "બિલ અને ઓર્ડર",
+      "customers": "ગ્રાહકો",
+      "khata": "ખાતું અને ચુકવણી",
+      "products": "માલ અને કેટલોગ",
+      "stock": "સ્ટોક અને ગોડાઉન",
+      "purchases": "ખરીદી અને PO",
+      "suppliers": "સપ્લાયર",
+      "expenses": "ખર્ચ અને કેશ બુક",
+      "reports": "રિપોર્ટ",
+      "staff": "સ્ટાફ અને વિભાગ",
+      "attendance": "હાજરી",
+      "payroll": "પગાર",
+      "team": "ટીમ, રોલ અને પ્રવૃત્તિ",
+      "settings": "ધંધાની સેટિંગ",
+      "chats": "ધંધાકીય ચેટ",
+      "teamchat": "ટીમ ચેટ"
+    },
+    "moduleHint": {
+      "sales": "બિલ, ઓર્ડર, પરત, ક્વોટેશન",
+      "customers": "ગ્રાહકોની યાદી અને વિગત",
+      "khata": "ઉધાર, પૈસા આવ્યા અને ગયા",
+      "products": "માલ, ભાવ, કેટલોગ",
+      "stock": "સ્ટોક આવ-જા, ગોડાઉન, એસેમ્બલી",
+      "purchases": "ખરીદી અને ખરીદી ઓર્ડર",
+      "suppliers": "સપ્લાયરની યાદી અને વિગત",
+      "expenses": "ખર્ચ અને કેશ બુક",
+      "reports": "વેચાણ, નફો અને GST રિપોર્ટ",
+      "staff": "સ્ટાફ રેકોર્ડ, વિભાગ, હોદ્દા",
+      "attendance": "હાજરી પૂરો અને જુઓ",
+      "payroll": "પગાર અને ચુકવણી",
+      "team": "લોગિન, રોલ, પ્રવૃત્તિ",
+      "settings": "ધંધાની પ્રોફાઇલ અને બિલ સેટિંગ",
+      "chats": "બીજા ધંધાઓ સાથે ચેટ",
+      "teamchat": "બિઝનેસની અંદર સ્ટાફ સાથે વાત"
+    },
+    "action": {
+      "view": "જોવું",
+      "create": "ઉમેરવું",
+      "edit": "બદલવું",
+      "delete": "કાઢવું",
+      "all": "બધું"
+    },
+    "template": {
+      "manager": {
+        "name": "મેનેજર",
+        "description": "રોજનું કામ ચલાવે છે: ટીમ એક્સેસ અને સેટિંગ સિવાય બધું."
+      },
+      "hr": {
+        "name": "HR",
+        "description": "સ્ટાફ રેકોર્ડ, હાજરી અને પગાર."
+      },
+      "billing": {
+        "name": "બિલિંગ / કાઉન્ટર",
+        "description": "બિલ અને ઓર્ડર બનાવે છે, ચુકવણી લે છે, ગ્રાહક ઉમેરે છે."
+      },
+      "stock": {
+        "name": "સ્ટોક / ગોડાઉન",
+        "description": "માલ, સ્ટોક આવ-જા, ગોડાઉન."
+      },
+      "purchase": {
+        "name": "ખરીદી / PO",
+        "description": "માલ ખરીદે છે, ખરીદી ઓર્ડર બનાવે છે, સપ્લાયર સંભાળે છે."
+      },
+      "accounts": {
+        "name": "એકાઉન્ટન્ટ",
+        "description": "ખાતું, ચુકવણી, ખર્ચ અને રિપોર્ટ."
+      }
+    },
+    "departments": {
+      "title": "વિભાગ",
+      "intro": "લોકોને કામ પ્રમાણે વહેંચો. જે કોઈને રિપોર્ટ નથી કરતા, તેમની મંજૂરી વિભાગના વડા પાસે જાય છે.",
+      "add": "વિભાગ ઉમેરો",
+      "empty": "હજી કોઈ વિભાગ નથી",
+      "headName": "વડા: {{name}}",
+      "noHead": "કોઈ વડા નથી",
+      "deleteWarn": "તેના લોકો વિભાગ વગરના થશે. ચોક્કસ?",
+      "placeholder": "જેમ કે ખરીદી, એકાઉન્ટ, ગોડાઉન",
+      "headHint": "તેમનું લોગિન હોવું જોઈએ."
+    },
+    "designations": {
+      "title": "હોદ્દા",
+      "intro": "હોદ્દા અને તેમનું સ્તર (1 = સૌથી ઉપર). આ હોદ્દાવાળા નવા લોગિનને ડિફોલ્ટ રોલ મળે છે.",
+      "add": "હોદ્દો ઉમેરો",
+      "empty": "હજી કોઈ હોદ્દો નથી",
+      "levelN": "સ્તર {{level}}",
+      "defaultRoleName": "ડિફોલ્ટ રોલ: {{name}}",
+      "deleteWarn": "આ હોદ્દાવાળા હોદ્દા વગરના થશે. ચોક્કસ?",
+      "placeholder": "જેમ કે ખરીદી એક્ઝિક્યુટિવ",
+      "levelHint": "1 = સૌથી ઉપર (માલિક, GM) … 10 = શરૂઆતનું સ્તર.",
+      "defaultRoleHint": "આ હોદ્દાવાળા નવા લોગિનને આ રોલ મળશે."
+    },
+    "home": {
+      "hello": "ફરી સ્વાગત છે",
+      "approvals": "{{inbox}} તમારી પાસે બાકી · તમારી {{sent}} બાકી",
+      "munshi": "મુનશીને કામ કહો",
+      "yourWork": "તમારું કામ",
+      "nothing": "તમારા રોલમાં હજી કોઈ ભાગ ખુલતો નથી. માલિકને પૂછો."
+    }
+  },
+  "approvals": {
+    "intro": "કોઈ વસ્તુની હા જોઈએ તો ઉપર મોકલો: ખરીદી, ક્વોટેશન, ખર્ચ, રજા… તે તમે જેને રિપોર્ટ કરો છો તેમની પાસે જાય છે. તેઓ મંજૂર કરશે, ના પાડશે, અથવા ઠીક કરીને વધુ ઉપર મોકલશે.",
+    "goesTo": "તમારી અરજીઓ {{name}} પાસે જાય છે.",
+    "new": "નવી અરજી",
+    "newSub": "શેની મંજૂરી જોઈએ?",
+    "send": "મંજૂરી માટે મોકલો",
+    "sent": "{{name}} ને મોકલ્યું",
+    "box": {
+      "inbox": "મારી પાસે બાકી",
+      "sent": "મેં મોકલી",
+      "done": "મેં જવાબ આપ્યો",
+      "all": "બધી અરજીઓ"
+    },
+    "empty": {
+      "inbox": "તમારી પાસે કંઈ બાકી નથી",
+      "sent": "તમે હજી કંઈ મોકલ્યું નથી",
+      "done": "તમે હજી કોઈને જવાબ આપ્યો નથી",
+      "all": "હજી કોઈ અરજી નથી"
+    },
+    "emptyBody": "અરજીઓ અને તેના જવાબ અહીં દેખાશે.",
+    "kind": {
+      "purchase": "ખરીદી / PO",
+      "quotation": "ક્વોટેશન",
+      "expense": "ખર્ચ",
+      "payment": "ચુકવણી",
+      "discount": "ડિસ્કાઉન્ટ",
+      "leave": "રજા",
+      "advance": "પગાર એડવાન્સ",
+      "other": "અન્ય"
+    },
+    "status": {
+      "pending": "બાકી",
+      "approved": "મંજૂર",
+      "rejected": "ના પાડી",
+      "cancelled": "પાછી લીધી"
+    },
+    "fromTo": "{{from}} → {{to}}",
+    "fields": {
+      "kind": "શેની",
+      "amount": "રકમ (₹)",
+      "title": "શું જોઈએ?",
+      "details": "વિગત",
+      "reference": "બિલ / PO નંબર",
+      "to": "કોને મોકલવી",
+      "note": "નોંધ",
+      "forwardTo": "ઉપર કોને મોકલવી"
+    },
+    "titlePlaceholder": "જેમ કે શર્મા ટ્રેડર્સ પાસેથી 50 થેલી સિમેન્ટ",
+    "defaultTo": "{{name}} (જેને તમે રિપોર્ટ કરો છો)",
+    "pickSomeone": "કોઈને પસંદ કરો",
+    "notePlaceholder": "નોંધ (જરૂરી નથી)",
+    "forwardDefault": "ઉપર મોકલો: મારા ઉપરીને",
+    "forwardToName": "{{name}} ને ઉપર મોકલો",
+    "overLimit": "આ તમારી મંજૂરી મર્યાદા {{limit}} કરતાં વધુ છે. ઠીક કરીને ઉપર મોકલો.",
+    "reject": "ના પાડો",
+    "forward": "ઠીક કરીને ઉપર મોકલો",
+    "approve": "મંજૂર કરો",
+    "takeBack": "પાછી લો",
+    "done": {
+      "approve": "મંજૂર થયું",
+      "forward": "{{name}} ને ઉપર મોકલ્યું",
+      "reject": "ના પાડી",
+      "cancel": "પાછી લીધી"
+    },
+    "refName": "સંદર્ભ: {{ref}}",
+    "waitingOn": "{{name}} ના જવાબની રાહ",
+    "event": {
+      "submitted": "{{by}} એ {{to}} ને મોકલી",
+      "approved": "{{by}} એ મંજૂર કરી",
+      "forwarded": "{{by}} એ ઠીક કરીને {{to}} ને મોકલી",
+      "rejected": "{{by}} એ ના પાડી",
+      "cancelled": "{{by}} એ પાછી લીધી"
+    }
+  },
+  "teamChat": {
+    "title": "ટીમ ચેટ",
+    "subtitle": "ફક્ત તમારા પોતાના લોકો — ગ્રાહક કે સપ્લાયર નહીં",
+    "new": "નવી ચેટ",
+    "search": "ટીમ ચેટ શોધો",
+    "filter": {
+      "all": "બધા",
+      "unread": "ન વાંચેલા",
+      "groups": "ગ્રુપ"
+    },
+    "emptyTitle": "હજી કોઈ ટીમ ચેટ નથી",
+    "emptyBody": "સ્ટાફ અને મેનેજરને મેસેજ કરો, બિલનો ફોટો મોકલો અને બિલ, ખરીદી કે આઇટમ શેર કરો.",
+    "pickTitle": "કોઈ ચેટ પસંદ કરો",
+    "pickBody": "તમારી ટીમ સાથે વાત કરો. ફોટો અને PDF સીધા મુનશીને મોકલી બિલ કે ખરીદી બનાવી શકો.",
+    "seen": "જોયું",
+    "typingNames": "{{names}} લખી રહ્યા છે…",
+    "groupInfo": "ગ્રુપ માહિતી",
+    "startHint": "નમસ્તે કહો. ફોટો, PDF મોકલી શકો કે બિલ શેર કરી શકો.",
+    "placeholder": "મેસેજ લખો",
+    "attach": "ફોટો કે ફાઇલ મોકલો",
+    "share": "બિલ, ખરીદી કે આઇટમ શેર કરો",
+    "fileTooBig": "ફાઇલ 16 MB થી મોટી છે",
+    "notFound": "આ ચેટ તમારા માટે નથી",
+    "backToList": "ટીમ ચેટ પર પાછા",
+    "cantSend": "તમે આ ચેટ વાંચી શકો, પણ તમારો રોલ અહીં મોકલવા દેતો નથી.",
+    "deleted": "આ મેસેજ ડિલીટ થયો",
+    "loadOlder": "જૂના મેસેજ બતાવો",
+    "system": {
+      "created": "{{by}} એ આ ગ્રુપ બનાવ્યું",
+      "added": "{{by}} એ {{names}} ને ઉમેર્યા",
+      "removed": "{{by}} એ {{names}} ને હટાવ્યા",
+      "left": "{{by}} ગ્રુપ છોડી ગયા",
+      "renamed": "{{by}} એ ગ્રુપનું નામ {{names}} રાખ્યું"
+    },
+    "card": {
+      "bill": "બિલ",
+      "purchase": "ખરીદી",
+      "product": "આઇટમ",
+      "cancelled": "રદ",
+      "total": "કુલ",
+      "due": "બાકી",
+      "open": "ખોલો"
+    },
+    "owner": "માલિક",
+    "manager": "મેનેજર",
+    "newGroup": "નવું ગ્રુપ",
+    "newSub": "ફક્ત તે લોકો દેખાય છે જેમને તમારો રોલ મેસેજ કરવા દે છે.",
+    "createGroup_one": "ગ્રુપ બનાવો ({{count}} વ્યક્તિ)",
+    "createGroup_other": "ગ્રુપ બનાવો ({{count}} લોકો)",
+    "newGroupHint": "જેમ કે ગોદામ, બિલિંગ કે એકાઉન્ટ્સની ટીમ",
+    "groupName": "ગ્રુપનું નામ",
+    "groupNamePlaceholder": "જેમ કે ગોદામ ટીમ",
+    "searchPeople": "નામ, હોદ્દો કે વિભાગથી શોધો",
+    "noPeople": "હજી કોઈ નથી જેને તમે મેસેજ કરી શકો. સ્ટાફ → મારી ટીમમાં લોગિન વાળા લોકો ઉમેરો.",
+    "membersCount_one": "{{count}} સભ્ય",
+    "membersCount_other": "{{count}} સભ્યો",
+    "groupSaved": "ગ્રુપ બદલાયું",
+    "members": "સભ્યો",
+    "addPeople": "લોકો ઉમેરો",
+    "everyoneIn": "જેમને તમે ઉમેરી શકો તે બધા પહેલેથી છે",
+    "you": "તમે",
+    "inactive": "હવે સક્રિય નથી",
+    "admin": "એડમિન",
+    "remove": "{{name}} ને હટાવો",
+    "leave": "ગ્રુપ છોડો",
+    "shareSub": "તેમને સારાંશ દેખાશે. આખો રેકોર્ડ ખોલવો તેમના પોતાના રોલ પર આધાર રાખે છે.",
+    "shareNothing": "તમારો રોલ બિલ, ખરીદી કે આઇટમ ખોલી શકતો નથી, તેથી શેર કરવા કંઈ નથી.",
+    "shareSearch": "નંબર, નામ કે પાર્ટીથી શોધો"
   }
 }

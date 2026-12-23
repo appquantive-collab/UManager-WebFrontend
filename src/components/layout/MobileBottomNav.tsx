@@ -36,8 +36,9 @@ export function MobileBottomNav(_props: MobileBottomNavProps) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const role = useAuthStore((state) => state.user?.role);
+  const access = useAuthStore((state) => state.user?.access);
   const { features } = useAppSetup();
-  const navItems = mobileBottomNav.filter((item) => canSee(item, role, features));
+  const navItems = mobileBottomNav.filter((item) => canSee(item, role, features, access));
   // Two tabs on each side of Munshi when there are four; otherwise as even as possible.
   const leftCount = Math.ceil(navItems.length / 2);
   const left = navItems.slice(0, leftCount);

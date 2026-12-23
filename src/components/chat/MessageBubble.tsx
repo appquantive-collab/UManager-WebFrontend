@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, BookOpen, ChevronDown, Clock3, Download, FileText, Pause, Play, ReceiptText, Wallet } from "lucide-react";
+import { AlertCircle, BookOpen, ChevronDown, Clock3, Download, FileText, Pause, Play, ReceiptText, Sparkles, Wallet } from "lucide-react";
 import clsx from "clsx";
 import { formatCurrency } from "../../lib/format";
 import { upiPayLink } from "../../lib/bill-share";
@@ -8,12 +8,22 @@ import type { ChatMessage, MessageStatus } from "../../lib/chat-api";
 import { Ticks } from "./ConversationList";
 import { clock, fileSize, playableAudio, thumbOf, timeOf } from "./chat-format";
 
+/** A saved photo or PDF Munshi can read. */
+export function munshiCanRead(m: ChatMessage): boolean {
+  if (m.deleted || m.local || !m.attachment) return false;
+  if (m.kind === "image") return true;
+  const name = (m.attachment.name ?? "").toLowerCase();
+  return m.kind === "file" && (m.attachment.mime === "application/pdf" || name.endsWith(".pdf"));
+}
+
 export interface BubbleActions {
   onReply: (m: ChatMessage) => void;
   onMenu: (m: ChatMessage, anchor: HTMLElement | null) => void;
   onOpenImage: (url: string) => void;
   onOpenBill: (m: ChatMessage) => void;
   onRetry: (m: ChatMessage) => void;
+  /** Open Munshi with this photo / PDF: Munshi reads it and asks what to do. */
+  onSendToMunshi?: (m: ChatMessage) => void;
   onJumpTo: (messageId: string) => void;
 }
 
@@ -341,6 +351,19 @@ export function MessageBubble({
           </button>
         ) : null}
         {body}
+        {actions.onSendToMunshi && munshiCanRead(m) ? (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              actions.onSendToMunshi?.(m);
+            }}
+            className="mt-1.5 flex min-h-8 items-center gap-1.5 rounded-full bg-primary/10 px-3 text-xs font-semibold text-primary outline-none hover:bg-primary/15 focus-visible:ring-2 focus-visible:ring-primary/40"
+          >
+            <Sparkles size={14} aria-hidden="true" />
+            {t("chat.menu.sendToMunshi")}
+          </button>
+        ) : null}
         {m.local === "failed" ? (
           <p className="mt-0.5 text-xs font-semibold text-danger">
             {m.localError ? `${m.localError} ${t("chat.tapToRetryShort")}` : t("chat.tapToRetry")}

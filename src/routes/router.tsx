@@ -17,6 +17,7 @@ import { WarehousesPage } from "../pages/warehouses/WarehousesPage";
 import { ReportsPage } from "../pages/reports/ReportsPage";
 import { AiPage } from "../pages/ai/AiPage";
 import { StaffPage } from "../pages/staff/StaffPage";
+import { ApprovalsPage } from "../pages/approvals/ApprovalsPage";
 import { StaffFormPage } from "../pages/staff/StaffFormPage";
 import { SettingsPage } from "../pages/settings/SettingsPage";
 import { CashbookPage } from "../pages/cashbook/CashbookPage";
@@ -40,6 +41,7 @@ import { AdminCostsPage } from "../pages/admin/AdminCostsPage";
 import { AdminBroadcastsPage } from "../pages/admin/AdminBroadcastsPage";
 import { CataloguesPage } from "../pages/catalogue/CataloguesPage";
 import { ChatsPage } from "../pages/chats/ChatsPage";
+import { TeamChatPage } from "../pages/team-chat/TeamChatPage";
 import { PublicCataloguePage } from "../pages/catalogue/PublicCataloguePage";
 import { SeoPage } from "../pages/seo/SeoPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
@@ -104,6 +106,7 @@ export const router = createBrowserRouter([
           { path: "ai", element: <AiPage /> },
           { path: "search", element: <SearchPage /> },
           { path: "staff", element: <StaffPage /> },
+          { path: "approvals", element: <ApprovalsPage /> },
           { path: "staff/new", element: <StaffFormPage /> },
           { path: "staff/:id/edit", element: <StaffFormPage /> },
           { path: "settings", element: <SettingsPage /> },
@@ -111,6 +114,8 @@ export const router = createBrowserRouter([
           { path: "catalogue", element: <CataloguesPage /> },
           { path: "chats", element: <ChatsPage /> },
           { path: "chats/:conversationId", element: <ChatsPage /> },
+          { path: "team-chat", element: <TeamChatPage /> },
+          { path: "team-chat/:chatId", element: <TeamChatPage /> },
         ],
       },
     ],

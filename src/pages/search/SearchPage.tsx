@@ -150,7 +150,7 @@ export function SearchPage() {
   const orders = useQuery({ queryKey: ["orders"], queryFn: () => listOrders(), enabled });
   const invoices = useQuery({ queryKey: ["invoices"], queryFn: listInvoices, enabled });
   const purchases = useQuery({ queryKey: ["purchases"], queryFn: listPurchases, enabled });
-  const staff = useQuery({ queryKey: ["staff"], queryFn: listStaff, enabled });
+  const staff = useQuery({ queryKey: ["staff"], queryFn: () => listStaff(), enabled });
   const loading = [customers, suppliers, products, orders, invoices, purchases, staff].some((query) => query.isLoading);
 
   const index = useMemo<Result[]>(() => {

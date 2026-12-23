@@ -2,7 +2,10 @@ import { create } from "zustand";
 import { rememberSignedIn } from "./tutorial";
 import { clearBrandStorage, readBrandStorage } from "./brand-storage";
 
-export type UserRole = "SUPER_ADMIN" | "OWNER" | "MANAGER" | "SALESMAN" | "WAREHOUSE_STAFF";
+import type { Access } from "./org-api";
+
+/** MEMBER: a login with an owner-made role (see `access`). */
+export type UserRole = "SUPER_ADMIN" | "OWNER" | "MANAGER" | "SALESMAN" | "WAREHOUSE_STAFF" | "MEMBER";
 export type PreferredLanguage = "en" | "hi" | "hi-Latn" | "pa" | "gu" | "ar";
 
 export interface AuthUser {
@@ -12,6 +15,8 @@ export interface AuthUser {
   name: string;
   email: string;
   preferredLanguage: PreferredLanguage;
+  /** What this login may open (from the profile). */
+  access?: Access | null;
 }
 
 interface AuthState {

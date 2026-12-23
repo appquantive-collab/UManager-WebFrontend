@@ -151,7 +151,9 @@
     "catalogue": "Catalogue",
     "chats": "Chats",
     "khata": "Khata Book",
-    "recordBills": "Record bills"
+    "recordBills": "Record bills",
+    "approvals": "ਮਨਜ਼ੂਰੀ",
+    "teamChat": "ਟੀਮ ਚੈਟ"
   },
   "language": {
     "label": "Language",
@@ -360,6 +362,14 @@
     "recordBills": {
       "title": "Record bills",
       "subtitle": "Simple bills (R-0001…) kept apart from GST invoices"
+    },
+    "approvals": {
+      "title": "ਮਨਜ਼ੂਰੀ",
+      "subtitle": "ਉੱਪਰ ਭੇਜੀਆਂ ਅਰਜ਼ੀਆਂ, ਅਤੇ ਜੋ ਤੁਹਾਡੇ ਜਵਾਬ ਦੀ ਉਡੀਕ ਕਰ ਰਹੀਆਂ ਹਨ।"
+    },
+    "teamChat": {
+      "title": "ਟੀਮ ਚੈਟ",
+      "subtitle": "ਸਟਾਫ਼, ਮੈਨੇਜਰ ਅਤੇ ਤੁਹਾਡੇ ਵਿਚਕਾਰ ਮੈਸੇਜ, ਫ਼ਾਈਲਾਂ ਅਤੇ ਰਿਕਾਰਡ"
     }
   },
   "auth": {
@@ -1724,7 +1734,12 @@
       "usageExhausted": "Used up · refills at midnight",
       "usageAria": "Munshi AI today: {{left}} of {{total}} tokens left. Open plan.",
       "returnGreeting": "Hello {{name}} ji 👋 How can I help you today? Just tell me.",
-      "returnGreetingNoName": "Hello ji 👋 How can I help you today? Just tell me."
+      "returnGreetingNoName": "Hello ji 👋 How can I help you today? Just tell me.",
+      "attach": "ਫੋਟੋ ਜਾਂ PDF ਲਗਾਓ",
+      "file": "ਫਾਈਲ",
+      "fileType": "ਮੁਨਸ਼ੀ ਸਿਰਫ਼ ਫੋਟੋ ਅਤੇ PDF ਪੜ੍ਹ ਸਕਦਾ ਹੈ",
+      "fileTooBig": "ਫਾਈਲ 16 MB ਤੋਂ ਵੱਡੀ ਹੈ",
+      "uploadFailed": "ਫਾਈਲ ਅਪਲੋਡ ਨਹੀਂ ਹੋਈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
     },
     "workflow": {
       "heading": "To do",
@@ -1821,7 +1836,9 @@
         "gst": "ਜੀਐਸਟੀ %",
         "email": "ਈਮੇਲ",
         "gstin": "GST ਨੰਬਰ",
-        "gstPercent": "GST %"
+        "gstPercent": "GST %",
+        "supplierBillNumber": "ਸਪਲਾਇਰ ਬਿੱਲ ਨੰ.",
+        "billDate": "ਬਿੱਲ ਦੀ ਤਾਰੀਖ"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -3183,13 +3200,16 @@
       "SUPER_ADMIN": "Admin",
       "MANAGER": "Manager",
       "SALESMAN": "Salesman / counter",
-      "WAREHOUSE_STAFF": "Godown / stock staff"
+      "WAREHOUSE_STAFF": "Godown / stock staff",
+      "MEMBER": "ਆਪਣਾ ਰੋਲ"
     },
     "can": {
       "MANAGER": "Everything except changing the owner. Can cancel bills, see reports and the cash book.",
       "SALESMAN": "Make bills, take payments, add customers, take orders and returns. Can't see purchases, reports, cash book or change prices.",
       "WAREHOUSE_STAFF": "Add and adjust stock, record purchases (goods in), manage items and godowns. Can't see sales or money."
-    }
+    },
+    "movedNote": "ਆਪਣੇ ਰੋਲ, ਵਿਭਾਗ, ਕੌਣ ਕਿਸਨੂੰ ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ ਅਤੇ ਮਨਜ਼ੂਰੀ ਹੁਣ ਸਟਾਫ਼ → ਮੇਰੀ ਟੀਮ ਵਿੱਚ ਹਨ।",
+    "openTeam": "ਮੇਰੀ ਟੀਮ ਖੋਲ੍ਹੋ"
   },
   "activity": {
     "title": "Activity",
@@ -4383,7 +4403,8 @@
       "deleteForEveryone": "Delete for everyone",
       "cancel": "Cancel",
       "viewCustomer": "View customer",
-      "viewSupplier": "View supplier"
+      "viewSupplier": "View supplier",
+      "sendToMunshi": "ਮੁਨਸ਼ੀ ਨੂੰ ਭੇਜੋ"
     },
     "attach": {
       "open": "Attach",
@@ -4810,7 +4831,8 @@
       "inventory": "Low stock and inventory",
       "payroll": "Salary payments",
       "munshi": "ਮੁਨਸ਼ੀ ਦੀ ਸਵੇਰੇ 10 ਅਤੇ ਰਾਤ 10 ਵਜੇ ਦੀ ਯਾਦ",
-      "updates": "VoiceMunshi ਦੇ ਆਫ਼ਰ ਅਤੇ ਖ਼ਬਰਾਂ"
+      "updates": "VoiceMunshi ਦੇ ਆਫ਼ਰ ਅਤੇ ਖ਼ਬਰਾਂ",
+      "approvals": "ਮਨਜ਼ੂਰੀ ਦੀਆਂ ਅਰਜ਼ੀਆਂ"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",
@@ -5190,5 +5212,343 @@
     "skippedReply": "ਠੀਕ ਹੈ, ਤੁਸੀਂ ਹਾਲੇ ਨਹੀਂ ਜੋੜਨਾ ਚਾਹੁੰਦੇ, ਕੋਈ ਗੱਲ ਨਹੀਂ। ਜਦੋਂ ਵੀ ਲੋੜ ਹੋਵੇ, ਮੈਨੂੰ ਬੋਲ ਕੇ ਕਰ ਦੇਣਾ।",
     "doneReply": "ਬਹੁਤ ਵਧੀਆ, ਤੁਹਾਡੀ ਸ਼ੁਰੂਆਤ ਹੋ ਗਈ!",
     "howTo": "ਮੁਨਸ਼ੀ ਵਰਤਣਾ ਬਹੁਤ ਸੌਖਾ ਹੈ। ਤੁਸੀਂ ਕੰਮ ਦੱਸੋ, ਮੈਂ ਉਸ ਕੰਮ ਦਾ ਇੱਕ ਕਾਰਡ ਬਣਾਵਾਂਗਾ। ਤੁਹਾਨੂੰ ਬੱਸ ਉਸ ਕਾਰਡ ਵਿੱਚ ਜ਼ਰੂਰੀ ਜਾਣਕਾਰੀ ਦੇਣੀ ਜਾਂ ਬੋਲਣੀ ਹੈ। ਲੰਬੇ ਅਤੇ ਵੱਡੇ ਕੰਮ ਦੇ ਕਾਰਡ ਵੱਡੇ ਹੁੰਦੇ ਹਨ। ਕੁਝ ਸਮਝ ਨਾ ਆਵੇ ਤਾਂ ਪੁੱਛ ਲਓ, ਮੁਨਸ਼ੀ ਹਮੇਸ਼ਾ ਹਾਜ਼ਰ ਹੈ।"
+  },
+  "org": {
+    "tabs": {
+      "team": "ਮੇਰੀ ਟੀਮ",
+      "other": "ਹੋਰ ਸਟਾਫ਼",
+      "roles": "ਰੋਲ",
+      "org": "ਵਿਭਾਗ",
+      "activity": "ਗਤੀਵਿਧੀ"
+    },
+    "noAccess": "ਤੁਹਾਡੇ ਰੋਲ ਵਿੱਚ ਸਟਾਫ਼ ਜਾਂ ਟੀਮ ਨਹੀਂ ਹੈ।",
+    "none": "ਕੋਈ ਨਹੀਂ",
+    "saved": "ਸੇਵ ਹੋ ਗਿਆ",
+    "deleted": "ਹਟਾ ਦਿੱਤਾ",
+    "membersCount": "{{count}} ਲੋਕ",
+    "other": {
+      "intro": "ਮਜ਼ਦੂਰ, ਹੈਲਪਰ ਅਤੇ ਜੋ VoiceMunshi ਨਹੀਂ ਵਰਤਦੇ: ਸਿਰਫ਼ ਹਾਜ਼ਰੀ ਅਤੇ ਤਨਖ਼ਾਹ। ਲੌਗਇਨ ਦਿਓਗੇ ਤਾਂ ਉਹ ਮੇਰੀ ਟੀਮ ਵਿੱਚ ਆ ਜਾਣਗੇ।",
+      "empty": "ਕੋਈ ਹੋਰ ਸਟਾਫ਼ ਨਹੀਂ",
+      "emptyBody": "ਮਜ਼ਦੂਰ ਅਤੇ ਹੈਲਪਰ ਇੱਥੇ ਜੋੜੋ, ਉਹਨਾਂ ਦੀ ਹਾਜ਼ਰੀ ਅਤੇ ਤਨਖ਼ਾਹ ਰੱਖਣ ਲਈ।"
+    },
+    "team": {
+      "intro": "{{count}} ਲੋਕ VoiceMunshi ਵਿੱਚ ਲੌਗਇਨ ਕਰਦੇ ਹਨ। ਹਰ ਕੋਈ ਸਿਰਫ਼ ਉਹੀ ਦੇਖਦਾ ਹੈ ਜੋ ਉਸਦੇ ਰੋਲ ਵਿੱਚ ਹੈ, ਅਤੇ ਤੁਸੀਂ ਸਭ ਦੀ ਗਤੀਵਿਧੀ ਦੇਖਦੇ ਹੋ।",
+      "giveAccess": "ਐਕਸੈਸ ਦਿਓ",
+      "giveAccessTo": "{{name}} ਨੂੰ ਲੌਗਇਨ ਦਿਓ",
+      "search": "ਨਾਮ, ਮੋਬਾਈਲ, ਰੋਲ ਜਾਂ ਅਹੁਦੇ ਨਾਲ ਖੋਜੋ",
+      "allDepartments": "ਸਾਰੇ ਵਿਭਾਗ",
+      "noDepartment": "ਬਿਨਾਂ ਵਿਭਾਗ",
+      "empty": "ਅਜੇ ਇੱਥੇ ਕੋਈ ਨਹੀਂ",
+      "emptyBody": "ਜੋ ਲੋਕ ਕਾਰੋਬਾਰ ਚਲਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ ਉਹਨਾਂ ਨੂੰ ਲੌਗਇਨ ਦਿਓ: ਬਿਲਿੰਗ, ਸਟਾਕ, ਖ਼ਰੀਦ, HR…",
+      "reportsToName": "{{name}} ਨੂੰ ਰਿਪੋਰਟ ਕਰਦੇ ਹਨ",
+      "noDesignation": "ਅਜੇ ਅਹੁਦਾ ਨਹੀਂ",
+      "noRole": "ਕੋਈ ਰੋਲ ਨਹੀਂ",
+      "editSub": "ਰੋਲ, ਅਹੁਦਾ, ਵਿਭਾਗ ਅਤੇ ਕਿਸਨੂੰ ਰਿਪੋਰਟ ਕਰਦੇ ਹਨ।",
+      "addSub": "ਉਹ ਆਪਣੇ ਮੋਬਾਈਲ (OTP) ਨਾਲ ਲੌਗਇਨ ਕਰਨਗੇ, ਜਾਂ ਤੁਹਾਡੇ ਦਿੱਤੇ ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਨਾਲ।",
+      "added": "{{name}} ਹੁਣ ਲੌਗਇਨ ਕਰ ਸਕਦੇ ਹਨ",
+      "removed": "{{name}} ਹੋਰ ਸਟਾਫ਼ ਵਿੱਚ ਚਲੇ ਗਏ",
+      "remove": "ਲੌਗਇਨ ਹਟਾਓ",
+      "removeConfirm": "ਉਹ ਹੋਰ ਸਟਾਫ਼ ਵਿੱਚ ਚਲੇ ਜਾਣਗੇ। ਪੱਕਾ?",
+      "removeYes": "ਹਾਂ, ਹਟਾਓ",
+      "mobileHint": "ਇਸ ਨੰਬਰ 'ਤੇ OTP ਨਾਲ ਲੌਗਇਨ ਕਰਨਗੇ।",
+      "passwordHint": "ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰ।",
+      "noRolesHint": "ਸਹੀ ਐਕਸੈਸ ਲਈ ਰੋਲ ਟੈਬ ਵਿੱਚ HR, ਬਿਲਿੰਗ ਜਾਂ ਖ਼ਰੀਦ ਵਰਗੇ ਰੋਲ ਬਣਾਓ।",
+      "yourRoles": "ਤੁਹਾਡੇ ਰੋਲ",
+      "fixedRoles": "ਤਿਆਰ ਲੌਗਇਨ",
+      "reportsToHint": "ਇਹਨਾਂ ਦੀਆਂ ਮਨਜ਼ੂਰੀ ਅਰਜ਼ੀਆਂ ਪਹਿਲਾਂ ਇਸੇ ਕੋਲ ਜਾਣਗੀਆਂ।",
+      "reportsToNone": "ਕੋਈ ਨਹੀਂ (ਵਿਭਾਗ ਮੁਖੀ, ਨਹੀਂ ਤਾਂ ਮਾਲਕ)",
+      "loginOn": "ਲੌਗਇਨ ਚਾਲੂ ਹੈ (ਲੌਗਇਨ ਕਰ ਸਕਦੇ ਹਨ)",
+      "fromStaffHint": "ਇਹਨਾਂ ਦੀ ਹਾਜ਼ਰੀ ਅਤੇ ਤਨਖ਼ਾਹ ਉਸੇ ਤਰ੍ਹਾਂ ਰਹੇਗੀ।"
+    },
+    "fields": {
+      "name": "ਨਾਮ",
+      "mobile": "ਮੋਬਾਈਲ ਨੰਬਰ",
+      "newPassword": "ਨਵਾਂ ਪਾਸਵਰਡ (ਜ਼ਰੂਰੀ ਨਹੀਂ)",
+      "email": "ਈਮੇਲ",
+      "password": "ਪਾਸਵਰਡ",
+      "role": "ਰੋਲ",
+      "designation": "ਅਹੁਦਾ",
+      "department": "ਵਿਭਾਗ",
+      "reportsTo": "ਕਿਸਨੂੰ ਰਿਪੋਰਟ ਕਰਦੇ ਹਨ",
+      "roleName": "ਰੋਲ ਦਾ ਨਾਮ",
+      "approvalLimit": "ਮਨਜ਼ੂਰੀ ਦੀ ਹੱਦ (₹)",
+      "description": "ਵੇਰਵਾ",
+      "head": "ਵਿਭਾਗ ਮੁਖੀ",
+      "title": "ਅਹੁਦੇ ਦਾ ਨਾਮ",
+      "level": "ਪੱਧਰ",
+      "defaultRole": "ਡਿਫ਼ੌਲਟ ਰੋਲ"
+    },
+    "roles": {
+      "intro": "ਹਰ ਤਰ੍ਹਾਂ ਦੇ ਕੰਮ ਦਾ ਇੱਕ ਰੋਲ ਬਣਾਓ ਅਤੇ ਟਿੱਕ ਕਰੋ ਕਿ ਉਹ ਕੀ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ। ਰੋਲ ਬਦਲੋ ਤਾਂ ਉਸ ਰੋਲ ਵਾਲੇ ਸਾਰੇ ਇਕੱਠੇ ਬਦਲ ਜਾਣਗੇ।",
+      "new": "ਨਵਾਂ ਰੋਲ",
+      "empty": "ਅਜੇ ਕੋਈ ਰੋਲ ਨਹੀਂ",
+      "emptyBody": "ਤਿਆਰ ਰੋਲ (HR, ਬਿਲਿੰਗ, ਖ਼ਰੀਦ…) ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ ਜਿਵੇਂ ਚਾਹੋ ਬਦਲੋ।",
+      "nothing": "ਅਜੇ ਕੁਝ ਨਹੀਂ: ਸਿਰਫ਼ ਆਪਣੀਆਂ ਮਨਜ਼ੂਰੀਆਂ ਅਤੇ ਮੁਨਸ਼ੀ ਚੈਟ।",
+      "noLimit": "ਮਨਜ਼ੂਰੀ ਦੀ ਕੋਈ ਹੱਦ ਨਹੀਂ",
+      "limitShort": "₹{{amount}} ਤੱਕ ਮਨਜ਼ੂਰ ਕਰ ਸਕਦੇ ਹਨ",
+      "saved": "ਰੋਲ ਸੇਵ ਹੋ ਗਿਆ",
+      "deleted": "ਰੋਲ ਹਟਾ ਦਿੱਤਾ",
+      "modalSub": "ਐਪ ਦੇ ਹਰ ਹਿੱਸੇ ਵਿੱਚ ਇਹ ਰੋਲ ਕੀ ਕਰ ਸਕਦਾ ਹੈ, ਟਿੱਕ ਕਰੋ।",
+      "deleteConfirm": "ਇਹ ਰੋਲ ਹਟਾਈਏ?",
+      "startFrom": "ਇਸ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+      "namePlaceholder": "ਜਿਵੇਂ ਖ਼ਰੀਦ ਮੈਨੇਜਰ",
+      "limitHint": "ਇਸ ਤੋਂ ਉੱਪਰ ਦੀ ਅਰਜ਼ੀ ਉਹ ਠੀਕ ਕਰਕੇ ਉੱਪਰ ਭੇਜਣਗੇ। ਖ਼ਾਲੀ = ਕੋਈ ਹੱਦ ਨਹੀਂ।",
+      "module": "ਐਪ ਦਾ ਹਿੱਸਾ",
+      "matrixHint": "ਜੋੜਨਾ, ਬਦਲਣਾ ਜਾਂ ਹਟਾਉਣਾ ਟਿੱਕ ਕਰਨ ਨਾਲ ਦੇਖਣਾ ਵੀ ਮਿਲ ਜਾਂਦਾ ਹੈ। ਮਾਲਕ ਕੋਲ ਹਮੇਸ਼ਾ ਸਭ ਕੁਝ ਹੁੰਦਾ ਹੈ।",
+      "chatScope": "ਟੀਮ ਚੈਟ ਵਿੱਚ ਕਿਸ ਨੂੰ ਮੈਸੇਜ ਕਰ ਸਕਦੇ ਹਨ?",
+      "chatScopeHint": "ਮਾਲਕ ਅਤੇ ਮੈਨੇਜਰ ਨੂੰ ਹਮੇਸ਼ਾ ਮੈਸੇਜ ਕਰ ਸਕਦੇ ਹਨ।",
+      "scope": {
+        "everyone": "ਸਭ ਨੂੰ",
+        "department": "ਆਪਣਾ ਵਿਭਾਗ",
+        "line": "ਸਿਰਫ਼ ਆਪਣੀ ਰਿਪੋਰਟਿੰਗ ਲਾਈਨ"
+      },
+      "scopeHint": {
+        "everyone": "ਬਿਜ਼ਨਸ ਵਿੱਚ ਜਿਨ੍ਹਾਂ ਕੋਲ ਟੀਮ ਚੈਟ ਹੈ, ਸਭ ਨੂੰ",
+        "department": "ਆਪਣਾ ਵਿਭਾਗ, ਆਪਣਾ ਬੌਸ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਹੇਠਾਂ ਵਾਲੇ",
+        "line": "ਸਿਰਫ਼ ਆਪਣਾ ਬੌਸ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਹੇਠਾਂ ਵਾਲੇ"
+      }
+    },
+    "module": {
+      "sales": "ਬਿੱਲ ਅਤੇ ਆਰਡਰ",
+      "customers": "ਗਾਹਕ",
+      "khata": "ਖਾਤਾ ਅਤੇ ਭੁਗਤਾਨ",
+      "products": "ਸਮਾਨ ਅਤੇ ਕੈਟਾਲਾਗ",
+      "stock": "ਸਟਾਕ ਅਤੇ ਗੋਦਾਮ",
+      "purchases": "ਖ਼ਰੀਦ ਅਤੇ PO",
+      "suppliers": "ਸਪਲਾਇਰ",
+      "expenses": "ਖ਼ਰਚੇ ਅਤੇ ਕੈਸ਼ ਬੁੱਕ",
+      "reports": "ਰਿਪੋਰਟਾਂ",
+      "staff": "ਸਟਾਫ਼ ਅਤੇ ਵਿਭਾਗ",
+      "attendance": "ਹਾਜ਼ਰੀ",
+      "payroll": "ਤਨਖ਼ਾਹ",
+      "team": "ਟੀਮ, ਰੋਲ ਅਤੇ ਗਤੀਵਿਧੀ",
+      "settings": "ਕਾਰੋਬਾਰ ਦੀ ਸੈਟਿੰਗ",
+      "chats": "ਕਾਰੋਬਾਰੀ ਚੈਟ",
+      "teamchat": "ਟੀਮ ਚੈਟ"
+    },
+    "moduleHint": {
+      "sales": "ਬਿੱਲ, ਆਰਡਰ, ਵਾਪਸੀ, ਕੁਟੇਸ਼ਨ",
+      "customers": "ਗਾਹਕਾਂ ਦੀ ਸੂਚੀ ਅਤੇ ਵੇਰਵਾ",
+      "khata": "ਉਧਾਰ, ਪੈਸਾ ਆਇਆ ਅਤੇ ਗਿਆ",
+      "products": "ਸਮਾਨ, ਰੇਟ, ਕੈਟਾਲਾਗ",
+      "stock": "ਸਟਾਕ ਆਉਣਾ-ਜਾਣਾ, ਗੋਦਾਮ, ਅਸੈਂਬਲੀ",
+      "purchases": "ਖ਼ਰੀਦ ਅਤੇ ਖ਼ਰੀਦ ਆਰਡਰ",
+      "suppliers": "ਸਪਲਾਇਰਾਂ ਦੀ ਸੂਚੀ ਅਤੇ ਵੇਰਵਾ",
+      "expenses": "ਖ਼ਰਚੇ ਅਤੇ ਕੈਸ਼ ਬੁੱਕ",
+      "reports": "ਵਿਕਰੀ, ਮੁਨਾਫ਼ਾ ਅਤੇ GST ਰਿਪੋਰਟਾਂ",
+      "staff": "ਸਟਾਫ਼ ਰਿਕਾਰਡ, ਵਿਭਾਗ, ਅਹੁਦੇ",
+      "attendance": "ਹਾਜ਼ਰੀ ਲਗਾਓ ਅਤੇ ਦੇਖੋ",
+      "payroll": "ਤਨਖ਼ਾਹ ਅਤੇ ਭੁਗਤਾਨ",
+      "team": "ਲੌਗਇਨ, ਰੋਲ, ਗਤੀਵਿਧੀ",
+      "settings": "ਕਾਰੋਬਾਰ ਪ੍ਰੋਫ਼ਾਈਲ ਅਤੇ ਬਿੱਲ ਸੈਟਿੰਗ",
+      "chats": "ਹੋਰ ਕਾਰੋਬਾਰਾਂ ਨਾਲ ਚੈਟ",
+      "teamchat": "ਬਿਜ਼ਨਸ ਦੇ ਅੰਦਰ ਸਟਾਫ਼ ਨਾਲ ਗੱਲ"
+    },
+    "action": {
+      "view": "ਦੇਖਣਾ",
+      "create": "ਜੋੜਨਾ",
+      "edit": "ਬਦਲਣਾ",
+      "delete": "ਹਟਾਉਣਾ",
+      "all": "ਸਭ"
+    },
+    "template": {
+      "manager": {
+        "name": "ਮੈਨੇਜਰ",
+        "description": "ਰੋਜ਼ ਦਾ ਕੰਮ ਚਲਾਉਂਦੇ ਹਨ: ਟੀਮ ਐਕਸੈਸ ਅਤੇ ਸੈਟਿੰਗ ਛੱਡ ਕੇ ਸਭ ਕੁਝ।"
+      },
+      "hr": {
+        "name": "HR",
+        "description": "ਸਟਾਫ਼ ਰਿਕਾਰਡ, ਹਾਜ਼ਰੀ ਅਤੇ ਤਨਖ਼ਾਹ।"
+      },
+      "billing": {
+        "name": "ਬਿਲਿੰਗ / ਕਾਊਂਟਰ",
+        "description": "ਬਿੱਲ ਅਤੇ ਆਰਡਰ ਬਣਾਉਂਦੇ ਹਨ, ਭੁਗਤਾਨ ਲੈਂਦੇ ਹਨ, ਗਾਹਕ ਜੋੜਦੇ ਹਨ।"
+      },
+      "stock": {
+        "name": "ਸਟਾਕ / ਗੋਦਾਮ",
+        "description": "ਸਮਾਨ, ਸਟਾਕ ਆਉਣਾ-ਜਾਣਾ, ਗੋਦਾਮ।"
+      },
+      "purchase": {
+        "name": "ਖ਼ਰੀਦ / PO",
+        "description": "ਮਾਲ ਖ਼ਰੀਦਦੇ ਹਨ, ਖ਼ਰੀਦ ਆਰਡਰ ਬਣਾਉਂਦੇ ਹਨ, ਸਪਲਾਇਰ ਸੰਭਾਲਦੇ ਹਨ।"
+      },
+      "accounts": {
+        "name": "ਅਕਾਊਂਟੈਂਟ",
+        "description": "ਖਾਤਾ, ਭੁਗਤਾਨ, ਖ਼ਰਚੇ ਅਤੇ ਰਿਪੋਰਟਾਂ।"
+      }
+    },
+    "departments": {
+      "title": "ਵਿਭਾਗ",
+      "intro": "ਲੋਕਾਂ ਨੂੰ ਕੰਮ ਦੇ ਹਿਸਾਬ ਨਾਲ ਵੰਡੋ। ਜੋ ਕਿਸੇ ਨੂੰ ਰਿਪੋਰਟ ਨਹੀਂ ਕਰਦੇ, ਉਹਨਾਂ ਦੀ ਮਨਜ਼ੂਰੀ ਵਿਭਾਗ ਮੁਖੀ ਕੋਲ ਜਾਂਦੀ ਹੈ।",
+      "add": "ਵਿਭਾਗ ਜੋੜੋ",
+      "empty": "ਅਜੇ ਕੋਈ ਵਿਭਾਗ ਨਹੀਂ",
+      "headName": "ਮੁਖੀ: {{name}}",
+      "noHead": "ਕੋਈ ਮੁਖੀ ਨਹੀਂ",
+      "deleteWarn": "ਇਸਦੇ ਲੋਕ ਬਿਨਾਂ ਵਿਭਾਗ ਦੇ ਹੋ ਜਾਣਗੇ। ਪੱਕਾ?",
+      "placeholder": "ਜਿਵੇਂ ਖ਼ਰੀਦ, ਅਕਾਊਂਟ, ਗੋਦਾਮ",
+      "headHint": "ਉਹਨਾਂ ਦਾ ਲੌਗਇਨ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
+    },
+    "designations": {
+      "title": "ਅਹੁਦੇ",
+      "intro": "ਅਹੁਦੇ ਅਤੇ ਉਹਨਾਂ ਦਾ ਪੱਧਰ (1 = ਸਭ ਤੋਂ ਉੱਪਰ)। ਇਸ ਅਹੁਦੇ ਵਾਲੇ ਨਵੇਂ ਲੌਗਇਨ ਨੂੰ ਡਿਫ਼ੌਲਟ ਰੋਲ ਮਿਲਦਾ ਹੈ।",
+      "add": "ਅਹੁਦਾ ਜੋੜੋ",
+      "empty": "ਅਜੇ ਕੋਈ ਅਹੁਦਾ ਨਹੀਂ",
+      "levelN": "ਪੱਧਰ {{level}}",
+      "defaultRoleName": "ਡਿਫ਼ੌਲਟ ਰੋਲ: {{name}}",
+      "deleteWarn": "ਇਸ ਅਹੁਦੇ ਵਾਲੇ ਬਿਨਾਂ ਅਹੁਦੇ ਦੇ ਹੋ ਜਾਣਗੇ। ਪੱਕਾ?",
+      "placeholder": "ਜਿਵੇਂ ਖ਼ਰੀਦ ਐਗਜ਼ੀਕਿਊਟਿਵ",
+      "levelHint": "1 = ਸਭ ਤੋਂ ਉੱਪਰ (ਮਾਲਕ, GM) … 10 = ਸ਼ੁਰੂਆਤੀ ਪੱਧਰ।",
+      "defaultRoleHint": "ਇਸ ਅਹੁਦੇ ਵਾਲੇ ਨਵੇਂ ਲੌਗਇਨ ਨੂੰ ਇਹ ਰੋਲ ਮਿਲੇਗਾ।"
+    },
+    "home": {
+      "hello": "ਮੁੜ ਜੀ ਆਇਆਂ ਨੂੰ",
+      "approvals": "{{inbox}} ਤੁਹਾਡੇ ਕੋਲ ਬਾਕੀ · ਤੁਹਾਡੀਆਂ {{sent}} ਬਾਕੀ",
+      "munshi": "ਮੁਨਸ਼ੀ ਨੂੰ ਕੰਮ ਦੱਸੋ",
+      "yourWork": "ਤੁਹਾਡਾ ਕੰਮ",
+      "nothing": "ਤੁਹਾਡੇ ਰੋਲ ਵਿੱਚ ਅਜੇ ਕੋਈ ਹਿੱਸਾ ਨਹੀਂ ਖੁੱਲ੍ਹਦਾ। ਮਾਲਕ ਨੂੰ ਪੁੱਛੋ।"
+    }
+  },
+  "approvals": {
+    "intro": "ਕਿਸੇ ਚੀਜ਼ ਦੀ ਹਾਂ ਚਾਹੀਦੀ ਹੈ ਤਾਂ ਉੱਪਰ ਭੇਜੋ: ਖ਼ਰੀਦ, ਕੁਟੇਸ਼ਨ, ਖ਼ਰਚਾ, ਛੁੱਟੀ… ਇਹ ਜਿਸਨੂੰ ਤੁਸੀਂ ਰਿਪੋਰਟ ਕਰਦੇ ਹੋ ਉਹਨਾਂ ਕੋਲ ਜਾਂਦੀ ਹੈ। ਉਹ ਮਨਜ਼ੂਰ ਕਰਨਗੇ, ਨਾਂਹ ਕਰਨਗੇ, ਜਾਂ ਠੀਕ ਕਰਕੇ ਹੋਰ ਉੱਪਰ ਭੇਜਣਗੇ।",
+    "goesTo": "ਤੁਹਾਡੀਆਂ ਅਰਜ਼ੀਆਂ {{name}} ਕੋਲ ਜਾਂਦੀਆਂ ਹਨ।",
+    "new": "ਨਵੀਂ ਅਰਜ਼ੀ",
+    "newSub": "ਕਿਸ ਚੀਜ਼ ਦੀ ਮਨਜ਼ੂਰੀ ਚਾਹੀਦੀ ਹੈ?",
+    "send": "ਮਨਜ਼ੂਰੀ ਲਈ ਭੇਜੋ",
+    "sent": "{{name}} ਨੂੰ ਭੇਜ ਦਿੱਤਾ",
+    "box": {
+      "inbox": "ਮੇਰੇ ਕੋਲ ਬਾਕੀ",
+      "sent": "ਮੈਂ ਭੇਜੀਆਂ",
+      "done": "ਮੈਂ ਜਵਾਬ ਦਿੱਤਾ",
+      "all": "ਸਾਰੀਆਂ ਅਰਜ਼ੀਆਂ"
+    },
+    "empty": {
+      "inbox": "ਤੁਹਾਡੇ ਕੋਲ ਕੁਝ ਬਾਕੀ ਨਹੀਂ",
+      "sent": "ਤੁਸੀਂ ਅਜੇ ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ",
+      "done": "ਤੁਸੀਂ ਅਜੇ ਕਿਸੇ ਦਾ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ",
+      "all": "ਅਜੇ ਕੋਈ ਅਰਜ਼ੀ ਨਹੀਂ"
+    },
+    "emptyBody": "ਅਰਜ਼ੀਆਂ ਅਤੇ ਉਹਨਾਂ ਦੇ ਜਵਾਬ ਇੱਥੇ ਦਿਖਣਗੇ।",
+    "kind": {
+      "purchase": "ਖ਼ਰੀਦ / PO",
+      "quotation": "ਕੁਟੇਸ਼ਨ",
+      "expense": "ਖ਼ਰਚਾ",
+      "payment": "ਭੁਗਤਾਨ",
+      "discount": "ਛੋਟ",
+      "leave": "ਛੁੱਟੀ",
+      "advance": "ਤਨਖ਼ਾਹ ਐਡਵਾਂਸ",
+      "other": "ਹੋਰ"
+    },
+    "status": {
+      "pending": "ਬਾਕੀ",
+      "approved": "ਮਨਜ਼ੂਰ",
+      "rejected": "ਨਾਂਹ",
+      "cancelled": "ਵਾਪਸ ਲਈ"
+    },
+    "fromTo": "{{from}} → {{to}}",
+    "fields": {
+      "kind": "ਕਿਸ ਚੀਜ਼ ਦੀ",
+      "amount": "ਰਕਮ (₹)",
+      "title": "ਕੀ ਚਾਹੀਦਾ ਹੈ?",
+      "details": "ਵੇਰਵਾ",
+      "reference": "ਬਿੱਲ / PO ਨੰਬਰ",
+      "to": "ਕਿਸਨੂੰ ਭੇਜੀਏ",
+      "note": "ਨੋਟ",
+      "forwardTo": "ਉੱਪਰ ਕਿਸਨੂੰ ਭੇਜੀਏ"
+    },
+    "titlePlaceholder": "ਜਿਵੇਂ ਸ਼ਰਮਾ ਟ੍ਰੇਡਰਜ਼ ਤੋਂ 50 ਬੋਰੀ ਸੀਮਿੰਟ",
+    "defaultTo": "{{name}} (ਜਿਸਨੂੰ ਤੁਸੀਂ ਰਿਪੋਰਟ ਕਰਦੇ ਹੋ)",
+    "pickSomeone": "ਕਿਸੇ ਨੂੰ ਚੁਣੋ",
+    "notePlaceholder": "ਨੋਟ (ਜ਼ਰੂਰੀ ਨਹੀਂ)",
+    "forwardDefault": "ਉੱਪਰ ਭੇਜੋ: ਮੇਰੇ ਉੱਪਰ ਵਾਲੇ ਨੂੰ",
+    "forwardToName": "{{name}} ਨੂੰ ਉੱਪਰ ਭੇਜੋ",
+    "overLimit": "ਇਹ ਤੁਹਾਡੀ ਮਨਜ਼ੂਰੀ ਹੱਦ {{limit}} ਤੋਂ ਵੱਧ ਹੈ। ਠੀਕ ਕਰਕੇ ਉੱਪਰ ਭੇਜੋ।",
+    "reject": "ਨਾਂਹ ਕਰੋ",
+    "forward": "ਠੀਕ ਕਰਕੇ ਉੱਪਰ ਭੇਜੋ",
+    "approve": "ਮਨਜ਼ੂਰ ਕਰੋ",
+    "takeBack": "ਵਾਪਸ ਲਓ",
+    "done": {
+      "approve": "ਮਨਜ਼ੂਰ ਹੋ ਗਿਆ",
+      "forward": "{{name}} ਨੂੰ ਉੱਪਰ ਭੇਜ ਦਿੱਤਾ",
+      "reject": "ਨਾਂਹ ਕਰ ਦਿੱਤੀ",
+      "cancel": "ਵਾਪਸ ਲੈ ਲਈ"
+    },
+    "refName": "ਹਵਾਲਾ: {{ref}}",
+    "waitingOn": "{{name}} ਦੇ ਜਵਾਬ ਦੀ ਉਡੀਕ",
+    "event": {
+      "submitted": "{{by}} ਨੇ {{to}} ਨੂੰ ਭੇਜੀ",
+      "approved": "{{by}} ਨੇ ਮਨਜ਼ੂਰ ਕੀਤੀ",
+      "forwarded": "{{by}} ਨੇ ਠੀਕ ਕਰਕੇ {{to}} ਨੂੰ ਭੇਜੀ",
+      "rejected": "{{by}} ਨੇ ਨਾਂਹ ਕੀਤੀ",
+      "cancelled": "{{by}} ਨੇ ਵਾਪਸ ਲੈ ਲਈ"
+    }
+  },
+  "teamChat": {
+    "title": "ਟੀਮ ਚੈਟ",
+    "subtitle": "ਸਿਰਫ਼ ਤੁਹਾਡੇ ਆਪਣੇ ਲੋਕ — ਗਾਹਕ ਜਾਂ ਸਪਲਾਇਰ ਨਹੀਂ",
+    "new": "ਨਵੀਂ ਚੈਟ",
+    "search": "ਟੀਮ ਚੈਟ ਲੱਭੋ",
+    "filter": {
+      "all": "ਸਭ",
+      "unread": "ਅਣਪੜ੍ਹੇ",
+      "groups": "ਗਰੁੱਪ"
+    },
+    "emptyTitle": "ਹਾਲੇ ਕੋਈ ਟੀਮ ਚੈਟ ਨਹੀਂ",
+    "emptyBody": "ਸਟਾਫ਼ ਅਤੇ ਮੈਨੇਜਰ ਨੂੰ ਮੈਸੇਜ ਕਰੋ, ਬਿੱਲ ਦੀ ਫ਼ੋਟੋ ਭੇਜੋ, ਅਤੇ ਬਿੱਲ, ਖ਼ਰੀਦ ਜਾਂ ਆਈਟਮ ਸ਼ੇਅਰ ਕਰੋ।",
+    "pickTitle": "ਕੋਈ ਚੈਟ ਚੁਣੋ",
+    "pickBody": "ਆਪਣੀ ਟੀਮ ਨਾਲ ਗੱਲ ਕਰੋ। ਫ਼ੋਟੋ ਅਤੇ PDF ਸਿੱਧੇ ਮੁਨਸ਼ੀ ਨੂੰ ਭੇਜ ਕੇ ਬਿੱਲ ਜਾਂ ਖ਼ਰੀਦ ਬਣਵਾ ਸਕਦੇ ਹੋ।",
+    "seen": "ਵੇਖ ਲਿਆ",
+    "typingNames": "{{names}} ਲਿਖ ਰਹੇ ਹਨ…",
+    "groupInfo": "ਗਰੁੱਪ ਦੀ ਜਾਣਕਾਰੀ",
+    "startHint": "ਨਮਸਤੇ ਕਹੋ। ਫ਼ੋਟੋ, PDF ਭੇਜ ਸਕਦੇ ਹੋ ਜਾਂ ਬਿੱਲ ਸ਼ੇਅਰ ਕਰ ਸਕਦੇ ਹੋ।",
+    "placeholder": "ਮੈਸੇਜ ਲਿਖੋ",
+    "attach": "ਫ਼ੋਟੋ ਜਾਂ ਫ਼ਾਈਲ ਭੇਜੋ",
+    "share": "ਬਿੱਲ, ਖ਼ਰੀਦ ਜਾਂ ਆਈਟਮ ਸ਼ੇਅਰ ਕਰੋ",
+    "fileTooBig": "ਫ਼ਾਈਲ 16 MB ਤੋਂ ਵੱਡੀ ਹੈ",
+    "notFound": "ਇਹ ਚੈਟ ਤੁਹਾਡੇ ਲਈ ਨਹੀਂ ਹੈ",
+    "backToList": "ਟੀਮ ਚੈਟ 'ਤੇ ਵਾਪਸ",
+    "cantSend": "ਤੁਸੀਂ ਇਹ ਚੈਟ ਪੜ੍ਹ ਸਕਦੇ ਹੋ, ਪਰ ਤੁਹਾਡਾ ਰੋਲ ਇੱਥੇ ਭੇਜਣ ਨਹੀਂ ਦਿੰਦਾ।",
+    "deleted": "ਇਹ ਮੈਸੇਜ ਡਿਲੀਟ ਹੋ ਗਿਆ",
+    "loadOlder": "ਪੁਰਾਣੇ ਮੈਸੇਜ ਵਿਖਾਓ",
+    "system": {
+      "created": "{{by}} ਨੇ ਇਹ ਗਰੁੱਪ ਬਣਾਇਆ",
+      "added": "{{by}} ਨੇ {{names}} ਨੂੰ ਜੋੜਿਆ",
+      "removed": "{{by}} ਨੇ {{names}} ਨੂੰ ਹਟਾਇਆ",
+      "left": "{{by}} ਗਰੁੱਪ ਛੱਡ ਗਏ",
+      "renamed": "{{by}} ਨੇ ਗਰੁੱਪ ਦਾ ਨਾਮ {{names}} ਰੱਖਿਆ"
+    },
+    "card": {
+      "bill": "ਬਿੱਲ",
+      "purchase": "ਖ਼ਰੀਦ",
+      "product": "ਆਈਟਮ",
+      "cancelled": "ਰੱਦ",
+      "total": "ਕੁੱਲ",
+      "due": "ਬਾਕੀ",
+      "open": "ਖੋਲ੍ਹੋ"
+    },
+    "owner": "ਮਾਲਕ",
+    "manager": "ਮੈਨੇਜਰ",
+    "newGroup": "ਨਵਾਂ ਗਰੁੱਪ",
+    "newSub": "ਸਿਰਫ਼ ਉਹ ਲੋਕ ਦਿਸਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਹਾਡਾ ਰੋਲ ਮੈਸੇਜ ਕਰਨ ਦਿੰਦਾ ਹੈ।",
+    "createGroup_one": "ਗਰੁੱਪ ਬਣਾਓ ({{count}} ਵਿਅਕਤੀ)",
+    "createGroup_other": "ਗਰੁੱਪ ਬਣਾਓ ({{count}} ਲੋਕ)",
+    "newGroupHint": "ਜਿਵੇਂ ਗੋਦਾਮ, ਬਿਲਿੰਗ ਜਾਂ ਅਕਾਊਂਟਸ ਦੀ ਟੀਮ",
+    "groupName": "ਗਰੁੱਪ ਦਾ ਨਾਮ",
+    "groupNamePlaceholder": "ਜਿਵੇਂ ਗੋਦਾਮ ਟੀਮ",
+    "searchPeople": "ਨਾਮ, ਅਹੁਦੇ ਜਾਂ ਵਿਭਾਗ ਨਾਲ ਲੱਭੋ",
+    "noPeople": "ਹਾਲੇ ਕੋਈ ਨਹੀਂ ਜਿਸਨੂੰ ਤੁਸੀਂ ਮੈਸੇਜ ਕਰ ਸਕੋ। ਸਟਾਫ਼ → ਮੇਰੀ ਟੀਮ ਵਿੱਚ ਲੌਗਇਨ ਵਾਲੇ ਲੋਕ ਜੋੜੋ।",
+    "membersCount_one": "{{count}} ਮੈਂਬਰ",
+    "membersCount_other": "{{count}} ਮੈਂਬਰ",
+    "groupSaved": "ਗਰੁੱਪ ਬਦਲ ਗਿਆ",
+    "members": "ਮੈਂਬਰ",
+    "addPeople": "ਲੋਕ ਜੋੜੋ",
+    "everyoneIn": "ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਜੋੜ ਸਕਦੇ ਹੋ, ਸਭ ਪਹਿਲਾਂ ਹੀ ਹਨ",
+    "you": "ਤੁਸੀਂ",
+    "inactive": "ਹੁਣ ਸਰਗਰਮ ਨਹੀਂ",
+    "admin": "ਐਡਮਿਨ",
+    "remove": "{{name}} ਨੂੰ ਹਟਾਓ",
+    "leave": "ਗਰੁੱਪ ਛੱਡੋ",
+    "shareSub": "ਉਨ੍ਹਾਂ ਨੂੰ ਸਾਰ ਦਿਸੇਗਾ। ਪੂਰਾ ਰਿਕਾਰਡ ਖੋਲ੍ਹਣਾ ਉਨ੍ਹਾਂ ਦੇ ਆਪਣੇ ਰੋਲ 'ਤੇ ਹੈ।",
+    "shareNothing": "ਤੁਹਾਡਾ ਰੋਲ ਬਿੱਲ, ਖ਼ਰੀਦ ਜਾਂ ਆਈਟਮ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ, ਇਸ ਲਈ ਸ਼ੇਅਰ ਕਰਨ ਨੂੰ ਕੁਝ ਨਹੀਂ।",
+    "shareSearch": "ਨੰਬਰ, ਨਾਮ ਜਾਂ ਪਾਰਟੀ ਨਾਲ ਲੱਭੋ"
   }
 }

@@ -14,7 +14,7 @@ export function StaffFormPage() {
 
   // No single-staff GET endpoint exists yet — the list is already fetched
   // everywhere else in this app and is cheap, so reuse it instead of adding one.
-  const staffQuery = useQuery({ queryKey: ["staff"], queryFn: listStaff, enabled: isEdit });
+  const staffQuery = useQuery({ queryKey: ["staff"], queryFn: () => listStaff(), enabled: isEdit });
   const staffMember = staffQuery.data?.find((s) => s._id === id);
 
   const createMutation = useMutation({

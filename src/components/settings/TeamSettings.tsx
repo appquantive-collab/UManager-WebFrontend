@@ -1,5 +1,6 @@
 import { ContactPickButton } from "../ui/ContactPickButton";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Info, KeyRound, ShieldCheck, UserPlus, Users } from "lucide-react";
@@ -52,12 +53,21 @@ export function TeamSettings() {
           </Button>
         </div>
 
+        <Link
+          to="/app/staff?tab=team"
+          className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-sm text-text outline-none hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/40"
+        >
+          <span>{t("team.movedNote")}</span>
+          <span className="shrink-0 font-semibold text-primary">{t("team.openTeam")} →</span>
+        </Link>
+
         <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
           {team.isLoading ? <li className="px-4 py-3 text-sm text-text-muted">{t("common.loading")}</li> : null}
           {members.map((m) => {
             const isOwner = m.role === "OWNER" || m.role === "SUPER_ADMIN";
             const isMe = m._id === me?.userId;
-            const locked = isOwner || isMe || (me?.role === "MANAGER" && m.role === "MANAGER");
+            // Logins with an owner-made role are managed in Staff → My Team.
+            const locked = isOwner || isMe || m.role === "MEMBER" || (me?.role === "MANAGER" && m.role === "MANAGER");
             return (
               <li key={m._id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
@@ -70,7 +80,7 @@ export function TeamSettings() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {locked ? (
-                    <span className="text-sm font-semibold text-text">{t(`team.role.${m.role}`)}</span>
+                    <span className="text-sm font-semibold text-text">{m.role === "MEMBER" ? (m as TeamMember & { accessRoleName?: string | null }).accessRoleName ?? t("team.role.MEMBER") : t(`team.role.${m.role}`)}</span>
                   ) : (
                     <>
                       <select
@@ -186,7 +196,7 @@ function AddMemberModal({ open, onClose, canAddManager }: { open: boolean; onClo
   });
 
   const phoneOk = /^\d{10}$/.test(phone.trim());
-  const emailOk = /\S+@\S+\.\S+/.test(email.trim()) && password.length >= 6;
+  const emailOk = /\S+@\S+\.\S+/.test(email.trim()) && password.length >= 8;
   const valid = name.trim() !== "" && (phoneOk || emailOk) && (phone.trim() === "" || phoneOk);
 
   return (

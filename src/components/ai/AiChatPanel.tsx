@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../lib/auth-store";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ArrowUp, Check, Copy, Gauge, Loader2, Mic, RotateCcw, Square, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ArrowUp, Check, Copy, FileText, Gauge, Loader2, Mic, Paperclip, RotateCcw, Square, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import clsx from "clsx";
 import { Badge } from "../ui/Badge";
 import { ApiError } from "../../lib/api";
@@ -11,7 +11,7 @@ import { errorMessage } from "../../lib/api-errors";
 import { showError, showSuccess } from "../../lib/toast";
 import { currentLanguage } from "../../lib/i18n";
 import { tapJustResumedVoice, transcribeVoice, useVoiceRecorder, useVoiceStore, voiceOutputSupported, voiceRecordingSupported } from "../../lib/speech";
-import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendMessage, waitingSteps, type AiChatMessage } from "../../lib/ai-chat-api";
+import { confirmAction, dismissAction, listMessages, replyMatchesLanguage, sendMessage, uploadMunshiFile, waitingSteps, type AiChatMessage } from "../../lib/ai-chat-api";
 import { mergeAiChatMessages } from "../../lib/ai-chat-cache";
 import { getBilling } from "../../lib/billing-api";
 import { greetingName } from "../../lib/format";
@@ -320,7 +320,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     mutationFn: sendMessage,
     onSuccess: (result) => {
       queryClient.setQueryData<AiChatMessage[]>(messagesKey, current =>
-        mergeAiChatMessages(current, [result.userMessage, result.assistantMessage])
+        mergeAiChatMessages(current, [...(result.attachmentMessage ? [result.attachmentMessage] : []), result.userMessage, result.assistantMessage])
       );
       setPendingText(null);
       // Display the saved answer immediately; speech and history reloads must
@@ -338,7 +338,8 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     },
     onError: (err, content) => {
       setPendingText(null);
-      setInput((current) => current || content); // give the text back so nothing is lost
+      const words = typeof content === "string" ? content : content.content ?? "";
+      setInput((current) => current || words); // give the text back so nothing is lost
       // Plan / token-limit errors come back translated ("tokens used up — upgrade").
       showError(err instanceof ApiError && err.code ? errorMessage(err, t) : err instanceof ApiError ? err.message : t("ai.aiChatPanel.couldNotReachAssistant"));
     },
@@ -386,6 +387,39 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 168)}px`;
   }, [input]);
+
+  // ---- Photos / PDFs: Munshi reads them, asks what to do, then makes the bill / purchase ----
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const sendFile = async (file: File) => {
+    if (!(file.type.startsWith("image/") || file.type === "application/pdf")) return showError(t("ai.chat.fileType"));
+    if (file.size > 16 * 1024 * 1024) return showError(t("ai.chat.fileTooBig"));
+    stopSpeaking();
+    setGreeting(null);
+    setUploading(true);
+    setPendingText(`📎 ${file.name}`);
+    try {
+      const attachment = await uploadMunshiFile(file, file.name);
+      const words = input.trim();
+      setInput("");
+      sendMutation.mutate({ attachment, content: words });
+    } catch (err) {
+      setPendingText(null);
+      showError(err instanceof ApiError ? errorMessage(err, t) : t("ai.chat.uploadFailed"));
+    } finally {
+      setUploading(false);
+    }
+  };
+  // "Send to Munshi" on a chat photo / PDF opens Munshi with it.
+  useEffect(() => {
+    const chatFile = (location.state as { chatFile?: { id: string; name?: string } } | null)?.chatFile;
+    if (!chatFile?.id || !tenantId) return;
+    routerNavigate(location.pathname, { replace: true, state: null });
+    setGreeting(null);
+    setPendingText(`📎 ${chatFile.name || t("ai.chat.file")}`);
+    sendMutation.mutate({ chatMessageId: chatFile.id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.state, tenantId]);
 
   const handleSend = (text?: string) => {
     const content = (text ?? input).trim();
@@ -532,6 +566,7 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
     speakingId={speakingId} transcribing={transcribing} recording={recorder.recording} recordingTimer={<RecordingTimer startedAt={recorder.startedAt} />}
     onCancelRecording={() => { void finishRecording(true); }} waitingForTap={waitingForTap}
     onStartRecording={startRecording} onStopRecording={() => { void finishRecording(false); }}
+    onAttach={file => { void sendFile(file); }} uploading={uploading}
   />;
 
   return (
@@ -616,7 +651,19 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
               message.role === "user" ? (
                 <div key={message._id} data-ai-msg={message._id} className="flex min-w-0 justify-end">
                   <div className="min-w-0 max-w-[85%] rounded-2xl rounded-ee-md bg-primary px-3.5 py-2 text-[0.9375rem] text-on-primary shadow-elevation-1 sm:max-w-md">
-                    <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.content}</p>
+                    {message.attachment ? (
+                      <a href={message.attachment.url} target="_blank" rel="noreferrer" className="mb-1 block outline-none focus-visible:ring-2 focus-visible:ring-on-primary/60">
+                        {message.attachment.mime?.startsWith("image/") ? (
+                          <img src={message.attachment.url} alt={message.attachment.name ?? t("ai.chat.file")} className="max-h-60 w-full rounded-xl object-cover" loading="lazy" />
+                        ) : (
+                          <span className="flex items-center gap-2 rounded-xl bg-on-primary/15 px-3 py-2 text-sm font-semibold">
+                            <FileText size={18} aria-hidden="true" />
+                            <span className="min-w-0 truncate">{message.attachment.name ?? "PDF"}</span>
+                          </span>
+                        )}
+                      </a>
+                    ) : null}
+                    {message.attachment && message.content.startsWith("📎") ? null : <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.content}</p>}
                     <p className="mt-0.5 text-end text-[0.6875rem] text-on-primary/75">{timeOf(message.createdAt)}</p>
                   </div>
                 </div>
@@ -793,7 +840,28 @@ export function AiChatPanel({ onBack, variant = "default" }: { onBack?: () => vo
               <span className="min-w-0 truncate text-sm text-text-muted">{holding ? t("ai.chat.holdHint") : t("ai.chat.recordingHint")}</span>
             </div>
           ) : (
-            <div className="flex min-h-12 flex-1 items-end rounded-3xl border border-border bg-background px-4 py-2 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/15">
+            <div className="flex min-h-12 flex-1 items-end rounded-3xl border border-border bg-background py-2 pe-4 ps-1.5 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/15">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*,application/pdf"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (file) void sendFile(file);
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                disabled={busy || uploading || transcribing}
+                aria-label={t("ai.chat.attach")}
+                title={t("ai.chat.attach")}
+                className="mb-0.5 me-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-icon outline-none transition-colors hover:bg-surface-muted hover:text-text focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-40"
+              >
+                {uploading ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Paperclip size={18} aria-hidden="true" />}
+              </button>
               <textarea
                 ref={textareaRef}
                 rows={1}

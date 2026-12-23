@@ -1,3 +1,4 @@
+import type { Access } from "./org-api";
 import { apiFetch } from "./api";
 import type { AuthUser } from "./auth-store";
 import { pendingReferralCode, clearReferralCode } from "./referral-storage";
@@ -276,6 +277,8 @@ export interface Profile {
   /** Google is connected (Google sign-in and an email for updates). */
   googleLinked?: boolean;
   role: AuthUser["role"];
+  /** What this login may open, module by module. */
+  access?: Access | null;
   preferredLanguage: AuthUser["preferredLanguage"];
   /** VoiceMunshi team member: can give plans to any business. */
   platformAdmin?: boolean;

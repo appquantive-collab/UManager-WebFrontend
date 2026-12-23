@@ -1,6 +1,6 @@
-import { useState, type ReactNode, type RefObject } from "react";
+import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Check, Copy, House, LoaderCircle, Mic, Package, ReceiptText, SendHorizontal, Sparkles, Square, TrendingUp, UserPlus, Volume2, X } from "lucide-react";
+import { ArrowRight, Check, Copy, FileText, House, LoaderCircle, Mic, Package, Paperclip, ReceiptText, SendHorizontal, Sparkles, Square, TrendingUp, UserPlus, Volume2, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { BrandIcon } from "../layout/BrandIcon";
@@ -36,6 +36,21 @@ interface AiPageViewProps {
   onStartRecording: () => void;
   onStopRecording: () => void;
   waitingForTap: boolean;
+  /** A photo / PDF picked for Munshi to read. */
+  onAttach: (file: File) => void;
+  uploading: boolean;
+}
+
+/** The photo / PDF on a user's message. */
+function AttachmentView({ message }: { message: AiChatMessage }) {
+  const { t } = useTranslation();
+  const file = message.attachment;
+  if (!file) return null;
+  return <a href={file.url} target="_blank" rel="noreferrer" className="mb-1 block">
+    {file.mime?.startsWith("image/")
+      ? <img src={file.url} alt={file.name ?? t("ai.chat.file")} className="max-h-60 w-full max-w-64 rounded-xl object-cover" loading="lazy" />
+      : <span className="flex items-center gap-2 rounded-xl bg-black/10 px-3 py-2 text-sm font-semibold"><FileText size={18} aria-hidden="true" /><span className="min-w-0 truncate">{file.name ?? "PDF"}</span></span>}
+  </a>;
 }
 
 /** Munshi's reply ends with a question (emoji after the "?" allowed). */
@@ -46,6 +61,7 @@ export function asksQuestion(text: string): boolean {
 export function AiPageView(props: AiPageViewProps) {
   const { t, i18n } = useTranslation();
   const copy = useAiPageCopy();
+  const fileRef = useRef<HTMLInputElement>(null);
   const name = greetingName(useAuthStore((state) => state.user?.name)) || undefined;
   // A new account (its first two sign-ins) has no sales or khata yet: welcome it and suggest
   // first steps instead of questions about data it doesn't have.
@@ -87,7 +103,7 @@ export function AiPageView(props: AiPageViewProps) {
         {props.greeting?.split("\n\n").map(part => <p key={part} className="vm-ai-return-greeting">{part}</p>)}
       </> : <>
         <header className="sr-only"><h1>Munshi AI</h1><p>{copy.subtitle}</p></header>
-        {messages.map(message => message.role === "user" ? <div key={message._id} data-ai-msg={message._id} className="vm-ai-user"><div className="vm-ai-user-bubble"><p>{message.content}</p><div className="vm-ai-user-meta"><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time><Check size={12} aria-hidden="true" /></div></div></div> :
+        {messages.map(message => message.role === "user" ? <div key={message._id} data-ai-msg={message._id} className="vm-ai-user"><div className="vm-ai-user-bubble"><AttachmentView message={message} />{message.attachment && message.content.startsWith("📎") ? null : <p>{message.content}</p>}<div className="vm-ai-user-meta"><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time><Check size={12} aria-hidden="true" /></div></div></div> :
           <article key={message._id} data-ai-msg={message._id} data-ai-role="assistant" className="vm-ai-answer">
             <BrandIcon className="vm-ai-answer-avatar" />
             <div className="vm-ai-assistant-content">
@@ -120,6 +136,10 @@ export function AiPageView(props: AiPageViewProps) {
           <button type="button" className="vm-ai-send" onClick={props.onStopRecording} aria-label={t("ai.chat.stopRecording")}><Check size={20} aria-hidden="true" /></button>
         </> : <>
           {voiceRecordingSupported && <button type="button" className="vm-ai-mic" onClick={props.onStartRecording} disabled={busy || transcribing} aria-label={t("ai.chat.record")}><Mic size={18} aria-hidden="true" /></button>}
+          <input ref={fileRef} type="file" accept="image/*,application/pdf" hidden onChange={event => { const file = event.target.files?.[0]; event.target.value = ""; if (file) props.onAttach(file); }} />
+          <button type="button" className="vm-ai-mic" onClick={() => fileRef.current?.click()} disabled={busy || transcribing || props.uploading} aria-label={t("ai.chat.attach")} title={t("ai.chat.attach")}>
+            {props.uploading ? <LoaderCircle size={18} className="animate-spin" aria-hidden="true" /> : <Paperclip size={18} aria-hidden="true" />}
+          </button>
           <textarea ref={props.textareaRef} rows={1} value={input} onChange={event => props.onInput(event.target.value)}
             onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && props.enterSends) { event.preventDefault(); props.onSend(); } }}
             placeholder={transcribing ? t("welcomeChat.voice.understanding") : copy.placeholder} aria-label={copy.placeholder} disabled={transcribing} />

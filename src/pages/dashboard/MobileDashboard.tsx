@@ -63,14 +63,15 @@ export function MobileDashboard({ summary, businessName }: MobileDashboardProps)
   const [adding, setAdding] = useState<"customer" | "supplier" | null>(null);
   const orderOpener = useOrderOpener();
   const role = useAuthStore((state) => state.user?.role);
+  const access = useAuthStore((state) => state.user?.access);
   const { features } = useAppSetup();
   // Same rules as the menu: who may add suppliers and staff.
   const addActions: { key: string; icon: typeof UserPlus; tone: TileTone; label: string; onClick: () => void }[] = [
     { key: "customer", icon: UserPlus, tone: "pay", label: t("customers.customersPage.addCustomer"), onClick: () => setAdding("customer") },
-    ...(canSee({ labelKey: "", path: "", icon: Truck, hiddenFor: ["SALESMAN"], feature: "purchases" }, role, features)
+    ...(canSee({ labelKey: "", path: "", icon: Truck, hiddenFor: ["SALESMAN"], feature: "purchases", modules: ["suppliers"] }, role, features, access)
       ? [{ key: "supplier", icon: Truck, tone: "order" as TileTone, label: t("suppliers.suppliersPage.addSupplier"), onClick: () => setAdding("supplier") }]
       : []),
-    ...(canSee({ labelKey: "", path: "", icon: UserCog, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], feature: "staff" }, role, features)
+    ...(canSee({ labelKey: "", path: "", icon: UserCog, hiddenFor: ["SALESMAN", "WAREHOUSE_STAFF"], feature: "staff", modules: ["staff"] }, role, features, access)
       ? [{ key: "staff", icon: UserCog, tone: "stock" as TileTone, label: t("staff.staffPage.addStaff"), onClick: () => void navigate("/app/staff/new") }]
       : []),
   ];

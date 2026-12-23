@@ -7,7 +7,7 @@ export interface TeamMember {
   name: string;
   email: string | null;
   phone: string | null;
-  role: "OWNER" | "SUPER_ADMIN" | TeamRole;
+  role: "OWNER" | "SUPER_ADMIN" | "MEMBER" | TeamRole;
   isActive: boolean;
   createdAt: string;
 }

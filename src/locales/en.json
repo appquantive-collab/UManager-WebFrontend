@@ -151,7 +151,9 @@
     "catalogue": "Catalogue",
     "chats": "Chats",
     "khata": "Khata Book",
-    "recordBills": "Record bills"
+    "recordBills": "Record bills",
+    "approvals": "Approvals",
+    "teamChat": "Team chat"
   },
   "language": {
     "label": "Language",
@@ -360,6 +362,14 @@
     "recordBills": {
       "title": "Record bills",
       "subtitle": "Simple bills (R-0001…) kept apart from GST invoices"
+    },
+    "approvals": {
+      "title": "Approvals",
+      "subtitle": "Requests sent up for a yes, and the ones waiting on you."
+    },
+    "teamChat": {
+      "title": "Team chat",
+      "subtitle": "Messages, files and records between your staff, managers and you"
     }
   },
   "auth": {
@@ -1724,7 +1734,12 @@
       "usageExhausted": "Used up · refills at midnight",
       "usageAria": "Munshi AI today: {{left}} of {{total}} tokens left. Open plan.",
       "returnGreeting": "Hello {{name}}! How can I help you today?",
-      "returnGreetingNoName": "Hello! How can I help you today?"
+      "returnGreetingNoName": "Hello! How can I help you today?",
+      "attach": "Attach a photo or PDF",
+      "file": "File",
+      "fileType": "Munshi can read photos and PDFs only",
+      "fileTooBig": "File is bigger than 16 MB",
+      "uploadFailed": "Couldn't upload the file. Try again."
     },
     "workflow": {
       "heading": "To do",
@@ -1821,7 +1836,9 @@
         "gst": "GST %",
         "email": "Email",
         "gstin": "GST number",
-        "gstPercent": "GST %"
+        "gstPercent": "GST %",
+        "supplierBillNumber": "Supplier bill no.",
+        "billDate": "Bill date"
       },
       "warning": {
         "INSUFFICIENT_STOCK": "Not enough stock for this. Make the bill anyway?",
@@ -3183,13 +3200,16 @@
       "SUPER_ADMIN": "Admin",
       "MANAGER": "Manager",
       "SALESMAN": "Salesman / counter",
-      "WAREHOUSE_STAFF": "Godown / stock staff"
+      "WAREHOUSE_STAFF": "Godown / stock staff",
+      "MEMBER": "Custom role"
     },
     "can": {
       "MANAGER": "Everything except changing the owner. Can cancel bills, see reports and the cash book.",
       "SALESMAN": "Make bills, take payments, add customers, take orders and returns. Can't see purchases, reports, cash book or change prices.",
       "WAREHOUSE_STAFF": "Add and adjust stock, record purchases (goods in), manage items and godowns. Can't see sales or money."
-    }
+    },
+    "movedNote": "Custom roles, departments, reporting lines and approvals are in Staff → My Team.",
+    "openTeam": "Open My Team"
   },
   "activity": {
     "title": "Activity",
@@ -4383,7 +4403,8 @@
       "deleteForEveryone": "Delete for everyone",
       "cancel": "Cancel",
       "viewCustomer": "View customer",
-      "viewSupplier": "View supplier"
+      "viewSupplier": "View supplier",
+      "sendToMunshi": "Send to Munshi"
     },
     "attach": {
       "open": "Attach",
@@ -4810,7 +4831,8 @@
       "inventory": "Low stock and inventory",
       "payroll": "Salary payments",
       "munshi": "Munshi's 10 am and 10 pm reminders",
-      "updates": "Offers and news from VoiceMunshi"
+      "updates": "Offers and news from VoiceMunshi",
+      "approvals": "Approval requests"
     },
     "sendReminder": "Email / app account reminder",
     "reminderPreview": "Review account reminder",
@@ -5190,5 +5212,343 @@
     "skippedReply": "That's fine, you don't want to add them now. No problem — whenever you need, just tell me and I'll add them.",
     "doneReply": "Great, you're all set to start!",
     "howTo": "Using Munshi is very easy. Tell me any task and I'll make a card for it. You just fill in or say the details the card needs. Long and big tasks get bigger cards. If anything isn't clear, just ask — Munshi is always here."
+  },
+  "org": {
+    "tabs": {
+      "team": "My Team",
+      "other": "Other Staff",
+      "roles": "Roles",
+      "org": "Departments",
+      "activity": "Activity"
+    },
+    "noAccess": "Your role doesn't include staff or team.",
+    "none": "None",
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "membersCount": "{{count}} people",
+    "other": {
+      "intro": "Labour, helpers and anyone who doesn't use VoiceMunshi: attendance and salary only. Give someone a login to move them to My Team.",
+      "empty": "No other staff",
+      "emptyBody": "Add labour and helpers here to keep their attendance and salary."
+    },
+    "team": {
+      "intro": "{{count}} people sign in to VoiceMunshi. Each sees only what their role allows, and you see everyone's activity.",
+      "giveAccess": "Give access",
+      "giveAccessTo": "Give {{name}} a login",
+      "search": "Search name, mobile, role or designation",
+      "allDepartments": "All departments",
+      "noDepartment": "No department",
+      "empty": "No one here yet",
+      "emptyBody": "Give a login to the people who help run the business: billing, stock, purchase, HR…",
+      "reportsToName": "Reports to {{name}}",
+      "noDesignation": "No designation yet",
+      "noRole": "No role",
+      "editSub": "Role, designation, department and who they report to.",
+      "addSub": "They sign in with their mobile number (OTP), or an email and password you share.",
+      "added": "{{name}} can now sign in",
+      "removed": "{{name}} moved to Other Staff",
+      "remove": "Take login away",
+      "removeConfirm": "They move to Other Staff. Sure?",
+      "removeYes": "Yes, take it away",
+      "mobileHint": "They sign in with an OTP on this number.",
+      "passwordHint": "At least 8 characters.",
+      "noRolesHint": "Make roles like HR, Billing or Purchase in the Roles tab for exact access.",
+      "yourRoles": "Your roles",
+      "fixedRoles": "Ready-made logins",
+      "reportsToHint": "Their requests for approval go to this person first.",
+      "reportsToNone": "No one (department head, else owner)",
+      "loginOn": "Login is on (they can sign in)",
+      "fromStaffHint": "Their attendance and salary stay as they are."
+    },
+    "fields": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "newPassword": "New password (optional)",
+      "email": "Email",
+      "password": "Password",
+      "role": "Role",
+      "designation": "Designation",
+      "department": "Department",
+      "reportsTo": "Reports to",
+      "roleName": "Role name",
+      "approvalLimit": "Approval limit (₹)",
+      "description": "Description",
+      "head": "Department head",
+      "title": "Title",
+      "level": "Level",
+      "defaultRole": "Default role"
+    },
+    "roles": {
+      "intro": "Make a role for each kind of work and tick what it can open. Change a role and everyone with it changes at once.",
+      "new": "New role",
+      "empty": "No roles yet",
+      "emptyBody": "Start from a ready-made role (HR, Billing, Purchase…) and change it as you like.",
+      "nothing": "Nothing yet: only their own approvals and Munshi chat.",
+      "noLimit": "No approval limit",
+      "limitShort": "Can approve up to ₹{{amount}}",
+      "saved": "Role saved",
+      "deleted": "Role removed",
+      "modalSub": "Tick what this role can do in each part of the app.",
+      "deleteConfirm": "Remove this role?",
+      "startFrom": "Start from",
+      "namePlaceholder": "e.g. Purchase Manager",
+      "limitHint": "Above this, they approve and send it up. Leave empty for no limit.",
+      "module": "Part of the app",
+      "matrixHint": "Ticking add, change or delete also gives view. Owners always have everything.",
+      "chatScope": "Who can they message in team chat?",
+      "chatScopeHint": "The owner and managers can always be messaged.",
+      "scope": {
+        "everyone": "Everyone",
+        "department": "Own department",
+        "line": "Reporting line only"
+      },
+      "scopeHint": {
+        "everyone": "Anyone in the business with team chat",
+        "department": "Their department, their boss and the people under them",
+        "line": "Only their boss and the people under them"
+      }
+    },
+    "module": {
+      "sales": "Bills & orders",
+      "customers": "Customers",
+      "khata": "Khata & payments",
+      "products": "Items & catalogue",
+      "stock": "Stock & godowns",
+      "purchases": "Purchases & PO",
+      "suppliers": "Suppliers",
+      "expenses": "Expenses & cash book",
+      "reports": "Reports",
+      "staff": "Staff & departments",
+      "attendance": "Attendance",
+      "payroll": "Salary",
+      "team": "Team, roles & activity",
+      "settings": "Business settings",
+      "chats": "Business chat",
+      "teamchat": "Team chat"
+    },
+    "moduleHint": {
+      "sales": "Bills, orders, returns, quotations",
+      "customers": "Customer list and details",
+      "khata": "Udhaar, money in and out",
+      "products": "Items, prices, catalogue",
+      "stock": "Stock in/out, godowns, assembly",
+      "purchases": "Purchases and purchase orders",
+      "suppliers": "Supplier list and details",
+      "expenses": "Expenses and cash book",
+      "reports": "Sales, profit and GST reports",
+      "staff": "Staff records, departments, designations",
+      "attendance": "Mark and see attendance",
+      "payroll": "Salary and payments",
+      "team": "Logins, roles, activity log",
+      "settings": "Business profile and bill settings",
+      "chats": "Chat with other businesses",
+      "teamchat": "Chat with staff inside the business"
+    },
+    "action": {
+      "view": "View",
+      "create": "Add",
+      "edit": "Change",
+      "delete": "Delete",
+      "all": "All"
+    },
+    "template": {
+      "manager": {
+        "name": "Manager",
+        "description": "Runs the business day to day: everything except team access and settings."
+      },
+      "hr": {
+        "name": "HR",
+        "description": "Staff records, attendance and salary."
+      },
+      "billing": {
+        "name": "Billing / Counter",
+        "description": "Makes bills and orders, takes payments, adds customers."
+      },
+      "stock": {
+        "name": "Stock / Godown",
+        "description": "Items, stock in and out, warehouses."
+      },
+      "purchase": {
+        "name": "Purchase / PO",
+        "description": "Buys goods, makes purchase orders, deals with suppliers."
+      },
+      "accounts": {
+        "name": "Accountant",
+        "description": "Khata, payments, expenses and reports."
+      }
+    },
+    "departments": {
+      "title": "Departments",
+      "intro": "Group people by work. A department head gets approvals from people who report to no one.",
+      "add": "Add department",
+      "empty": "No departments yet",
+      "headName": "Head: {{name}}",
+      "noHead": "No head",
+      "deleteWarn": "People in it will have no department. Sure?",
+      "placeholder": "e.g. Purchase, Accounts, Godown",
+      "headHint": "Must have a login."
+    },
+    "designations": {
+      "title": "Designations",
+      "intro": "Job titles with a level (1 = top). A default role is given to new logins with this title.",
+      "add": "Add designation",
+      "empty": "No designations yet",
+      "levelN": "Level {{level}}",
+      "defaultRoleName": "Default role: {{name}}",
+      "deleteWarn": "People with it will have no designation. Sure?",
+      "placeholder": "e.g. Purchase Executive",
+      "levelHint": "1 = top (owner, GM) … 10 = entry level.",
+      "defaultRoleHint": "New logins with this title get this role."
+    },
+    "home": {
+      "hello": "Welcome back",
+      "approvals": "{{inbox}} waiting on you · {{sent}} of yours waiting",
+      "munshi": "Tell Munshi what to do",
+      "yourWork": "Your work",
+      "nothing": "Your role doesn't open any section yet. Ask the owner."
+    }
+  },
+  "approvals": {
+    "intro": "Send something up for a yes: a purchase, a quotation, an expense, leave… It goes to the person you report to, who approves, says no, or approves and sends it further up.",
+    "goesTo": "Your requests go to {{name}}.",
+    "new": "New request",
+    "newSub": "What do you need approved?",
+    "send": "Send for approval",
+    "sent": "Sent to {{name}}",
+    "box": {
+      "inbox": "Waiting on me",
+      "sent": "Sent by me",
+      "done": "Answered by me",
+      "all": "All requests"
+    },
+    "empty": {
+      "inbox": "Nothing waiting on you",
+      "sent": "You haven't sent anything",
+      "done": "You haven't answered any yet",
+      "all": "No requests yet"
+    },
+    "emptyBody": "Requests and their answers show up here.",
+    "kind": {
+      "purchase": "Purchase / PO",
+      "quotation": "Quotation",
+      "expense": "Expense",
+      "payment": "Payment",
+      "discount": "Discount",
+      "leave": "Leave",
+      "advance": "Salary advance",
+      "other": "Other"
+    },
+    "status": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "rejected": "Not approved",
+      "cancelled": "Taken back"
+    },
+    "fromTo": "{{from}} → {{to}}",
+    "fields": {
+      "kind": "Type",
+      "amount": "Amount (₹)",
+      "title": "What is it?",
+      "details": "Details",
+      "reference": "Bill / PO number",
+      "to": "Send to",
+      "note": "Note",
+      "forwardTo": "Send up to"
+    },
+    "titlePlaceholder": "e.g. 50 bags cement from Sharma Traders",
+    "defaultTo": "{{name}} (who you report to)",
+    "pickSomeone": "Pick a person",
+    "notePlaceholder": "Note (optional)",
+    "forwardDefault": "Send up: next person above me",
+    "forwardToName": "Send up to {{name}}",
+    "overLimit": "This is above your approval limit of {{limit}}. Approve and send it up.",
+    "reject": "Say no",
+    "forward": "Approve & send up",
+    "approve": "Approve",
+    "takeBack": "Take back",
+    "done": {
+      "approve": "Approved",
+      "forward": "Sent up to {{name}}",
+      "reject": "Marked not approved",
+      "cancel": "Taken back"
+    },
+    "refName": "Ref: {{ref}}",
+    "waitingOn": "Waiting on {{name}}",
+    "event": {
+      "submitted": "{{by}} sent it to {{to}}",
+      "approved": "{{by}} approved it",
+      "forwarded": "{{by}} approved and sent it to {{to}}",
+      "rejected": "{{by}} said no",
+      "cancelled": "{{by}} took it back"
+    }
+  },
+  "teamChat": {
+    "title": "Team chat",
+    "subtitle": "Only your own people — no customers or suppliers",
+    "new": "New chat",
+    "search": "Search team chats",
+    "filter": {
+      "all": "All",
+      "unread": "Unread",
+      "groups": "Groups"
+    },
+    "emptyTitle": "No team chats yet",
+    "emptyBody": "Message your staff and managers, send bill photos and share bills, purchases or items.",
+    "pickTitle": "Pick a chat",
+    "pickBody": "Chat with your team. Photos and PDFs can go straight to Munshi to make a bill or purchase.",
+    "seen": "Seen",
+    "typingNames": "{{names}} typing…",
+    "groupInfo": "Group info",
+    "startHint": "Say hello. You can also send a photo, a PDF or share a bill.",
+    "placeholder": "Type a message",
+    "attach": "Send a photo or file",
+    "share": "Share a bill, purchase or item",
+    "fileTooBig": "The file is bigger than 16 MB",
+    "notFound": "This chat isn't available to you",
+    "backToList": "Back to team chats",
+    "cantSend": "You can read this chat but your role doesn't let you send here.",
+    "deleted": "This message was deleted",
+    "loadOlder": "Show older messages",
+    "system": {
+      "created": "{{by}} made this group",
+      "added": "{{by}} added {{names}}",
+      "removed": "{{by}} removed {{names}}",
+      "left": "{{by}} left",
+      "renamed": "{{by}} renamed the group to {{names}}"
+    },
+    "card": {
+      "bill": "Bill",
+      "purchase": "Purchase",
+      "product": "Item",
+      "cancelled": "Cancelled",
+      "total": "Total",
+      "due": "Due",
+      "open": "Open"
+    },
+    "owner": "Owner",
+    "manager": "Manager",
+    "newGroup": "New group",
+    "newSub": "Only the people your role lets you message are shown.",
+    "createGroup_one": "Make group ({{count}} person)",
+    "createGroup_other": "Make group ({{count}} people)",
+    "newGroupHint": "A team like Godown, Billing or Accounts",
+    "groupName": "Group name",
+    "groupNamePlaceholder": "e.g. Godown team",
+    "searchPeople": "Search by name, designation or department",
+    "noPeople": "There is no one you can message yet. Add team members with a login in Staff → My Team.",
+    "membersCount_one": "{{count}} member",
+    "membersCount_other": "{{count}} members",
+    "groupSaved": "Group updated",
+    "members": "Members",
+    "addPeople": "Add people",
+    "everyoneIn": "Everyone you can add is already here",
+    "you": "You",
+    "inactive": "no longer active",
+    "admin": "Admin",
+    "remove": "Remove {{name}}",
+    "leave": "Leave group",
+    "shareSub": "They see a summary. Opening the full record follows their own role.",
+    "shareNothing": "Your role can't open bills, purchases or items, so there is nothing to share.",
+    "shareSearch": "Search by number, name or party"
   }
 }

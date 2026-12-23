@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { ChevronDown, ChevronLeft, ChevronRight, Search, Settings, X } from "lucide-react";
 import { BrandIcon } from "../components/layout/BrandIcon";
 import { canSee, tenantNav } from "../lib/nav";
+import { allows } from "../lib/org-api";
 import { useAppSetup } from "../lib/use-app-setup";
 import { PLAN_PATH, usePlan } from "../lib/use-plan";
 import { useAuthStore } from "../lib/auth-store";
@@ -28,6 +29,8 @@ import { AddExpenseModal } from "../components/cashbook/AddExpenseModal";
 import { useNewOrderModalStore } from "../lib/new-order-store";
 import { useNewSaleModalStore } from "../lib/new-sale-store";
 import { ChatLive } from "../components/chat/ChatLive";
+import { TeamChatLive } from "../components/team-chat/TeamChatLive";
+import { getTeamUnread, teamChatKeys } from "../lib/team-chat-api";
 import { AppNotificationPrompt } from "../components/chat/AppNotificationPrompt";
 import { CHAT_ROLES, getUnreadTotal } from "../lib/chat-api";
 import { chatKeys } from "../lib/chat-cache";
@@ -131,7 +134,7 @@ export function TenantAdminLayout() {
 
   useEffect(() => {
     if (!profile) return;
-    updateUser({ name: profile.name, email: profile.email, tenantId: profile.tenant?.tenantId ?? null, role: profile.role });
+    updateUser({ name: profile.name, email: profile.email, tenantId: profile.tenant?.tenantId ?? null, role: profile.role, access: profile.access ?? null });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile]);
 
@@ -240,14 +243,17 @@ export function TenantAdminLayout() {
     navigate("/login", { replace: true });
   };
 
-  const chatAllowed = Boolean(user?.role && (CHAT_ROLES as readonly string[]).includes(user.role));
+  const chatAllowed = Boolean(user?.role && ((CHAT_ROLES as readonly string[]).includes(user.role) || (user.role === "MEMBER" && allows(user.access, "chats"))));
   const chatUnread = useQuery({ queryKey: chatKeys.unread, queryFn: getUnreadTotal, enabled: chatAllowed, refetchInterval: 120_000 }).data?.total ?? 0;
   const { title, subtitle } = getPageMeta(location.pathname, vocab);
-  const visibleNav = tenantNav.filter((item) => canSee(item, user?.role, appFeatures));
+  const visibleNav = tenantNav.filter((item) => canSee(item, user?.role, appFeatures, user?.access));
   // Chat: full-height page; an open chat on a phone hides the app bars (it has its own header and input).
   const canChat = chatAllowed;
-  const chatRoute = location.pathname.startsWith("/app/chats");
-  const chatOpen = /^\/app\/chats\/[^/]+$/.test(location.pathname);
+  // Team chat (inside the business): owner, managers, older fixed logins, and roles that include it.
+  const teamChatAllowed = Boolean(user?.role && (user.role !== "MEMBER" || allows(user.access, "teamchat")));
+  const teamUnread = useQuery({ queryKey: teamChatKeys.unread, queryFn: getTeamUnread, enabled: teamChatAllowed, refetchInterval: 120_000 }).data?.total ?? 0;
+  const chatRoute = location.pathname.startsWith("/app/chats") || location.pathname.startsWith("/app/team-chat");
+  const chatOpen = /^\/app\/(chats|team-chat)\/[^/]+$/.test(location.pathname);
   const hideMobileBars = isFullPageForm(location.pathname) || chatOpen;
   const navGroups = (["main", "sell", "stock", "money", "manage"] as const)
     .map((group) => ({ group, items: visibleNav.filter((item) => (item.group ?? "main") === group) }))
@@ -356,6 +362,18 @@ export function TenantAdminLayout() {
                       <>
                         <item.icon size={18} strokeWidth={isActive ? 2.1 : 1.75} className="shrink-0" />
                         <span className={clsx("truncate", collapsed && "lg:hidden")}>{t(item.labelKey)}</span>
+                        {item.path === "/app/team-chat" && teamUnread ? (
+                          <span
+                            className={clsx(
+                              "ms-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[0.6875rem] font-bold",
+                              isActive ? "bg-on-primary text-primary" : "bg-primary text-on-primary",
+                              collapsed && "lg:absolute lg:end-1.5 lg:top-1 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[0.625rem]"
+                            )}
+                            aria-label={t("chat.unreadCount", { count: teamUnread })}
+                          >
+                            {teamUnread > 99 ? "99+" : teamUnread}
+                          </span>
+                        ) : null}
                         {item.path === "/app/chats" && chatUnread ? (
                           <span
                             className={clsx(
@@ -407,7 +425,7 @@ export function TenantAdminLayout() {
                   <span className={clsx("min-w-0 flex-1", collapsed && "lg:hidden")}>
                     <span className="block truncate text-sm font-semibold leading-tight text-text">{user?.name ?? t("layout.account")}</span>
                     <span className="mt-0.5 block truncate text-xs font-medium leading-tight text-on-primary-container">
-                      {user?.role ? t(`team.role.${user.role}`, { defaultValue: user.email ?? "" }) : (user?.email ?? "")}
+                      {user?.role === "MEMBER" && user.access?.roleName ? user.access.roleName : user?.role ? t(`team.role.${user.role}`, { defaultValue: user.email ?? "" }) : (user?.email ?? "")}
                     </span>
                   </span>
                   <ChevronDown
@@ -504,7 +522,8 @@ export function TenantAdminLayout() {
           />
         </>
       )}
-      {canChat ? <ChatLive /> : null}
+      {canChat || teamChatAllowed ? <ChatLive /> : null}
+      {teamChatAllowed ? <TeamChatLive /> : null}
       {/* Android app: ask once to allow notifications (chat messages ring the phone). */}
       {canChat && !showOnboarding && !showTour ? <AppNotificationPrompt /> : null}
       <OnboardingModal open={showOnboarding} onClose={dismissOnboarding} />

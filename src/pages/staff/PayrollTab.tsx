@@ -25,7 +25,7 @@ export function PayrollTab() {
   const queryClient = useQueryClient();
   const [month, setMonth] = useState(currentMonthIso());
 
-  const staffQuery = useQuery({ queryKey: ["staff"], queryFn: listStaff });
+  const staffQuery = useQuery({ queryKey: ["staff"], queryFn: () => listStaff() });
   const payrollQuery = useQuery({ queryKey: ["payroll", month], queryFn: () => listPayroll({ month }) });
 
   const activeStaff = useMemo(() => (staffQuery.data ?? []).filter((s) => s.isActive), [staffQuery.data]);

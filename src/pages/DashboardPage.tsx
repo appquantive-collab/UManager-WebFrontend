@@ -20,6 +20,8 @@ import {
 import clsx from "clsx";
 import { formatCurrency } from "../lib/format";
 import { MobileDashboard } from "./dashboard/MobileDashboard";
+import { MemberHome } from "./dashboard/MemberHome";
+import { allows } from "../lib/org-api";
 import { NeedsAttention } from "../components/dashboard/NeedsAttention";
 import { useOrderOpener } from "../components/orders/useOrderOpener";
 import { getProfile, type AiDashboardLayout } from "../lib/auth-api";
@@ -364,7 +366,15 @@ function TopProducts({ products }: { products: DashboardSummary["topProducts"] }
 
 // ---------- Page ----------
 
+/** A login whose role has no reports gets a home of its own (no business totals). */
 export function DashboardPage() {
+  const role = useAuthStore((state) => state.user?.role);
+  const access = useAuthStore((state) => state.user?.access);
+  if (role === "MEMBER" && !allows(access, "reports")) return <MemberHome />;
+  return <FullDashboard />;
+}
+
+function FullDashboard() {
   const updateUser = useAuthStore((state) => state.updateUser);
 
   const { data: profile } = useQuery({

@@ -91,7 +91,7 @@ function MyDetailsCard() {
 
       {profile ? (
         <p className="text-sm text-text-muted">
-          {t("profileSettings.role")}: <span className="font-semibold text-text">{t(`team.role.${profile.role}`, { defaultValue: profile.role })}</span>
+          {t("profileSettings.role")}: <span className="font-semibold text-text">{profile.role === "MEMBER" && profile.access?.roleName ? profile.access.roleName : t(`team.role.${profile.role}`, { defaultValue: profile.role })}</span>
         </p>
       ) : null}
 
@@ -182,7 +182,7 @@ function AccountSide() {
       <InfoCard icon={UserRound} title={t("settingsSide.profile.title")}>
         <FactRows
           rows={[
-            { label: t("settingsSide.profile.role"), value: t(`team.role.${profile.role}`, { defaultValue: profile.role }) },
+            { label: t("settingsSide.profile.role"), value: profile.role === "MEMBER" && profile.access?.roleName ? profile.access.roleName : t(`team.role.${profile.role}`, { defaultValue: profile.role }) },
             { label: t("settingsSide.profile.business"), value: profile.tenant?.businessName || "—" },
             { label: t("settingsSide.profile.mobile"), value: profile.phone || t("settingsSide.notAdded"), tone: profile.phone ? undefined : "muted" },
             { label: t("settingsSide.profile.email"), value: profile.email || t("settingsSide.notAdded"), tone: profile.email ? undefined : "muted" },

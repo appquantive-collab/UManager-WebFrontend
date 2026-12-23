@@ -33,6 +33,9 @@ export interface StaffMember {
   dailyWage?: number;
   isActive: boolean;
   createdAt: string;
+  /** Their login, when they are in "My Team". */
+  userId?: string | null;
+  reportsTo?: { _id: string; name: string } | null;
 }
 
 export interface CreateStaffInput {
@@ -60,8 +63,9 @@ export interface UpdateStaffInput {
   isActive?: boolean;
 }
 
-export function listStaff(): Promise<StaffMember[]> {
-  return apiFetch("/staff");
+/** kind: "team" = people with a login, "other" = everyone else. */
+export function listStaff(kind?: "team" | "other"): Promise<StaffMember[]> {
+  return apiFetch(kind ? `/staff?kind=${kind}` : "/staff");
 }
 
 export function createStaffMember(input: CreateStaffInput): Promise<StaffMember> {

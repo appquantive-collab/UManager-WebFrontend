@@ -30,7 +30,7 @@ export function AttendanceTab() {
   const [date, setDate] = useState(todayIso());
   const [draft, setDraft] = useState<Record<string, AttendanceStatus>>({});
 
-  const staffQuery = useQuery({ queryKey: ["staff"], queryFn: listStaff });
+  const staffQuery = useQuery({ queryKey: ["staff"], queryFn: () => listStaff() });
   const attendanceQuery = useQuery({
     queryKey: ["attendance", date],
     queryFn: () => listAttendance({ date }),
